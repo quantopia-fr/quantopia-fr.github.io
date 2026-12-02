@@ -5,7 +5,7 @@ import Statut from '../components/fiche/Statut.astro';
 import { ui, nomSite, type Langue } from '../i18n/ui';
 import {
   urlAccueil, urlSection, urlFiche, titrePrevu, sectionDe,
-  type Fiche, type Section,
+  urlCommentaires, type Fiche, type Section,
 } from '../lib/contenu';
 
 interface Props {
@@ -129,6 +129,10 @@ const jsonLd = {
           </li>
         ))}
       </ul>
+      <p class="mt-4">
+        {t.signalerErreur}{' '}
+        <a href={`${urlCommentaires(lang)}?cat=erreur&page=${encodeURIComponent(Astro.url.pathname)}`} class="underline hover:text-texte">{t.laisserCommentaire}</a>
+      </p>
       <p class="mt-4">{t.verifieLe} <time datetime={d.derniereVerification.toISOString().slice(0, 10)}>{dateVerif}</time></p>
     </footer>
   </article>

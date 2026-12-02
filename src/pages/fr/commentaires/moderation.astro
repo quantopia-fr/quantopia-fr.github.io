@@ -1,0 +1,69 @@
+---
+// Page de modération (non référencée) : publier ou supprimer les commentaires reçus. Protégée par ADMIN_TOKEN côté serveur.
+// Facultative : les commentaires « propres » sont publiés automatiquement (voir lib/feedback.mjs).
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import BoiteCommentaires from '../../../components/ui/BoiteCommentaires.astro';
+---
+
+<BaseLayout lang="fr" titre="Modération des commentaires" urlAutreLangue="/en/comments/" noindex>
+  <div class="mx-auto max-w-3xl px-5 pt-12 pb-20">
+    <h1 class="text-4xl font-bold text-white">Modération des commentaires</h1>
+    <form id="login" class="fb-form">
+      <label class="fb-lbl" for="tok">Mot de passe de modération (variable ADMIN_TOKEN sur Vercel)</label>
+      <input id="tok" type="password" autocomplete="current-password" required />
+      <button class="fb-send" type="submit">Afficher les commentaires</button>
+      <p id="msg" role="status" aria-live="polite"></p>
+    </form>
+    <div id="panel" hidden>
+      <p class="fb-actions"><button id="refresh" type="button">Actualiser</button> <button id="logout" type="button">Se déconnecter</button></p>
+      <h2 class="mt-8 text-2xl font-bold text-white">Mis de côté <span id="nP"></span></h2>
+      <p class="fb-petit">Facultatif : les commentaires sont publiés automatiquement. Ici apparaissent ceux que le filtre a bloqués (lien, e-mail, téléphone, gros mot) ou qui ont été masqués après plusieurs signalements ; ils s’effacent tout seuls au bout de 30 jours. « Supprimer » les efface tout de suite.</p>
+      <ul id="pending" class="fb-list mt-4"></ul>
+      <h2 class="mt-8 text-2xl font-bold text-white">Publiés <span id="nA"></span></h2>
+      <ul id="approved" class="fb-list mt-4"></ul>
+    </div>
+  </div>
+  <!-- Charge les styles communs de la boîte de commentaires, sans l'afficher. -->
+  <div hidden aria-hidden="true" class="hidden"><template><BoiteCommentaires lang="fr" /></template></div>
+</BaseLayout>
+
+<script>
+  const $ = (s: string) => document.querySelector(s) as HTMLElement;
+  const mk = (tag: string, cls?: string, text?: string) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  const CAT: Record<string, string> = { avis: 'Avis', idee: 'Idée', probleme: 'Problème', erreur: 'Erreur signalée' };
+  let token = ''; try { token = sessionStorage.getItem('qpTok') ?? ''; } catch {}
+  const api = async (method: string, body?: object) => {
+    const r = await fetch('/api/feedback-admin', { method, headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.error ?? `Erreur ${r.status}`);
+    return d;
+  };
+  const item = (it: any, from: 'pending' | 'approved') => {
+    const li = mk('li', 'fb-item'), top = mk('div', 'fb-top');
+    top.append(mk('span', 'fb-st', '★'.repeat(it.rating) + '☆'.repeat(5 - it.rating)), mk('span', 'fb-tag', CAT[it.category] ?? it.category), mk('b', '', it.name || 'Anonyme'),
+      mk('small', 'fb-petit', `${new Date(it.date).toLocaleString('fr')} · ${it.lang}`));
+    li.append(top, mk('p', '', it.text));
+    if (it.page) li.append(mk('p', 'fb-petit', `À propos de : ${it.page}`));
+    if (it.held) li.append(mk('p', 'fb-petit', `Mis de côté : ${it.held}`));
+    const act = mk('p', 'fb-actions');
+    const b = (label: string, action: string) => { const x = mk('button', '', label) as HTMLButtonElement; x.type = 'button';
+      x.onclick = async () => { if (action === 'delete' && !confirm('Supprimer définitivement ce message ?')) return; x.disabled = true; try { await api('POST', { id: it.id, action, from }); await show(); } catch (e: any) { $('#msg').textContent = e.message; x.disabled = false; } }; return x; };
+    if (from === 'pending') act.append(b('✔ Publier quand même', 'approve'), b('✖ Supprimer', 'reject'));
+    else act.append(b('Dépublier', 'unpublish'), b('Supprimer', 'delete'));
+    li.append(act); return li;
+  };
+  async function show() {
+    try {
+      const d = await api('GET');
+      try { sessionStorage.setItem('qpTok', token); } catch {}
+      $('#login').hidden = true; $('#panel').hidden = false;
+      $('#nP').textContent = `(${d.pending.length})`; $('#nA').textContent = `(${d.approved.length})`;
+      $('#pending').replaceChildren(...(d.pending.length ? d.pending.map((it: any) => item(it, 'pending')) : [mk('li', 'fb-na', 'Aucun message mis de côté.')]));
+      $('#approved').replaceChildren(...d.approved.map((it: any) => item(it, 'approved')));
+    } catch (e: any) { $('#login').hidden = false; $('#panel').hidden = true; $('#msg').textContent = e.message; }
+  }
+  $('#login').addEventListener('submit', (e) => { e.preventDefault(); token = ($('#tok') as HTMLInputElement).value; show(); });
+  $('#refresh').addEventListener('click', show);
+  $('#logout').addEventListener('click', () => { token = ''; try { sessionStorage.removeItem('qpTok'); } catch {} $('#panel').hidden = true; $('#login').hidden = false; });
+  if (token) show();
+</script>

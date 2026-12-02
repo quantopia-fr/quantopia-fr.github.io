@@ -1,0 +1,167 @@
+---
+/** Boîte de commentaires : formulaire (note, type, message, pseudo facultatif) + commentaires publiés.
+ *  Repris de l'Encyclopédie spatiale (même auteur). Le serveur est api/feedback.js (fonction Vercel) ;
+ *  filtre automatique, signalements et anti-spam dans lib/feedback.mjs.
+ *  `?page=/fr/…&cat=erreur` dans l'URL : commentaire à propos d'une fiche (lien « Signaler une erreur »). */
+import type { Langue } from '../../i18n/ui';
+
+interface Props { lang: Langue }
+const { lang: l } = Astro.props;
+const fr = l === 'fr';
+const cats = fr
+  ? [['avis', 'Avis général'], ['idee', 'Idée d’amélioration'], ['probleme', 'Problème sur le site (bug, affichage…)'], ['erreur', 'Erreur dans une fiche (fait, chiffre, date…)']]
+  : [['avis', 'General feedback'], ['idee', 'Improvement idea'], ['probleme', 'Problem with the site (bug, display…)'], ['erreur', 'Error in a page (fact, figure, date…)']];
+const id = (s: string) => `${s}-${l}`;
+---
+
+<div class="fb-box" data-l={l}>
+  <form class="fb-form" novalidate>
+    <fieldset class="fb-stars">
+      <legend>{fr ? 'Votre note' : 'Your rating'} <span aria-hidden="true">*</span></legend>
+      <div class="fb-stars-row">
+        {[5, 4, 3, 2, 1].map((n) => (
+          <>
+            <input type="radio" name="rating" id={id(`r${n}`)} value={n} class="sr-only" required />
+            <label for={id(`r${n}`)} title={`${n} / 5`}>
+              <span class="sr-only">{n} {fr ? (n > 1 ? 'étoiles' : 'étoile') : n > 1 ? 'stars' : 'star'} {fr ? 'sur 5' : 'out of 5'}</span>
+              <span aria-hidden="true">★</span>
+            </label>
+          </>
+        ))}
+      </div>
+    </fieldset>
+    <label class="fb-lbl" for={id('cat')}>{fr ? 'Type de message' : 'Message type'}</label>
+    <select id={id('cat')} name="category">{cats.map(([v, t]) => <option value={v}>{t}</option>)}</select>
+    <p class="fb-about" hidden>{fr ? 'À propos de :' : 'About:'} <a href="#"></a></p>
+    <label class="fb-lbl" for={id('text')}>{fr ? 'Votre message' : 'Your message'} <span aria-hidden="true">*</span></label>
+    <textarea id={id('text')} name="text" rows="5" maxlength="1500" required aria-describedby={id('count')}></textarea>
+    <small class="fb-petit fb-count" id={id('count')}>0 / 1500</small>
+    <label class="fb-lbl" for={id('name')}>{fr ? 'Pseudo (facultatif)' : 'Nickname (optional)'}</label>
+    <input id={id('name')} name="name" type="text" maxlength="40" autocomplete="off" />
+    <div class="fb-hp" aria-hidden="true"><label for={id('web')}>Site web</label><input id={id('web')} name="website" type="text" tabindex="-1" autocomplete="off" /></div>
+    <p class="fb-privacy">
+      {fr
+        ? '🔒 N’écrivez ni votre nom complet, ni votre adresse, ni votre e-mail, ni le nom de votre école. Les messages sont publiés automatiquement, sauf s’ils contiennent un lien, une adresse e-mail, un numéro de téléphone ou un gros mot.'
+        : '🔒 Do not write your full name, address, e-mail or school name. Messages are published automatically, unless they contain a link, an e-mail address, a phone number or a swear word.'}
+    </p>
+    <button class="fb-send" type="submit">{fr ? 'Envoyer mon commentaire' : 'Send my comment'}</button>
+    <p class="fb-status" role="status" aria-live="polite"></p>
+  </form>
+  <section class="fb-public" aria-labelledby={id('pubh')}>
+    <h2 id={id('pubh')}>{fr ? 'Ce que les visiteurs en pensent' : 'What visitors think'}</h2>
+    <div class="fb-summary"><p class="fb-na">{fr ? 'Les commentaires publiés s’affichent ici (JavaScript doit être activé).' : 'Published comments appear here (JavaScript must be enabled).'}</p></div>
+    <ul class="fb-list"></ul>
+  </section>
+</div>
+
+<script>
+  const TXT = {
+    fr: { loading: 'Chargement des commentaires…', loadErr: 'Les commentaires n’ont pas pu être chargés. Réessayez plus tard.', cats: { avis: 'Avis', idee: 'Idée', probleme: 'Problème', erreur: 'Erreur signalée' } as Record<string, string>, anon: 'Anonyme', none: 'Aucun commentaire publié pour l’instant : soyez le premier !', off: 'Les commentaires seront bientôt ouverts sur ce site.', avg: (a: number, n: number) => `${a.toLocaleString('fr')} / 5 sur ${n} avis`, sending: 'Envoi…', ok: 'Merci ! Votre commentaire est publié.', held: (r: string) => `Merci ! Votre message n’est pas publié car il contient : ${r}. Vous pouvez le réécrire sans.`, rs: { lien: 'un lien', 'e-mail': 'une adresse e-mail', 'numéro de téléphone': 'un numéro de téléphone', 'langage inapproprié': 'un mot inapproprié' } as Record<string, string>, report: 'Signaler', reportQ: 'Signaler ce commentaire comme inapproprié ? Il sera masqué s’il est signalé par plusieurs personnes.', reported: 'Signalé, merci.', needStar: 'Choisissez une note de 1 à 5 étoiles.', needText: 'Écrivez au moins quelques mots.', err: 'L’envoi a échoué, réessayez plus tard.', about: 'À propos de' },
+    en: { loading: 'Loading comments…', loadErr: 'Comments could not be loaded. Please try again later.', cats: { avis: 'Feedback', idee: 'Idea', probleme: 'Problem', erreur: 'Reported error' } as Record<string, string>, anon: 'Anonymous', none: 'No comments published yet: be the first!', off: 'Comments will open soon on this site.', avg: (a: number, n: number) => `${a.toLocaleString('en')} / 5 from ${n} review${n > 1 ? 's' : ''}`, sending: 'Sending…', ok: 'Thank you! Your comment is published.', held: (r: string) => `Thank you! Your message is not published because it contains: ${r}. You can rewrite it without.`, rs: { lien: 'a link', 'e-mail': 'an e-mail address', 'numéro de téléphone': 'a phone number', 'langage inapproprié': 'inappropriate language' } as Record<string, string>, report: 'Report', reportQ: 'Report this comment as inappropriate? It will be hidden if several people report it.', reported: 'Reported, thank you.', needStar: 'Choose a rating from 1 to 5 stars.', needText: 'Please write a few words.', err: 'Sending failed, please try again later.', about: 'About' },
+  };
+  const qs = new URLSearchParams(location.search);
+  // seulement une page du site (chemin interne), jamais une adresse externe
+  const aboutPage = (qs.get('page') ?? '').replace(/[^\w\-+./]/g, '').slice(0, 120);
+  const pageValide = aboutPage.startsWith('/') && !aboutPage.startsWith('//') ? aboutPage : '';
+  const mk = (tag: string, cls?: string, text?: string) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  const stars = (r: number) => { const s = mk('span', 'fb-st'); s.setAttribute('aria-label', `${r} / 5`); s.textContent = '★'.repeat(r) + '☆'.repeat(5 - r); return s; };
+  let cache: Promise<any> | null = null;
+  // délai maximal de 10 s : sans réponse, on affiche l'erreur au lieu de rester bloqué sur « Chargement »
+  const load = () => (cache ??= fetch('/api/feedback', { signal: AbortSignal.timeout(10000) }).then(async (r) => ({ status: r.status, data: await r.json().catch(() => ({})) })).catch(() => ({ status: 0, data: {} })));
+
+  for (const box of document.querySelectorAll<HTMLElement>('.fb-box')) {
+    const L = TXT[box.dataset.l as 'fr' | 'en'];
+    const form = box.querySelector('form')!, status = box.querySelector('.fb-status')!, text = form.querySelector('textarea')!, count = box.querySelector('.fb-count')!;
+    const cat = qs.get('cat'); if (cat && ['avis', 'idee', 'probleme', 'erreur'].includes(cat)) (form.querySelector('select') as HTMLSelectElement).value = cat;
+    if (pageValide) { const p = box.querySelector<HTMLElement>('.fb-about')!, a = p.querySelector('a')!; p.hidden = false; a.textContent = pageValide; a.href = pageValide; }
+    text.addEventListener('input', () => { count.textContent = `${text.value.length} / 1500`; });
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(form), rating = Number(fd.get('rating'));
+      if (!rating) { status.textContent = L.needStar; (form.querySelector('input[name=rating]') as HTMLElement).focus(); return; }
+      if (String(fd.get('text') ?? '').trim().length < 3) { status.textContent = L.needText; text.focus(); return; }
+      const btn = form.querySelector('button')!; btn.disabled = true; status.textContent = L.sending;
+      try {
+        const r = await fetch('/api/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ rating, category: fd.get('category'), text: fd.get('text'), name: fd.get('name'), website: fd.get('website'), page: pageValide, lang: box.dataset.l }) });
+        const d = await r.json().catch(() => ({}));
+        if (r.ok && d.published === false) status.textContent = L.held((d.reasons ?? []).map((x: string) => L.rs[x] ?? x).join(', '));
+        else if (r.ok) { form.reset(); if (cat && ['avis', 'idee', 'probleme', 'erreur'].includes(cat)) (form.querySelector('select') as HTMLSelectElement).value = cat; count.textContent = '0 / 1500'; status.textContent = L.ok; cache = null; document.querySelectorAll<HTMLElement>('.fb-box').forEach(render); }
+        else status.textContent = d.error ?? L.err;
+      } catch { status.textContent = L.err; }
+      btn.disabled = false;
+    });
+    render(box);
+  }
+
+  function render(box: HTMLElement) {
+    const L = TXT[box.dataset.l as 'fr' | 'en'], form = box.querySelector('form')!;
+    const sum = box.querySelector('.fb-summary')!, list = box.querySelector('.fb-list')!;
+    if (!sum.querySelector('.fb-avg')) sum.replaceChildren(mk('p', 'fb-na', L.loading));
+    load().then(({ status: st, data }) => {
+      if (st === 503 || data.disabled) { sum.replaceChildren(mk('p', 'fb-na', L.off)); form.querySelector('button')!.disabled = true; return; }
+      if (st !== 200) { sum.replaceChildren(mk('p', 'fb-na', L.loadErr)); return; }
+      const s = data.stats;
+      if (!s || !Array.isArray(data.items)) { sum.replaceChildren(mk('p', 'fb-na', L.loadErr)); return; }
+      if (!s.count) { sum.replaceChildren(mk('p', 'fb-na', L.none)); list.replaceChildren(); return; }
+      const head = mk('p', 'fb-avg'); head.append(stars(Math.round(s.average)), ' ', mk('b', '', L.avg(s.average, s.count)));
+      const dist = mk('div', 'fb-dist');
+      for (let n = 5; n >= 1; n--) { const row = mk('div', 'fb-drow'), bar = mk('span', 'fb-bar'); bar.style.width = `${(s.distribution[n - 1] / s.count) * 100}%`; row.append(mk('span', '', `${n} ★`), mk('span', 'fb-track'), mk('span', '', String(s.distribution[n - 1]))); row.children[1].append(bar); dist.append(row); }
+      sum.replaceChildren(head, dist);
+      list.replaceChildren(...data.items.map((it: any) => {
+        const li = mk('li', 'fb-item'), top = mk('div', 'fb-top');
+        top.append(stars(it.rating), mk('span', 'fb-tag', L.cats[it.category] ?? it.category), mk('b', '', it.name || L.anon), mk('small', 'fb-petit', new Date(it.date + 'T12:00:00Z').toLocaleDateString(box.dataset.l, { dateStyle: 'long', timeZone: 'UTC' })));
+        li.append(top, mk('p', '', it.text));
+        if (it.page && String(it.page).startsWith('/') && !String(it.page).startsWith('//')) { const p = mk('p', 'fb-petit', `${L.about} : `), a = mk('a', '', it.page) as HTMLAnchorElement; a.href = it.page; p.append(a); li.append(p); }
+        const rep = mk('button', 'fb-report', `⚑ ${L.report}`) as HTMLButtonElement; rep.type = 'button';
+        rep.onclick = async () => {
+          if (!confirm(L.reportQ)) return;
+          rep.disabled = true;
+          try { await fetch('/api/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'report', id: it.id }) }); } catch {}
+          rep.textContent = L.reported;
+        };
+        li.append(rep);
+        return li;
+      }));
+    });
+  }
+</script>
+
+<style is:global>
+  .fb-form { display: grid; gap: 0.4rem; max-width: 40rem; margin: 1rem 0 2rem; }
+  .fb-form textarea, .fb-form input[type='text'], .fb-form input[type='password'], .fb-form select {
+    font: inherit; color: var(--color-texte); background: var(--color-nuit-2); border: 1px solid var(--color-ligne); border-radius: 0.5rem; padding: 0.5rem 0.7rem;
+  }
+  .fb-form textarea { resize: vertical; min-height: 8rem; }
+  .fb-lbl { display: block; margin-top: 0.6rem; font-size: 0.95rem; color: var(--color-doux); }
+  .fb-stars { border: 0; padding: 0; margin: 0; }
+  .fb-stars legend { font-weight: 700; padding: 0; }
+  .fb-stars-row { display: inline-flex; flex-direction: row-reverse; gap: 2px; }
+  .fb-stars-row label { font-size: 2.2rem; line-height: 1; cursor: pointer; color: #3a4b72; padding: 0 2px; transition: color 0.1s; }
+  .fb-stars-row input:checked ~ label, .fb-stars-row label:hover, .fb-stars-row label:hover ~ label { color: #f2b84b; }
+  .fb-stars-row input:focus-visible + label { outline: 2px solid var(--accent); border-radius: 6px; }
+  .fb-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .fb-privacy { font-size: 0.95rem; color: var(--color-texte); background: #7fa6ff14; border: 1px solid var(--color-ligne); border-radius: 0.5rem; padding: 0.5rem 0.7rem; margin-top: 0.6rem; }
+  .fb-send { justify-self: start; margin-top: 0.4rem; border-radius: 0.75rem; background: var(--color-etoile); color: var(--color-nuit); font-weight: 700; padding: 0.6rem 1.4rem; }
+  .fb-send:hover { background: #fff; }
+  .fb-send:disabled { opacity: 0.5; }
+  .fb-status { min-height: 1.4em; font-weight: 700; }
+  .fb-petit { font-size: 0.85rem; color: var(--color-doux); }
+  .fb-na { color: var(--color-doux); font-style: italic; }
+  .fb-public h2 { font-size: 1.6rem; font-weight: 700; color: #fff; margin-bottom: 0.8rem; }
+  .fb-avg { font-size: 1.15rem; }
+  .fb-st { color: #f2b84b; letter-spacing: 1px; }
+  .fb-dist { display: grid; gap: 3px; max-width: 22rem; margin: 0.4rem 0 1rem; }
+  .fb-drow { display: grid; grid-template-columns: 2.2rem 1fr 2rem; gap: 0.5rem; align-items: center; font-size: 0.85rem; color: var(--color-doux); }
+  .fb-track { height: 8px; background: var(--color-nuit-2); border-radius: 4px; overflow: hidden; }
+  .fb-bar { display: block; height: 100%; background: #f2b84b; }
+  .fb-list { list-style: none; padding: 0; display: grid; gap: 0.7rem; }
+  .fb-item { border: 1px solid var(--color-ligne); border-radius: 0.7rem; padding: 0.7rem 0.9rem; background: var(--color-ardoise-2); }
+  .fb-item p { margin: 0.4rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .fb-top { display: flex; flex-wrap: wrap; gap: 0.4rem 0.7rem; align-items: center; }
+  .fb-tag { font-size: 0.75rem; padding: 1px 8px; border-radius: 999px; background: #7fa6ff1f; color: #b9d1ff; border: 1px solid #7fa6ff33; }
+  .fb-report { margin-top: 0.4rem; background: none; border: 0; padding: 0; color: var(--color-doux); font: inherit; font-size: 0.8rem; cursor: pointer; text-decoration: underline; }
+  .fb-report:disabled { cursor: default; text-decoration: none; }
+  .fb-actions { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
+  .fb-actions button { border: 1px solid var(--color-ligne); border-radius: 0.5rem; padding: 0.3rem 0.8rem; }
+</style>

@@ -86,3 +86,4 @@ export async function liensVers(lang: Langue, ids: string[], sections: Section[]
     ids.map(async (id) => ({ href: (await urlId(lang, id, sections))!, titre: fiches.get(id)?.data.titre ?? titrePrevu(id, lang, sections) ?? id })),
   );
 }
+export const urlCommentaires = (lang: Langue) => `/${lang}/${lang === 'fr' ? 'commentaires' : 'comments'}/`;

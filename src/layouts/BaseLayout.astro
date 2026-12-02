@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import { nomSite, accroche, ui, autreLangue, type Langue } from '../i18n/ui';
-import { urlAccueil, urlParcours, urlRecherche, urlNouveautes, urlPageRessource, sectionsTriees } from '../lib/contenu';
+import { urlAccueil, urlParcours, urlRecherche, urlNouveautes, urlPageRessource, urlCommentaires, sectionsTriees } from '../lib/contenu';
 import FondParticules from '../components/decor/FondParticules.astro';
 import BoutonTexte from '../components/ui/BoutonTexte.astro';
 
@@ -98,6 +98,7 @@ const alternative = new URL(urlAutreLangue, Astro.site);
           <a href={`${urlAccueil(lang)}#carte`} class="hover:text-texte">{t.sections}</a>
           <a href={`/${lang}/simulations/`} class="hover:text-texte">{t.simulations}</a>
           <a href={urlRecherche(lang)} class="hover:text-texte">{t.rechercheTitre}</a>
+          <a href={urlCommentaires(lang)} class="hover:text-texte">{t.commentaires}</a>
         </nav>
         <div class="order-2 ml-auto flex items-center gap-3 sm:order-3">
           <BoutonTexte libelle={t.texteTaille} />
@@ -125,6 +126,7 @@ const alternative = new URL(urlAutreLangue, Astro.site);
           <li><a href={urlPageRessource(lang, 'frise', sectionsSite)} class="hover:text-texte">{t.frise}</a></li>
           <li><a href={urlNouveautes(lang)} class="hover:text-texte">{t.nouveautes}</a></li>
           <li><a href={urlRecherche(lang)} class="hover:text-texte">{t.rechercheTitre}</a></li>
+          <li><a href={urlCommentaires(lang)} class="hover:text-texte">{t.commentaires}</a></li>
         </ul>
       </nav>
       <p class="mx-auto max-w-3xl px-5">{nomSite[lang]} · {t.piedDePage}</p>
