@@ -1,12 +1,12 @@
-# Publie le site sur GitHub Pages à chaque push sur la branche principale.
-# Le build passe d'abord par le vérificateur de fiches : une fiche incohérente bloque la publication.
-# Les pull requests (dont celles de la veille scientifique) ne publient rien : elles sont seulement vérifiées
-# par verification.yml, puis relues et fusionnées à la main.
-name: Déploiement
+# Depuis le passage sur Vercel (https://quantopia.vercel.app), le site est publié par Vercel à chaque push sur master.
+# Ce workflow ne publie plus sur GitHub Pages qu'une page de redirection : les anciens liens vers
+# https://quantopia-fr.github.io/… mènent à la même page sur la nouvelle adresse.
+name: Redirection GitHub Pages
 
 on:
   push:
     branches: [master]
+    paths: [astro.config.mjs, scripts/redirection-github-pages.mjs, .github/workflows/deploiement.yml]
   workflow_dispatch:
 
 permissions:
@@ -26,12 +26,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-          cache: npm
-      - run: npm ci
-      - run: npm run build
+      - run: node scripts/redirection-github-pages.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: dist-redirection
 
   deploy:
     needs: build

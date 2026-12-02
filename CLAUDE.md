@@ -50,6 +50,8 @@ Fiche de référence : `src/content/fiches/fr/briques-matiere/atome.mdx`.
 - `npm run verifier` (lancé automatiquement par `npm run build`) : couches présentes et dans l'ordre, paire FR/EN, ids du plan, voisines, `<AVerifier>` interdit dans une fiche « relu », `<Terme id>` présents dans le glossaire, glossaire / frise / nouveautés complets en FR + EN.
 - `npm run build` = vérificateur + `astro build` + `pagefind --site dist` (la recherche ne marche qu'après un build ; en `dev`, elle affiche un message).
 - Domaine du site : constante `SITE` dans `astro.config.mjs` (sitemap, canoniques, robots.txt, Open Graph).
+- Hébergement : **Vercel** (projet `quantopia`, https://quantopia.vercel.app), publié automatiquement à chaque push sur `master` du dépôt GitHub `quantopia-fr/quantopia-fr.github.io`. L'ancienne adresse GitHub Pages ne sert plus qu'une redirection (`scripts/redirection-github-pages.mjs`, workflow `deploiement.yml`).
+- Commentaires : fonctions Vercel `api/feedback.js` (+ `api/feedback-admin.js`), logique dans `lib/feedback.mjs` (repris de l'Encyclopédie spatiale ; filtre automatique, signalements, anti-spam). Base Upstash Redis partagée avec l'Encyclopédie spatiale, clés préfixées `qp:`. Page `/fr/commentaires/` ↔ `/en/comments/`, modération facultative `/fr/commentaires/moderation/` (variable ADMIN_TOKEN). Test local : `npm run build && node scripts/serveur-local.mjs`. Tests : `npm test`.
 - Commandes : `npm run dev`, `npm run build`, `npm run check`.
 
 ## Arborescence
