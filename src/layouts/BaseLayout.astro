@@ -128,6 +128,11 @@ const alternative = new URL(urlAutreLangue, Astro.site);
         </ul>
       </nav>
       <p class="mx-auto max-w-3xl px-5">{nomSite[lang]} · {t.piedDePage}</p>
+      <p class="mx-auto mt-2 max-w-3xl px-5">
+        {t.autreSite}{' '}
+        <a href="https://encyclopedie-spatiale.vercel.app/" lang="fr" class="text-etoile underline hover:text-white">{t.autreSiteNom}</a>
+        {' '}— {t.autreSiteDesc}
+      </p>
     </footer>
   </body>
 </html>

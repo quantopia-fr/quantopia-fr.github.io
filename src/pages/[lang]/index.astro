@@ -2,8 +2,10 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Parcours from '../../components/ui/Parcours.astro';
 import Recherche from '../../components/ui/Recherche.astro';
+import AtomeAccueil from '../../components/decor/AtomeAccueil.astro';
+import { simulations, simulationParId } from '../../simulations/registre';
 import { autreLangue, langues, nomSite, accroche, ui, parcoursDebutant, type Langue } from '../../i18n/ui';
-import { sectionsTriees, fichesParId, urlAccueil, urlSection, urlFiche, urlParcours, urlRecherche } from '../../lib/contenu';
+import { sectionsTriees, fichesParId, urlAccueil, urlSection, urlFiche, urlParcours, urlRecherche, urlNouveautes, urlPageRessource, pagesRessources } from '../../lib/contenu';
 
 export function getStaticPaths() {
   return langues.map((lang) => ({ params: { lang } }));
@@ -19,6 +21,14 @@ const intro = {
   fr: 'Une encyclopédie pour comprendre la physique quantique pas à pas. Chaque notion commence par une phrase qu’un enfant de 8 ans peut comprendre, puis va jusqu’aux vraies équations. Et chaque fiche dit clairement ce qui est prouvé, ce qui est interprété et ce qui reste une hypothèse.',
   en: 'An encyclopedia to understand quantum physics step by step. Every idea starts with a sentence an 8-year-old can understand, then goes all the way to the real equations. And every page says clearly what is proven, what is interpreted, and what is still a hypothesis.',
 }[lang];
+// Trois simulations mises en avant (les autres sont sur la page Simulations).
+const aEssayer = ['fentes-young', 'intrication', 'effet-tunnel'].map((id) => simulationParId(id)!).filter(Boolean);
+const premierePhrase = (s: string) => s.split(/(?<=[.!?])\s/)[0];
+const raccourcis = [
+  { href: urlPageRessource(lang, 'glossaire', sections)!, texte: t.glossaire },
+  { href: urlPageRessource(lang, 'frise', sections)!, texte: t.frise },
+  { href: urlNouveautes(lang), texte: t.nouveautes },
+];
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
@@ -35,12 +45,20 @@ const jsonLd = {
 ---
 
 <BaseLayout lang={lang} urlAutreLangue={urlAccueil(autreLangue(lang))} ambiance="nuit" jsonLd={jsonLd}>
-  <section class="mx-auto max-w-5xl px-5 pt-16 pb-12 sm:pt-24">
-    <h1 class="text-5xl leading-tight font-bold text-white sm:text-6xl">{nomSite[lang]}</h1>
-    <p class="mt-3 text-2xl text-etoile">{accroche[lang]}</p>
-    <p class="mt-6 max-w-2xl text-lg text-doux">{intro}</p>
+  <section class="mx-auto grid max-w-5xl items-center gap-8 px-5 pt-16 pb-12 sm:pt-24 md:grid-cols-[1.5fr_1fr]">
+    <div>
+      <h1 class="text-5xl leading-tight font-bold text-white sm:text-6xl">{nomSite[lang]}</h1>
+      <p class="mt-3 text-2xl text-etoile">{accroche[lang]}</p>
+      <p class="mt-6 max-w-2xl text-lg text-doux">{intro}</p>
 
-    <div class="mt-8"><Recherche lang={lang} /></div>
+      <div class="mt-8"><Recherche lang={lang} /></div>
+      <ul class="mt-4 flex flex-wrap gap-2 text-sm">
+        {raccourcis.map((r) => (
+          <li><a href={r.href} class="inline-block rounded-full border border-ligne px-3 py-1 text-doux no-underline hover:border-doux hover:text-texte">{r.texte}</a></li>
+        ))}
+      </ul>
+    </div>
+    <div class="hidden justify-center md:flex"><AtomeAccueil /></div>
   </section>
 
   <section aria-labelledby="titre-parcours" class="mx-auto grid max-w-5xl gap-10 px-5 py-12 md:grid-cols-[1fr_1.2fr]">
@@ -54,18 +72,37 @@ const jsonLd = {
     <div class="pl-4"><Parcours lang={lang} /></div>
   </section>
 
+  <section aria-labelledby="titre-essayer" class="mx-auto max-w-5xl px-5 py-12">
+    <div class="mb-6 flex flex-wrap items-baseline justify-between gap-3">
+      <h2 id="titre-essayer" class="text-3xl font-bold text-white">{t.aEssayer}</h2>
+      <a href={`/${lang}/simulations/`} class="text-etoile">{t.toutesSimulations(simulations.length)} →</a>
+    </div>
+    <ul class="grid gap-4 md:grid-cols-3">
+      {aEssayer.map((s) => (
+        <li>
+          <a href={`/${lang}/simulations/${s.slug[lang]}/`} class="group block h-full rounded-2xl border border-ligne bg-nuit-2/80 p-5 no-underline hover:border-doux">
+            <span aria-hidden="true" class="text-xs font-bold tracking-wide text-etoile uppercase">▶ {t.simulation}</span>
+            <span class="mt-1 block text-lg font-bold text-texte group-hover:text-white">{s.titre[lang]}</span>
+            <span class="mt-2 block text-base text-doux">{premierePhrase(s.description[lang])}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
   <section id="carte" aria-labelledby="titre-carte" class="mx-auto max-w-5xl scroll-mt-20 px-5 py-12">
     <h2 id="titre-carte" class="mb-6 text-3xl font-bold text-white">{t.carte}</h2>
     <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {sections.map((s) => {
-        const nb = s.data.prevues.filter((p) => fiches.has(p.id)).length;
+        // Fiches écrites + pages à gabarit propre (section Ressources).
+        const nb = s.data.prevues.filter((p) => fiches.has(p.id) || pagesRessources[p.id]).length;
         return (
           <li>
             <a href={urlSection(lang, s)} class="group block h-full rounded-2xl border border-ligne bg-nuit-2/80 p-5 no-underline hover:border-doux" style={`border-top:4px solid ${s.data.accent}`}>
               <span class="text-sm font-bold" style={`color:${s.data.accent}`}>{s.data.numero}</span>
               <span class="block text-xl font-bold text-texte group-hover:text-white">{s.data.titre[lang]}</span>
               <span class="mt-2 block text-doux">{s.data.description[lang]}</span>
-              <span class="mt-3 block text-xs text-doux">{nb} / {s.data.prevues.length}</span>
+              <span class="mt-3 block text-xs text-doux">{t.nbPages(nb)}</span>
             </a>
           </li>
         );

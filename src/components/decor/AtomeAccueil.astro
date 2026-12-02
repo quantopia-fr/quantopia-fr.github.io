@@ -1,0 +1,42 @@
+---
+/** Illustration décorative de l'accueil : un atome stylisé (noyau + trois orbites inclinées, électrons en mouvement).
+ *  Purement décoratif (aria-hidden) : le vrai modèle de l'atome est un nuage de probabilité, expliqué dans les fiches. */
+---
+
+<svg class="atome-accueil" viewBox="-160 -160 320 320" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="aa-halo">
+      <stop offset="0" stop-color="#cfe0ff" stop-opacity=".35" />
+      <stop offset="1" stop-color="#cfe0ff" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <circle r="150" fill="url(#aa-halo)" opacity=".35" />
+  <circle r="148" fill="none" stroke="#cfe0ff" stroke-opacity=".15" stroke-dasharray="3 7" />
+  {[
+    { angle: -30, couleur: '#f2b84b', duree: 7 },
+    { angle: 30, couleur: '#7fa6ff', duree: 9 },
+    { angle: 90, couleur: '#c7a4ff', duree: 11 },
+  ].map((o) => (
+    <g transform={`rotate(${o.angle})`}>
+      <ellipse rx="135" ry="44" fill="none" stroke={o.couleur} stroke-opacity=".45" stroke-width="2" />
+      <circle r="7" fill={o.couleur} class="electron">
+        <animateMotion dur={`${o.duree}s`} repeatCount="indefinite" path="M135,0 A135,44 0 1,1 -135,0 A135,44 0 1,1 135,0" />
+      </circle>
+    </g>
+  ))}
+  <circle r="20" fill="#cfe0ff" />
+  <circle r="20" fill="none" stroke="#ffffff" stroke-opacity=".5" class="pulsation" />
+</svg>
+
+<script>
+  // Mouvement réduit : on fige les électrons (les animations SMIL ne suivent pas le CSS).
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches)
+    document.querySelectorAll<SVGSVGElement>('svg.atome-accueil').forEach((s) => s.pauseAnimations());
+</script>
+
+<style>
+  .atome-accueil { width: 100%; height: auto; max-width: 22rem; }
+  .pulsation { transform-origin: center; animation: pulsation 4s ease-out infinite; }
+  @keyframes pulsation { from { transform: scale(1); opacity: .6; } to { transform: scale(2.2); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .pulsation { animation: none; opacity: 0; } }
+</style>
