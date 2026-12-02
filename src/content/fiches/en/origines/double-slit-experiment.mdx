@@ -1,0 +1,128 @@
+---
+id: fentes-young
+lang: en
+slug: double-slit-experiment
+section: origines
+ordre: 5
+titre: "The double-slit experiment"
+enUnePhrase: "Send electrons one at a time towards two slits: each lands at a single point, but together they draw bands, like a wave that went through both slits at once."
+statut: demontre
+schema: fentes-young
+voisines: [dualite-onde-corpuscule, complementarite, fonction-onde, superposition, effet-observateur, decoherence]
+sources:
+  - titre: "The Bakerian Lecture: Experiments and Calculations relative to Physical Optics"
+    auteur: "T. Young"
+    annee: 1804
+    detail: "Philosophical Transactions of the Royal Society 94, 1"
+  - titre: "Elektroneninterferenzen an mehreren künstlich hergestellten Feinspalten"
+    auteur: "C. Jönsson"
+    annee: 1961
+    detail: "Zeitschrift für Physik 161, 454"
+  - titre: "On the statistical aspect of electron interference phenomena"
+    auteur: "P. G. Merli, G. F. Missiroli, G. Pozzi"
+    annee: 1976
+    detail: "American Journal of Physics 44, 306"
+  - titre: "Demonstration of single-electron buildup of an interference pattern"
+    auteur: "A. Tonomura, J. Endo, T. Matsuda, T. Kawasaki, H. Ezawa"
+    annee: 1989
+    detail: "American Journal of Physics 57, 117"
+  - titre: "The Feynman Lectures on Physics, vol. III, ch. 1 “Quantum Behavior”"
+    auteur: "R. P. Feynman, R. B. Leighton, M. Sands"
+    url: "https://www.feynmanlectures.caltech.edu/III_01.html"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+Take a plate with **two slits** in it, very thin and very close together, and a screen behind it.
+
+- Send **light** through: on the screen you see alternating light and dark **bands**. That is what waves do when they pass through two openings: they add up in some places and cancel out in others.
+- Now send **electrons**, **one at a time**. Each electron makes **a small dot** on the screen, at a spot that seems random.
+- Wait until thousands of electrons have gone through: the dots draw… **the same bands**!
+
+Each electron arrives like a little marble, but all together they behave like a wave that went through both slits. And if you watch which slit each electron goes through, the bands disappear.
+
+You can try it yourself with the simulation at the top of the page.
+
+</Simple>
+
+<Vraiment>
+
+**The original experiment (light).** Around 1801–1803, the English scientist Thomas Young shone light through two very close openings and saw bands. This is proof that light is a wave: where the two waves arrive “in step” (crest on crest), they add up; where they arrive out of step (crest on trough), they cancel. This phenomenon is called <Terme def="What happens when two waves meet: they add up where they are in step, and cancel where one goes up while the other goes down.">interference</Terme>.
+
+**The quantum version.** In the 20th century, the experiment was redone with electrons, then with neutrons, atoms and whole molecules. Bands always appear, as long as the slits suit the <Terme def="The length of the wave associated with a moving particle. The heavier and faster the particle, the smaller it is.">wavelength</Terme> of the particles.
+
+The most astonishing part comes when the particles are sent **one by one**, with long gaps between them. The bands still form. So they do not come from particles getting in each other’s way: **each particle interferes with itself**.
+
+**What we must conclude.**
+
+- We cannot say the electron goes “through one slit or the other, we just don’t know which”. If that were so, we would simply add up the dots coming from each slit: there would be no bands. There are places on the screen where the electron **almost never** lands when both slits are open, although it does land there with only one slit open!
+- Quantum physics describes the electron by a <Lien id="fonction-onde">wave function</Lien> that goes through both slits. The two parts of this wave interfere, and the Born rule gives the probability of arriving at each point.
+- When a device records which slit the electron goes through, the bands disappear (see <Lien id="complementarite">complementarity</Lien>). This is not about a human gaze: what counts is that the information is recorded.
+
+The physicist Richard Feynman said that this experiment, on its own, holds the whole mystery of quantum physics.
+
+<Statut type="interprete">
+
+**What does the electron “really” do between the source and the screen?** The interpretations disagree. For the Copenhagen interpretation, the question has no answer: only the final measurement has a meaning. For Bohmian mechanics, the electron goes through a single slit, guided by a wave that goes through both. For the many-worlds interpretation, the wave is all there is. All predict exactly the same bands.
+
+</Statut>
+
+</Vraiment>
+
+<Experience>
+
+**Around 1801–1803: light.** Thomas Young demonstrated the interference of light and calculated its wavelength from the spacing between the bands. He presented his results to the Royal Society in London in 1803.
+
+**1961: electrons.** In Tübingen, Germany, Claus Jönsson carried out the experiment with electrons for the first time, through microscopic slits cut into a metal foil.
+
+**1970s–1989: one electron at a time.** An Italian team (Pier Giorgio Merli, Gian Franco Missiroli and Giulio Pozzi) and then, in 1989, a Japanese team at Hitachi led by Akira Tonomura filmed electrons arriving one by one. The dots appear at random, then the bands gradually take shape. In Tonomura’s experiment, there were practically never two electrons in the apparatus at the same time.
+
+**All the way to molecules.** In 1999 in Vienna, the team of Markus Arndt and Anton Zeilinger obtained interference with molecules of 60 carbon atoms. In 2019, the same team managed it with molecules of nearly 2,000 atoms (see <Lien id="dualite-onde-corpuscule">wave–particle duality</Lien>).
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="The bands come from electrons bumping into each other.">
+
+No: they appear even when the electrons are sent one by one, with long gaps between them. Each electron contributes to the pattern on its own.
+
+</Mythe>
+
+<Mythe idee="The electron goes through one of the two slits, we just don’t know which.">
+
+If it were only our ignorance, there would be no bands, just the sum of two blobs. The dark places, where the electron almost never lands with both slits open, show that both paths play a part together.
+
+</Mythe>
+
+<Mythe idee="It is our eyes that make the bands disappear.">
+
+It is not the human gaze. It is enough for a device to record which slit the electron goes through, even if nobody ever looks at the result.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Position of the bands.** For two slits a distance $d$ apart, a screen at distance $L \gg d$ and a wave of length $\lambda$, the maxima are at
+
+$$
+y_m = m\,\frac{\lambda L}{d}, \qquad m = 0, \pm 1, \pm 2, \dots
+$$
+
+and the spacing between two bright bands is $\Delta y = \lambda L / d$.
+
+**Full pattern** (slits of width $a$, distant screen):
+
+$$
+I(y) \propto \underbrace{\cos^2\!\left(\frac{\pi d\, y}{\lambda L}\right)}_{\text{interference}} \; \underbrace{\mathrm{sinc}^2\!\left(\frac{\pi a\, y}{\lambda L}\right)}_{\text{diffraction by each slit}}
+$$
+
+With a path detector, the interference term vanishes and only the $\mathrm{sinc}^2$ envelope remains (the sum of the two blobs). This is exactly what the simulation computes.
+
+**For electrons**, $\lambda = h/p$. Accelerated through 50 kV, they have $\lambda \approx 5.4$ pm (relativistic correction included): this calls for microscopic slits and spacings, or an “electron biprism” that plays the same role.
+
+</PlusLoin>

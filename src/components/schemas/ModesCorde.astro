@@ -1,0 +1,97 @@
+---
+/** Schéma animé : les trois premiers modes d'une corde fixée aux deux bouts.
+ *  Mode n : y(x, t) = A sin(nπx/L) cos(ω_n t), avec ω_n = n ω₁ (corde idéale).
+ *  Animation : chaque profil oscille (échelle verticale de +1 à −1) avec une période T₁/n.
+ *  Même règle pour une particule dans une boîte : λ_n = 2L/n, E_n ∝ n². */
+import FigureSchema from './FigureSchema.astro';
+import { estLangue } from '../../i18n/ui';
+const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
+const t = {
+  fr: {
+    titre: 'Une corde fixée ne vibre que de certaines façons',
+    legende:
+      'Une corde fixée aux deux bouts ne peut vibrer qu’avec 1, 2, 3… ventres, jamais un nombre à virgule. Chaque façon de vibrer a sa propre note. Un électron enfermé dans un atome est une onde de ce genre : il ne peut avoir que certaines énergies, c’est la quantification. À droite, les énergies correspondantes pour une particule enfermée dans une boîte : elles valent 1, 4, 9… fois la plus basse.',
+    mode: (n: number) => `${n} ventre${n > 1 ? 's' : ''}`,
+    energie: 'énergie',
+    interdit: '1,5 ventre',
+  },
+  en: {
+    titre: 'A fixed string can only vibrate in certain ways',
+    legende:
+      'A string fixed at both ends can only vibrate with 1, 2, 3… humps, never a fraction. Each way of vibrating has its own note. An electron trapped in an atom is a wave of this kind: it can only have certain energies, which is quantisation. On the right, the matching energies for a particle trapped in a box: they are 1, 4, 9… times the lowest.',
+    mode: (n: number) => `${n} hump${n > 1 ? 's' : ''}`,
+    energie: 'energy',
+    interdit: '1.5 humps',
+  },
+}[lang];
+
+const L = 300, x0 = 40, A = 26;
+const profil = (n: number) => {
+  const pts: string[] = [];
+  for (let i = 0; i <= 150; i++) {
+    const x = (i / 150) * L;
+    pts.push(`${(x0 + x).toFixed(1)},${(-A * Math.sin((n * Math.PI * x) / L)).toFixed(1)}`);
+  }
+  return `M${pts.join(' L')}`;
+};
+// Un « demi-mode » interdit : sin(1,5 π x / L) ne s'annule pas au bout droit.
+const interdit = (() => {
+  const pts: string[] = [];
+  for (let i = 0; i <= 150; i++) {
+    const x = (i / 150) * L;
+    pts.push(`${(x0 + x).toFixed(1)},${(-A * Math.sin((1.5 * Math.PI * x) / L)).toFixed(1)}`);
+  }
+  return `M${pts.join(' L')}`;
+})();
+const modes = [1, 2, 3].map((n) => ({ n, y: 50 + (n - 1) * 80, d: profil(n) }));
+const T1 = 2.4; // période du mode 1 (s)
+// Échelle d'énergie : E_n = n² E₁, de y = 260 (E = 0) à y = 30 (E = 9 E₁).
+const yE = (n: number) => 260 - (n * n * 220) / 9;
+---
+
+<FigureSchema id="modes-corde" titre={t.titre} legende={t.legende} viewBox="0 0 520 336" largeur="xl">
+  {modes.map((m) => (
+    <g transform={`translate(0,${m.y})`}>
+      <line x1={x0} x2={x0 + L} y1="0" y2="0" class="repos"></line>
+      <g class="vibre" style={`animation-duration:${(T1 / m.n / 2).toFixed(2)}s`}>
+        <path d={m.d} class="corde"></path>
+      </g>
+      <circle cx={x0} cy="0" r="5" class="fixe"></circle>
+      <circle cx={x0 + L} cy="0" r="5" class="fixe"></circle>
+      <text x={x0 + L + 14} y="5" class="etiquette">{t.mode(m.n)}</text>
+    </g>
+  ))}
+  <g transform="translate(0,296)">
+    <line x1={x0} x2={x0 + L} y1="0" y2="0" class="repos"></line>
+    <path d={interdit} class="corde-interdite"></path>
+    <circle cx={x0} cy="0" r="5" class="fixe"></circle>
+    <circle cx={x0 + L} cy="0" r="5" class="fixe"></circle>
+    <text x={x0 + L + 14} y="5" class="interdit" text-anchor="start">✗ {t.interdit}</text>
+  </g>
+
+  <line x1="470" x2="470" y1="20" y2="262" class="axe"></line>
+  <text x="470" y="14" text-anchor="middle" class="petit">{t.energie}</text>
+  {[1, 2, 3].map((n) => (
+    <g>
+      <line x1="458" x2="500" y1={yE(n)} y2={yE(n)} class="niveau"></line>
+      <text x="504" y={yE(n) + 4} class="petit">{n * n}</text>
+    </g>
+  ))}
+</FigureSchema>
+
+<style>
+  .repos { stroke: #2a3242; stroke-dasharray: 3 4; }
+  .corde { fill: none; stroke: var(--accent); stroke-width: 3; }
+  .corde-interdite { fill: none; stroke: #ff8f66; stroke-width: 2; stroke-dasharray: 6 4; opacity: .7; }
+  .fixe { fill: #ebe7df; }
+  .etiquette { fill: #ebe7df; font-size: 14px; }
+  .interdit { fill: #ff8f66; font-size: 13px; }
+  .petit { fill: #b4b9c4; font-size: 12px; }
+  .axe { stroke: #b4b9c4; }
+  .niveau { stroke: var(--accent); stroke-width: 3; }
+  .vibre { animation-name: vibre; animation-iteration-count: infinite; animation-direction: alternate; animation-timing-function: ease-in-out; }
+  @keyframes vibre { from { transform: scaleY(1); } to { transform: scaleY(-1); } }
+  @media (prefers-reduced-motion: reduce) {
+    .vibre { animation: none; }
+  }
+</style>

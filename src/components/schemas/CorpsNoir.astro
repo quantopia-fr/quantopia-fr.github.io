@@ -1,0 +1,105 @@
+---
+/** Schéma animé : spectre du corps noir (loi de Planck) pour 3000, 4000, 5000 et 6000 K,
+ *  comparé à la prédiction classique de Rayleigh-Jeans à 5000 K.
+ *    Planck : B_λ ∝ λ⁻⁵ / (e^x − 1), x = hc / (λ k T), hc/k = 1,4388 × 10⁻² m·K
+ *    Rayleigh-Jeans : B_λ ∝ λ⁻⁵ / x (même normalisation)
+ *  Courbes normalisées au maximum de la courbe à 6000 K. Couleurs des pastilles : approximatives. */
+import FigureSchema from './FigureSchema.astro';
+import { estLangue } from '../../i18n/ui';
+const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
+const t = {
+  fr: {
+    titre: 'La lumière émise par un corps chaud',
+    legende:
+      'Combien de lumière émet un objet chaud, pour chaque longueur d’onde, à quatre températures (de 3 000 à 6 000 degrés). Plus il est chaud, plus la courbe est haute et plus son sommet se déplace vers le bleu. En pointillés, la prédiction de la physique classique à 5 000 degrés : elle monte sans limite vers l’ultraviolet, ce qui est impossible. La formule de Planck (courbes pleines) correspond aux mesures.',
+    axeX: 'longueur d’onde (nm)',
+    axeY: 'lumière émise',
+    classique: 'prédiction classique (5 000 K)',
+    visible: 'visible',
+  },
+  en: {
+    titre: 'The light given off by a hot body',
+    legende:
+      'How much light a hot object gives off at each wavelength, for four temperatures (from 3,000 to 6,000 degrees). The hotter it is, the higher the curve and the more its peak shifts towards blue. Dotted: the prediction of classical physics at 5,000 degrees: it rises without limit towards the ultraviolet, which is impossible. Planck’s formula (solid curves) matches the measurements.',
+    axeX: 'wavelength (nm)',
+    axeY: 'light given off',
+    classique: 'classical prediction (5,000 K)',
+    visible: 'visible',
+  },
+}[lang];
+
+const C2 = 1.4388e-2; // hc/k en m·K
+const planck = (lnm: number, T: number) => {
+  const l = lnm * 1e-9;
+  return 1 / (l ** 5 * (Math.exp(C2 / (l * T)) - 1));
+};
+const rayleigh = (lnm: number, T: number) => {
+  const l = lnm * 1e-9;
+  return (l * T) / (C2 * l ** 5);
+};
+const ref = planck(2.898e-3 / 6000 * 1e9, 6000);
+// Graphique : λ de 100 à 2500 nm sur x ∈ [60, 520] ; intensité de 0 à 1,05 sur y ∈ [260, 30].
+const gx = (l: number) => 60 + ((l - 100) / 2400) * 460;
+const gy = (v: number) => 260 - Math.min(v, 1.15) * 219;
+const courbe = (f: (l: number) => number, debut = 100) => {
+  const pts: string[] = [];
+  for (let l = debut; l <= 2500; l += 10) pts.push(`${gx(l).toFixed(1)},${gy(f(l) / ref).toFixed(1)}`);
+  return pts.join(' ');
+};
+const temperatures = [
+  { T: 3000, couleur: '#ffb46b' },
+  { T: 4000, couleur: '#ffd1a3' },
+  { T: 5000, couleur: '#ffe4ce' },
+  { T: 6000, couleur: '#f3f1ff' },
+].map((x) => ({ ...x, points: courbe((l) => planck(l, x.T)), pic: 2.898e-3 / x.T * 1e9 }));
+// Rayleigh-Jeans : on ne trace que la partie qui reste dans le cadre (elle sort par le haut).
+const rjDebut = (() => {
+  for (let l = 100; l < 2500; l += 5) if (rayleigh(l, 5000) / ref < 1.15) return l;
+  return 2500;
+})();
+const rj = courbe((l) => rayleigh(l, 5000), rjDebut);
+const sep = lang === 'fr' ? ' ' : ',';
+const duree = 8;
+---
+
+<FigureSchema id="corps-noir" titre={t.titre} legende={t.legende} viewBox="0 0 560 310" largeur="xl">
+  <rect x={gx(380)} y="30" width={gx(700) - gx(380)} height="230" class="visible"></rect>
+  <text x={(gx(380) + gx(700)) / 2} y="46" text-anchor="middle" class="petit">{t.visible}</text>
+  <line x1="60" x2="525" y1="260" y2="260" class="axe"></line>
+  <line x1="60" x2="60" y1="25" y2="260" class="axe"></line>
+  {[500, 1000, 1500, 2000, 2500].map((l) => (
+    <g>
+      <line x1={gx(l)} x2={gx(l)} y1="260" y2="266" class="axe"></line>
+      <text x={gx(l)} y="282" text-anchor="middle" class="petit">{l.toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-GB')}</text>
+    </g>
+  ))}
+  <text x="525" y="302" text-anchor="end" class="petit">{t.axeX}</text>
+  <text x="52" y="140" text-anchor="middle" class="petit" transform="rotate(-90 52 140)">{t.axeY}</text>
+
+  <polyline points={rj} class="classique"></polyline>
+  <text x={gx(rjDebut) + 8} y="36" class="petit">← {t.classique}</text>
+
+  {temperatures.map((x, i) => (
+    <g class="temp" style={`animation-delay:${(i * duree) / 4}s;animation-duration:${duree}s`}>
+      <polyline points={x.points} stroke={x.couleur} class="courbe"></polyline>
+      <circle cx={gx(x.pic)} cy={gy(planck(x.pic, x.T) / ref)} r="4" fill={x.couleur}></circle>
+      <circle cx="490" cy={90 + i * 30} r="9" fill={x.couleur} class="pastille"></circle>
+      <text x="478" y={95 + i * 30} text-anchor="end" class="etiquette">{x.T.toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-GB').replace(/\s/, sep)} K</text>
+    </g>
+  ))}
+</FigureSchema>
+
+<style>
+  .axe { stroke: #b4b9c4; stroke-width: 1.5; }
+  .petit { fill: #b4b9c4; font-size: 12px; }
+  .etiquette { fill: #ebe7df; font-size: 13px; }
+  .visible { fill: #cfe0ff; fill-opacity: .06; }
+  .courbe { fill: none; stroke-width: 2.5; }
+  .classique { fill: none; stroke: #ff8f66; stroke-width: 2; stroke-dasharray: 5 5; }
+  .temp { opacity: .45; animation-name: allume; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+  @keyframes allume { 0%, 100% { opacity: .45; } 8%, 25% { opacity: 1; } 33% { opacity: .45; } }
+  .pastille { filter: drop-shadow(0 0 4px rgba(255, 220, 180, .7)); }
+  @media (prefers-reduced-motion: reduce) {
+    .temp { animation: none; opacity: 1; }
+  }
+</style>

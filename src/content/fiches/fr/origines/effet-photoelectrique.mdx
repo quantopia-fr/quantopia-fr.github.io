@@ -1,0 +1,120 @@
+---
+id: effet-photoelectrique
+lang: fr
+slug: effet-photoelectrique
+section: origines
+ordre: 2
+titre: "L’effet photoélectrique"
+enUnePhrase: "La lumière peut arracher des électrons à un métal, mais seulement si sa couleur est assez énergique, même si elle est très forte : la preuve que la lumière arrive en grains."
+statut: demontre
+schema: photoelectrique
+voisines: [lumiere-photons, corps-noir, dualite-onde-corpuscule, quantification, niveaux-energie, transistor]
+sources:
+  - titre: "Über einen die Erzeugung und Verwandlung des Lichtes betreffenden heuristischen Gesichtspunkt"
+    auteur: "A. Einstein"
+    annee: 1905
+    detail: "Annalen der Physik 17, 132"
+  - titre: "A Direct Photoelectric Determination of Planck’s “h”"
+    auteur: "R. A. Millikan"
+    annee: 1916
+    detail: "Physical Review 7, 355"
+  - titre: "Prix Nobel de physique 1921 (A. Einstein)"
+    auteur: "Fondation Nobel"
+    url: "https://www.nobelprize.org/prizes/physics/1921/summary/"
+  - titre: "Einstein and the Photoelectric Effect (This Month in Physics History)"
+    auteur: "APS News"
+    annee: 2005
+    url: "https://www.aps.org/apsnews/2005/01/einstein-photoelectric-effect"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+Imagine une rangée de boîtes de conserve posées sur un mur, et toi qui leur lances des balles.
+
+- Si tu lances des **balles de ping-pong**, même mille d’un coup, aucune boîte ne tombe : chaque balle est trop légère.
+- Si tu lances **une seule balle de tennis**, une boîte tombe tout de suite.
+
+La lumière se comporte comme ça avec les électrons d’un métal. Une lumière **rouge**, même très forte, n’arrache aucun électron à certains métaux. Une faible lumière **ultraviolette**, elle, en arrache immédiatement.
+
+C’est parce que la lumière arrive en **petits grains**, les **photons**. Chaque électron est arraché par **un seul** photon, et c’est la couleur de la lumière qui décide de la force de chaque grain, pas sa quantité.
+
+</Simple>
+
+<Vraiment>
+
+Quand de la lumière tombe sur un métal, elle peut en faire sortir des électrons : c’est l’<Terme def="L’émission d’électrons par un matériau éclairé.">effet photoélectrique</Terme>. Au début du XXᵉ siècle, les expériences montraient trois faits que la physique de l’époque n’expliquait pas :
+
+1. **Il existe une couleur seuil.** En dessous d’une certaine fréquence (vers le rouge), aucun électron ne sort, même avec une lumière extrêmement forte. Au-dessus (vers le bleu et l’ultraviolet), des électrons sortent, même avec une lumière très faible.
+2. **La vitesse des électrons dépend de la couleur, pas de l’intensité.** Une lumière plus forte fait sortir **plus** d’électrons, mais pas des électrons plus rapides. Une lumière de plus haute fréquence donne des électrons plus rapides.
+3. **Il n’y a pas d’attente.** Même avec une lumière très faible, les premiers électrons sortent presque instantanément.
+
+Si la lumière était seulement une onde qui apporte son énergie en continu, une lumière forte de n’importe quelle couleur devrait finir par arracher des électrons, et une lumière faible devrait mettre du temps à « remplir » un électron d’énergie.
+
+**L’explication d’Einstein (1905).** Albert Einstein propose que la lumière soit faite de grains d’énergie $E = hf$, où $f$ est la fréquence et $h$ la constante que Max Planck avait introduite pour le <Lien id="corps-noir">corps noir</Lien>. Un électron absorbe **un photon entier**, d’un coup :
+
+- si l’énergie du photon est inférieure à l’énergie qu’il faut pour sortir du métal (le <Terme def="L’énergie minimale qu’il faut fournir à un électron pour le faire sortir d’un métal. Elle dépend du métal.">travail d’extraction</Terme>), l’électron reste ;
+- si elle est supérieure, l’électron sort, et il emporte le surplus d’énergie sous forme de vitesse.
+
+Les trois faits s’expliquent alors d’un coup. Le schéma en haut de la page montre la différence entre photons rouges et photons ultraviolets.
+
+**On s’en sert tous les jours.** L’effet photoélectrique et ses proches cousins font fonctionner les capteurs des appareils photo, les cellules qui ouvrent les portes automatiques et, sous une forme voisine (l’effet photovoltaïque), les panneaux solaires.
+
+</Vraiment>
+
+<Experience>
+
+**1887 : des étincelles qui jaillissent mieux à la lumière.** En étudiant les ondes électromagnétiques, Heinrich Hertz remarque qu’une étincelle électrique se produit plus facilement quand on éclaire ses électrodes avec de la lumière ultraviolette.
+
+**1902 : l’intensité ne change pas la vitesse.** Philipp Lenard mesure l’énergie des électrons arrachés. Il constate qu’une lumière plus forte en fait sortir davantage, mais sans augmenter leur énergie.
+
+**1916 : la vérification de Millikan.** L’Américain Robert Millikan mesure avec soin l’énergie des électrons en fonction de la fréquence de la lumière, sur plusieurs métaux. Il trouve exactement la droite prévue par Einstein, et en déduit la constante de Planck avec une précision d’environ 0,5 %. Ironie de l’histoire : Millikan ne croyait pas aux grains de lumière et cherchait à les réfuter.
+
+Einstein a reçu le prix Nobel de physique 1921 « en particulier pour sa découverte de la loi de l’effet photoélectrique », et Millikan celui de 1923.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="Einstein a reçu le prix Nobel pour la relativité.">
+
+Non. Son prix Nobel de 1921 récompense ses travaux de physique théorique, et en particulier la loi de l’effet photoélectrique.
+
+</Mythe>
+
+<Mythe idee="Une lumière plus forte arrache des électrons plus rapides.">
+
+Une lumière plus forte contient plus de photons, donc elle arrache plus d’électrons. Mais chaque électron reçoit l’énergie d’un seul photon, qui ne dépend que de la couleur.
+
+</Mythe>
+
+<Mythe idee="L’effet photoélectrique prouve que la lumière n’est pas une onde.">
+
+Il montre que la lumière échange son énergie par grains. Mais la lumière produit aussi des interférences, comme une onde. Les deux sont vrais à la fois : c’est la <Lien id="dualite-onde-corpuscule">dualité onde-corpuscule</Lien>.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Équation d’Einstein.** Énergie cinétique maximale des électrons arrachés :
+
+$$
+E_\text{c, max} = h f - W
+$$
+
+où $W$ est le travail d’extraction du métal (quelques électronvolts). Le seuil vaut $f_0 = W / h$.
+
+**Mesure.** On freine les électrons avec une tension $V$ ; ils sont tous arrêtés à partir de la tension d’arrêt $V_0$ telle que $e V_0 = E_\text{c, max}$. En traçant $V_0$ en fonction de $f$, on obtient une droite de pente $h / e$, la même pour tous les métaux. C’est la mesure de Millikan.
+
+**Ordres de grandeur.** Un métal de travail d’extraction $W = 2{,}3$ eV a un seuil de longueur d’onde
+
+$$
+\lambda_0 = \frac{hc}{W} \approx \frac{1240\ \text{eV·nm}}{2{,}3\ \text{eV}} \approx 540\ \text{nm}
+$$
+
+La lumière verte, bleue ou ultraviolette arrache des électrons ; la lumière rouge (700 nm, soit $1{,}8$ eV par photon), non.
+
+</PlusLoin>

@@ -1,0 +1,111 @@
+---
+/** Schéma animé : effet photoélectrique.
+ *  Phase 1 : beaucoup de photons rouges (1,8 eV) frappent le métal : aucun électron ne sort.
+ *  Phase 2 : un seul photon ultraviolet (environ 4 eV) : un électron sort aussitôt.
+ *  Métal d'exemple : travail d'extraction W = 2,3 eV. En bas : E_c,max = hf − W (droite de pente h). */
+import FigureSchema from './FigureSchema.astro';
+import { estLangue } from '../../i18n/ui';
+const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
+const t = {
+  fr: {
+    titre: 'L’effet photoélectrique',
+    legende:
+      'D’abord, une lumière rouge très forte : beaucoup de photons frappent le métal, mais aucun électron ne sort, car chaque photon rouge a trop peu d’énergie. Ensuite, un seul photon ultraviolet suffit à arracher un électron. En dessous, le graphique : l’énergie des électrons arrachés augmente en ligne droite avec la fréquence de la lumière, à partir d’un seuil.',
+    rouge: 'lumière rouge forte : aucun électron',
+    uv: 'un seul photon UV : un électron sort',
+    metal: 'métal',
+    axeX: 'fréquence de la lumière',
+    axeY: 'énergie de l’électron',
+    seuil: 'seuil',
+    pente: 'pente = h (constante de Planck)',
+  },
+  en: {
+    titre: 'The photoelectric effect',
+    legende:
+      'First, very bright red light: many photons hit the metal, but no electron comes out, because each red photon has too little energy. Then a single ultraviolet photon is enough to knock out an electron. Below, the graph: the energy of the ejected electrons rises in a straight line with the frequency of the light, starting from a threshold.',
+    rouge: 'bright red light: no electrons',
+    uv: 'a single UV photon: an electron comes out',
+    metal: 'metal',
+    axeX: 'frequency of the light',
+    axeY: 'energy of the electron',
+    seuil: 'threshold',
+    pente: 'slope = h (Planck’s constant)',
+  },
+}[lang];
+
+/** Petit train d'onde (photon) le long d'une diagonale, de longueur d'onde lam (px). */
+function photon(lam: number) {
+  const pts: string[] = [];
+  for (let s = 0; s <= 60; s += 1) pts.push(`${s.toFixed(0)},${(5 * Math.sin((2 * Math.PI * s) / lam)).toFixed(1)}`);
+  return `M${pts.join(' L')}`;
+}
+const rouges = [0, 1, 2, 3, 4, 5].map((i) => ({ x: 70 + i * 40, d: (i * 0.25).toFixed(2) }));
+---
+
+<FigureSchema id="photoelectrique" titre={t.titre} legende={t.legende} viewBox="0 0 520 420" largeur="xl">
+  <rect x="40" y="170" width="440" height="40" rx="4" class="metal"></rect>
+  <text x="470" y="196" text-anchor="end" class="petit-sombre">{t.metal}</text>
+  {Array.from({ length: 22 }, (_, i) => <circle cx={52 + i * 20} cy="180" r="3" class="e-lie"></circle>)}
+
+  <!-- Phase 1 : photons rouges -->
+  <g class="phase1">
+    {rouges.map((r) => (
+      <g transform={`translate(${r.x},40) rotate(60)`}>
+        <g class="tombe" style={`animation-delay:${r.d}s`}><path d={photon(22)} class="photon-rouge"></path></g>
+      </g>
+    ))}
+    <text x="40" y="24" class="etiquette rouge">{t.rouge}</text>
+  </g>
+
+  <!-- Phase 2 : un photon UV et un électron éjecté -->
+  <g class="phase2">
+    <g transform="translate(330,40) rotate(60)">
+      <g class="tombe-uv"><path d={photon(9)} class="photon-uv"></path></g>
+    </g>
+    <circle cx="405" cy="178" r="5" class="e-libre"></circle>
+    <text x="40" y="24" class="etiquette uv">{t.uv}</text>
+  </g>
+
+  <!-- Graphique E_c,max = hf − W -->
+  <line x1="70" x2="470" y1="390" y2="390" class="axe"></line>
+  <line x1="70" x2="70" y1="250" y2="390" class="axe"></line>
+  <polyline points="70,390 230,390 450,262" class="droite"></polyline>
+  <line x1="230" x2="230" y1="384" y2="396" class="axe"></line>
+  <text x="230" y="410" text-anchor="middle" class="petit">{t.seuil}</text>
+  <text x="470" y="410" text-anchor="end" class="petit">{t.axeX} →</text>
+  <text x="62" y="320" text-anchor="middle" class="petit" transform="rotate(-90 62 320)">{t.axeY}</text>
+  <text x="300" y="300" class="petit" transform="rotate(-30 300 300)">{t.pente}</text>
+  <rect x="100" y="380" width="70" height="8" rx="2" fill="#ff3b2f" opacity=".7"></rect>
+  <rect x="320" y="380" width="70" height="8" rx="2" fill="#8a3dff" opacity=".8"></rect>
+</FigureSchema>
+
+<style>
+  .metal { fill: #2a3242; stroke: #b4b9c4; stroke-opacity: .5; }
+  .e-lie { fill: #cfe0ff; opacity: .7; }
+  .e-libre { fill: #cfe0ff; }
+  .petit { fill: #b4b9c4; font-size: 12px; }
+  .petit-sombre { fill: #b4b9c4; font-size: 12px; }
+  .etiquette { font-size: 15px; font-weight: 700; }
+  .rouge { fill: #ff8a7a; }
+  .uv { fill: #c4a8ff; }
+  .photon-rouge { fill: none; stroke: #ff3b2f; stroke-width: 2.5; }
+  .photon-uv { fill: none; stroke: #b48bff; stroke-width: 2.5; }
+  .axe { stroke: #b4b9c4; stroke-width: 1.5; }
+  .droite { fill: none; stroke: var(--accent); stroke-width: 3; }
+
+  /* Cycle de 10 s : phase 1 de 0 à 50 %, phase 2 de 50 à 100 %. */
+  .phase1 { animation: phase1 10s infinite; }
+  .phase2 { animation: phase2 10s infinite; }
+  @keyframes phase1 { 0%, 46% { opacity: 1; } 50%, 96% { opacity: 0; } 100% { opacity: 1; } }
+  @keyframes phase2 { 0%, 48% { opacity: 0; } 52%, 96% { opacity: 1; } 100% { opacity: 0; } }
+  .tombe { animation: tombe 1.5s linear infinite; }
+  @keyframes tombe { from { transform: translateX(0); opacity: 1; } 90% { opacity: 1; } to { transform: translateX(90px); opacity: 0; } }
+  .tombe-uv { animation: tombeUv 10s linear infinite; }
+  @keyframes tombeUv { 0%, 52% { transform: translateX(0); opacity: 0; } 53% { opacity: 1; } 64% { transform: translateX(90px); opacity: 1; } 65%, 100% { transform: translateX(90px); opacity: 0; } }
+  .e-libre { animation: ejecte 10s ease-out infinite; }
+  @keyframes ejecte { 0%, 64% { transform: translate(0, 0); opacity: 0; } 65% { opacity: 1; transform: translate(0, 0); } 90% { transform: translate(90px, -150px); opacity: 1; } 92%, 100% { opacity: 0; transform: translate(90px, -150px); } }
+  @media (prefers-reduced-motion: reduce) {
+    .phase1, .phase2, .tombe, .tombe-uv, .e-libre { animation: none; }
+    .phase2 { opacity: 0; }
+  }
+</style>

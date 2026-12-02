@@ -11,6 +11,10 @@ import SpectreLumiere from './SpectreLumiere.astro';
 import QuatreForces from './QuatreForces.astro';
 import DemiVie from './DemiVie.astro';
 import MasseProton from './MasseProton.astro';
+import CorpsNoir from './CorpsNoir.astro';
+import Photoelectrique from './Photoelectrique.astro';
+import Complementarite from './Complementarite.astro';
+import ModesCorde from './ModesCorde.astro';
 import Simulation from '../simulations/Simulation.astro';
 import { simulationParId } from '../../simulations/registre';
 
@@ -27,6 +31,10 @@ const schemas: Record<string, any> = {
   'quatre-forces': QuatreForces,
   'demi-vie': DemiVie,
   'masse-proton': MasseProton,
+  'corps-noir': CorpsNoir,
+  photoelectrique: Photoelectrique,
+  complementarite: Complementarite,
+  'modes-corde': ModesCorde,
 };
 const Composant = schemas[nom];
 const estSimulation = !!simulationParId(nom);

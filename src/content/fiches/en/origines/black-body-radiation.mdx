@@ -1,0 +1,132 @@
+---
+id: corps-noir
+lang: en
+slug: black-body-radiation
+section: origines
+ordre: 1
+titre: "Black-body radiation"
+enUnePhrase: "A hot object glows with a colour that depends on its temperature; to explain it, Max Planck had to assume that energy is exchanged in small packets: this is how quantum physics was born."
+statut: demontre
+schema: corps-noir
+voisines: [quantification, effet-photoelectrique, lumiere-photons, niveaux-energie, dualite-onde-corpuscule, cosmologie-quantique]
+sources:
+  - titre: "Zur Theorie des Gesetzes der Energieverteilung im Normalspectrum"
+    auteur: "M. Planck"
+    annee: 1900
+    detail: "Verhandlungen der Deutschen Physikalischen Gesellschaft 2, 237"
+  - titre: "Nobel Prize in Physics 1918 (M. Planck)"
+    auteur: "Nobel Foundation"
+    url: "https://www.nobelprize.org/prizes/physics/1918/summary/"
+  - titre: "Nobel Prize in Physics 2006 (J. C. Mather, G. F. Smoot: spectrum of the cosmic microwave background)"
+    auteur: "Nobel Foundation"
+    url: "https://www.nobelprize.org/prizes/physics/2006/summary/"
+  - titre: "The Temperature of the Cosmic Microwave Background"
+    auteur: "D. J. Fixsen"
+    annee: 2009
+    detail: "The Astrophysical Journal 707, 916"
+  - titre: "CODATA 2022: Wien constant, Stefan–Boltzmann constant"
+    auteur: "NIST"
+    url: "https://physics.nist.gov/cuu/Constants/"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+When a piece of iron is heated in a forge, it starts to glow: first **dark red**, then **orange**, then **yellow**, and finally almost **white** when it is very hot.
+
+Every hot object glows, even if it isn’t on fire. You too! Your body glows, but with a light our eyes cannot see: infrared. Thermal cameras can see it.
+
+Physicists call a **black body** an ideal object that would absorb all the light it receives. Its glow then depends on just one thing: **its temperature**.
+
+Around 1900, nobody could explain the colour of this glow. To manage it, the German physicist **Max Planck** had to make a strange assumption: the energy of light is not exchanged continuously, but **in small packets**. Without knowing it yet, he had just opened the door to quantum physics.
+
+</Simple>
+
+<Vraiment>
+
+A <Terme def="An ideal object that absorbs all the light it receives, whatever its colour. When hot, the light it gives off depends only on its temperature.">black body</Terme> does not have to look black: when it is hot, it glows. The name means it reflects nothing. A small opening in a closed oven comes very close, and so does the Sun, roughly.
+
+**What was measured.** At the end of the 19th century, physicists in Berlin measured very precisely the light given off by ovens, colour by colour. The result is always a hump-shaped curve (see the diagram at the top of the page):
+
+- it is very weak at long wavelengths (far infrared);
+- it rises to a maximum;
+- then it falls back towards short wavelengths (ultraviolet).
+
+The hotter the object, the higher the hump and the more its peak shifts towards blue. So heated iron goes from red to white. And blue stars are hotter than red stars.
+
+**What the physics of the time predicted.** The laws of light and heat known in 1900 gave a disastrous prediction: the light given off should increase **without limit** towards short wavelengths. A simple oven should have given off infinite energy in the ultraviolet! This problem was later called the “ultraviolet catastrophe”.
+
+**Planck’s solution.** On 14 December 1900, Max Planck presented a formula that fitted the measurements perfectly. To get it, he assumed that matter can only exchange the energy of light in **packets**, called <Terme def="The smallest packet of energy that can be exchanged. The word comes from the Latin quantum, “how much”.">quanta</Terme>. Each packet has an energy proportional to the frequency of the light: $E = hf$. The number $h$, **Planck’s constant**, is tiny.
+
+Why does this remove the catastrophe? For very high-frequency light, a single packet costs too much energy: the thermal jiggling of the oven almost never manages to supply it. So the emission falls instead of exploding.
+
+At first, Planck saw his packets as a calculation trick. It was Albert Einstein who, in 1905, took the idea seriously by proposing that light itself is made of grains (see <Lien id="effet-photoelectrique">the photoelectric effect</Lien>). Planck received the 1918 Nobel Prize in Physics.
+
+</Vraiment>
+
+<Experience>
+
+**The Berlin measurements.** In the late 1890s, in Berlin (notably at the Imperial Physical-Technical Institute), Otto Lummer, Ernst Pringsheim, Heinrich Rubens and Ferdinand Kurlbaum measured the light from an oven, from long to short wavelengths. Their measurements contradicted the formulas of the time, and it was while trying to reproduce them that Planck found his law.
+
+**The most perfect black body ever measured.** The whole Universe is bathed in a faint light left over from its youth: the <Terme def="A very faint light, coming from every direction in the sky, given off when the Universe was about 380,000 years old.">cosmic microwave background</Terme>. In 1990, NASA’s COBE satellite measured its colour with extreme precision: it is exactly Planck’s curve, for a temperature of 2.725 degrees above absolute zero. John Mather and George Smoot received the 2006 Nobel Prize in Physics for these measurements.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="A black body is a black object that doesn’t glow.">
+
+“Black” means it absorbs all the light it receives. When heated, it glows, and even better than any other object at the same temperature. The Sun is a fairly good approximation of one.
+
+</Mythe>
+
+<Mythe idee="Planck discovered the photon.">
+
+Planck assumed that matter exchanges the energy of light in packets, without claiming that light itself is made of grains. It was Einstein who proposed that idea in 1905. The word “photon” only appeared in 1926.
+
+</Mythe>
+
+<Mythe idee="Red is a “warm” colour and blue a “cool” one.">
+
+In physics it is the opposite: an object glowing blue is hotter than an object glowing red. Blue stars exceed 10,000 degrees, red stars are around 3,000 degrees.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Planck’s law**: power emitted per unit area, solid angle and wavelength, for a black body at temperature $T$:
+
+$$
+B_\lambda(T) = \frac{2 h c^2}{\lambda^5}\,\frac{1}{e^{hc / (\lambda k_B T)} - 1}
+$$
+
+with $h$ Planck’s constant, $c$ the speed of light and $k_B$ Boltzmann’s constant.
+
+**Rayleigh–Jeans law** (classical physics), obtained when $hc/(\lambda k_B T) \ll 1$:
+
+$$
+B_\lambda^\text{classical}(T) = \frac{2 c\, k_B T}{\lambda^4}
+$$
+
+It diverges as $\lambda \to 0$: this is the ultraviolet catastrophe. It only works at long wavelengths.
+
+**Wien’s law**: the wavelength of the maximum
+
+$$
+\lambda_\text{max} = \frac{b}{T}, \qquad b \approx 2.898 \times 10^{-3}\ \text{m·K}
+$$
+
+- Sun ($T \approx 5{,}772$ K): $\lambda_\text{max} \approx 502$ nm (blue-green);
+- human body ($T \approx 310$ K): $\lambda_\text{max} \approx 9.3\ \mu$m (infrared);
+- cosmic microwave background ($T \approx 2.725$ K): $\lambda_\text{max} \approx 1.06$ mm (microwaves).
+
+**Stefan–Boltzmann law**: total power emitted per unit area
+
+$$
+P = \sigma T^4, \qquad \sigma \approx 5.670 \times 10^{-8}\ \text{W·m}^{-2}\text{·K}^{-4}
+$$
+
+</PlusLoin>

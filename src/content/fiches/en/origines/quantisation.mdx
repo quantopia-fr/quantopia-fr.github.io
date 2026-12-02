@@ -1,0 +1,128 @@
+---
+id: quantification
+lang: en
+slug: quantisation
+section: origines
+ordre: 6
+titre: "Quantisation"
+enUnePhrase: "Some quantities, such as the energy of an electron in an atom, can only take precise values separated by jumps: they are said to be quantised."
+statut: demontre
+schema: modes-corde
+voisines: [niveaux-energie, corps-noir, spin, fonction-onde, schrodinger, effet-photoelectrique]
+sources:
+  - titre: "Der experimentelle Nachweis der Richtungsquantelung im Magnetfeld"
+    auteur: "W. Gerlach, O. Stern"
+    annee: 1922
+    detail: "Zeitschrift für Physik 9, 349"
+  - titre: "Nobel Prize in Physics 1923 (R. A. Millikan: elementary charge and photoelectric effect)"
+    auteur: "Nobel Foundation"
+    url: "https://www.nobelprize.org/prizes/physics/1923/summary/"
+  - titre: "Nobel Prize in Physics 1943 (O. Stern)"
+    auteur: "Nobel Foundation"
+    url: "https://www.nobelprize.org/prizes/physics/1943/summary/"
+  - titre: "To catch and reverse a quantum jump mid-flight"
+    auteur: "Z. K. Minev et al."
+    annee: 2019
+    detail: "Nature 570, 200"
+  - titre: "Quantisierung als Eigenwertproblem"
+    auteur: "E. Schrödinger"
+    annee: 1926
+    detail: "Annalen der Physik 79, 361"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+Pluck a guitar string. It vibrates and plays a note. But it can’t vibrate just any way: both its ends are fixed. It can vibrate with **one hump**, or **two**, or **three**… but never two and a half. Each way of vibrating gives a precise note.
+
+In the quantum world, many things work like this string. The electron in an atom, for example, is a wave trapped around the nucleus. So it can only vibrate in certain ways, and each one has a **precise energy**.
+
+We say its energy is **quantised**: it can only take certain values, with “gaps” between them, like the rungs of a ladder.
+
+</Simple>
+
+<Vraiment>
+
+**Quantised** means: that can only take separate values (also called <Terme def="Taking separate values, like whole numbers, rather than every possible value like a continuous ruler.">discrete</Terme> values), and not just any value. The word comes from the Latin *quantum*, “how much”.
+
+**Where does quantisation come from?** It is not a rule added by hand: it follows from the wave behaviour of particles. A **trapped** wave (a string fixed at both ends, the air in a flute, an electron around a nucleus) can only form certain <Terme def="A wave that vibrates in place without moving along, with motionless points called nodes.">standing waves</Terme>, the ones that “fit” exactly in the available space. The diagram at the top of the page shows the first three for a string. The <Lien id="schrodinger">Schrödinger</Lien> equation does exactly this calculation for the electron.
+
+**What is quantised?**
+
+- **The energy of a bound system**: an electron in an atom, a vibrating molecule, a nucleus. This is the origin of <Lien id="niveaux-energie">energy levels</Lien> and of the coloured lines of atoms.
+- **Angular momentum** (the “amount of rotation”): it only takes values that are multiples of a minimum unit. The electron’s <Lien id="spin">spin</Lien>, measured along one direction, gives only two possible results.
+- **Exchanged light**: it is exchanged in photons, of energy $hf$ (see <Lien id="corps-noir">black-body radiation</Lien>).
+- **Electric charge**: every charge observed is a whole multiple of the electron’s charge (quarks have fractional charges, but they are never alone).
+
+**What is not quantised.** Not everything moves in jumps. The energy of a **free** electron, not trapped anywhere, can take any value. And the position of a particle is not restricted to a grid.
+
+**Why don’t we see it in everyday life?** The gaps between levels depend on Planck’s constant, which is tiny. For an object our size, the “steps” are so close together that everything seems continuous, like a ramp.
+
+</Vraiment>
+
+<Experience>
+
+**The lines of atoms.** Since the 19th century, we have known that each heated element gives off only certain precise colours. This is the signature of quantised energy levels (see <Lien id="niveaux-energie">energy levels</Lien>).
+
+**1922: atoms deflected into two bunches.** In Frankfurt, Otto Stern and Walther Gerlach sent a beam of silver atoms through a non-uniform magnetic field, which deflects each atom according to the orientation of its tiny inner magnet. If this orientation could take any value, the glass plate catching the atoms would show a smeared-out patch. Instead, **two separate spots** appeared. The measured orientation is quantised. It was later understood that this comes from the electron’s <Lien id="spin">spin</Lien>. Otto Stern received the 1943 Nobel Prize in Physics.
+
+**1909–1913: charge in packets.** Robert Millikan measured the electric charge of tiny oil drops. He always found a whole multiple of the same small charge, the electron’s. He received the 1923 Nobel Prize in Physics.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="In quantum physics, everything is cut into little pieces, even space and time.">
+
+That is not what current quantum physics says: position and time are continuous in it, and only certain quantities are quantised, in certain situations. Some theories of <Lien id="gravite-quantique">quantum gravity</Lien> consider a “grainy” space, but nothing of the kind has been observed.
+
+</Mythe>
+
+<Mythe idee="Quantisation is a rule imposed by physicists.">
+
+At first (Planck, Bohr), it was indeed added “by hand” to fit the measurements. Since 1926, it follows from the equations of quantum mechanics, just as a string’s notes follow from its length.
+
+</Mythe>
+
+<Mythe idee="Quantum jumps are instantaneous and magical.">
+
+A transition between two levels takes a finite time. In 2019, a team at Yale even tracked and reversed a jump in progress in a quantum circuit. What is quantised is the possible values of the energy, not the duration of the switch.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**String or particle in a box.** A wave trapped over a length $L$ must vanish at both ends. Only the wavelengths
+
+$$
+\lambda_n = \frac{2L}{n}, \qquad n = 1, 2, 3, \dots
+$$
+
+are possible. For a particle of mass $m$, $p = h/\lambda$, hence the energies
+
+$$
+E_n = \frac{p_n^2}{2m} = \frac{n^2 h^2}{8 m L^2}
+$$
+
+**Harmonic oscillator** (a vibrating molecule, a mode of light):
+
+$$
+E_n = \left(n + \tfrac12\right) \hbar\omega
+$$
+
+The minimum energy is not zero: this is the **zero-point energy**.
+
+**Angular momentum.** For a rotating particle:
+
+$$
+L^2 = \ell(\ell + 1)\hbar^2, \qquad L_z = m_\ell\,\hbar, \qquad m_\ell = -\ell, \dots, +\ell
+$$
+
+For the electron’s spin, the measured component is $\pm \hbar/2$: two spots in the Stern–Gerlach experiment (silver has a single unpaired electron).
+
+**Why it is invisible at our scale.** For a 1 g marble in a 1 cm box, the gap between the first levels is about $10^{-60}$ J: completely undetectable.
+
+</PlusLoin>

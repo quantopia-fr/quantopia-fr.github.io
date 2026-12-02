@@ -1,0 +1,120 @@
+---
+id: effet-photoelectrique
+lang: en
+slug: photoelectric-effect
+section: origines
+ordre: 2
+titre: "The photoelectric effect"
+enUnePhrase: "Light can knock electrons out of a metal, but only if its colour is energetic enough, even when it is very bright: proof that light arrives in grains."
+statut: demontre
+schema: photoelectrique
+voisines: [lumiere-photons, corps-noir, dualite-onde-corpuscule, quantification, niveaux-energie, transistor]
+sources:
+  - titre: "Über einen die Erzeugung und Verwandlung des Lichtes betreffenden heuristischen Gesichtspunkt"
+    auteur: "A. Einstein"
+    annee: 1905
+    detail: "Annalen der Physik 17, 132"
+  - titre: "A Direct Photoelectric Determination of Planck’s “h”"
+    auteur: "R. A. Millikan"
+    annee: 1916
+    detail: "Physical Review 7, 355"
+  - titre: "Nobel Prize in Physics 1921 (A. Einstein)"
+    auteur: "Nobel Foundation"
+    url: "https://www.nobelprize.org/prizes/physics/1921/summary/"
+  - titre: "Einstein and the Photoelectric Effect (This Month in Physics History)"
+    auteur: "APS News"
+    annee: 2005
+    url: "https://www.aps.org/apsnews/2005/01/einstein-photoelectric-effect"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+Imagine a row of tin cans standing on a wall, and you throwing balls at them.
+
+- If you throw **ping-pong balls**, even a thousand at once, no can falls: each ball is too light.
+- If you throw **a single tennis ball**, a can falls straight away.
+
+Light behaves like that with the electrons of a metal. **Red** light, even very bright, knocks no electrons out of certain metals. Dim **ultraviolet** light, on the other hand, knocks them out immediately.
+
+That is because light arrives in **tiny grains**, **photons**. Each electron is knocked out by **a single** photon, and it is the colour of the light that decides how strong each grain is, not how many there are.
+
+</Simple>
+
+<Vraiment>
+
+When light falls on a metal, it can make electrons come out: this is the <Terme def="The emission of electrons by a material that light is shining on.">photoelectric effect</Terme>. At the start of the 20th century, experiments showed three facts that the physics of the time could not explain:
+
+1. **There is a threshold colour.** Below a certain frequency (towards red), no electrons come out, even with extremely bright light. Above it (towards blue and ultraviolet), electrons come out, even with very dim light.
+2. **The speed of the electrons depends on the colour, not the brightness.** Brighter light knocks out **more** electrons, but not faster ones. Higher-frequency light gives faster electrons.
+3. **There is no waiting.** Even with very dim light, the first electrons come out almost instantly.
+
+If light were only a wave delivering its energy continuously, bright light of any colour should eventually knock electrons out, and dim light should take time to “fill up” an electron with energy.
+
+**Einstein’s explanation (1905).** Albert Einstein proposed that light is made of grains of energy $E = hf$, where $f$ is the frequency and $h$ the constant Max Planck had introduced for <Lien id="corps-noir">black-body radiation</Lien>. An electron absorbs **a whole photon**, in one go:
+
+- if the photon’s energy is less than the energy needed to escape the metal (the <Terme def="The minimum energy that must be given to an electron to get it out of a metal. It depends on the metal.">work function</Terme>), the electron stays;
+- if it is greater, the electron gets out, carrying the extra energy away as speed.
+
+The three facts are then explained at once. The diagram at the top of the page shows the difference between red photons and ultraviolet photons.
+
+**We use it every day.** The photoelectric effect and its close cousins make camera sensors work, as well as the cells that open automatic doors and, in a related form (the photovoltaic effect), solar panels.
+
+</Vraiment>
+
+<Experience>
+
+**1887: sparks that jump more easily in light.** While studying electromagnetic waves, Heinrich Hertz noticed that an electric spark jumps more easily when its electrodes are lit with ultraviolet light.
+
+**1902: brightness doesn’t change speed.** Philipp Lenard measured the energy of the ejected electrons. He found that brighter light knocks out more of them, but without increasing their energy.
+
+**1916: Millikan’s check.** The American Robert Millikan carefully measured the energy of the electrons as a function of the frequency of the light, on several metals. He found exactly the straight line predicted by Einstein, and deduced Planck’s constant from it to within about 0.5%. The irony: Millikan did not believe in grains of light and was trying to disprove them.
+
+Einstein received the 1921 Nobel Prize in Physics “especially for his discovery of the law of the photoelectric effect”, and Millikan the 1923 prize.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="Einstein received the Nobel Prize for relativity.">
+
+No. His 1921 Nobel Prize rewards his work in theoretical physics, and especially the law of the photoelectric effect.
+
+</Mythe>
+
+<Mythe idee="Brighter light knocks out faster electrons.">
+
+Brighter light contains more photons, so it knocks out more electrons. But each electron receives the energy of a single photon, which depends only on the colour.
+
+</Mythe>
+
+<Mythe idee="The photoelectric effect proves that light is not a wave.">
+
+It shows that light exchanges its energy in grains. But light also produces interference, like a wave. Both are true at once: this is <Lien id="dualite-onde-corpuscule">wave–particle duality</Lien>.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Einstein’s equation.** Maximum kinetic energy of the ejected electrons:
+
+$$
+E_\text{k, max} = h f - W
+$$
+
+where $W$ is the metal’s work function (a few electronvolts). The threshold is $f_0 = W / h$.
+
+**Measurement.** The electrons are slowed by a voltage $V$; they are all stopped from the stopping voltage $V_0$ such that $e V_0 = E_\text{k, max}$. Plotting $V_0$ against $f$ gives a straight line of slope $h / e$, the same for all metals. This is Millikan’s measurement.
+
+**Orders of magnitude.** A metal with work function $W = 2.3$ eV has a threshold wavelength
+
+$$
+\lambda_0 = \frac{hc}{W} \approx \frac{1240\ \text{eV·nm}}{2.3\ \text{eV}} \approx 540\ \text{nm}
+$$
+
+Green, blue or ultraviolet light knocks electrons out; red light (700 nm, i.e. $1.8$ eV per photon) does not.
+
+</PlusLoin>

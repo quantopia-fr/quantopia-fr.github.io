@@ -1,0 +1,135 @@
+---
+/** Schéma animé : compromis entre information sur le chemin (D) et visibilité des franges (V).
+ *  Pour un état pur : D² + V² = 1 (Englert 1996). Ici V = √(1 − D²), D varie lentement de 0 à 1.
+ *  Figure sur l'écran : I(y) ∝ sinc²(βy) · [1 + V cos(γy)] (fentes fines, écran lointain). */
+import FigureSchema from './FigureSchema.astro';
+import { estLangue } from '../../i18n/ui';
+const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
+const t = {
+  fr: {
+    titre: 'Plus on sait par où, moins il y a de bandes',
+    legende:
+      'Un détecteur placé près d’une fente enregistre plus ou moins bien par où passe chaque particule. Quand il ne donne aucune information, les bandes d’interférence sur l’écran sont parfaites. Plus l’information sur le chemin devient sûre, plus les bandes s’effacent. Quand le chemin est connu à coup sûr, il ne reste qu’une tache sans bandes. Les deux jauges montrent ce compromis : information au carré plus contraste au carré égale 1.',
+    info: 'information sur le chemin',
+    contraste: 'contraste des bandes',
+    detecteur: 'détecteur',
+    ecran: 'écran',
+    pause: 'Pause',
+    lecture: 'Lecture',
+  },
+  en: {
+    titre: 'The more you know which way, the fewer bands',
+    legende:
+      'A detector placed near one slit records, more or less well, which way each particle goes. When it gives no information, the interference bands on the screen are perfect. The surer the path information becomes, the more the bands fade. When the path is known for certain, only a blob without bands remains. The two gauges show this trade-off: information squared plus contrast squared equals 1.',
+    info: 'path information',
+    contraste: 'band contrast',
+    detecteur: 'detector',
+    ecran: 'screen',
+    pause: 'Pause',
+    lecture: 'Play',
+  },
+}[lang];
+---
+
+<div data-complementarite data-pause={t.pause} data-lecture={t.lecture} data-decimal={lang === 'fr' ? ',' : '.'}>
+  <FigureSchema id="complementarite" titre={t.titre} legende={t.legende} viewBox="0 0 560 330" largeur="xl">
+    <circle cx="40" cy="130" r="7" class="source"></circle>
+    <path d="M48,130 L150,104 M48,130 L150,156" class="rayon"></path>
+    <path d="M150,20 V98 M150,110 V150 M150,162 V240" class="plaque"></path>
+    <path d="M150,104 L420,40 M150,104 L420,220 M150,156 L420,40 M150,156 L420,220" class="rayon"></path>
+    <g data-detecteur>
+      <rect x="160" y="80" width="46" height="22" rx="4" class="detecteur"></rect>
+      <text x="183" y="74" text-anchor="middle" class="petit">{t.detecteur}</text>
+    </g>
+    <line x1="420" x2="420" y1="20" y2="240" class="ecran"></line>
+    <text x="420" y="256" text-anchor="middle" class="petit">{t.ecran}</text>
+    <path d="" class="figure" data-figure></path>
+
+    <g transform="translate(40,280)">
+      <text x="0" y="0" class="etiquette">{t.info}</text>
+      <rect x="0" y="8" width="200" height="12" rx="3" class="fond-jauge"></rect>
+      <rect x="0" y="8" width="0" height="12" rx="3" class="jauge-d" data-jauge-d></rect>
+      <text x="206" y="19" class="valeur" data-val-d>0</text>
+    </g>
+    <g transform="translate(290,280)">
+      <text x="0" y="0" class="etiquette">{t.contraste}</text>
+      <rect x="0" y="8" width="200" height="12" rx="3" class="fond-jauge"></rect>
+      <rect x="0" y="8" width="200" height="12" rx="3" class="jauge-v" data-jauge-v></rect>
+      <text x="206" y="19" class="valeur" data-val-v>1</text>
+    </g>
+  </FigureSchema>
+  <div class="mt-3 flex justify-center">
+    <button type="button" class="rounded-lg border border-ligne px-4 py-2 text-texte hover:border-doux" data-bouton>{t.pause}</button>
+  </div>
+</div>
+
+<style>
+  .source { fill: #cfe0ff; }
+  .rayon { stroke: #cfe0ff; stroke-opacity: .18; fill: none; }
+  .plaque { stroke: #ebe7df; stroke-width: 5; }
+  .detecteur { fill: var(--accent); }
+  .ecran { stroke: #b4b9c4; stroke-width: 2; }
+  .figure { fill: var(--accent); fill-opacity: .35; stroke: var(--accent); stroke-width: 1.5; }
+  .petit { fill: #b4b9c4; font-size: 12px; }
+  .etiquette { fill: #ebe7df; font-size: 13px; }
+  .valeur { fill: #ebe7df; font-size: 13px; font-weight: 700; }
+  .fond-jauge { fill: #2a3242; }
+  .jauge-d { fill: var(--accent); }
+  .jauge-v { fill: #7fa6ff; }
+</style>
+
+<script>
+  const PERIODE = 10000; // un aller-retour de D (0 → 1 → 0), en ms
+
+  document.querySelectorAll<HTMLElement>('[data-complementarite]').forEach((bloc) => {
+    const figure = bloc.querySelector<SVGPathElement>('[data-figure]')!;
+    const detecteur = bloc.querySelector<SVGGElement>('[data-detecteur]')!;
+    const jaugeD = bloc.querySelector<SVGRectElement>('[data-jauge-d]')!;
+    const jaugeV = bloc.querySelector<SVGRectElement>('[data-jauge-v]')!;
+    const valD = bloc.querySelector<SVGTextElement>('[data-val-d]')!;
+    const valV = bloc.querySelector<SVGTextElement>('[data-val-v]')!;
+    const bouton = bloc.querySelector<HTMLButtonElement>('[data-bouton]')!;
+    const virgule = bloc.dataset.decimal ?? '.';
+    const fmt = (x: number) => x.toFixed(2).replace('.', virgule);
+
+    let enMarche = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let ecoule = enMarche ? 0 : PERIODE * 0.205; // sans animation : D ≈ 0,6 ; V ≈ 0,8
+    let precedent: number | null = null;
+
+    function dessiner() {
+      const D = (1 - Math.cos((2 * Math.PI * ecoule) / PERIODE)) / 2;
+      const V = Math.sqrt(Math.max(0, 1 - D * D));
+      // Profil d'intensité sur l'écran (x = 420 + amplitude), y de 20 à 240, centre 130.
+      const pts: string[] = ['M420,20'];
+      for (let y = 20; y <= 240; y += 1) {
+        const u = (y - 130) / 110; // −1 … 1
+        const b = 2.6 * u;
+        const env = b === 0 ? 1 : (Math.sin(b) / b) ** 2;
+        const I = env * (1 + V * Math.cos(9 * Math.PI * u)) / 2; // 0 … 1
+        pts.push(`L${(420 + 110 * I).toFixed(1)},${y}`);
+      }
+      pts.push('L420,240 Z');
+      figure.setAttribute('d', pts.join(' '));
+      detecteur.style.opacity = String(0.15 + 0.85 * D);
+      jaugeD.setAttribute('width', (200 * D).toFixed(1));
+      jaugeV.setAttribute('width', (200 * V).toFixed(1));
+      valD.textContent = fmt(D);
+      valV.textContent = fmt(V);
+    }
+    function boucle(maintenant: number) {
+      if (!enMarche) { precedent = null; return; }
+      if (precedent !== null) ecoule += maintenant - precedent;
+      precedent = maintenant;
+      dessiner();
+      requestAnimationFrame(boucle);
+    }
+    bouton.addEventListener('click', () => {
+      enMarche = !enMarche;
+      bouton.textContent = enMarche ? bloc.dataset.pause! : bloc.dataset.lecture!;
+      if (enMarche) requestAnimationFrame(boucle);
+    });
+    bouton.textContent = enMarche ? bloc.dataset.pause! : bloc.dataset.lecture!;
+    dessiner();
+    if (enMarche) requestAnimationFrame(boucle);
+  });
+</script>
