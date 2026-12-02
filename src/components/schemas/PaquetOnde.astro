@@ -1,0 +1,109 @@
+---
+/** Schéma animé : un paquet d'onde libre qui avance et s'étale, solution exacte de l'équation de Schrödinger.
+ *  Unités ħ = m = 1, largeur initiale σ₀ = 1, nombre d'onde k₀ = 4 :
+ *    ψ(x, t) = (2π)^(−1/4) a^(−1/2) exp(−(x − k₀t)² / (4a) + i k₀ x − i k₀² t / 2),  a = 1 + i t / 2
+ *    |ψ|² gaussienne de largeur σ(t) = √(1 + t²/4), centrée en k₀ t.
+ *  Courbe fine : partie réelle de ψ (l'onde) ; surface colorée : |ψ|² (la carte des probabilités). */
+import FigureSchema from './FigureSchema.astro';
+import { estLangue } from '../../i18n/ui';
+const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
+const t = {
+  fr: {
+    titre: 'Une onde qui avance et s’étale',
+    legende:
+      'Une particule libre décrite par un petit paquet d’onde, calculé exactement avec l’équation de Schrödinger. La ligne fine montre l’onde ψ elle-même, qui ondule ; la surface colorée montre la carte des chances de trouver la particule. Le paquet avance à vitesse constante et s’étale peu à peu : la position devient de plus en plus floue, sans aucun hasard dans le calcul.',
+    onde: 'onde ψ',
+    carte: 'carte des chances |ψ|²',
+    pause: 'Pause',
+    lecture: 'Lecture',
+  },
+  en: {
+    titre: 'A wave that moves and spreads',
+    legende:
+      'A free particle described by a small wave packet, calculated exactly with the Schrödinger equation. The thin line shows the wave ψ itself, rippling; the coloured area shows the map of chances of finding the particle. The packet moves at constant speed and gradually spreads out: the position becomes blurrier and blurrier, with no randomness at all in the calculation.',
+    onde: 'wave ψ',
+    carte: 'map of chances |ψ|²',
+    pause: 'Pause',
+    lecture: 'Play',
+  },
+}[lang];
+---
+
+<div data-paquet-onde data-pause={t.pause} data-lecture={t.lecture}>
+  <FigureSchema id="paquet-onde" titre={t.titre} legende={t.legende} viewBox="0 0 560 240" largeur="xl">
+    <line x1="20" x2="540" y1="180" y2="180" class="axe"></line>
+    <path d="" class="densite" data-densite></path>
+    <path d="" class="onde" data-onde></path>
+    <g transform="translate(24,216)">
+      <line x1="0" x2="22" y1="0" y2="0" class="onde"></line>
+      <text x="28" y="4" class="petit">{t.onde}</text>
+      <rect x="120" y="-6" width="22" height="12" class="densite"></rect>
+      <text x="148" y="4" class="petit">{t.carte}</text>
+    </g>
+  </FigureSchema>
+  <div class="mt-3 flex justify-center">
+    <button type="button" class="rounded-lg border border-ligne px-4 py-2 text-texte hover:border-doux" data-bouton>{t.pause}</button>
+  </div>
+</div>
+
+<style>
+  .axe { stroke: #2a3242; stroke-width: 1.5; }
+  .densite { fill: var(--accent); fill-opacity: .35; stroke: var(--accent); stroke-width: 1.5; }
+  .onde { fill: none; stroke: #cfe0ff; stroke-width: 1.5; }
+  .petit { fill: #b4b9c4; font-size: 12px; }
+</style>
+
+<script>
+  const K0 = 4, X_MIN = -6, X_MAX = 30, T_MAX = 6, DUREE = 7000; // ms pour T_MAX
+  document.querySelectorAll<HTMLElement>('[data-paquet-onde]').forEach((bloc) => {
+    const densite = bloc.querySelector<SVGPathElement>('[data-densite]')!;
+    const onde = bloc.querySelector<SVGPathElement>('[data-onde]')!;
+    const bouton = bloc.querySelector<HTMLButtonElement>('[data-bouton]')!;
+    const px = (x: number) => 20 + ((x - X_MIN) / (X_MAX - X_MIN)) * 520;
+    const norme = Math.pow(2 * Math.PI, -0.25);
+
+    let enMarche = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let ecoule = enMarche ? 0 : DUREE * 0.5;
+    let precedent: number | null = null;
+
+    function dessiner() {
+      const t = ((ecoule % DUREE) / DUREE) * T_MAX;
+      // a = 1 + i t/2 ; 1/a = (1 − i t/2) / (1 + t²/4) ; a^(−1/2) en coordonnées polaires.
+      const den = 1 + (t * t) / 4;
+      const invRe = 1 / den, invIm = -(t / 2) / den;
+      const modA = Math.sqrt(den), argA = Math.atan2(t / 2, 1);
+      const prefMod = norme / Math.sqrt(modA), prefArg = -argA / 2;
+      let dD = '', dO = '';
+      for (let i = 0; i <= 520; i++) {
+        const x = X_MIN + ((X_MAX - X_MIN) * i) / 520;
+        const u = x - K0 * t;
+        // exposant complexe : −u²/(4a) + i(k₀x − k₀² t/2)
+        const re = (-u * u * invRe) / 4;
+        const im = (-u * u * invIm) / 4 + K0 * x - (K0 * K0 * t) / 2;
+        const mod = prefMod * Math.exp(re);
+        const reel = mod * Math.cos(im + prefArg);
+        const y2 = 180 - mod * mod * 330; // |ψ|², max ≈ 0,4 au départ
+        const yR = 110 - reel * 95;
+        dD += (i === 0 ? 'M' : 'L') + `${px(x).toFixed(1)},${y2.toFixed(1)}`;
+        dO += (i === 0 ? 'M' : 'L') + `${px(x).toFixed(1)},${yR.toFixed(1)}`;
+      }
+      densite.setAttribute('d', `${dD} L540,180 L20,180 Z`);
+      onde.setAttribute('d', dO);
+    }
+    function boucle(maintenant: number) {
+      if (!enMarche) { precedent = null; return; }
+      if (precedent !== null) ecoule += maintenant - precedent;
+      precedent = maintenant;
+      dessiner();
+      requestAnimationFrame(boucle);
+    }
+    bouton.addEventListener('click', () => {
+      enMarche = !enMarche;
+      bouton.textContent = enMarche ? bloc.dataset.pause! : bloc.dataset.lecture!;
+      if (enMarche) requestAnimationFrame(boucle);
+    });
+    bouton.textContent = enMarche ? bloc.dataset.pause! : bloc.dataset.lecture!;
+    dessiner();
+    if (enMarche) requestAnimationFrame(boucle);
+  });
+</script>

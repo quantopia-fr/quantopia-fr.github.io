@@ -1,0 +1,129 @@
+---
+id: schrodinger
+lang: en
+slug: schrodinger-equation
+section: formalisme
+ordre: 2
+titre: "The Schrödinger equation"
+enUnePhrase: "The Schrödinger equation says how a particle’s wave function changes over time, as surely as Newton’s laws say how a ball rolls."
+statut: demontre
+schema: paquet-onde
+voisines: [fonction-onde, superposition, niveaux-energie, quantification, effondrement, effet-tunnel]
+sources:
+  - titre: "Quantisierung als Eigenwertproblem (first communication)"
+    auteur: "E. Schrödinger"
+    annee: 1926
+    detail: "Annalen der Physik 79, 361"
+  - titre: "Nobel Prize in Physics 1933 (E. Schrödinger, P. A. M. Dirac)"
+    auteur: "Nobel Foundation"
+    url: "https://www.nobelprize.org/prizes/physics/1933/summary/"
+  - titre: "Hydrogen Atoms under Magnification: Direct Observation of the Nodal Structure of Stark States"
+    auteur: "A. S. Stodolna et al."
+    annee: 2013
+    detail: "Physical Review Letters 110, 213001"
+  - titre: "Nobel Prize in Chemistry 1998 (W. Kohn, J. A. Pople)"
+    auteur: "Nobel Foundation"
+    url: "https://www.nobelprize.org/prizes/chemistry/1998/summary/"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+Throw a ball: if you know its position and speed now, Newton’s laws tell you exactly where it will be in one second.
+
+In quantum physics, a particle is not described by a position but by a <Lien id="fonction-onde">wave function</Lien> ψ: the “map” of the places where it could be found.
+
+The **Schrödinger equation** is the rule that says **how this map changes over time**. If you know ψ now, the equation gives you ψ later, with no randomness at all.
+
+Randomness only comes in when you **measure**: the map then gives the chances of each result.
+
+</Simple>
+
+<Vraiment>
+
+In 1926, the Austrian physicist Erwin Schrödinger published the equation that bears his name. It plays the role in quantum physics that Newton’s law plays in classical physics.
+
+**What it says, in words.** The way ψ changes at each instant depends on the particle’s **energy**: its energy of motion and its energy of position (pulled by a nucleus, trapped in a box, pushed by a field…).
+
+**What it lets us do.**
+
+- **Predict how a wave moves.** A free particle, described by a small wave packet, moves along and gradually spreads out: that is what the diagram at the top of the page shows.
+- **Find the stable states.** For an electron bound to a nucleus, only certain shapes of ψ stay the same over time: these are the <Terme def="States whose probability map does not change over time. Each has a precise energy.">stationary states</Terme>. Their energies are exactly the atom’s <Lien id="niveaux-energie">energy levels</Lien>. <Lien id="quantification">Quantisation</Lien> thus comes out of the equations instead of being imposed by hand.
+- **Explain tunnelling**, chemical bonds, conduction in metals, and almost all of chemistry.
+
+**It is perfectly deterministic.** There is no randomness in the equation: if you know ψ at the start, you know ψ at every instant. It is also **linear**: if two waves are solutions, so is their sum. This is the mathematical origin of <Lien id="superposition">superposition</Lien>.
+
+**What it does not say.** The equation does not describe what happens at the moment of a measurement, when a single result appears. For that, another rule is added: Born’s rule (probability $= |\psi|^2$).
+
+<Statut type="interprete">
+
+**Why two rules?** How the random-free evolution of the equation connects to the single result of a measurement is the “measurement problem”. Some interpretations add a <Lien id="effondrement">collapse</Lien>; for the many-worlds interpretation, the Schrödinger equation is enough and always applies; for Bohmian mechanics, it guides particles that always have a position. The question remains open.
+
+</Statut>
+
+**Its known limits.** The Schrödinger equation does not take relativity into account: it works for particles that are slow compared with light. For fast electrons, physicists use the Dirac equation (1928), and to create or destroy particles, <Lien id="theorie-quantique-champs">quantum field theory</Lien>.
+
+</Vraiment>
+
+<Experience>
+
+**The colours of hydrogen.** In his first 1926 paper, Schrödinger solved his equation for the hydrogen atom. He recovered exactly the energy levels that explain the colours measured for decades, without the rule added “by hand” in Bohr’s model. Schrödinger shared the 1933 Nobel Prize in Physics with Paul Dirac.
+
+**Seeing the shape of a wave.** In 2013, a team in Amsterdam (Aneta Stodolna and colleagues) used a “photoionisation microscope” to magnify and record the structure of an electron in a hydrogen atom placed in an electric field. The image shows rings separated by empty zones (the nodes of ψ), exactly where the equation predicts.
+
+**An everyday tool.** Chemists calculate the shape of molecules, the colour of materials or how well drugs work by solving the Schrödinger equation (approximately, by computer). Walter Kohn and John Pople received the 1998 Nobel Prize in Chemistry for methods that make these calculations possible.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="The Schrödinger equation brings randomness into physics.">
+
+It is the opposite: it is perfectly deterministic. Randomness comes from the measurement rule (Born’s rule), which is a separate rule.
+
+</Mythe>
+
+<Mythe idee="The equation can be solved exactly for any atom.">
+
+It can only be solved exactly in a few simple cases, such as the hydrogen atom. For other atoms and for molecules, approximations and computers are used, often with excellent precision.
+
+</Mythe>
+
+<Mythe idee="The Schrödinger equation is nature’s ultimate law.">
+
+It does not take relativity into account and cannot create or destroy particles. It is a very useful special case of more complete theories.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Schrödinger equation** (time-dependent), for a particle of mass $m$ in a potential $V(x)$:
+
+$$
+i\hbar\,\frac{\partial \psi}{\partial t} = -\frac{\hbar^2}{2m}\,\frac{\partial^2 \psi}{\partial x^2} + V(x)\,\psi = \hat H \psi
+$$
+
+The first term on the right is the energy of motion, the second the energy of position.
+
+**Stationary states.** Looking for $\psi(x, t) = \phi(x)\, e^{-iEt/\hbar}$, $|\psi|^2$ does not depend on time and
+
+$$
+\hat H \phi = E\,\phi
+$$
+
+The values of $E$ for which an acceptable solution exists are the energy levels.
+
+**Free wave packet** ($V = 0$, diagram at the top). A Gaussian packet of initial width $\sigma_0$ and speed $v = \hbar k_0 / m$ keeps its Gaussian shape, but its width grows:
+
+$$
+\sigma(t) = \sigma_0\sqrt{1 + \left(\frac{\hbar t}{2 m \sigma_0^2}\right)^2}
+$$
+
+For an electron localised to $\sigma_0 = 0.1$ nm, the width doubles in about $3 \times 10^{-16}$ s; for a 1 g marble localised to a micrometre, it would take far longer than the age of the Universe.
+
+**Linearity.** If $\psi_1$ and $\psi_2$ are solutions, so is $a\psi_1 + b\psi_2$: this is the mathematical basis of superposition.
+
+</PlusLoin>

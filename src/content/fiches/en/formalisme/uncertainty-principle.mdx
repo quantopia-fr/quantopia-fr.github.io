@@ -1,0 +1,125 @@
+---
+id: heisenberg
+lang: en
+slug: uncertainty-principle
+section: formalisme
+ordre: 4
+titre: "Heisenberg’s uncertainty principle"
+enUnePhrase: "A particle cannot have both a very precise position and a very precise speed: the sharper one is, the blurrier the other."
+statut: demontre
+schema: heisenberg
+voisines: [fonction-onde, echelles, complementarite, schrodinger, effet-tunnel, energie-vide]
+sources:
+  - titre: "Über den anschaulichen Inhalt der quantentheoretischen Kinematik und Mechanik"
+    auteur: "W. Heisenberg"
+    annee: 1927
+    detail: "Zeitschrift für Physik 43, 172"
+  - titre: "Zur Quantenmechanik einfacher Bewegungstypen"
+    auteur: "E. H. Kennard"
+    annee: 1927
+    detail: "Zeitschrift für Physik 44, 326"
+  - titre: "Single-Slit Diffraction of Neutrons"
+    auteur: "C. G. Shull"
+    annee: 1969
+    detail: "Physical Review 179, 752"
+  - titre: "Nobel Prize in Physics 1932 (W. Heisenberg)"
+    auteur: "Nobel Foundation"
+    url: "https://www.nobelprize.org/prizes/physics/1932/summary/"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+Play a note on the piano by tapping the key very, very briefly: “tock”. You hear the exact moment, but it is hard to say which note it was. Hold the key down for a long time: the note is very clear, but the sound is spread out in time.
+
+All waves have this property: **a very short wave has no sharp “pitch”, and a wave with a sharp pitch must be long**.
+
+In quantum physics, a particle is described by a wave. For it:
+
+- **where** it is corresponds to the place the wave occupies;
+- its **speed** corresponds to the wave’s “pitch” (its wavelength).
+
+The result: a particle cannot have both a perfectly precise place and a perfectly precise speed. **The sharper one is, the blurrier the other.** This is the uncertainty principle, discovered by Werner Heisenberg in 1927.
+
+</Simple>
+
+<Vraiment>
+
+**What the principle says.** If you prepare many particles in the same state and measure the position of some and the <Terme def="Mass multiplied by velocity. It describes the “oomph” of a moving object.">momentum</Terme> (mass × velocity) of others, the results are spread out. The uncertainty principle states that the product of the two spreads cannot go below a limit set by Planck’s constant.
+
+Try the simulation at the top of the page: when you squeeze the wave (precise position), the speed curve widens, and vice versa.
+
+**It is not a flaw in our instruments.** It was first explained like this: to see a particle you have to shine light on it, and the light jostles it. This picture, proposed by Heisenberg himself, is useful but incomplete. The principle comes from the wave nature of the particle: **a particle simply does not have, at the same time, a perfectly defined position and speed**. Even with perfect instruments, the limit remains.
+
+**It does not mean nothing can be known.** You can know the position extremely precisely, at the cost of a very blurry speed, or the reverse. And the principle only concerns certain pairs of quantities (position and momentum, for example), not all of them.
+
+**Very concrete consequences.**
+
+- **The size of atoms.** An electron cannot fall onto the nucleus: trapped in a tiny space, it would have an enormous speed. The atom finds a balance, which sets its size (see <Lien id="echelles">scales</Lien>).
+- **Nothing is ever completely still.** Even at absolute zero, a trapped particle keeps a minimum jiggle. That is why helium stays liquid at atmospheric pressure even when cooled to absolute zero.
+- **Everyday objects are not affected.** Planck’s constant is so small that, for a tennis ball, the blur is billions of billions of times smaller than an atom.
+
+<Statut type="interprete">
+
+**What does the particle “do” between two measurements?** For the Copenhagen interpretation, it makes no sense to talk about a precise position and speed at the same time. For Bohmian mechanics, the particle always has a precise position, but it is impossible to know it better than the principle allows. Both give the same measurable results.
+
+</Statut>
+
+</Vraiment>
+
+<Experience>
+
+**A narrower and narrower slit.** Send particles through a slit: you know their position, to within the width of the slit. The narrower the slit, the more precise the position… and the more the particles spread out as they leave, in a wider fan of directions (and therefore of velocities). This is diffraction, and it follows Heisenberg’s limit exactly.
+
+In 1969, the American physicist Clifford Shull measured this with very slow neutrons passing through slits a few thousandths of a millimetre wide: the observed spreading matched the calculations. Shull received the 1994 Nobel Prize in Physics for his work on neutron scattering.
+
+**The exact formula.** In 1927, Earle Hesse Kennard proved the precise form of the principle: the product of the standard deviations of position and momentum is at least ħ/2. This result has been confirmed by every experiment since.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="The uncertainty principle comes from our instruments being too crude.">
+
+No. It comes from the wave nature of particles. Even a perfect instrument could not measure a position and a speed more precise than what the particle “has”.
+
+</Mythe>
+
+<Mythe idee="In quantum physics, everything is uncertain and nothing can be predicted.">
+
+Quantum physics makes some of the most precise predictions in all of science. The uncertainty principle only limits the **simultaneous** precision of certain pairs of quantities.
+
+</Mythe>
+
+<Mythe idee="Observing something always changes it, and that is the uncertainty principle.">
+
+Disturbance by measurement exists, but it is a different question. The uncertainty principle concerns the state of the particle itself, before any measurement.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Heisenberg–Kennard relation.** For any quantum state, with $\sigma_x$ and $\sigma_p$ the standard deviations of position and momentum:
+
+$$
+\sigma_x\,\sigma_p \ge \frac{\hbar}{2}, \qquad \hbar = \frac{h}{2\pi} \approx 1.055 \times 10^{-34}\ \text{J·s}
+$$
+
+Equality holds for a Gaussian packet: this is the case in the simulation.
+
+**Mathematical origin.** The wave function in position $\psi(x)$ and in momentum $\phi(p)$ are related by a Fourier transform. A narrow function has a wide transform, and vice versa. More generally, for two quantities $A$ and $B$ (Robertson relation):
+
+$$
+\sigma_A\,\sigma_B \ge \frac{1}{2}\left|\langle [\hat A, \hat B] \rangle\right|, \qquad [\hat x, \hat p] = i\hbar
+$$
+
+Two quantities whose operators commute can be precise at the same time.
+
+**Orders of magnitude.** Electron localised to $\sigma_x = 0.1$ nm: $\sigma_v = \hbar / (2 m_e \sigma_x) \approx 580$ km/s. A 57 g tennis ball localised to a micrometre: $\sigma_v \approx 10^{-27}$ m/s.
+
+**Zero-point energy.** For an oscillator, minimising $E = \sigma_p^2/(2m) + m\omega^2\sigma_x^2/2$ under the constraint $\sigma_x\sigma_p \ge \hbar/2$ gives $E_\text{min} = \hbar\omega/2$: the energy cannot be zero.
+
+</PlusLoin>

@@ -1,0 +1,139 @@
+---
+/** Schéma animé : un état de polarisation |ψ⟩ = cos θ |V⟩ + sin θ |H⟩ représenté par une flèche qui tourne.
+ *  Ombres (amplitudes) : ⟨V|ψ⟩ = cos θ, ⟨H|ψ⟩ = sin θ. Probabilités (règle de Born) : cos²θ et sin²θ, de somme 1. */
+import FigureSchema from './FigureSchema.astro';
+import { estLangue } from '../../i18n/ui';
+const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
+const t = {
+  fr: {
+    titre: 'Un état quantique dessiné comme une flèche',
+    legende:
+      'La flèche |ψ⟩ représente l’état de polarisation d’un photon. Vers le haut, la direction |V⟩ (vertical) ; vers la droite, la direction |H⟩ (horizontal). Quand la flèche tourne, ses ombres sur les deux directions changent. Les chances d’obtenir « vertical » ou « horizontal » sont les carrés de ces ombres : elles font toujours 100 % au total.',
+    pV: 'chance « vertical »',
+    pH: 'chance « horizontal »',
+    pause: 'Pause',
+    lecture: 'Lecture',
+  },
+  en: {
+    titre: 'A quantum state drawn as an arrow',
+    legende:
+      'The arrow |ψ⟩ represents a photon’s polarisation state. Upwards, the direction |V⟩ (vertical); to the right, the direction |H⟩ (horizontal). As the arrow turns, its shadows on the two directions change. The chances of getting “vertical” or “horizontal” are the squares of these shadows: they always add up to 100%.',
+    pV: 'chance of “vertical”',
+    pH: 'chance of “horizontal”',
+    pause: 'Pause',
+    lecture: 'Play',
+  },
+}[lang];
+const R = 110, CX = 160, CY = 150;
+---
+
+<div data-vecteur-etat data-pause={t.pause} data-lecture={t.lecture} data-pourcent={lang === 'fr' ? ' %' : '%'}>
+  <FigureSchema id="vecteur-etat" titre={t.titre} legende={t.legende} viewBox="0 0 520 290" largeur="xl">
+    <defs>
+      <marker id="ve-pointe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 Z" fill="var(--accent)"></path>
+      </marker>
+    </defs>
+    <circle cx={CX} cy={CY} r={R} class="cercle"></circle>
+    <line x1={CX - R - 15} x2={CX + R + 15} y1={CY} y2={CY} class="axe"></line>
+    <line x1={CX} x2={CX} y1={CY + R + 15} y2={CY - R - 15} class="axe"></line>
+    <text x={CX + 6} y={CY - R - 18} class="base">|V⟩</text>
+    <text x={CX + R + 18} y={CY + 5} class="base">|H⟩</text>
+    <line x1={CX} y1={CY} x2={CX} y2={CY} class="ombre-v" data-ombre-v></line>
+    <line x1={CX} y1={CY} x2={CX} y2={CY} class="ombre-h" data-ombre-h></line>
+    <line x1={CX} y1={CY} x2={CX} y2={CY} class="pointille" data-proj-v></line>
+    <line x1={CX} y1={CY} x2={CX} y2={CY} class="pointille" data-proj-h></line>
+    <line x1={CX} y1={CY} x2={CX} y2={CY - R} class="fleche" marker-end="url(#ve-pointe)" data-fleche></line>
+    <text x={CX} y={CY} class="psi" data-psi>|ψ⟩</text>
+
+    <g transform="translate(330,90)">
+      <text class="etiquette">{t.pV}</text>
+      <rect y="10" width="160" height="16" rx="3" class="fond"></rect>
+      <rect y="10" width="160" height="16" rx="3" class="barre-v" data-barre-v></rect>
+      <text x="0" y="46" class="valeur" data-val-v></text>
+    </g>
+    <g transform="translate(330,170)">
+      <text class="etiquette">{t.pH}</text>
+      <rect y="10" width="160" height="16" rx="3" class="fond"></rect>
+      <rect y="10" width="0" height="16" rx="3" class="barre-h" data-barre-h></rect>
+      <text x="0" y="46" class="valeur" data-val-h></text>
+    </g>
+  </FigureSchema>
+  <div class="mt-3 flex justify-center">
+    <button type="button" class="rounded-lg border border-ligne px-4 py-2 text-texte hover:border-doux" data-bouton>{t.pause}</button>
+  </div>
+</div>
+
+<style>
+  .cercle { fill: none; stroke: #2a3242; stroke-dasharray: 3 4; }
+  .axe { stroke: #b4b9c4; stroke-width: 1.2; }
+  .base { fill: #ebe7df; font-size: 15px; font-weight: 700; }
+  .psi { fill: var(--accent); font-size: 15px; font-weight: 700; }
+  .fleche { stroke: var(--accent); stroke-width: 3.5; }
+  .ombre-v { stroke: #f27bbd; stroke-width: 6; stroke-opacity: .8; }
+  .ombre-h { stroke: #7fa6ff; stroke-width: 6; stroke-opacity: .8; }
+  .pointille { stroke: #b4b9c4; stroke-dasharray: 3 3; }
+  .etiquette { fill: #ebe7df; font-size: 13px; }
+  .valeur { fill: #ebe7df; font-size: 13px; font-weight: 700; }
+  .fond { fill: #2a3242; }
+  .barre-v { fill: #f27bbd; }
+  .barre-h { fill: #7fa6ff; }
+</style>
+
+<script>
+  const PERIODE = 12000;
+  document.querySelectorAll<HTMLElement>('[data-vecteur-etat]').forEach((bloc) => {
+    const CX = 160, CY = 150, R = 110;
+    const q = <T extends Element>(s: string) => bloc.querySelector<T>(s)!;
+    const fleche = q<SVGLineElement>('[data-fleche]');
+    const psi = q<SVGTextElement>('[data-psi]');
+    const ombreV = q<SVGLineElement>('[data-ombre-v]');
+    const ombreH = q<SVGLineElement>('[data-ombre-h]');
+    const projV = q<SVGLineElement>('[data-proj-v]');
+    const projH = q<SVGLineElement>('[data-proj-h]');
+    const barreV = q<SVGRectElement>('[data-barre-v]');
+    const barreH = q<SVGRectElement>('[data-barre-h]');
+    const valV = q<SVGTextElement>('[data-val-v]');
+    const valH = q<SVGTextElement>('[data-val-h]');
+    const bouton = q<HTMLButtonElement>('[data-bouton]');
+    const pourcent = bloc.dataset.pourcent ?? '%';
+    const set = (el: Element, a: Record<string, number>) => Object.entries(a).forEach(([k, v]) => el.setAttribute(k, v.toFixed(1)));
+
+    let enMarche = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let ecoule = enMarche ? 0 : PERIODE / 12; // sans animation : θ = 30°
+    let precedent: number | null = null;
+
+    function dessiner() {
+      const theta = (2 * Math.PI * ecoule) / PERIODE;
+      const a = Math.cos(theta), b = Math.sin(theta); // amplitudes ⟨V|ψ⟩, ⟨H|ψ⟩
+      const xF = CX + R * b, yF = CY - R * a;
+      set(fleche, { x2: xF, y2: yF });
+      // Étiquette à mi-hauteur de la flèche, décalée perpendiculairement pour ne pas chevaucher |V⟩ et |H⟩.
+      set(psi, { x: CX + 0.6 * R * b + 18 * a - 8, y: CY - 0.6 * R * a + 18 * b + 5 });
+      set(ombreV, { x1: CX, y1: CY, x2: CX, y2: yF });
+      set(ombreH, { x1: CX, y1: CY, x2: xF, y2: CY });
+      set(projV, { x1: xF, y1: yF, x2: CX, y2: yF });
+      set(projH, { x1: xF, y1: yF, x2: xF, y2: CY });
+      const pV = a * a, pH = b * b;
+      barreV.setAttribute('width', (160 * pV).toFixed(1));
+      barreH.setAttribute('width', (160 * pH).toFixed(1));
+      valV.textContent = `${Math.round(pV * 100)}${pourcent}`;
+      valH.textContent = `${100 - Math.round(pV * 100)}${pourcent}`;
+    }
+    function boucle(maintenant: number) {
+      if (!enMarche) { precedent = null; return; }
+      if (precedent !== null) ecoule += maintenant - precedent;
+      precedent = maintenant;
+      dessiner();
+      requestAnimationFrame(boucle);
+    }
+    bouton.addEventListener('click', () => {
+      enMarche = !enMarche;
+      bouton.textContent = enMarche ? bloc.dataset.pause! : bloc.dataset.lecture!;
+      if (enMarche) requestAnimationFrame(boucle);
+    });
+    bouton.textContent = enMarche ? bloc.dataset.pause! : bloc.dataset.lecture!;
+    dessiner();
+    if (enMarche) requestAnimationFrame(boucle);
+  });
+</script>

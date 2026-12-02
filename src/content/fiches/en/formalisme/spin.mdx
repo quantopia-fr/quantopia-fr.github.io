@@ -1,0 +1,131 @@
+---
+id: spin
+lang: en
+slug: spin
+section: formalisme
+ordre: 5
+titre: "Spin"
+enUnePhrase: "Each electron behaves like a tiny magnet, but when you measure it along a direction you only ever find two results: “up” or “down”."
+statut: demontre
+schema: stern-gerlach
+voisines: [quantification, pauli, superposition, intrication, irm, bra-ket]
+sources:
+  - titre: "Der experimentelle Nachweis der Richtungsquantelung im Magnetfeld"
+    auteur: "W. Gerlach, O. Stern"
+    annee: 1922
+    detail: "Zeitschrift für Physik 9, 349"
+  - titre: "Spinning Electrons and the Structure of Spectra"
+    auteur: "G. E. Uhlenbeck, S. Goudsmit"
+    annee: 1926
+    detail: "Nature 117, 264"
+  - titre: "The Magnetic Moment of the Hydrogen Atom"
+    auteur: "T. E. Phipps, J. B. Taylor"
+    annee: 1927
+    detail: "Physical Review 29, 309"
+  - titre: "Verification of Coherent Spinor Rotation of Fermions"
+    auteur: "H. Rauch, A. Zeilinger, G. Badurek, A. Wilfing, W. Bauspiess, U. Bonse"
+    annee: 1975
+    detail: "Physics Letters A 54, 425"
+  - titre: "Measurement of the Electron Magnetic Moment"
+    auteur: "X. Fan, T. G. Myers, B. A. D. Sukra, G. Gabrielse"
+    annee: 2023
+    detail: "Physical Review Letters 130, 071801"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+Imagine a tiny compass needle hidden inside every electron. It is called **spin**.
+
+With a real compass, the needle can point in any direction. With spin, something very strange happens: **whatever direction you measure it along, you only ever get two answers**: “up” or “down”. Never anything in between.
+
+And if you measure it along another direction, say left or right, you again get one of two answers, at random.
+
+Spin is what makes magnets magnetic. It is also used in hospitals: MRI scanners use the spin of the hydrogen nuclei in our bodies to see inside.
+
+</Simple>
+
+<Vraiment>
+
+<Terme def="A property of particles that resembles spinning on themselves and makes them magnetic, but is not a real rotation.">Spin</Terme> is a property of particles, like their mass or charge. It behaves like an “angular momentum” (an amount of rotation) and makes the particle slightly magnetic.
+
+**It is not a real rotation.** The word suggests spinning, and the electron was first pictured as a little spinning ball. But this picture fails: to have the measured spin, the surface of an electron that size would have to spin faster than light. And the electron has no measurable size. Spin is a quantum property with no exact equivalent in our world.
+
+**Only two results.** The electron is said to have spin “one half”. Measured along any axis, it gives only two values, called “up” (↑) and “down” (↓). This is an example of <Lien id="quantification">quantisation</Lien>.
+
+**The randomness of directions.** Take electrons just found “up” along the vertical axis:
+
+- measured vertically again, they always give “up”;
+- measured along the horizontal axis, they give “left” or “right”, half and half, at random;
+- and measured vertically again after that, they give “up” or “down” at random: the horizontal measurement has wiped out the vertical information.
+
+An “up” spin is an equal <Lien id="superposition">superposition</Lien> of “left” and “right”. Spin is thus the simplest example of a two-state quantum system, the same as the <Terme def="The “quantum bit” of a quantum computer: a two-state system that can be in a superposition of both.">qubit</Terme> of <Lien id="ordinateur-quantique">quantum computers</Lien>.
+
+**Many particles have spin.** Electrons, protons, neutrons and quarks have spin one half. The photon has spin 1. The Higgs boson has spin 0. Spin decides whether a particle obeys the <Lien id="pauli">Pauli exclusion principle</Lien>.
+
+**It is everywhere around us.** The spin of electrons makes permanent magnets. The spin of hydrogen nuclei makes <Lien id="irm">MRI</Lien> work. And hard-drive read heads have used an effect linked to spin, giant magnetoresistance (2007 Nobel Prize in Physics, Albert Fert and Peter Grünberg).
+
+</Vraiment>
+
+<Experience>
+
+**1922: two spots instead of a smear.** Otto Stern and Walther Gerlach sent silver atoms between the poles of a specially shaped magnet, which deflects each atom according to the orientation of its tiny inner magnet. An ordinary compass could point any way: a continuous smear was expected. They saw **two sharp spots**. That is what the diagram at the top of the page shows.
+
+**1925–1927: understanding it is spin.** In 1925, George Uhlenbeck and Samuel Goudsmit proposed that the electron has spin, to explain details of atomic spectra. In 1927, Thomas Phipps and John Taylor repeated the Stern–Gerlach experiment with hydrogen atoms, whose single electron has no other source of magnetism: still two spots. It really is the electron’s spin.
+
+**1975: two turns to get back to the start.** Teams in Vienna and the United States rotated the spin of neutrons in a magnetic field and observed interference. The surprising result: after one full turn (360°), the neutron’s wave had changed sign. It takes **two turns** (720°) to return exactly to its starting state. No ordinary object does this.
+
+**2023: the most precise measurement.** At Northwestern University in the United States, Gerald Gabrielse’s team measured the magnetism of a single trapped electron to a precision of about 0.13 parts per trillion. The result is consistent with the predictions of quantum electrodynamics.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="Spin is the electron spinning on itself like a top.">
+
+That is the original picture, but it doesn’t work: the electron has no measurable size, and a ball spinning fast enough would exceed the speed of light. Spin is a quantum property with no exact equivalent.
+
+</Mythe>
+
+<Mythe idee="Before measurement, the spin already points up or down.">
+
+A spin prepared “up” vertically has no definite “left” or “right” value: measured horizontally, it gives one or the other at random. The result is not written in advance for every direction (see <Lien id="inegalites-bell">Bell’s inequalities</Lien>).
+
+</Mythe>
+
+<Mythe idee="Spin is the “energy” or “vibration” of a thing.">
+
+In physics, spin is a precise, measurable quantity with units. It has nothing to do with the “vibrations” or “energies” of pseudoscience.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Spin values** of the electron (spin $s = \tfrac12$): along any axis $z$,
+
+$$
+S_z = \pm\frac{\hbar}{2}
+$$
+
+**States and superposition** (Dirac notation):
+
+$$
+|{\rightarrow}\rangle = \frac{1}{\sqrt 2}\big(|{\uparrow}\rangle + |{\downarrow}\rangle\big), \qquad P(\uparrow \mid \rightarrow) = \left|\langle \uparrow | \rightarrow \rangle\right|^2 = \frac12
+$$
+
+For a spin prepared along a direction at angle $\theta$ to the measurement axis: $P(\uparrow) = \cos^2(\theta/2)$.
+
+**360° rotation.** A spin-one-half state rotated by an angle $\alpha$ is multiplied by $e^{-i\alpha/2}$ (about the state’s own axis). For $\alpha = 2\pi$: factor $-1$. For $\alpha = 4\pi$: factor $+1$.
+
+**Magnetic moment.** $\vec\mu = -g\,\frac{e}{2m_e}\,\vec S$, with
+
+$$
+\frac{g}{2} = 1.001\,159\,652\,180\,59\,(13) \quad \text{(2023 measurement)}
+$$
+
+Dirac’s theory gives $g = 2$; the small difference comes from quantum electrodynamics effects.
+
+</PlusLoin>

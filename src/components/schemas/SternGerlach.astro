@@ -1,0 +1,93 @@
+---
+/** Schéma animé : expérience de Stern et Gerlach.
+ *  Des atomes (argent ou hydrogène) traversent un champ magnétique non uniforme.
+ *  Chaque atome est dévié vers le haut ou vers le bas, avec une chance sur deux (spin ½ non polarisé).
+ *  Tirage pseudo-aléatoire fixe (même dessin à chaque build). En pointillés : la traînée continue
+ *  qu'on attendrait si l'aimant intérieur pouvait pointer dans toutes les directions. */
+import FigureSchema from './FigureSchema.astro';
+import { estLangue } from '../../i18n/ui';
+const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
+const t = {
+  fr: {
+    titre: 'L’expérience de Stern et Gerlach',
+    legende:
+      'Des atomes sortent d’un four, à gauche, et traversent un aimant de forme spéciale. Chaque atome est dévié soit vers le haut, soit vers le bas, au hasard, une fois sur deux. Sur la plaque, à droite, ils forment deux taches bien séparées. Si leur petit aimant intérieur pouvait pointer dans n’importe quelle direction, on verrait au contraire une traînée continue (en pointillés).',
+    four: 'four',
+    aimant: 'aimant',
+    plaque: 'plaque',
+    haut: 'spin « haut »',
+    bas: 'spin « bas »',
+    classique: 'attendu sans quantification',
+  },
+  en: {
+    titre: 'The Stern–Gerlach experiment',
+    legende:
+      'Atoms leave an oven on the left and pass through a specially shaped magnet. Each atom is deflected either up or down, at random, half the time each. On the plate on the right, they form two well-separated spots. If their tiny inner magnet could point in any direction, a continuous smear would be seen instead (dotted).',
+    four: 'oven',
+    aimant: 'magnet',
+    plaque: 'plate',
+    haut: 'spin “up”',
+    bas: 'spin “down”',
+    classique: 'expected without quantisation',
+  },
+}[lang];
+
+let graine = 2022;
+const alea = () => ((graine = (graine * 16807) % 2147483647) - 1) / 2147483646;
+const N = 18, DUREE = 2.4;
+const atomes = Array.from({ length: N }, (_, i) => ({
+  haut: alea() < 0.5,
+  delai: ((i * DUREE) / 6 + alea() * 0.3).toFixed(2),
+}));
+---
+
+<FigureSchema id="stern-gerlach" titre={t.titre} legende={t.legende} viewBox="0 0 560 250" largeur="xl">
+  <rect x="14" y="104" width="44" height="42" rx="6" class="four"></rect>
+  <text x="36" y="166" text-anchor="middle" class="petit">{t.four}</text>
+
+  <path d="M220,76 L330,76 L330,112 L290,112 L275,120 L260,112 L220,112 Z" class="pole-n"></path>
+  <path d="M220,174 L330,174 L330,138 L220,138 Z" class="pole-s"></path>
+  <text x="275" y="196" text-anchor="middle" class="petit">{t.aimant}</text>
+
+  <line x1="500" x2="500" y1="20" y2="230" class="plaque"></line>
+  <text x="500" y="246" text-anchor="middle" class="petit">{t.plaque}</text>
+  <line x1="504" x2="504" y1="62" y2="188" class="classique"></line>
+  <text x="510" y="128" class="mini" transform="rotate(90 510 128)" text-anchor="middle">{t.classique}</text>
+
+  <ellipse cx="500" cy="62" rx="6" ry="13" class="tache"></ellipse>
+  <ellipse cx="500" cy="188" rx="6" ry="13" class="tache"></ellipse>
+  <text x="488" y="50" text-anchor="end" class="etiquette">{t.haut}</text>
+  <text x="488" y="212" text-anchor="end" class="etiquette">{t.bas}</text>
+
+  {atomes.map((a) => (
+    <g class="avance" style={`animation-delay:-${a.delai}s;animation-duration:${DUREE}s`}>
+      <g class={a.haut ? 'monte' : 'descend'} style={`animation-delay:-${a.delai}s;animation-duration:${DUREE}s`}>
+        <circle cx="58" cy="125" r="4" class="atome"></circle>
+      </g>
+    </g>
+  ))}
+</FigureSchema>
+
+<style>
+  .four { fill: #2a3242; stroke: #ff8f66; }
+  .pole-n { fill: #a33a3a; }
+  .pole-s { fill: #3a5aa3; }
+  .plaque { stroke: #ebe7df; stroke-width: 3; }
+  .classique { stroke: #b4b9c4; stroke-width: 6; stroke-dasharray: 2 4; opacity: .5; }
+  .tache { fill: var(--accent); filter: drop-shadow(0 0 4px var(--accent)); }
+  .atome { fill: #cfe0ff; }
+  .petit { fill: #b4b9c4; font-size: 12px; }
+  .mini { fill: #b4b9c4; font-size: 10px; }
+  .etiquette { fill: #ebe7df; font-size: 13px; font-weight: 700; }
+  .avance, .monte, .descend { animation-iteration-count: infinite; animation-fill-mode: both; }
+  .avance { animation-name: avance; animation-timing-function: linear; }
+  .monte { animation-name: monte; animation-timing-function: linear; }
+  .descend { animation-name: descend; animation-timing-function: linear; }
+  /* De x = 58 à x = 496 ; déviation commencée dans l'aimant (≈ 37 % du trajet), parabolique, ±63 px à l'arrivée. */
+  @keyframes avance { 0% { transform: translateX(0); opacity: 1; } 97% { transform: translateX(438px); opacity: 1; } 100% { transform: translateX(438px); opacity: 0; } }
+  @keyframes monte { 0%, 37% { transform: translateY(0); } 55% { transform: translateY(-6px); } 75% { transform: translateY(-25px); } 97%, 100% { transform: translateY(-63px); } }
+  @keyframes descend { 0%, 37% { transform: translateY(0); } 55% { transform: translateY(6px); } 75% { transform: translateY(25px); } 97%, 100% { transform: translateY(63px); } }
+  @media (prefers-reduced-motion: reduce) {
+    .avance, .monte, .descend { animation: none; opacity: 0; }
+  }
+</style>

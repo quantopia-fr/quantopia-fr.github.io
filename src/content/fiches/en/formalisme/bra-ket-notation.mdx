@@ -1,0 +1,128 @@
+---
+id: bra-ket
+lang: en
+slug: bra-ket-notation
+section: formalisme
+ordre: 7
+titre: "Bra–ket notation"
+enUnePhrase: "Physicists write a particle’s state with brackets, like |ψ⟩: an arrow in an imaginary space, whose shadows give the chances of each result."
+statut: demontre
+schema: vecteur-etat
+voisines: [superposition, fonction-onde, spin, intrication, ordinateur-quantique, effondrement]
+sources:
+  - titre: "A new notation for quantum mechanics"
+    auteur: "P. A. M. Dirac"
+    annee: 1939
+    detail: "Mathematical Proceedings of the Cambridge Philosophical Society 35, 416"
+  - titre: "The Principles of Quantum Mechanics"
+    auteur: "P. A. M. Dirac"
+    detail: "Oxford University Press (1st ed. 1930)"
+  - titre: "The Feynman Lectures on Physics, vol. III, ch. 8 “The Hamiltonian Matrix”"
+    auteur: "R. P. Feynman, R. B. Leighton, M. Sands"
+    url: "https://www.feynmanlectures.caltech.edu/III_08.html"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+To describe a path, you can say: “three steps east, four steps north”. Or you can draw an **arrow** from the starting point pointing to the finish.
+
+Physicists describe the state of a particle the same way: with an **arrow**. But this arrow doesn’t live in our space: it lives in an imaginary space, where each direction stands for a possible measurement result.
+
+They write it between two signs: **|ψ⟩** (said “ket psi”). This way of writing was invented by Paul Dirac.
+
+- If the arrow points exactly in the “vertical” direction, the particle will give “vertical” for sure.
+- If it points between “vertical” and “horizontal”, it is in a <Lien id="superposition">superposition</Lien> of both. The more the arrow leans towards a direction, the more likely that result is.
+
+</Simple>
+
+<Vraiment>
+
+**The ket.** The state of a quantum system is written $|\psi\rangle$: a <Terme def="A quantity with a direction and a length, like an arrow. In quantum physics, state vectors live in an abstract space, not in ordinary space.">vector</Terme> of length 1. For a polarised photon, for example, we choose two basis directions: $|V\rangle$ (vertical) and $|H\rangle$ (horizontal). Every polarisation state is a combination of the two:
+
+$$
+|\psi\rangle = \alpha\,|V\rangle + \beta\,|H\rangle
+$$
+
+The numbers $\alpha$ and $\beta$ are called <Terme def="The numbers that say “how much” of each possible result a state contains. The probability is the square of their size.">amplitudes</Terme>.
+
+**The bra and the bracket.** The “bra” $\langle \phi |$ is used to ask: “how much does the state $|\psi\rangle$ resemble the state $|\phi\rangle$?”. The full bracket $\langle \phi | \psi \rangle$ (hence “bra” and “ket”) is a number: the amplitude. Geometrically, it is the shadow of the arrow $|\psi\rangle$ on the direction $|\phi\rangle$.
+
+**The rule connecting all this to experiments** (Born’s rule): the probability of finding the result $\phi$ when the system is in state $\psi$ is
+
+$$
+P = |\langle \phi | \psi \rangle|^2
+$$
+
+The diagram at the top of the page shows a rotating arrow: its two shadows change, and the probabilities (their squares) always add up to 1.
+
+**Why it is so useful.** The same notation works for a polarisation, a <Lien id="spin">spin</Lien>, the position of an electron or the state of a thousand <Terme def="The “quantum bit” of a quantum computer: a two-state system that can be in a superposition of both.">qubits</Terme>. It makes <Lien id="superposition">superposition</Lien> (a sum of kets) and <Lien id="intrication">entanglement</Lien> (a two-particle state that cannot be written as a product) visible. It is the language of <Lien id="ordinateur-quantique">quantum computers</Lien>, where qubits are written $|0\rangle$ and $|1\rangle$.
+
+The notation adds no new physics: it is a clear, compact way to write the rules of quantum mechanics.
+
+</Vraiment>
+
+<Experience>
+
+**The three-filter paradox.** Take two crossed polarising filters: one vertical, the other horizontal. No light gets through. Now slide a third filter **between them**, tilted at 45°. Surprise: light gets through again! Adding an obstacle lets more light through.
+
+Dirac notation explains it in three lines:
+
+- after the first filter, each photon is in state $|V\rangle$;
+- the 45° filter lets it through with probability $|\langle 45° | V\rangle|^2 = \tfrac12$, and the photon is then in state $|45°\rangle$;
+- the horizontal filter lets it through with probability $|\langle H | 45°\rangle|^2 = \tfrac12$.
+
+In total, a quarter of the photons leaving the first filter get through the next two. That is exactly what is measured, photon by photon, with single-photon detectors. Without the middle filter, $\langle H | V \rangle = 0$: nothing gets through.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="The arrow |ψ⟩ points in our space, towards where the particle is.">
+
+No. It lives in an abstract mathematical space, where each direction stands for a measurement result, not a direction in our space.
+
+</Mythe>
+
+<Mythe idee="Dirac notation is a separate theory.">
+
+It is a way of writing quantum mechanics, not a different theory. It gives exactly the same predictions as writing things with wave functions.
+
+</Mythe>
+
+<Mythe idee="A polarising filter just sorts photons that already had the right orientation.">
+
+If it were simple sorting, adding the middle filter could never let more light through. The filter changes the state of the photons that pass through it.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Inner product and normalisation.** For $|\psi\rangle = \alpha|V\rangle + \beta|H\rangle$ with $\langle V|V\rangle = \langle H|H\rangle = 1$ and $\langle V|H\rangle = 0$:
+
+$$
+\langle V|\psi\rangle = \alpha, \qquad \langle H|\psi\rangle = \beta, \qquad \langle \psi|\psi\rangle = |\alpha|^2 + |\beta|^2 = 1
+$$
+
+**Polarisation at angle $\theta$** (the diagram):
+
+$$
+|\theta\rangle = \cos\theta\,|V\rangle + \sin\theta\,|H\rangle, \qquad \langle \theta' | \theta \rangle = \cos(\theta - \theta')
+$$
+
+**Three filters** (0°, $\theta$, 90°): fraction transmitted after the first filter
+
+$$
+T(\theta) = \cos^2\theta \,\sin^2\theta = \tfrac14 \sin^2(2\theta)
+$$
+
+maximum ($\tfrac14$) at $\theta = 45°$.
+
+**Operators.** A measurement is represented by an operator, for example the projector $|V\rangle\langle V|$. The average value of a quantity $\hat A$ in state $|\psi\rangle$ is written $\langle \psi | \hat A | \psi \rangle$.
+
+**Link with the wave function**: $\psi(x) = \langle x | \psi \rangle$, the amplitude for finding the particle at $x$.
+
+</PlusLoin>

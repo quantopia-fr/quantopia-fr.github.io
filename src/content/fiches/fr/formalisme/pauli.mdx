@@ -1,0 +1,128 @@
+---
+id: pauli
+lang: fr
+slug: principe-exclusion-pauli
+section: formalisme
+ordre: 6
+titre: "Le principe d’exclusion de Pauli"
+enUnePhrase: "Deux électrons ne peuvent jamais être exactement dans le même état : c’est pour cela que les atomes ont des couches, que la chimie existe et que la matière est solide."
+statut: demontre
+schema: remplissage-pauli
+voisines: [spin, tableau-periodique, liaisons, atome, condensat-bose-einstein, bosons]
+sources:
+  - titre: "Über den Zusammenhang des Abschlusses der Elektronengruppen im Atom mit der Komplexstruktur der Spektren"
+    auteur: "W. Pauli"
+    annee: 1925
+    detail: "Zeitschrift für Physik 31, 765"
+  - titre: "Prix Nobel de physique 1945 (W. Pauli)"
+    auteur: "Fondation Nobel"
+    url: "https://www.nobelprize.org/prizes/physics/1945/summary/"
+  - titre: "Stability of Matter. I"
+    auteur: "F. J. Dyson, A. Lenard"
+    annee: 1967
+    detail: "Journal of Mathematical Physics 8, 423"
+  - titre: "Prix Nobel de physique 1983 (S. Chandrasekhar)"
+    auteur: "Fondation Nobel"
+    url: "https://www.nobelprize.org/prizes/physics/1983/summary/"
+  - titre: "The Chemical Structure of a Molecule Resolved by Atomic Force Microscopy"
+    auteur: "L. Gross, F. Mohn, N. Moll, P. Liljeroth, G. Meyer"
+    annee: 2009
+    detail: "Science 325, 1110"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+Dans un cinéma, chaque spectateur a sa place : deux personnes ne peuvent pas s’asseoir sur le même siège. Quand les premiers rangs sont pleins, les nouveaux arrivants vont plus loin.
+
+Les électrons d’un atome obéissent à une règle de ce genre : **deux électrons ne peuvent jamais occuper exactement la même « place »**. Chaque place peut accueillir deux électrons au plus, à condition qu’ils aient des <Lien id="spin">spins</Lien> opposés (un « haut » et un « bas »).
+
+C’est le **principe d’exclusion**, découvert par Wolfgang Pauli en 1925.
+
+Sans lui, tous les électrons d’un atome se tasseraient au plus près du noyau. Il n’y aurait pas de couches, pas de chimie, pas de molécules… et pas de toi !
+
+</Simple>
+
+<Vraiment>
+
+**L’énoncé.** Deux électrons ne peuvent pas être dans le même état quantique. Dans un atome, l’état d’un électron est fixé par sa <Terme def="La « place » d’un électron dans l’atome, décrite par un nuage de probabilité avec une forme et une énergie précises.">orbitale</Terme> et par son spin. Une orbitale accueille donc deux électrons au plus, de spins opposés.
+
+**Pas seulement les électrons.** Le principe s’applique à toute une famille de particules, les <Terme def="Les particules de spin demi-entier (1/2, 3/2…), comme l’électron, le proton, le neutron et les quarks. Deux fermions identiques ne peuvent pas être dans le même état.">fermions</Terme> : électrons, protons, neutrons, quarks. L’autre famille, les <Terme def="Les particules de spin entier (0, 1, 2…), comme le photon. Plusieurs bosons identiques peuvent occuper le même état.">bosons</Terme> (comme le photon), fait l’inverse : ils aiment se regrouper dans le même état. C’est ce qui permet les <Lien id="laser">lasers</Lien> et les <Lien id="condensat-bose-einstein">condensats de Bose-Einstein</Lien>.
+
+**Ce n’est pas une force.** Aucune particule ne « pousse » l’autre. Le principe vient d’une propriété mathématique de la fonction d’onde de deux particules identiques : pour des fermions, elle change de signe quand on échange les deux particules. Si elles étaient dans le même état, la fonction d’onde serait égale à son opposée, donc nulle : cette situation est impossible.
+
+**Ce qu’il explique.**
+
+- **Le tableau périodique.** Les électrons remplissent les orbitales une à une, de la plus basse énergie vers les plus hautes. C’est ce qui crée les couches et les familles chimiques (voir <Lien id="tableau-periodique">le tableau périodique</Lien>). Le schéma en haut de la page montre ce remplissage jusqu’au néon.
+- **Les liaisons chimiques.** Une liaison covalente contient une paire d’électrons de spins opposés (voir <Lien id="liaisons">les liaisons chimiques</Lien>).
+- **La solidité de la matière.** Quand on essaie d’écraser des atomes les uns contre les autres, leurs électrons devraient partager les mêmes places : le principe l’interdit, ce qui crée une forte résistance. C’est une grande partie de la raison pour laquelle ta main ne traverse pas la table.
+- **Les étoiles mortes.** Dans une naine blanche, c’est la « pression » des électrons, due au principe de Pauli, qui empêche l’étoile de s’effondrer. Dans une étoile à neutrons, ce sont les neutrons.
+
+</Vraiment>
+
+<Experience>
+
+**1925 : comprendre les spectres.** Pauli formule son principe pour expliquer pourquoi les raies des atomes s’organisent comme elles le font, et pourquoi les couches électroniques se « ferment » après 2, 8, 18… électrons. Il reçoit le prix Nobel de physique 1945.
+
+**1967 : la matière est stable grâce à lui.** Les physiciens Freeman Dyson et Andrew Lenard démontrent mathématiquement que, sans le principe d’exclusion, la matière ordinaire s’effondrerait sur elle-même en libérant une énergie énorme. Le principe est nécessaire pour que la matière ait un volume.
+
+**Les naines blanches.** Dans les années 1930, Subrahmanyan Chandrasekhar calcule que la pression due au principe de Pauli peut soutenir une étoile morte jusqu’à environ 1,4 fois la masse du Soleil, mais pas au-delà. Les masses des naines blanches observées respectent cette limite. Il reçoit le prix Nobel de physique 1983.
+
+**Le voir à l’œuvre.** Dans l’image de 2009 où l’on distingue les liaisons d’une molécule de pentacène au microscope à force atomique, le contraste vient en grande partie de la répulsion due au principe de Pauli entre la pointe et la molécule.
+
+Des expériences cherchent de minuscules violations du principe, par exemple au laboratoire souterrain du Gran Sasso, en Italie. Aucune n’a été trouvée à ce jour.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="Le principe de Pauli est une force de répulsion entre électrons.">
+
+Ce n’est pas une force supplémentaire. C’est une règle sur les états possibles, qui vient de la symétrie de la fonction d’onde. Ses effets ressemblent pourtant à une répulsion très forte à courte distance.
+
+</Mythe>
+
+<Mythe idee="On ne passe pas à travers les murs seulement à cause de la répulsion électrique.">
+
+La répulsion électrique joue un rôle, mais elle ne suffit pas à expliquer la stabilité et le volume de la matière. Le principe de Pauli est indispensable : sans lui, la matière s’effondrerait.
+
+</Mythe>
+
+<Mythe idee="Le principe s’applique à toutes les particules.">
+
+Seulement aux fermions (spin demi-entier). Les bosons, comme les photons, peuvent s’entasser sans limite dans le même état.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Fonction d’onde de deux fermions identiques.** Elle doit être **antisymétrique** :
+
+$$
+\Psi(x_2, x_1) = -\,\Psi(x_1, x_2)
+$$
+
+Pour deux électrons dans les états $a$ et $b$ :
+
+$$
+\Psi(x_1, x_2) = \frac{1}{\sqrt 2}\big(\phi_a(x_1)\phi_b(x_2) - \phi_b(x_1)\phi_a(x_2)\big)
+$$
+
+Si $a = b$, $\Psi = 0$ partout : l’état n’existe pas. Pour des bosons, la fonction d’onde est symétrique (signe $+$), et deux bosons peuvent partager le même état.
+
+**Théorème spin-statistique** (Pauli, 1940) : en théorie quantique relativiste, les particules de spin demi-entier sont des fermions et celles de spin entier des bosons.
+
+**Remplissage.** Avec 4 nombres quantiques $(n, \ell, m_\ell, m_s)$, une couche $n$ contient au plus $2n^2$ électrons : 2, 8, 18, 32.
+
+**Limite de Chandrasekhar.** Masse maximale d’une naine blanche soutenue par la pression des électrons :
+
+$$
+M_\text{Ch} \approx 1{,}4\ M_\odot
+$$
+
+(la valeur exacte dépend de la composition de l’étoile).
+
+</PlusLoin>

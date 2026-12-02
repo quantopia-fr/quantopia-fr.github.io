@@ -1,0 +1,128 @@
+---
+id: bra-ket
+lang: fr
+slug: notation-bra-ket
+section: formalisme
+ordre: 7
+titre: "La notation bra-ket"
+enUnePhrase: "Les physiciens écrivent l’état d’une particule avec des crochets, comme |ψ⟩ : une flèche dans un espace imaginaire, dont les projections donnent les chances de chaque résultat."
+statut: demontre
+schema: vecteur-etat
+voisines: [superposition, fonction-onde, spin, intrication, ordinateur-quantique, effondrement]
+sources:
+  - titre: "A new notation for quantum mechanics"
+    auteur: "P. A. M. Dirac"
+    annee: 1939
+    detail: "Mathematical Proceedings of the Cambridge Philosophical Society 35, 416"
+  - titre: "The Principles of Quantum Mechanics"
+    auteur: "P. A. M. Dirac"
+    detail: "Oxford University Press (1re éd. 1930)"
+  - titre: "The Feynman Lectures on Physics, vol. III, chap. 8 « The Hamiltonian Matrix »"
+    auteur: "R. P. Feynman, R. B. Leighton, M. Sands"
+    url: "https://www.feynmanlectures.caltech.edu/III_08.html"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+Pour décrire un chemin, on peut dire : « trois pas vers l’est, quatre pas vers le nord ». Ou bien dessiner une **flèche** qui part du point de départ et pointe vers l’arrivée.
+
+Les physiciens décrivent l’état d’une particule de la même façon : par une **flèche**. Mais cette flèche ne vit pas dans notre espace : elle vit dans un espace imaginaire, où chaque direction correspond à un résultat de mesure possible.
+
+Ils l’écrivent entre deux signes : **|ψ⟩** (on dit « ket psi »). Cette écriture a été inventée par Paul Dirac.
+
+- Si la flèche pointe exactement dans la direction « vertical », la particule donnera « vertical » à coup sûr.
+- Si elle pointe entre « vertical » et « horizontal », elle est dans une <Lien id="superposition">superposition</Lien> des deux. Plus la flèche penche vers une direction, plus ce résultat a de chances de sortir.
+
+</Simple>
+
+<Vraiment>
+
+**Le ket.** L’état d’un système quantique s’écrit $|\psi\rangle$ : un <Terme def="Une grandeur qui a une direction et une longueur, comme une flèche. En physique quantique, les vecteurs d’état vivent dans un espace abstrait, pas dans l’espace ordinaire.">vecteur</Terme> de longueur 1. Pour un photon polarisé, par exemple, on choisit deux directions de base : $|V\rangle$ (vertical) et $|H\rangle$ (horizontal). Tout état de polarisation est une combinaison des deux :
+
+$$
+|\psi\rangle = \alpha\,|V\rangle + \beta\,|H\rangle
+$$
+
+Les nombres $\alpha$ et $\beta$ s’appellent des <Terme def="Les nombres qui disent « combien » un état contient de chaque résultat possible. La probabilité est le carré de leur longueur.">amplitudes</Terme>.
+
+**Le bra et le crochet.** Le « bra » $\langle \phi |$ sert à demander : « combien l’état $|\psi\rangle$ ressemble-t-il à l’état $|\phi\rangle$ ? ». Le crochet complet $\langle \phi | \psi \rangle$ (en anglais *bracket*, d’où « bra » et « ket ») est un nombre : l’amplitude. Géométriquement, c’est l’ombre de la flèche $|\psi\rangle$ sur la direction $|\phi\rangle$.
+
+**La règle qui relie tout ça aux expériences** (règle de Born) : la probabilité de trouver le résultat $\phi$ quand le système est dans l’état $\psi$ vaut
+
+$$
+P = |\langle \phi | \psi \rangle|^2
+$$
+
+Le schéma en haut de la page montre une flèche qui tourne : ses deux ombres changent, et les probabilités (leurs carrés) font toujours 1 au total.
+
+**Pourquoi c’est si utile.** La même écriture marche pour une polarisation, un <Lien id="spin">spin</Lien>, la position d’un électron ou l’état de mille <Terme def="Le « bit quantique » d’un ordinateur quantique : un système à deux états qui peut être dans une superposition des deux.">qubits</Terme>. Elle rend visibles la <Lien id="superposition">superposition</Lien> (une somme de kets) et l’<Lien id="intrication">intrication</Lien> (un état de deux particules qu’on ne peut pas écrire comme un produit). C’est la langue des <Lien id="ordinateur-quantique">ordinateurs quantiques</Lien>, où l’on écrit les qubits $|0\rangle$ et $|1\rangle$.
+
+La notation n’ajoute aucune physique nouvelle : c’est une façon claire et compacte d’écrire les règles de la mécanique quantique.
+
+</Vraiment>
+
+<Experience>
+
+**Le paradoxe des trois filtres.** Prends deux filtres polarisants croisés : l’un vertical, l’autre horizontal. Aucune lumière ne passe. Maintenant, glisse **entre eux** un troisième filtre, incliné à 45°. Surprise : de la lumière passe à nouveau ! Ajouter un obstacle fait passer plus de lumière.
+
+La notation de Dirac l’explique en trois lignes :
+
+- après le premier filtre, chaque photon est dans l’état $|V\rangle$ ;
+- le filtre à 45° le laisse passer avec la probabilité $|\langle 45° | V\rangle|^2 = \tfrac12$, et le photon est alors dans l’état $|45°\rangle$ ;
+- le filtre horizontal le laisse passer avec la probabilité $|\langle H | 45°\rangle|^2 = \tfrac12$.
+
+Au total, un quart des photons sortis du premier filtre traversent les deux suivants. C’est exactement ce que l’on mesure, photon par photon, avec des détecteurs de photons uniques. Sans le filtre du milieu, $\langle H | V \rangle = 0$ : rien ne passe.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="La flèche |ψ⟩ pointe dans notre espace, vers l’endroit où est la particule.">
+
+Non. Elle vit dans un espace mathématique abstrait, où chaque direction correspond à un résultat de mesure, pas à une direction de notre espace.
+
+</Mythe>
+
+<Mythe idee="La notation de Dirac est une théorie à part.">
+
+C’est une façon d’écrire la mécanique quantique, pas une théorie différente. Elle donne exactement les mêmes prédictions que l’écriture avec des fonctions d’onde.
+
+</Mythe>
+
+<Mythe idee="Un filtre polarisant ne fait que trier des photons qui avaient déjà la bonne orientation.">
+
+Si c’était un simple tri, ajouter le filtre du milieu ne pourrait jamais faire passer plus de lumière. Le filtre change l’état des photons qui le traversent.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Produit scalaire et normalisation.** Pour $|\psi\rangle = \alpha|V\rangle + \beta|H\rangle$ avec $\langle V|V\rangle = \langle H|H\rangle = 1$ et $\langle V|H\rangle = 0$ :
+
+$$
+\langle V|\psi\rangle = \alpha, \qquad \langle H|\psi\rangle = \beta, \qquad \langle \psi|\psi\rangle = |\alpha|^2 + |\beta|^2 = 1
+$$
+
+**Polarisation à l’angle $\theta$** (le schéma) :
+
+$$
+|\theta\rangle = \cos\theta\,|V\rangle + \sin\theta\,|H\rangle, \qquad \langle \theta' | \theta \rangle = \cos(\theta - \theta')
+$$
+
+**Trois filtres** (0°, $\theta$, 90°) : fraction transmise après le premier filtre
+
+$$
+T(\theta) = \cos^2\theta \,\sin^2\theta = \tfrac14 \sin^2(2\theta)
+$$
+
+maximale ($\tfrac14$) pour $\theta = 45°$.
+
+**Opérateurs.** Une mesure est représentée par un opérateur, par exemple le projecteur $|V\rangle\langle V|$. La valeur moyenne d’une grandeur $\hat A$ dans l’état $|\psi\rangle$ s’écrit $\langle \psi | \hat A | \psi \rangle$.
+
+**Lien avec la fonction d’onde** : $\psi(x) = \langle x | \psi \rangle$, l’amplitude de trouver la particule en $x$.
+
+</PlusLoin>

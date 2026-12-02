@@ -61,6 +61,16 @@ export const simulations: InfoSimulation[] = [
     },
     fiche: 'echelles',
   },
+  {
+    id: 'heisenberg',
+    slug: { fr: 'principe-incertitude', en: 'uncertainty-principle' },
+    titre: { fr: 'Le principe d’incertitude', en: 'The uncertainty principle' },
+    description: {
+      fr: 'Un électron décrit par une onde. En haut, les chances de le trouver à chaque position ; en bas, les chances de lui trouver chaque vitesse. Un curseur règle la largeur de l’onde : quand la position devient plus précise, la vitesse devient plus floue, et inversement. Des boutons mesurent la position ou la vitesse de 100 électrons préparés de la même façon, et les résultats suivent les courbes. Le produit des deux flous ne descend jamais sous la limite fixée par la constante de Planck.',
+      en: 'An electron described by a wave. At the top, the chances of finding it at each position; at the bottom, the chances of finding each speed. A slider sets the width of the wave: when the position becomes more precise, the speed becomes blurrier, and vice versa. Buttons measure the position or the speed of 100 electrons prepared the same way, and the results follow the curves. The product of the two spreads never goes below the limit set by Planck’s constant.',
+    },
+    fiche: 'heisenberg',
+  },
 ];
 
 export const simulationParId = (id: string) => simulations.find((s) => s.id === id);

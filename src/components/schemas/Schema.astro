@@ -15,6 +15,10 @@ import CorpsNoir from './CorpsNoir.astro';
 import Photoelectrique from './Photoelectrique.astro';
 import Complementarite from './Complementarite.astro';
 import ModesCorde from './ModesCorde.astro';
+import PaquetOnde from './PaquetOnde.astro';
+import SternGerlach from './SternGerlach.astro';
+import RemplissagePauli from './RemplissagePauli.astro';
+import VecteurEtat from './VecteurEtat.astro';
 import Simulation from '../simulations/Simulation.astro';
 import { simulationParId } from '../../simulations/registre';
 
@@ -35,6 +39,10 @@ const schemas: Record<string, any> = {
   photoelectrique: Photoelectrique,
   complementarite: Complementarite,
   'modes-corde': ModesCorde,
+  'paquet-onde': PaquetOnde,
+  'stern-gerlach': SternGerlach,
+  'remplissage-pauli': RemplissagePauli,
+  'vecteur-etat': VecteurEtat,
 };
 const Composant = schemas[nom];
 const estSimulation = !!simulationParId(nom);

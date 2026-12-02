@@ -1,0 +1,125 @@
+---
+id: heisenberg
+lang: fr
+slug: principe-incertitude
+section: formalisme
+ordre: 4
+titre: "Le principe d’incertitude de Heisenberg"
+enUnePhrase: "Une particule ne peut pas avoir à la fois une position très précise et une vitesse très précise : plus l’une est nette, plus l’autre est floue."
+statut: demontre
+schema: heisenberg
+voisines: [fonction-onde, echelles, complementarite, schrodinger, effet-tunnel, energie-vide]
+sources:
+  - titre: "Über den anschaulichen Inhalt der quantentheoretischen Kinematik und Mechanik"
+    auteur: "W. Heisenberg"
+    annee: 1927
+    detail: "Zeitschrift für Physik 43, 172"
+  - titre: "Zur Quantenmechanik einfacher Bewegungstypen"
+    auteur: "E. H. Kennard"
+    annee: 1927
+    detail: "Zeitschrift für Physik 44, 326"
+  - titre: "Single-Slit Diffraction of Neutrons"
+    auteur: "C. G. Shull"
+    annee: 1969
+    detail: "Physical Review 179, 752"
+  - titre: "Prix Nobel de physique 1932 (W. Heisenberg)"
+    auteur: "Fondation Nobel"
+    url: "https://www.nobelprize.org/prizes/physics/1932/summary/"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+Joue une note au piano en appuyant très, très brièvement sur la touche : « tac ». Tu entends le moment exact, mais il est difficile de dire quelle note c’était. Laisse la touche enfoncée longtemps : la note est très claire, mais le son s’étale dans le temps.
+
+Les ondes ont toutes cette propriété : **une onde très courte n’a pas de « hauteur » bien nette, et une onde à la hauteur bien nette est forcément longue**.
+
+Or, en physique quantique, une particule est décrite par une onde. Pour elle :
+
+- l’**endroit** où elle se trouve correspond à la place qu’occupe l’onde ;
+- sa **vitesse** correspond à la « hauteur » de l’onde (sa longueur d’onde).
+
+Résultat : une particule ne peut pas avoir à la fois un endroit et une vitesse parfaitement précis. **Plus l’un est net, plus l’autre est flou.** C’est le principe d’incertitude, découvert par Werner Heisenberg en 1927.
+
+</Simple>
+
+<Vraiment>
+
+**Ce que dit le principe.** Si l’on prépare beaucoup de particules dans le même état et qu’on mesure, pour les unes, leur position, et pour les autres, leur <Terme def="La masse multipliée par la vitesse. Elle décrit « l’élan » d’un objet en mouvement.">quantité de mouvement</Terme> (masse × vitesse), les résultats sont dispersés. Le principe d’incertitude affirme que le produit des deux dispersions ne peut pas descendre en dessous d’une limite fixée par la constante de Planck.
+
+Essaie la simulation en haut de la page : quand tu resserres l’onde (position précise), la courbe des vitesses s’élargit, et inversement.
+
+**Ce n’est pas un défaut des instruments.** On l’a d’abord expliqué ainsi : pour voir une particule, il faut l’éclairer, et la lumière la bouscule. Cette image, proposée par Heisenberg lui-même, est utile mais incomplète. Le principe découle de la nature d’onde de la particule : **une particule n’a tout simplement pas, en même temps, une position et une vitesse parfaitement définies**. Même avec des instruments parfaits, la limite reste là.
+
+**Ce n’est pas qu’on ne peut rien savoir.** On peut connaître la position avec une précision extrême, au prix d’une vitesse très floue, ou l’inverse. Et le principe ne concerne que certaines paires de grandeurs (position et quantité de mouvement, par exemple), pas toutes.
+
+**Des conséquences très concrètes.**
+
+- **La taille des atomes.** Un électron ne peut pas tomber sur le noyau : enfermé dans un espace minuscule, il aurait une vitesse énorme. L’atome trouve un équilibre, ce qui fixe sa taille (voir <Lien id="echelles">les échelles</Lien>).
+- **Rien n’est jamais complètement immobile.** Même au zéro absolu, une particule enfermée garde une agitation minimale. C’est pour cela que l’hélium reste liquide à la pression atmosphérique même quand on le refroidit jusqu’au zéro absolu.
+- **Les objets de tous les jours n’en souffrent pas.** La constante de Planck est si petite que, pour une balle de tennis, le flou est des milliards de milliards de fois plus petit qu’un atome.
+
+<Statut type="interprete">
+
+**Que « fait » la particule entre deux mesures ?** Pour l’interprétation de Copenhague, il n’y a pas de sens à parler d’une position et d’une vitesse précises à la fois. Pour la mécanique de Bohm, la particule a toujours une position précise, mais il est impossible de la connaître mieux que ne le permet le principe. Les deux donnent les mêmes résultats mesurables.
+
+</Statut>
+
+</Vraiment>
+
+<Experience>
+
+**Une fente de plus en plus étroite.** Fais passer des particules par une fente : tu connais leur position, à la largeur de la fente près. Plus tu resserres la fente, plus la position est précise… et plus les particules s’éparpillent en sortant, dans un éventail de directions (donc de vitesses) plus large. C’est la diffraction, et elle suit exactement la limite de Heisenberg.
+
+En 1969, le physicien américain Clifford Shull l’a mesuré avec des neutrons très lents passant par des fentes de quelques millièmes de millimètre : l’élargissement observé correspondait aux calculs. Shull a reçu le prix Nobel de physique 1994 pour ses travaux sur la diffusion des neutrons.
+
+**La formule exacte.** Dès 1927, Earle Hesse Kennard démontre la forme précise du principe : le produit des écarts types de position et de quantité de mouvement vaut au moins ħ/2. Ce résultat a été confirmé par toutes les expériences depuis.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="Le principe d’incertitude vient de nos instruments trop grossiers.">
+
+Non. Il vient de la nature d’onde des particules. Même un instrument parfait ne pourrait pas mesurer une position et une vitesse plus précises que ce que la particule « possède ».
+
+</Mythe>
+
+<Mythe idee="En physique quantique, tout est incertain et on ne peut rien prédire.">
+
+La physique quantique fait certaines des prédictions les plus précises de toute la science. Le principe d’incertitude limite seulement la précision **simultanée** de certaines paires de grandeurs.
+
+</Mythe>
+
+<Mythe idee="Observer une chose la change toujours, c’est ça le principe d’incertitude.">
+
+La perturbation par la mesure existe, mais c’est une autre question. Le principe d’incertitude concerne l’état de la particule lui-même, avant toute mesure.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Relation de Heisenberg-Kennard.** Pour tout état quantique, avec $\sigma_x$ et $\sigma_p$ les écarts types de la position et de la quantité de mouvement :
+
+$$
+\sigma_x\,\sigma_p \ge \frac{\hbar}{2}, \qquad \hbar = \frac{h}{2\pi} \approx 1{,}055 \times 10^{-34}\ \text{J·s}
+$$
+
+L’égalité est atteinte pour un paquet gaussien : c’est le cas de la simulation.
+
+**Origine mathématique.** La fonction d’onde en position $\psi(x)$ et en quantité de mouvement $\phi(p)$ sont liées par une transformée de Fourier. Une fonction étroite a une transformée large, et inversement. Plus généralement, pour deux grandeurs $A$ et $B$ (relation de Robertson) :
+
+$$
+\sigma_A\,\sigma_B \ge \frac{1}{2}\left|\langle [\hat A, \hat B] \rangle\right|, \qquad [\hat x, \hat p] = i\hbar
+$$
+
+Deux grandeurs dont les opérateurs commutent peuvent être précises en même temps.
+
+**Ordres de grandeur.** Électron localisé à $\sigma_x = 0{,}1$ nm : $\sigma_v = \hbar / (2 m_e \sigma_x) \approx 580$ km/s. Balle de tennis de 57 g localisée au micromètre : $\sigma_v \approx 10^{-27}$ m/s.
+
+**Énergie de point zéro.** Pour un oscillateur, minimiser $E = \sigma_p^2/(2m) + m\omega^2\sigma_x^2/2$ sous la contrainte $\sigma_x\sigma_p \ge \hbar/2$ donne $E_\text{min} = \hbar\omega/2$ : l’énergie ne peut pas être nulle.
+
+</PlusLoin>

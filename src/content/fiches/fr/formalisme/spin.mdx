@@ -1,0 +1,131 @@
+---
+id: spin
+lang: fr
+slug: spin
+section: formalisme
+ordre: 5
+titre: "Le spin"
+enUnePhrase: "Chaque électron se comporte comme un minuscule aimant, mais quand on le mesure dans une direction, on ne trouve jamais que deux résultats : « haut » ou « bas »."
+statut: demontre
+schema: stern-gerlach
+voisines: [quantification, pauli, superposition, intrication, irm, bra-ket]
+sources:
+  - titre: "Der experimentelle Nachweis der Richtungsquantelung im Magnetfeld"
+    auteur: "W. Gerlach, O. Stern"
+    annee: 1922
+    detail: "Zeitschrift für Physik 9, 349"
+  - titre: "Spinning Electrons and the Structure of Spectra"
+    auteur: "G. E. Uhlenbeck, S. Goudsmit"
+    annee: 1926
+    detail: "Nature 117, 264"
+  - titre: "The Magnetic Moment of the Hydrogen Atom"
+    auteur: "T. E. Phipps, J. B. Taylor"
+    annee: 1927
+    detail: "Physical Review 29, 309"
+  - titre: "Verification of Coherent Spinor Rotation of Fermions"
+    auteur: "H. Rauch, A. Zeilinger, G. Badurek, A. Wilfing, W. Bauspiess, U. Bonse"
+    annee: 1975
+    detail: "Physics Letters A 54, 425"
+  - titre: "Measurement of the Electron Magnetic Moment"
+    auteur: "X. Fan, T. G. Myers, B. A. D. Sukra, G. Gabrielse"
+    annee: 2023
+    detail: "Physical Review Letters 130, 071801"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+Imagine une toute petite aiguille de boussole, cachée dans chaque électron. On l’appelle le **spin**.
+
+Avec une vraie boussole, l’aiguille peut pointer dans n’importe quelle direction. Avec le spin, il se passe quelque chose de très étrange : **quelle que soit la direction dans laquelle on le mesure, on ne trouve jamais que deux réponses** : « vers le haut » ou « vers le bas ». Jamais entre les deux.
+
+Et si on le mesure dans une autre direction, par exemple vers la gauche ou vers la droite, on obtient encore l’une des deux réponses, au hasard.
+
+Le spin est à l’origine du magnétisme des aimants. Il sert aussi dans les hôpitaux : les appareils d’IRM utilisent le spin des noyaux d’hydrogène de notre corps pour voir à l’intérieur.
+
+</Simple>
+
+<Vraiment>
+
+Le <Terme def="Une propriété des particules qui ressemble à une rotation sur elles-mêmes et les rend magnétiques, mais qui n’est pas une vraie rotation.">spin</Terme> est une propriété des particules, comme leur masse ou leur charge. Il se comporte comme un « moment cinétique » (une quantité de rotation) et rend la particule légèrement magnétique.
+
+**Ce n’est pas une vraie rotation.** Le mot anglais *spin* veut dire « tourner », et l’on a d’abord imaginé l’électron comme une petite boule qui tourne. Mais cette image ne tient pas : pour avoir le spin mesuré, la surface d’un électron de cette taille devrait tourner plus vite que la lumière. Et l’électron n’a pas de taille mesurable. Le spin est une propriété quantique sans équivalent exact dans notre monde.
+
+**Deux résultats seulement.** Pour l’électron, on parle de spin « un demi ». Mesuré le long de n’importe quel axe, il ne donne que deux valeurs, appelées « haut » (↑) et « bas » (↓). C’est un exemple de <Lien id="quantification">quantification</Lien>.
+
+**Le hasard des directions.** Prends des électrons qu’on vient de trouver « haut » selon l’axe vertical :
+
+- si on les remesure verticalement, ils donnent toujours « haut » ;
+- si on les mesure selon l’axe horizontal, on obtient « gauche » ou « droite », moitié-moitié, au hasard ;
+- et si on les remesure ensuite verticalement, on retrouve « haut » ou « bas » au hasard : la mesure horizontale a effacé l’information verticale.
+
+Un spin « haut » est une <Lien id="superposition">superposition</Lien> égale de « gauche » et « droite ». Le spin est ainsi l’exemple le plus simple d’un système quantique à deux états, le même que le <Terme def="Le « bit quantique » d’un ordinateur quantique : un système à deux états qui peut être dans une superposition des deux.">qubit</Terme> des <Lien id="ordinateur-quantique">ordinateurs quantiques</Lien>.
+
+**Beaucoup de particules ont un spin.** Les électrons, les protons, les neutrons et les quarks ont un spin un demi. Le photon a un spin 1. Le boson de Higgs a un spin 0. Le spin décide si une particule obéit au <Lien id="pauli">principe d’exclusion de Pauli</Lien>.
+
+**Il est partout autour de nous.** Le spin des électrons fait les aimants permanents. Le spin des noyaux d’hydrogène fait fonctionner l’<Lien id="irm">IRM</Lien>. Et les têtes de lecture des disques durs ont utilisé un effet lié au spin, la magnétorésistance géante (prix Nobel de physique 2007, Albert Fert et Peter Grünberg).
+
+</Vraiment>
+
+<Experience>
+
+**1922 : deux taches au lieu d’une traînée.** Otto Stern et Walther Gerlach envoient des atomes d’argent entre les pôles d’un aimant de forme spéciale, qui dévie chaque atome selon l’orientation de son petit aimant intérieur. Une boussole ordinaire pourrait pointer dans toutes les directions : on attendrait une traînée continue. Ils observent **deux taches nettes**. C’est ce que montre le schéma en haut de la page.
+
+**1925-1927 : on comprend que c’est le spin.** En 1925, George Uhlenbeck et Samuel Goudsmit proposent que l’électron possède un spin pour expliquer des détails des spectres des atomes. En 1927, Thomas Phipps et John Taylor refont l’expérience de Stern et Gerlach avec des atomes d’hydrogène, dont le seul électron n’a pas d’autre source de magnétisme : on voit encore deux taches. C’est bien le spin de l’électron.
+
+**1975 : il faut deux tours pour revenir au départ.** Des équipes à Vienne et aux États-Unis font tourner le spin de neutrons dans un champ magnétique et observent des interférences. Résultat étonnant : après un tour complet (360°), l’onde du neutron a changé de signe. Il faut **deux tours** (720°) pour qu’elle revienne exactement à son état de départ. Aucun objet ordinaire ne fait ça.
+
+**2023 : la mesure la plus précise.** À l’université Northwestern, aux États-Unis, l’équipe de Gerald Gabrielse a mesuré le magnétisme d’un seul électron piégé avec une précision d’environ 0,13 partie pour mille milliards. Le résultat est compatible avec les prédictions de l’électrodynamique quantique.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="Le spin, c’est l’électron qui tourne sur lui-même comme une toupie.">
+
+C’est l’image d’origine, mais elle ne marche pas : l’électron n’a pas de taille mesurable, et une boule tournant assez vite dépasserait la vitesse de la lumière. Le spin est une propriété quantique sans équivalent exact.
+
+</Mythe>
+
+<Mythe idee="Avant la mesure, le spin pointe déjà vers le haut ou vers le bas.">
+
+Un spin préparé « haut » verticalement n’a pas de valeur « gauche » ou « droite » déterminée : mesuré horizontalement, il donne l’une ou l’autre au hasard. Le résultat n’est pas écrit à l’avance pour toutes les directions (voir <Lien id="inegalites-bell">les inégalités de Bell</Lien>).
+
+</Mythe>
+
+<Mythe idee="Le spin, c’est l’« énergie » ou la « vibration » d’une chose.">
+
+En physique, le spin est une grandeur précise, mesurable, avec des unités. Il n’a rien à voir avec les « vibrations » ou les « énergies » des pseudosciences.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Valeurs du spin** de l’électron (spin $s = \tfrac12$) : le long de n’importe quel axe $z$,
+
+$$
+S_z = \pm\frac{\hbar}{2}
+$$
+
+**États et superposition** (notation de Dirac) :
+
+$$
+|{\rightarrow}\rangle = \frac{1}{\sqrt 2}\big(|{\uparrow}\rangle + |{\downarrow}\rangle\big), \qquad P(\uparrow \mid \rightarrow) = \left|\langle \uparrow | \rightarrow \rangle\right|^2 = \frac12
+$$
+
+Pour un spin préparé selon une direction faisant un angle $\theta$ avec l’axe de mesure : $P(\uparrow) = \cos^2(\theta/2)$.
+
+**Rotation de 360°.** Un état de spin un demi tourné d’un angle $\alpha$ est multiplié par $e^{-i\alpha/2}$ (autour de l’axe de l’état). Pour $\alpha = 2\pi$ : facteur $-1$. Pour $\alpha = 4\pi$ : facteur $+1$.
+
+**Moment magnétique.** $\vec\mu = -g\,\frac{e}{2m_e}\,\vec S$, avec
+
+$$
+\frac{g}{2} = 1{,}001\,159\,652\,180\,59\,(13) \quad \text{(mesure de 2023)}
+$$
+
+La théorie de Dirac donne $g = 2$ ; le petit écart vient des effets de l’électrodynamique quantique.
+
+</PlusLoin>

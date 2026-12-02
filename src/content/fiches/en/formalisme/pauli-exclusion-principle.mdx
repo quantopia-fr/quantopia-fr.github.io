@@ -1,0 +1,128 @@
+---
+id: pauli
+lang: en
+slug: pauli-exclusion-principle
+section: formalisme
+ordre: 6
+titre: "The Pauli exclusion principle"
+enUnePhrase: "Two electrons can never be in exactly the same state: that is why atoms have shells, why chemistry exists and why matter is solid."
+statut: demontre
+schema: remplissage-pauli
+voisines: [spin, tableau-periodique, liaisons, atome, condensat-bose-einstein, bosons]
+sources:
+  - titre: "Über den Zusammenhang des Abschlusses der Elektronengruppen im Atom mit der Komplexstruktur der Spektren"
+    auteur: "W. Pauli"
+    annee: 1925
+    detail: "Zeitschrift für Physik 31, 765"
+  - titre: "Nobel Prize in Physics 1945 (W. Pauli)"
+    auteur: "Nobel Foundation"
+    url: "https://www.nobelprize.org/prizes/physics/1945/summary/"
+  - titre: "Stability of Matter. I"
+    auteur: "F. J. Dyson, A. Lenard"
+    annee: 1967
+    detail: "Journal of Mathematical Physics 8, 423"
+  - titre: "Nobel Prize in Physics 1983 (S. Chandrasekhar)"
+    auteur: "Nobel Foundation"
+    url: "https://www.nobelprize.org/prizes/physics/1983/summary/"
+  - titre: "The Chemical Structure of a Molecule Resolved by Atomic Force Microscopy"
+    auteur: "L. Gross, F. Mohn, N. Moll, P. Liljeroth, G. Meyer"
+    annee: 2009
+    detail: "Science 325, 1110"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+In a cinema, every viewer has a seat: two people cannot sit in the same seat. When the front rows are full, newcomers go further back.
+
+The electrons of an atom follow a rule like this: **two electrons can never occupy exactly the same “place”**. Each place can hold two electrons at most, provided they have opposite <Lien id="spin">spins</Lien> (one “up” and one “down”).
+
+This is the **exclusion principle**, discovered by Wolfgang Pauli in 1925.
+
+Without it, all the electrons of an atom would pile up as close as possible to the nucleus. There would be no shells, no chemistry, no molecules… and no you!
+
+</Simple>
+
+<Vraiment>
+
+**The statement.** Two electrons cannot be in the same quantum state. In an atom, an electron’s state is set by its <Terme def="The “place” of an electron in an atom, described by a probability cloud with a precise shape and energy.">orbital</Terme> and its spin. So an orbital holds at most two electrons, with opposite spins.
+
+**Not only electrons.** The principle applies to a whole family of particles, the <Terme def="Particles with half-integer spin (1/2, 3/2…), such as the electron, proton, neutron and quarks. Two identical fermions cannot be in the same state.">fermions</Terme>: electrons, protons, neutrons, quarks. The other family, the <Terme def="Particles with integer spin (0, 1, 2…), such as the photon. Several identical bosons can occupy the same state.">bosons</Terme> (such as the photon), does the opposite: they like to gather in the same state. This is what makes <Lien id="laser">lasers</Lien> and <Lien id="condensat-bose-einstein">Bose–Einstein condensates</Lien> possible.
+
+**It is not a force.** No particle “pushes” the other. The principle comes from a mathematical property of the wave function of two identical particles: for fermions, it changes sign when the two particles are swapped. If they were in the same state, the wave function would equal its own opposite, and so be zero: this situation is impossible.
+
+**What it explains.**
+
+- **The periodic table.** Electrons fill the orbitals one by one, from the lowest energy to the higher ones. This creates the shells and the chemical families (see <Lien id="tableau-periodique">the periodic table</Lien>). The diagram at the top of the page shows this filling up to neon.
+- **Chemical bonds.** A covalent bond holds a pair of electrons with opposite spins (see <Lien id="liaisons">chemical bonds</Lien>).
+- **The solidity of matter.** When you try to squash atoms together, their electrons would have to share the same places: the principle forbids it, which creates strong resistance. It is a big part of why your hand doesn’t go through the table.
+- **Dead stars.** In a white dwarf, it is the “pressure” of the electrons, due to Pauli’s principle, that keeps the star from collapsing. In a neutron star, it is the neutrons.
+
+</Vraiment>
+
+<Experience>
+
+**1925: understanding spectra.** Pauli stated his principle to explain why the lines of atoms are organised as they are, and why electron shells “close” after 2, 8, 18… electrons. He received the 1945 Nobel Prize in Physics.
+
+**1967: matter is stable thanks to it.** The physicists Freeman Dyson and Andrew Lenard proved mathematically that without the exclusion principle, ordinary matter would collapse on itself, releasing enormous energy. The principle is necessary for matter to take up space.
+
+**White dwarfs.** In the 1930s, Subrahmanyan Chandrasekhar calculated that the pressure due to Pauli’s principle can support a dead star up to about 1.4 times the mass of the Sun, but no more. The masses of observed white dwarfs respect this limit. He received the 1983 Nobel Prize in Physics.
+
+**Seeing it at work.** In the 2009 image showing the bonds of a pentacene molecule with an atomic force microscope, the contrast comes largely from the repulsion due to Pauli’s principle between the tip and the molecule.
+
+Experiments look for tiny violations of the principle, for example at the Gran Sasso underground laboratory in Italy. None has been found so far.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="Pauli’s principle is a repulsive force between electrons.">
+
+It is not an extra force. It is a rule about the possible states, coming from the symmetry of the wave function. Its effects nevertheless look like a very strong short-range repulsion.
+
+</Mythe>
+
+<Mythe idee="We don’t pass through walls only because of electric repulsion.">
+
+Electric repulsion plays a part, but it is not enough to explain the stability and volume of matter. Pauli’s principle is essential: without it, matter would collapse.
+
+</Mythe>
+
+<Mythe idee="The principle applies to all particles.">
+
+Only to fermions (half-integer spin). Bosons, such as photons, can pile up without limit in the same state.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Wave function of two identical fermions.** It must be **antisymmetric**:
+
+$$
+\Psi(x_2, x_1) = -\,\Psi(x_1, x_2)
+$$
+
+For two electrons in states $a$ and $b$:
+
+$$
+\Psi(x_1, x_2) = \frac{1}{\sqrt 2}\big(\phi_a(x_1)\phi_b(x_2) - \phi_b(x_1)\phi_a(x_2)\big)
+$$
+
+If $a = b$, $\Psi = 0$ everywhere: the state does not exist. For bosons, the wave function is symmetric ($+$ sign), and two bosons can share the same state.
+
+**Spin–statistics theorem** (Pauli, 1940): in relativistic quantum theory, particles with half-integer spin are fermions and those with integer spin are bosons.
+
+**Filling.** With 4 quantum numbers $(n, \ell, m_\ell, m_s)$, a shell $n$ holds at most $2n^2$ electrons: 2, 8, 18, 32.
+
+**Chandrasekhar limit.** Maximum mass of a white dwarf supported by electron pressure:
+
+$$
+M_\text{Ch} \approx 1.4\ M_\odot
+$$
+
+(the exact value depends on the star’s composition).
+
+</PlusLoin>

@@ -1,0 +1,129 @@
+---
+id: schrodinger
+lang: fr
+slug: equation-schrodinger
+section: formalisme
+ordre: 2
+titre: "L’équation de Schrödinger"
+enUnePhrase: "L’équation de Schrödinger dit comment la fonction d’onde d’une particule change avec le temps, aussi sûrement que les lois de Newton disent comment roule une bille."
+statut: demontre
+schema: paquet-onde
+voisines: [fonction-onde, superposition, niveaux-energie, quantification, effondrement, effet-tunnel]
+sources:
+  - titre: "Quantisierung als Eigenwertproblem (première communication)"
+    auteur: "E. Schrödinger"
+    annee: 1926
+    detail: "Annalen der Physik 79, 361"
+  - titre: "Prix Nobel de physique 1933 (E. Schrödinger, P. A. M. Dirac)"
+    auteur: "Fondation Nobel"
+    url: "https://www.nobelprize.org/prizes/physics/1933/summary/"
+  - titre: "Hydrogen Atoms under Magnification: Direct Observation of the Nodal Structure of Stark States"
+    auteur: "A. S. Stodolna et al."
+    annee: 2013
+    detail: "Physical Review Letters 110, 213001"
+  - titre: "Prix Nobel de chimie 1998 (W. Kohn, J. A. Pople)"
+    auteur: "Fondation Nobel"
+    url: "https://www.nobelprize.org/prizes/chemistry/1998/summary/"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+Lance une balle : si tu connais sa position et sa vitesse maintenant, les lois de Newton te disent exactement où elle sera dans une seconde.
+
+En physique quantique, une particule n’est pas décrite par une position, mais par une <Lien id="fonction-onde">fonction d’onde</Lien> ψ : la « carte » des endroits où l’on pourrait la trouver.
+
+L’**équation de Schrödinger**, c’est la règle qui dit **comment cette carte change avec le temps**. Si tu connais ψ maintenant, l’équation te donne ψ plus tard, sans aucun hasard.
+
+Le hasard n’arrive qu’au moment où l’on **mesure** : la carte donne alors les chances de chaque résultat.
+
+</Simple>
+
+<Vraiment>
+
+En 1926, le physicien autrichien Erwin Schrödinger publie l’équation qui porte son nom. Elle joue en physique quantique le rôle que joue la loi de Newton en physique classique.
+
+**Ce qu’elle dit, en mots.** La façon dont ψ change à chaque instant dépend de l’**énergie** de la particule : son énergie de mouvement et son énergie de position (attirée par un noyau, enfermée dans une boîte, poussée par un champ…).
+
+**Ce qu’elle permet de faire.**
+
+- **Prévoir le mouvement d’une onde.** Une particule libre, décrite par un petit paquet d’onde, avance et s’étale peu à peu : c’est ce que montre le schéma en haut de la page.
+- **Trouver les états stables.** Pour un électron lié à un noyau, seules certaines formes de ψ restent identiques au cours du temps : ce sont les <Terme def="Des états dont la carte des probabilités ne change pas avec le temps. Chacun a une énergie précise.">états stationnaires</Terme>. Leurs énergies sont exactement les <Lien id="niveaux-energie">niveaux d’énergie</Lien> de l’atome. La <Lien id="quantification">quantification</Lien> sort ainsi des équations, au lieu d’être imposée à la main.
+- **Expliquer l’effet tunnel**, les liaisons chimiques, la conduction dans les métaux, et presque toute la chimie.
+
+**Elle est parfaitement déterministe.** Aucun hasard dans l’équation : si l’on connaît ψ au départ, on connaît ψ à tout instant. Elle est aussi **linéaire** : si deux ondes sont des solutions, leur somme en est une aussi. C’est l’origine mathématique de la <Lien id="superposition">superposition</Lien>.
+
+**Ce qu’elle ne dit pas.** L’équation ne décrit pas ce qui se passe au moment d’une mesure, quand un seul résultat apparaît. Pour cela, on ajoute une autre règle, celle de Born (probabilité $= |\psi|^2$).
+
+<Statut type="interprete">
+
+**Pourquoi deux règles ?** Comment l’évolution sans hasard de l’équation se raccorde au résultat unique d’une mesure est le « problème de la mesure ». Certaines interprétations ajoutent un <Lien id="effondrement">effondrement</Lien> ; pour celle des mondes multiples, l’équation de Schrödinger suffit et s’applique toujours ; pour la mécanique de Bohm, elle guide des particules qui ont toujours une position. La question reste ouverte.
+
+</Statut>
+
+**Ses limites connues.** L’équation de Schrödinger ne tient pas compte de la relativité : elle marche pour des particules lentes devant la lumière. Pour les électrons rapides, on utilise l’équation de Dirac (1928), et pour créer ou détruire des particules, la <Lien id="theorie-quantique-champs">théorie quantique des champs</Lien>.
+
+</Vraiment>
+
+<Experience>
+
+**Les couleurs de l’hydrogène.** Dans son premier article de 1926, Schrödinger résout son équation pour l’atome d’hydrogène. Il retrouve exactement les niveaux d’énergie qui expliquent les couleurs mesurées depuis des décennies, sans la règle « ajoutée à la main » du modèle de Bohr. Schrödinger partage le prix Nobel de physique 1933 avec Paul Dirac.
+
+**Voir la forme d’une onde.** En 2013, une équipe d’Amsterdam (Aneta Stodolna et ses collègues) a utilisé un « microscope à photoionisation » pour agrandir et enregistrer la structure d’un électron dans un atome d’hydrogène placé dans un champ électrique. L’image montre des anneaux, séparés par des zones vides (les nœuds de ψ), exactement à l’endroit prévu par l’équation.
+
+**Un outil de tous les jours.** Les chimistes calculent la forme des molécules, la couleur des matériaux ou l’efficacité de médicaments en résolvant (approximativement, par ordinateur) l’équation de Schrödinger. Walter Kohn et John Pople ont reçu le prix Nobel de chimie 1998 pour des méthodes qui rendent ces calculs possibles.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="L’équation de Schrödinger introduit le hasard en physique.">
+
+C’est l’inverse : elle est parfaitement déterministe. Le hasard vient de la règle de mesure (la règle de Born), qui est une règle séparée.
+
+</Mythe>
+
+<Mythe idee="On peut résoudre l’équation exactement pour n’importe quel atome.">
+
+On ne sait la résoudre exactement que dans quelques cas simples, comme l’atome d’hydrogène. Pour les autres atomes et les molécules, on utilise des approximations et des ordinateurs, avec une précision souvent excellente.
+
+</Mythe>
+
+<Mythe idee="L’équation de Schrödinger est la loi ultime de la nature.">
+
+Elle ne tient pas compte de la relativité et ne permet pas de créer ou de détruire des particules. Elle est un cas particulier, très utile, de théories plus complètes.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Équation de Schrödinger** (dépendante du temps), pour une particule de masse $m$ dans un potentiel $V(x)$ :
+
+$$
+i\hbar\,\frac{\partial \psi}{\partial t} = -\frac{\hbar^2}{2m}\,\frac{\partial^2 \psi}{\partial x^2} + V(x)\,\psi = \hat H \psi
+$$
+
+Le premier terme de droite est l’énergie de mouvement, le second l’énergie de position.
+
+**États stationnaires.** On cherche $\psi(x, t) = \phi(x)\, e^{-iEt/\hbar}$ ; alors $|\psi|^2$ ne dépend pas du temps et
+
+$$
+\hat H \phi = E\,\phi
+$$
+
+Les valeurs de $E$ pour lesquelles une solution acceptable existe sont les niveaux d’énergie.
+
+**Paquet d’onde libre** ($V = 0$, schéma du haut). Un paquet gaussien de largeur initiale $\sigma_0$ et de vitesse $v = \hbar k_0 / m$ garde sa forme gaussienne, mais sa largeur augmente :
+
+$$
+\sigma(t) = \sigma_0\sqrt{1 + \left(\frac{\hbar t}{2 m \sigma_0^2}\right)^2}
+$$
+
+Pour un électron localisé à $\sigma_0 = 0{,}1$ nm, la largeur double en environ $3 \times 10^{-16}$ s ; pour une bille de 1 g localisée au micromètre, il faudrait bien plus que l’âge de l’Univers.
+
+**Linéarité.** Si $\psi_1$ et $\psi_2$ sont solutions, $a\psi_1 + b\psi_2$ l’est aussi : c’est la base mathématique de la superposition.
+
+</PlusLoin>
