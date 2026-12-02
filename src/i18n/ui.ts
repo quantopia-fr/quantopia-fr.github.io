@@ -3,7 +3,7 @@ export type Langue = (typeof langues)[number];
 export const autreLangue = (l: Langue): Langue => (l === 'fr' ? 'en' : 'fr');
 export const estLangue = (x: unknown): x is Langue => x === 'fr' || x === 'en';
 
-export const nomSite = { fr: 'Quantique pour tous', en: 'Quantum for Everyone' } as const;
+export const nomSite = { fr: 'Quantopia', en: 'Quantopia' } as const;
 export const accroche = {
   fr: 'La physique quantique expliquée simplement',
   en: 'Quantum physics explained simply',

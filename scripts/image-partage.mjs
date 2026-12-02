@@ -4,8 +4,8 @@ import sharp from 'sharp';
 import { fileURLToPath } from 'node:url';
 
 const textes = {
-  fr: { nom: 'Quantique pour tous', accroche: 'La physique quantique expliquée simplement', bas: 'Encyclopédie illustrée · FR / EN' },
-  en: { nom: 'Quantum for Everyone', accroche: 'Quantum physics explained simply', bas: 'Illustrated encyclopedia · EN / FR' },
+  fr: { nom: 'Quantopia', accroche: 'La physique quantique expliquée simplement', bas: 'Encyclopédie illustrée · FR / EN' },
+  en: { nom: 'Quantopia', accroche: 'Quantum physics explained simply', bas: 'Illustrated encyclopedia · EN / FR' },
 };
 
 // Particules discrètes, positions fixes (pseudo-aléatoire reproductible).
@@ -31,8 +31,8 @@ for (const [lang, t] of Object.entries(textes)) {
     <circle cx="130" cy="-75" r="9" fill="#f2b84b"/>
     <circle cx="-130" cy="-75" r="9" fill="#7fa6ff"/>
   </g>
-  <text x="80" y="270" font-family="Atkinson Hyperlegible, Segoe UI, Arial, sans-serif" font-size="66" font-weight="700" fill="#ffffff">${esc(t.nom)}</text>
-  <text x="80" y="345" font-family="Atkinson Hyperlegible, Segoe UI, Arial, sans-serif" font-size="38" fill="#cfe0ff">${esc(t.accroche)}</text>
+  <text x="80" y="270" font-family="Atkinson Hyperlegible, Segoe UI, Arial, sans-serif" font-size="96" font-weight="700" fill="#ffffff">${esc(t.nom)}</text>
+  <text x="80" y="360" font-family="Atkinson Hyperlegible, Segoe UI, Arial, sans-serif" font-size="38" fill="#cfe0ff">${esc(t.accroche)}</text>
   <text x="80" y="540" font-family="Atkinson Hyperlegible, Segoe UI, Arial, sans-serif" font-size="26" fill="#b4b9c4">${esc(t.bas)}</text>
 </svg>`;
   const sortie = fileURLToPath(new URL(`../public/partage-${lang}.png`, import.meta.url));

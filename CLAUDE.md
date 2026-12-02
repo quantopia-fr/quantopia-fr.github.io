@@ -1,11 +1,10 @@
-# Quantique pour tous / Quantum for Everyone
+# Quantopia
 
 Encyclopédie web bilingue (FR/EN) de physique quantique, conçue comme un manuel « pour les nuls » :
 **un enfant de 8 ans doit comprendre, sans rien sacrifier à la précision scientifique.**
 
-- Nom FR : **Quantique pour tous** — titre SEO : « Quantique pour tous : la physique quantique expliquée simplement »
-- Nom EN : **Quantum for Everyone** — titre SEO : « Quantum for Everyone: quantum physics explained simply »
-- Ne pas utiliser « Quantum for All » (nom déjà pris par une initiative éducative américaine).
+- Nom (identique FR et EN) : **Quantopia** — titre SEO FR : « Quantopia : la physique quantique expliquée simplement » ; EN : « Quantopia: quantum physics explained simply »
+- Anciens noms abandonnés : « Quantique pour tous » / « Quantum for Everyone ». Ne pas utiliser « Quantum for All » (initiative éducative américaine) ni « Quanta » (Quanta Magazine).
 - Un seul domaine pour les deux langues (`/fr`, `/en`). Nom du site défini à un seul endroit de la config.
 
 ## Règles absolues de contenu
