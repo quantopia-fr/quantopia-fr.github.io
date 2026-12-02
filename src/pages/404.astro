@@ -4,9 +4,9 @@ import { ui } from '../i18n/ui';
 const t = ui.fr;
 ---
 
-<BaseLayout lang="fr" titre="404" urlAutreLangue="/en/" ambiance="nuit">
+<BaseLayout lang="fr" titre="404" urlAutreLangue="/en/" ambiance="nuit" noindex>
   <div class="mx-auto max-w-2xl px-5 py-24 text-center">
-    <p class="text-6xl font-bold text-etoile">404</p>
+    <h1 class="text-6xl font-bold text-etoile">404</h1>
     <p class="mt-4 text-xl">{t.pagePerdue}</p>
     <p class="mt-1 text-doux" lang="en">{ui.en.pagePerdue}</p>
     <p class="mt-8">

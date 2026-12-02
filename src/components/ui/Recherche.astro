@@ -1,0 +1,99 @@
+---
+/** Champ de recherche (Pagefind). L'index est construit après le build (`pagefind --site dist`),
+ *  un index par langue d'après l'attribut lang de la page. En développement, l'index n'existe pas :
+ *  on affiche un message au lieu d'une erreur. `?q=` dans l'URL lance une recherche. */
+import { ui, type Langue } from '../../i18n/ui';
+
+interface Props { lang: Langue; autofocus?: boolean }
+const { lang, autofocus = false } = Astro.props;
+const t = ui[lang];
+const textes = {
+  aucun: t.rechercheAucun,
+  un: t.rechercheResultats(1),
+  plusieurs: t.rechercheResultats(2).replace('2', '{n}'),
+  chargement: t.rechercheChargement,
+  indisponible: t.rechercheIndisponible,
+};
+---
+
+<div class="recherche" data-textes={JSON.stringify(textes)}>
+  <form role="search" class="max-w-xl" action="" method="get">
+    <label for={`recherche-${lang}`} class="sr-only">{t.rechercher}</label>
+    <input
+      id={`recherche-${lang}`}
+      name="q"
+      type="search"
+      autocomplete="off"
+      placeholder={t.rechercher}
+      autofocus={autofocus}
+      class="w-full rounded-xl border border-ligne bg-nuit-2/80 px-5 py-3 text-lg text-texte placeholder:text-doux"
+    />
+  </form>
+  <p class="etat mt-3 text-sm text-doux" role="status" aria-live="polite"></p>
+  <ol class="resultats mt-2 max-w-2xl space-y-3"></ol>
+</div>
+
+<script>
+  type Resultat = { url: string; excerpt: string; meta: { title?: string; section?: string } };
+  type Pagefind = { debouncedSearch: (q: string, o?: object, ms?: number) => Promise<{ results: { data: () => Promise<Resultat> }[] } | null> };
+
+  let pagefind: Promise<Pagefind | null> | undefined;
+  const charger = () =>
+    (pagefind ??= import(/* @vite-ignore */ `${'/pagefind/'}pagefind.js`).catch(() => null) as Promise<Pagefind | null>);
+
+  for (const bloc of document.querySelectorAll<HTMLElement>('.recherche')) {
+    const textes = JSON.parse(bloc.dataset.textes!);
+    const champ = bloc.querySelector('input')!;
+    const etat = bloc.querySelector<HTMLElement>('.etat')!;
+    const liste = bloc.querySelector<HTMLOListElement>('.resultats')!;
+    const form = bloc.querySelector('form')!;
+
+    const chercher = async () => {
+      const q = champ.value.trim();
+      if (!q) { liste.replaceChildren(); etat.textContent = ''; return; }
+      etat.textContent = textes.chargement;
+      const pf = await charger();
+      if (!pf) { etat.textContent = textes.indisponible; return; }
+      const rep = await pf.debouncedSearch(q, {}, 250);
+      if (!rep) return; // une frappe plus récente a remplacé cette recherche
+      const donnees = await Promise.all(rep.results.slice(0, 10).map((r) => r.data()));
+      const n = rep.results.length;
+      etat.textContent = n === 0 ? textes.aucun : n === 1 ? textes.un : textes.plusieurs.replace('{n}', String(n));
+      liste.replaceChildren(
+        ...donnees.map((d) => {
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          a.href = d.url;
+          a.className = 'block rounded-lg border border-ligne bg-ardoise-2 px-4 py-3 no-underline hover:border-doux';
+          const titre = document.createElement('span');
+          titre.className = 'block text-lg font-bold text-white';
+          titre.textContent = d.meta.title ?? d.url;
+          a.append(titre);
+          if (d.meta.section) {
+            const s = document.createElement('span');
+            s.className = 'block text-xs uppercase tracking-wide text-doux';
+            s.textContent = d.meta.section;
+            a.append(s);
+          }
+          const extrait = document.createElement('span');
+          extrait.className = 'mt-1 block text-base text-texte';
+          // L'extrait vient de l'index Pagefind (texte de nos pages, mots trouvés entre <mark>).
+          extrait.innerHTML = d.excerpt;
+          a.append(extrait);
+          li.append(a);
+          return li;
+        }),
+      );
+    };
+
+    champ.addEventListener('input', chercher);
+    champ.addEventListener('focus', () => void charger(), { once: true });
+    form.addEventListener('submit', (e) => { e.preventDefault(); chercher(); });
+    const q = new URLSearchParams(location.search).get('q');
+    if (q) { champ.value = q; chercher(); }
+  }
+</script>
+
+<style>
+  .recherche :global(mark) { background: color-mix(in srgb, var(--accent) 35%, transparent); color: inherit; border-radius: 2px; }
+</style>

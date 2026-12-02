@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { autreLangue, langues, ui, type Langue } from '../../../i18n/ui';
-import { sectionsTriees, fichesParId, urlAccueil, urlFiche, urlSection } from '../../../lib/contenu';
+import { sectionsTriees, fichesParId, urlAccueil, urlFiche, urlSection, urlPageRessource } from '../../../lib/contenu';
 
 export async function getStaticPaths() {
   const sections = await sectionsTriees();
@@ -19,7 +19,7 @@ const fiches = await fichesParId(lang);
 
 <BaseLayout lang={lang} titre={d.titre[lang]} description={d.description[lang]} urlAutreLangue={urlSection(autreLangue(lang), section)} accent={d.accent}>
   <div class="mx-auto max-w-4xl px-5 pt-8 pb-20">
-    <nav aria-label="Fil d’Ariane" class="mb-6 text-sm text-doux">
+    <nav aria-label={t.filAriane} class="mb-6 text-sm text-doux">
       <a href={urlAccueil(lang)} class="hover:text-texte">{t.accueil}</a>
     </nav>
     <p class="text-sm font-bold tracking-widest uppercase" style={`color:${d.accent}`}>{t.section} {d.numero}</p>
@@ -30,9 +30,15 @@ const fiches = await fichesParId(lang);
     <ol class="grid gap-3 sm:grid-cols-2">
       {d.prevues.map((p, i) => {
         const f = fiches.get(p.id);
+        const page = urlPageRessource(lang, p.id, sections);
         return (
           <li>
-            {f ? (
+            {page ? (
+              <a href={page} class="group block h-full rounded-xl border border-ligne bg-ardoise-2 p-4 no-underline hover:border-doux" style={`border-left:4px solid ${d.accent}`}>
+                <span class="text-sm text-doux">{d.numero}.{i + 1}</span>
+                <span class="block text-lg font-bold text-texte group-hover:text-white">{p.titre[lang]}</span>
+              </a>
+            ) : f ? (
               <a href={urlFiche(lang, f, sections)} class="group block h-full rounded-xl border border-ligne bg-ardoise-2 p-4 no-underline hover:border-doux" style={`border-left:4px solid ${d.accent}`}>
                 <span class="text-sm text-doux">{d.numero}.{i + 1}</span>
                 <span class="block text-lg font-bold text-texte group-hover:text-white">{f.data.titre}</span>

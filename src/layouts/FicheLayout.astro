@@ -2,7 +2,7 @@
 import BaseLayout from './BaseLayout.astro';
 import Schema from '../components/schemas/Schema.astro';
 import Statut from '../components/fiche/Statut.astro';
-import { ui, type Langue } from '../i18n/ui';
+import { ui, nomSite, type Langue } from '../i18n/ui';
 import {
   urlAccueil, urlSection, urlFiche, titrePrevu, sectionDe,
   type Fiche, type Section,
@@ -34,11 +34,29 @@ const voisines = d.voisines.map((id) => {
     accent: s?.data.accent ?? accent,
   };
 });
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: d.titre,
+  description: d.enUnePhrase,
+  inLanguage: lang,
+  dateModified: d.derniereVerification.toISOString().slice(0, 10),
+  articleSection: section.data.titre[lang],
+  url: new URL(Astro.url.pathname, Astro.site).href,
+  isPartOf: { '@type': 'WebSite', name: nomSite[lang], url: new URL(`/${lang}/`, Astro.site).href },
+  citation: d.sources.map((s) => ({
+    '@type': 'CreativeWork',
+    name: s.titre,
+    ...(s.auteur && { author: s.auteur }),
+    ...(s.annee && { datePublished: String(s.annee) }),
+    ...(s.url && { url: s.url }),
+  })),
+};
 ---
 
-<BaseLayout lang={lang} titre={d.titre} description={d.enUnePhrase} urlAutreLangue={urlAutreLangue} accent={accent}>
-  <article class="mx-auto max-w-3xl px-5 pt-8 pb-20">
-    <nav aria-label="Fil d’Ariane" class="mb-6 text-sm text-doux">
+<BaseLayout lang={lang} titre={d.titre} description={d.enUnePhrase} urlAutreLangue={urlAutreLangue} accent={accent} typeOg="article" jsonLd={jsonLd}>
+  <article class="mx-auto max-w-3xl px-5 pt-8 pb-20" data-pagefind-body data-pagefind-meta={`section:${section.data.titre[lang]}`}>
+    <nav aria-label={t.filAriane} class="mb-6 text-sm text-doux" data-pagefind-ignore>
       <a href={urlAccueil(lang)} class="hover:text-texte">{t.accueil}</a>
       <span aria-hidden="true"> / </span>
       <a href={urlSection(lang, section)} class="hover:text-texte" style={`color:${accent}`}>
@@ -47,18 +65,18 @@ const voisines = d.voisines.map((id) => {
     </nav>
 
     {d.relecture === 'brouillon' && (
-      <p class="mb-6 rounded-lg border border-[#f5c76b]/40 bg-[#f5c76b]/5 px-4 py-2 text-sm text-[#f5c76b]">
+      <p data-pagefind-ignore class="mb-6 rounded-lg border border-[#f5c76b]/40 bg-[#f5c76b]/5 px-4 py-2 text-sm text-[#f5c76b]">
         {t.brouillon}
       </p>
     )}
 
     <header>
       <h1 class="text-4xl leading-tight font-bold text-white sm:text-5xl">{d.titre}</h1>
-      <div class="mt-4"><Statut type={d.statut} badge /></div>
+      <div class="mt-4" data-pagefind-ignore><Statut type={d.statut} badge /></div>
     </header>
 
     <!-- Schéma animé en haut de chaque fiche -->
-    <div class="my-10 rounded-2xl border border-ligne bg-nuit p-6">
+    <div class="my-10 rounded-2xl border border-ligne bg-nuit p-6" data-pagefind-ignore>
       <Schema nom={d.schema} />
     </div>
 
@@ -76,7 +94,7 @@ const voisines = d.voisines.map((id) => {
 
     <!-- Couche 7 -->
     {voisines.length > 0 && (
-      <section aria-labelledby="couche-voisines" class="mt-14">
+      <section aria-labelledby="couche-voisines" class="mt-14" data-pagefind-ignore>
         <h2 id="couche-voisines" class="mb-4 flex items-baseline gap-3 text-2xl font-bold text-white">
           <span aria-hidden="true" class="inline-flex h-8 w-8 items-center justify-center rounded-full border text-base" style={`border-color:${accent};color:${accent}`}>7</span>
           {t.voisines}
@@ -99,7 +117,7 @@ const voisines = d.voisines.map((id) => {
       </section>
     )}
 
-    <footer class="mt-14 border-t border-ligne pt-6 text-sm text-doux">
+    <footer class="mt-14 border-t border-ligne pt-6 text-sm text-doux" data-pagefind-ignore>
       <h2 class="mb-2 font-bold text-texte">{t.sources}</h2>
       <ul class="space-y-1">
         {d.sources.map((s) => (

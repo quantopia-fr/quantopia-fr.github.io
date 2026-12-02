@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob, file } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { parse } from 'yaml';
 
 const texteFrEn = z.object({ fr: z.string(), en: z.string() });
 
@@ -53,4 +54,41 @@ const fiches = defineCollection({
   }),
 });
 
-export const collections = { sections, fiches };
+/** Glossaire : définitions courtes FR/EN, utilisées par <Terme id="…"> et la page Glossaire. */
+const glossaire = defineCollection({
+  loader: file('src/content/glossaire.yaml'),
+  schema: z.object({
+    terme: texteFrEn,
+    definition: texteFrEn,
+    fiche: z.string().optional(),
+  }),
+});
+
+/** Frise historique : chaque étape renvoie aux fiches qui la racontent (et la sourcent). */
+const frise = defineCollection({
+  loader: file('src/content/frise.yaml', {
+    parser: (texte) => (parse(texte) as any[]).map((e, i) => ({ id: `${e.annee}-${i}`, ...e })),
+  }),
+  schema: z.object({
+    annee: z.number().int(),
+    periode: z.enum(['debuts', 'fondations', 'champs', 'experiences', 'aujourdhui']),
+    titre: texteFrEn,
+    texte: texteFrEn,
+    fiches: z.array(z.string()).default([]),
+  }),
+});
+
+/** Nouveautés : mises à jour datées, reliées aux fiches (voir la veille scientifique dans CLAUDE.md). */
+const nouveautes = defineCollection({
+  loader: file('src/content/nouveautes.yaml', { parser: (texte) => (parse(texte) as any[] | null) ?? [] }),
+  schema: z.object({
+    date: z.coerce.date(),
+    titre: texteFrEn,
+    texte: texteFrEn,
+    fiches: z.array(z.string()).default([]),
+    source: z.object({ titre: z.string(), url: z.string().optional() }).optional(),
+    aConfirmer: z.boolean().default(false),
+  }),
+});
+
+export const collections = { sections, fiches, glossaire, frise, nouveautes };

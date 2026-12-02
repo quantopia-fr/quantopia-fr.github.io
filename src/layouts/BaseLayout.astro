@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import { nomSite, accroche, ui, autreLangue, type Langue } from '../i18n/ui';
-import { urlAccueil, urlParcours } from '../lib/contenu';
+import { urlAccueil, urlParcours, urlRecherche, urlNouveautes, urlPageRessource, sectionsTriees } from '../lib/contenu';
 import FondParticules from '../components/decor/FondParticules.astro';
 import BoutonTexte from '../components/ui/BoutonTexte.astro';
 
@@ -14,13 +14,24 @@ interface Props {
   /** « nuit » : fond étoilé avec particules (accueil, simulations). « ardoise » : fiches. */
   ambiance?: 'nuit' | 'ardoise';
   accent?: string;
+  /** Pages sans contenu propre (recherche) : exclues des moteurs. */
+  noindex?: boolean;
+  /** Données structurées schema.org (JSON-LD). */
+  jsonLd?: Record<string, unknown>;
+  /** « article » pour les fiches, « website » sinon (Open Graph). */
+  typeOg?: 'website' | 'article';
 }
 
-const { lang, titre, description, urlAutreLangue, ambiance = 'ardoise', accent = '#9fc3ff' } =
+const { lang, titre, description, urlAutreLangue, ambiance = 'ardoise', accent = '#9fc3ff', noindex = false, jsonLd, typeOg = 'website' } =
   Astro.props;
 const t = ui[lang];
+const sectionsSite = await sectionsTriees();
 const autre = autreLangue(lang);
-const titreComplet = titre ? `${titre} · ${nomSite[lang]}` : `${nomSite[lang]} : ${accroche[lang]}`;
+// Titre SEO de l'accueil : « Quantique pour tous : la physique quantique expliquée simplement ».
+const accrocheMinuscule = accroche[lang].charAt(0).toLowerCase() + accroche[lang].slice(1);
+const titreComplet = titre
+  ? `${titre} · ${nomSite[lang]}`
+  : lang === 'fr' ? `${nomSite[lang]} : ${accrocheMinuscule}` : `${nomSite[lang]}: ${accrocheMinuscule}`;
 const desc = description ?? accroche[lang];
 const canonique = new URL(Astro.url.pathname, Astro.site);
 const alternative = new URL(urlAutreLangue, Astro.site);
@@ -37,6 +48,18 @@ const alternative = new URL(urlAutreLangue, Astro.site);
     <link rel="canonical" href={canonique} />
     <link rel="alternate" hreflang={lang} href={canonique} />
     <link rel="alternate" hreflang={autre} href={alternative} />
+    <link rel="alternate" hreflang="x-default" href={new URL(lang === 'fr' ? Astro.url.pathname : urlAutreLangue, Astro.site)} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta property="og:type" content={typeOg} />
+    <meta property="og:site_name" content={nomSite[lang]} />
+    <meta property="og:title" content={titre ?? titreComplet} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={canonique} />
+    <meta property="og:locale" content={lang === 'fr' ? 'fr_FR' : 'en_GB'} />
+    <meta property="og:locale:alternate" content={lang === 'fr' ? 'en_GB' : 'fr_FR'} />
+    <meta name="twitter:card" content="summary" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script is:inline>
       // Applique la taille de texte mémorisée avant l'affichage (évite un saut visuel).
@@ -70,6 +93,7 @@ const alternative = new URL(urlAutreLangue, Astro.site);
           <a href={urlParcours(lang)} class="hover:text-texte">{t.parcours}</a>
           <a href={`${urlAccueil(lang)}#carte`} class="hover:text-texte">{t.sections}</a>
           <a href={`/${lang}/simulations/`} class="hover:text-texte">{t.simulations}</a>
+          <a href={urlRecherche(lang)} class="hover:text-texte">{t.rechercheTitre}</a>
         </nav>
         <div class="order-2 ml-auto flex items-center gap-3 sm:order-3">
           <BoutonTexte libelle={t.texteTaille} />
@@ -91,6 +115,14 @@ const alternative = new URL(urlAutreLangue, Astro.site);
     </main>
 
     <footer class="relative z-10 border-t border-ligne/70 py-8 text-center text-sm text-doux">
+      <nav aria-label={t.liensUtiles} class="mb-3">
+        <ul class="flex flex-wrap justify-center gap-x-5 gap-y-1">
+          <li><a href={urlPageRessource(lang, 'glossaire', sectionsSite)} class="hover:text-texte">{t.glossaire}</a></li>
+          <li><a href={urlPageRessource(lang, 'frise', sectionsSite)} class="hover:text-texte">{t.frise}</a></li>
+          <li><a href={urlNouveautes(lang)} class="hover:text-texte">{t.nouveautes}</a></li>
+          <li><a href={urlRecherche(lang)} class="hover:text-texte">{t.rechercheTitre}</a></li>
+        </ul>
+      </nav>
       <p class="mx-auto max-w-3xl px-5">{nomSite[lang]} · {t.piedDePage}</p>
     </footer>
   </body>

@@ -1,0 +1,93 @@
+---
+/** Page Frise historique : étapes de src/content/frise.yaml, groupées par période,
+ *  chacune reliée aux fiches qui la racontent et la sourcent. */
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ui, autreLangue, type Langue } from '../../i18n/ui';
+import { sectionsTriees, urlAccueil, urlSection, urlPageRessource, urlId, titrePrevu, fichesParId } from '../../lib/contenu';
+
+interface Props { lang: Langue }
+const { lang } = Astro.props;
+const t = ui[lang];
+const sections = await sectionsTriees();
+const ressources = sections.find((s) => s.id === 'ressources')!;
+const fiches = await fichesParId(lang);
+const etapes = (await getCollection('frise')).map((e) => e.data).sort((a, b) => a.annee - b.annee);
+const periodes = ['debuts', 'fondations', 'champs', 'experiences', 'aujourdhui'] as const;
+const liens = new Map<string, { href: string; titre: string }>();
+for (const e of etapes)
+  for (const id of e.fiches)
+    if (!liens.has(id))
+      liens.set(id, { href: (await urlId(lang, id, sections))!, titre: fiches.get(id)?.data.titre ?? titrePrevu(id, lang, sections) ?? id });
+const urlAutre = urlPageRessource(autreLangue(lang), 'frise', sections)!;
+---
+
+<BaseLayout lang={lang} titre={t.frise} description={t.friseIntro} urlAutreLangue={urlAutre} accent={ressources.data.accent}>
+  <div class="mx-auto max-w-3xl px-5 pt-8 pb-20" data-pagefind-body data-pagefind-meta={`section:${ressources.data.titre[lang]}`}>
+    <nav aria-label={t.filAriane} class="mb-6 text-sm text-doux" data-pagefind-ignore>
+      <a href={urlAccueil(lang)} class="hover:text-texte">{t.accueil}</a> /
+      <a href={urlSection(lang, ressources)} class="hover:text-texte">{ressources.data.numero} · {ressources.data.titre[lang]}</a>
+    </nav>
+    <h1 class="text-4xl font-bold text-white sm:text-5xl">{t.frise}</h1>
+    <p class="mt-4 text-xl text-doux">{t.friseIntro}</p>
+
+    {periodes.map((p) => {
+      const liste = etapes.filter((e) => e.periode === p);
+      return (
+        <section aria-labelledby={`periode-${p}`} class="mt-12">
+          <h2 id={`periode-${p}`} class="text-2xl font-bold" style="color:var(--accent)">{t.periodes[p]}</h2>
+          <ol class="frise mt-6">
+            {liste.map((e) => (
+              <li class="etape">
+                <span class="annee">{e.annee}</span>
+                <span aria-hidden="true" class="point"></span>
+                <h3 class="text-xl font-bold text-white">{e.titre[lang]}</h3>
+                <p class="mt-1">{e.texte[lang]}</p>
+                {e.fiches.length > 0 && (
+                  <p class="mt-1 text-base">
+                    {e.fiches.map((id, i) => (<>{i > 0 && ' · '}<a href={liens.get(id)!.href}>{liens.get(id)!.titre}</a></>))}
+                  </p>
+                )}
+              </li>
+            ))}
+          </ol>
+        </section>
+      );
+    })}
+  </div>
+</BaseLayout>
+
+<style>
+  .etape { position: relative; padding: 0 0 2rem 6.75rem; }
+  .annee {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4.5rem;
+    text-align: right;
+    font-size: 1.5rem;
+    line-height: 1.75rem;
+    font-weight: 700;
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+  }
+  .etape::before {
+    content: '';
+    position: absolute;
+    top: 0.4rem;
+    bottom: -0.4rem;
+    left: 5.4rem;
+    width: 2px;
+    background: var(--color-ligne);
+  }
+  .etape:last-child::before { bottom: 1rem; }
+  .point {
+    position: absolute;
+    top: 0.5rem;
+    left: calc(5.4rem - 5px);
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+</style>

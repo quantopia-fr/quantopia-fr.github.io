@@ -4,6 +4,7 @@
 //   - fiche sans version dans l'autre langue
 //   - id absent du plan (sections.yaml) ou section incohérente
 //   - fiche « relu » contenant encore un <AVerifier>
+//   - <Terme id> absent du glossaire ; glossaire ou frise incomplets ou renvoyant à un id hors plan
 // Avertissements : voisines pas encore écrites, <AVerifier> restants sur des brouillons.
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -13,6 +14,10 @@ const racine = new URL('..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/,
 const dossierFiches = join(racine, 'src/content/fiches');
 const sections = parse(readFileSync(join(racine, 'src/content/sections.yaml'), 'utf8'));
 const plan = new Map(sections.flatMap((s) => s.prevues.map((p) => [p.id, s.id])));
+const glossaire = parse(readFileSync(join(racine, 'src/content/glossaire.yaml'), 'utf8'));
+const idsGlossaire = new Set(glossaire.map((g) => g.id));
+const frise = parse(readFileSync(join(racine, 'src/content/frise.yaml'), 'utf8'));
+const nouveautes = parse(readFileSync(join(racine, 'src/content/nouveautes.yaml'), 'utf8')) ?? [];
 
 const fichiers = (dossier) =>
   readdirSync(dossier).flatMap((n) => {
@@ -51,6 +56,12 @@ for (const chemin of fichiers(dossierFiches)) {
     if (!plan.has(cible)) erreurs.push(`${nom} : <Lien id="${cible}"> inconnu du plan`);
   }
 
+  for (const [balise] of corps.matchAll(/<Terme[^>]*>/g)) {
+    const id = balise.match(/id="([^"]+)"/)?.[1];
+    if (id && !idsGlossaire.has(id)) erreurs.push(`${nom} : <Terme id="${id}"> absent du glossaire`);
+    if (!id && !/def="/.test(balise)) erreurs.push(`${nom} : <Terme> sans id ni def`);
+  }
+
   const nbAVerifier = (corps.match(/<AVerifier[\s>]/g) ?? []).length;
   if (nbAVerifier > 0) {
     const msg = `${nom} : ${nbAVerifier} passage(s) <AVerifier>`;
@@ -67,6 +78,22 @@ for (const [lang, autre] of [['fr', 'en'], ['en', 'fr']]) {
       else if (!parLangue[lang].has(v) && lang === 'fr') avertissements.push(`${nom} : voisine « ${v} » pas encore écrite`);
     }
   }
+}
+
+for (const g of glossaire) {
+  if (!g.terme?.fr || !g.terme?.en || !g.definition?.fr || !g.definition?.en)
+    erreurs.push(`glossaire.yaml : « ${g.id} » incomplet (terme et définition FR + EN requis)`);
+  if (g.fiche && !plan.has(g.fiche)) erreurs.push(`glossaire.yaml : « ${g.id} » renvoie à une fiche inconnue « ${g.fiche} »`);
+}
+if (idsGlossaire.size !== glossaire.length) erreurs.push('glossaire.yaml : id en double');
+for (const e of frise) {
+  if (!e.titre?.fr || !e.titre?.en || !e.texte?.fr || !e.texte?.en) erreurs.push(`frise.yaml : ${e.annee} incomplet`);
+  for (const f of e.fiches ?? []) if (!plan.has(f)) erreurs.push(`frise.yaml : ${e.annee} renvoie à une fiche inconnue « ${f} »`);
+}
+
+for (const n of nouveautes) {
+  if (!n.titre?.fr || !n.titre?.en || !n.texte?.fr || !n.texte?.en) erreurs.push(`nouveautes.yaml : « ${n.id} » incomplet (FR + EN requis)`);
+  for (const f of n.fiches ?? []) if (!plan.has(f)) erreurs.push(`nouveautes.yaml : « ${n.id} » renvoie à une fiche inconnue « ${f} »`);
 }
 
 const total = parLangue.fr.size + parLangue.en.size;

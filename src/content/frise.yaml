@@ -1,0 +1,304 @@
+# Frise historique : grandes étapes de la physique quantique.
+# Chaque date doit aussi figurer (et être sourcée) dans la ou les fiches liées.
+# periode : debuts (avant 1925) · fondations (1925-1945) · champs (1945-1980) · experiences (1980-2010) · aujourdhui (après 2010)
+- annee: 1801
+  periode: debuts
+  titre: { fr: "Les fentes de Young", en: "Young’s double slit" }
+  texte:
+    fr: "Vers 1801-1803, Thomas Young montre que la lumière fait des interférences : elle se comporte comme une onde."
+    en: "Around 1801–1803, Thomas Young shows that light makes interference patterns: it behaves like a wave."
+  fiches: [fentes-young]
+- annee: 1887
+  periode: debuts
+  titre: { fr: "Des étincelles et de la lumière", en: "Sparks and light" }
+  texte:
+    fr: "Heinrich Hertz remarque que la lumière ultraviolette aide les étincelles à jaillir : c’est le début de l’effet photoélectrique."
+    en: "Heinrich Hertz notices that ultraviolet light helps sparks to jump: the start of the photoelectric effect."
+  fiches: [effet-photoelectrique]
+- annee: 1896
+  periode: debuts
+  titre: { fr: "La radioactivité", en: "Radioactivity" }
+  texte:
+    fr: "Henri Becquerel découvre un rayonnement invisible émis par l’uranium."
+    en: "Henri Becquerel discovers an invisible radiation given off by uranium."
+  fiches: [radioactivite]
+- annee: 1897
+  periode: debuts
+  titre: { fr: "L’électron", en: "The electron" }
+  texte:
+    fr: "J. J. Thomson découvre l’électron, la première particule élémentaire connue."
+    en: "J. J. Thomson discovers the electron, the first known elementary particle."
+  fiches: [particules-de-base, leptons]
+- annee: 1900
+  periode: debuts
+  titre: { fr: "Les quanta de Planck", en: "Planck’s quanta" }
+  texte:
+    fr: "Pour expliquer la lumière des corps chauds, Max Planck suppose que l’énergie s’échange par petits paquets : les quanta."
+    en: "To explain the light of hot bodies, Max Planck assumes that energy is exchanged in small packets: quanta."
+  fiches: [corps-noir, quantification]
+- annee: 1905
+  periode: debuts
+  titre: { fr: "Einstein et les grains de lumière", en: "Einstein and grains of light" }
+  texte:
+    fr: "Albert Einstein explique l’effet photoélectrique : la lumière est faite de grains d’énergie, qu’on appellera photons."
+    en: "Albert Einstein explains the photoelectric effect: light is made of grains of energy, later called photons."
+  fiches: [effet-photoelectrique, lumiere-photons]
+- annee: 1911
+  periode: debuts
+  titre: { fr: "Le noyau et la supraconductivité", en: "The nucleus and superconductivity" }
+  texte:
+    fr: "Ernest Rutherford découvre le noyau de l’atome. La même année, Heike Kamerlingh Onnes voit la résistance du mercure disparaître : la supraconductivité."
+    en: "Ernest Rutherford discovers the atomic nucleus. The same year, Heike Kamerlingh Onnes sees the resistance of mercury vanish: superconductivity."
+  fiches: [modeles-atome, supraconductivite]
+- annee: 1913
+  periode: debuts
+  titre: { fr: "L’atome de Bohr", en: "Bohr’s atom" }
+  texte:
+    fr: "Niels Bohr propose un atome où l’électron ne peut occuper que certains niveaux d’énergie."
+    en: "Niels Bohr proposes an atom in which the electron can only occupy certain energy levels."
+  fiches: [modeles-atome, niveaux-energie]
+- annee: 1922
+  periode: debuts
+  titre: { fr: "L’expérience de Stern et Gerlach", en: "The Stern–Gerlach experiment" }
+  texte:
+    fr: "Des atomes d’argent sont déviés en deux paquets seulement : une propriété quantique, qu’on comprendra plus tard être le spin."
+    en: "Silver atoms are deflected into only two bunches: a quantum property, later understood to be spin."
+  fiches: [spin, quantification]
+- annee: 1924
+  periode: debuts
+  titre: { fr: "La matière est aussi une onde", en: "Matter is a wave too" }
+  texte:
+    fr: "Louis de Broglie propose que les particules de matière, comme l’électron, se comportent aussi comme des ondes."
+    en: "Louis de Broglie proposes that particles of matter, like the electron, also behave like waves."
+  fiches: [dualite-onde-corpuscule]
+- annee: 1925
+  periode: fondations
+  titre: { fr: "La mécanique quantique et le principe de Pauli", en: "Quantum mechanics and Pauli’s principle" }
+  texte:
+    fr: "Werner Heisenberg pose les bases de la mécanique quantique. Wolfgang Pauli énonce son principe d’exclusion."
+    en: "Werner Heisenberg lays the foundations of quantum mechanics. Wolfgang Pauli states his exclusion principle."
+  fiches: [pauli, modeles-atome]
+- annee: 1926
+  periode: fondations
+  titre: { fr: "L’équation de Schrödinger et la règle de Born", en: "Schrödinger’s equation and Born’s rule" }
+  texte:
+    fr: "Erwin Schrödinger écrit l’équation de la fonction d’onde ; Max Born comprend qu’elle donne des probabilités."
+    en: "Erwin Schrödinger writes the equation of the wave function; Max Born understands that it gives probabilities."
+  fiches: [schrodinger, fonction-onde]
+- annee: 1927
+  periode: fondations
+  titre: { fr: "Incertitude et électrons qui interfèrent", en: "Uncertainty and interfering electrons" }
+  texte:
+    fr: "Werner Heisenberg énonce son principe d’incertitude. Des expériences montrent que les électrons font des interférences, comme des ondes."
+    en: "Werner Heisenberg states his uncertainty principle. Experiments show that electrons make interference patterns, like waves."
+  fiches: [heisenberg, dualite-onde-corpuscule]
+- annee: 1928
+  periode: fondations
+  titre: { fr: "L’effet tunnel explique la radioactivité", en: "Tunnelling explains radioactivity" }
+  texte:
+    fr: "George Gamow (et, indépendamment, Gurney et Condon) explique la radioactivité alpha par l’effet tunnel."
+    en: "George Gamow (and, independently, Gurney and Condon) explains alpha radioactivity by tunnelling."
+  fiches: [effet-tunnel, radioactivite]
+- annee: 1932
+  periode: fondations
+  titre: { fr: "Le neutron et le positron", en: "The neutron and the positron" }
+  texte:
+    fr: "James Chadwick découvre le neutron ; Carl Anderson découvre le positron, la première antiparticule."
+    en: "James Chadwick discovers the neutron; Carl Anderson discovers the positron, the first antiparticle."
+  fiches: [particules-de-base, antimatiere]
+- annee: 1935
+  periode: fondations
+  titre: { fr: "EPR et le chat de Schrödinger", en: "EPR and Schrödinger’s cat" }
+  texte:
+    fr: "Einstein, Podolsky et Rosen publient leur paradoxe sur l’intrication ; Schrödinger imagine son chat."
+    en: "Einstein, Podolsky and Rosen publish their paradox about entanglement; Schrödinger imagines his cat."
+  fiches: [epr, chat-schrodinger, intrication]
+- annee: 1938
+  periode: fondations
+  titre: { fr: "La superfluidité", en: "Superfluidity" }
+  texte:
+    fr: "L’hélium liquide très froid se met à couler sans aucun frottement."
+    en: "Very cold liquid helium starts to flow without any friction."
+  fiches: [superfluidite]
+- annee: 1947
+  periode: champs
+  titre: { fr: "Le transistor et le décalage de Lamb", en: "The transistor and the Lamb shift" }
+  texte:
+    fr: "Bardeen et Brattain inventent le transistor. Willis Lamb mesure un minuscule décalage dans l’atome d’hydrogène, expliqué par l’électrodynamique quantique."
+    en: "Bardeen and Brattain invent the transistor. Willis Lamb measures a tiny shift in the hydrogen atom, explained by quantum electrodynamics."
+  fiches: [transistor, qed]
+- annee: 1948
+  periode: champs
+  titre: { fr: "Diagrammes de Feynman et effet Casimir", en: "Feynman diagrams and the Casimir effect" }
+  texte:
+    fr: "Richard Feynman invente ses diagrammes ; Hendrik Casimir prédit que le vide quantique attire deux plaques l’une vers l’autre."
+    en: "Richard Feynman invents his diagrams; Hendrik Casimir predicts that the quantum vacuum pulls two plates towards each other."
+  fiches: [diagrammes-feynman, effet-casimir]
+- annee: 1955
+  periode: champs
+  titre: { fr: "La première horloge atomique au césium", en: "The first caesium atomic clock" }
+  texte:
+    fr: "Louis Essen et Jack Parry construisent la première horloge atomique au césium vraiment utilisable."
+    en: "Louis Essen and Jack Parry build the first truly usable caesium atomic clock."
+  fiches: [horloges-atomiques]
+- annee: 1957
+  periode: champs
+  titre: { fr: "Supraconductivité expliquée, mondes multiples", en: "Superconductivity explained, many worlds" }
+  texte:
+    fr: "Bardeen, Cooper et Schrieffer expliquent la supraconductivité. Hugh Everett propose l’interprétation des mondes multiples."
+    en: "Bardeen, Cooper and Schrieffer explain superconductivity. Hugh Everett proposes the many-worlds interpretation."
+  fiches: [supraconductivite, mondes-multiples]
+- annee: 1960
+  periode: champs
+  titre: { fr: "Le premier laser", en: "The first laser" }
+  texte:
+    fr: "Theodore Maiman fait fonctionner le premier laser, avec un cristal de rubis."
+    en: "Theodore Maiman gets the first laser working, with a ruby crystal."
+  fiches: [laser]
+- annee: 1964
+  periode: champs
+  titre: { fr: "Bell, Higgs et les quarks", en: "Bell, Higgs and quarks" }
+  texte:
+    fr: "John Bell trouve comment tester les variables cachées ; le mécanisme de Higgs et l’idée des quarks sont proposés."
+    en: "John Bell finds a way to test hidden variables; the Higgs mechanism and the idea of quarks are proposed."
+  fiches: [inegalites-bell, champ-higgs, quarks]
+- annee: 1965
+  periode: champs
+  titre: { fr: "Le rayonnement fossile", en: "The cosmic background radiation" }
+  texte:
+    fr: "Découverte du fond diffus cosmologique, la plus vieille lumière de l’Univers."
+    en: "Discovery of the cosmic microwave background, the oldest light in the Universe."
+  fiches: [cosmologie-quantique]
+- annee: 1972
+  periode: champs
+  titre: { fr: "Premier test de Bell", en: "First Bell test" }
+  texte:
+    fr: "Stuart Freedman et John Clauser réalisent le premier test des inégalités de Bell : la physique quantique l’emporte."
+    en: "Stuart Freedman and John Clauser carry out the first test of Bell’s inequalities: quantum physics wins."
+  fiches: [inegalites-bell]
+- annee: 1973
+  periode: champs
+  titre: { fr: "La première image IRM", en: "The first MRI image" }
+  texte:
+    fr: "Paul Lauterbur publie une méthode pour faire des images grâce à la résonance magnétique nucléaire."
+    en: "Paul Lauterbur publishes a method for making images with nuclear magnetic resonance."
+  fiches: [irm]
+- annee: 1974
+  periode: champs
+  titre: { fr: "Le rayonnement de Hawking", en: "Hawking radiation" }
+  texte:
+    fr: "Stephen Hawking calcule qu’un trou noir devrait émettre un faible rayonnement, à cause des effets quantiques (jamais observé à ce jour)."
+    en: "Stephen Hawking calculates that a black hole should give off faint radiation, because of quantum effects (never observed so far)."
+  fiches: [rayonnement-hawking]
+- annee: 1980
+  periode: experiences
+  titre: { fr: "L’effet Hall quantique", en: "The quantum Hall effect" }
+  texte:
+    fr: "Klaus von Klitzing découvre que la résistance électrique peut prendre des valeurs d’une précision parfaite."
+    en: "Klaus von Klitzing discovers that electrical resistance can take perfectly precise values."
+  fiches: [effet-hall-quantique]
+- annee: 1981
+  periode: experiences
+  titre: { fr: "Voir les atomes", en: "Seeing atoms" }
+  texte:
+    fr: "Le microscope à effet tunnel permet de voir des atomes un par un."
+    en: "The scanning tunnelling microscope makes it possible to see atoms one by one."
+  fiches: [effet-tunnel]
+- annee: 1982
+  periode: experiences
+  titre: { fr: "Aspect change les réglages en vol", en: "Aspect switches settings in flight" }
+  texte:
+    fr: "L’équipe d’Alain Aspect teste les inégalités de Bell en changeant les réglages pendant le vol des photons."
+    en: "Alain Aspect’s team tests Bell’s inequalities by switching the settings while the photons are in flight."
+  fiches: [inegalites-bell, intrication]
+- annee: 1983
+  periode: experiences
+  titre: { fr: "Les bosons W et Z", en: "The W and Z bosons" }
+  texte:
+    fr: "Le CERN découvre les bosons W et Z, porteurs de l’interaction faible."
+    en: "CERN discovers the W and Z bosons, carriers of the weak interaction."
+  fiches: [modele-standard, bosons]
+- annee: 1984
+  periode: experiences
+  titre: { fr: "La cryptographie quantique", en: "Quantum cryptography" }
+  texte:
+    fr: "Charles Bennett et Gilles Brassard inventent le protocole BB84. En 1984-1985, un circuit électrique entier montre un comportement quantique."
+    en: "Charles Bennett and Gilles Brassard invent the BB84 protocol. In 1984–1985, a whole electric circuit shows quantum behaviour."
+  fiches: [cryptographie-quantique, ordinateur-quantique]
+- annee: 1995
+  periode: experiences
+  titre: { fr: "Condensat de Bose-Einstein et quark top", en: "Bose–Einstein condensate and top quark" }
+  texte:
+    fr: "Des milliers d’atomes se retrouvent dans le même état quantique. Le quark top, le plus lourd, est découvert."
+    en: "Thousands of atoms end up in the same quantum state. The top quark, the heaviest, is discovered."
+  fiches: [condensat-bose-einstein, quarks]
+- annee: 1996
+  periode: experiences
+  titre: { fr: "On regarde la décohérence", en: "Watching decoherence" }
+  texte:
+    fr: "Des expériences observent pour la première fois une superposition qui se défait peu à peu au contact de son environnement."
+    en: "Experiments observe for the first time a superposition gradually falling apart through contact with its environment."
+  fiches: [decoherence, chat-schrodinger]
+- annee: 1998
+  periode: experiences
+  titre: { fr: "Neutrinos qui oscillent, Univers qui accélère", en: "Oscillating neutrinos, accelerating Universe" }
+  texte:
+    fr: "On découvre que les neutrinos changent de type en voyageant (donc ont une masse), et que l’expansion de l’Univers accélère."
+    en: "It is discovered that neutrinos change type as they travel (so they have mass), and that the expansion of the Universe is accelerating."
+  fiches: [leptons, energie-vide]
+- annee: 2012
+  periode: aujourdhui
+  titre: { fr: "Le boson de Higgs", en: "The Higgs boson" }
+  texte:
+    fr: "Le CERN annonce la découverte du boson de Higgs."
+    en: "CERN announces the discovery of the Higgs boson."
+  fiches: [champ-higgs, origine-masse]
+- annee: 2015
+  periode: aujourdhui
+  titre: { fr: "Tests de Bell sans échappatoire", en: "Loophole-free Bell tests" }
+  texte:
+    fr: "Plusieurs équipes réalisent des tests de Bell qui ferment en même temps les principales échappatoires."
+    en: "Several teams carry out Bell tests that close the main loopholes at the same time."
+  fiches: [inegalites-bell]
+- annee: 2017
+  periode: aujourdhui
+  titre: { fr: "Une clé quantique depuis l’espace", en: "A quantum key from space" }
+  texte:
+    fr: "Le satellite chinois Micius distribue des clés quantiques à des stations au sol."
+    en: "The Chinese satellite Micius distributes quantum keys to ground stations."
+  fiches: [cryptographie-quantique]
+- annee: 2019
+  periode: aujourdhui
+  titre: { fr: "Rattraper un saut quantique", en: "Catching a quantum jump" }
+  texte:
+    fr: "Une équipe de Yale observe un saut quantique en train de se produire et l’inverse. Google annonce un calcul hors de portée (résultat débattu)."
+    en: "A Yale team watches a quantum jump as it happens and reverses it. Google announces a calculation out of reach (a debated result)."
+  fiches: [effondrement, ordinateur-quantique]
+- annee: 2022
+  periode: aujourdhui
+  titre: { fr: "Le temps à l’échelle du millimètre", en: "Time at the millimetre scale" }
+  texte:
+    fr: "Des horloges atomiques mesurent que le temps s’écoule différemment entre deux hauteurs séparées d’un millimètre."
+    en: "Atomic clocks measure that time passes differently between two heights a millimetre apart."
+  fiches: [horloges-atomiques]
+- annee: 2023
+  periode: aujourdhui
+  titre: { fr: "L’antimatière tombe", en: "Antimatter falls" }
+  texte:
+    fr: "L’expérience ALPHA-g au CERN montre que les atomes d’antihydrogène tombent vers le bas, comme la matière."
+    en: "The ALPHA-g experiment at CERN shows that antihydrogen atoms fall downwards, like matter."
+  fiches: [antimatiere]
+- annee: 2024
+  periode: aujourdhui
+  titre: { fr: "Corriger les erreurs des qubits", en: "Correcting qubit errors" }
+  texte:
+    fr: "Avec la puce Willow, Google montre qu’un code correcteur plus grand réduit les erreurs (annoncé en décembre 2024, publié en 2025)."
+    en: "With the Willow chip, Google shows that a larger error-correcting code reduces errors (announced December 2024, published 2025)."
+  fiches: [ordinateur-quantique]
+- annee: 2025
+  periode: aujourdhui
+  titre: { fr: "Un siècle de mécanique quantique", en: "A century of quantum mechanics" }
+  texte:
+    fr: "Le prix Nobel récompense Clarke, Devoret et Martinis pour les effets quantiques dans un circuit électrique. Une horloge atteint une incertitude de 5,5 × 10⁻¹⁹."
+    en: "The Nobel Prize goes to Clarke, Devoret and Martinis for quantum effects in an electric circuit. A clock reaches an uncertainty of 5.5 × 10⁻¹⁹."
+  fiches: [ordinateur-quantique, horloges-atomiques]

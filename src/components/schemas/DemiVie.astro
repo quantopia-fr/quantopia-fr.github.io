@@ -41,7 +41,7 @@ const prevue = Array.from({ length: 101 }, (_, i) => {
 ---
 
 <div class="demi-vie" data-demi-vie data-pause={t.pause} data-lecture={t.lecture} data-sep={lang === 'fr' ? ' :' : ':'}>
-  <FigureSchema id="demi-vie" titre={t.titre} legende={t.legende} viewBox="0 0 600 320" largeur="2xl">
+  <FigureSchema pause={false} id="demi-vie" titre={t.titre} legende={t.legende} viewBox="0 0 600 320" largeur="2xl">
     {atomes.map((a) => (
       <circle cx={a.x} cy={a.y} r="9" class="noyau"></circle>
     ))}

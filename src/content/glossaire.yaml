@@ -1,0 +1,368 @@
+# Glossaire : définitions courtes, FR et EN. Les fiches y renvoient avec <Terme id="…">.
+# `fiche` : la fiche qui explique la notion en détail (id du plan).
+- id: resonance
+  terme: { fr: "résonance", en: "resonance" }
+  definition:
+    fr: "Le fait qu’un système réagit fortement quand on l’excite exactement à sa fréquence propre, comme une balançoire poussée au bon rythme."
+    en: "When a system responds strongly because it is driven exactly at its natural frequency, like a swing pushed in rhythm."
+  fiche: irm
+- id: noyau
+  terme: { fr: "noyau atomique", en: "atomic nucleus" }
+  definition:
+    fr: "La partie centrale de l’atome, minuscule, qui contient presque toute sa masse."
+    en: "The central part of the atom: tiny, but it holds almost all of the atom’s mass."
+  fiche: atome
+- id: proton
+  terme: { fr: "proton", en: "proton" }
+  definition:
+    fr: "Particule du noyau qui porte une charge électrique positive."
+    en: "A particle in the nucleus that carries a positive electric charge."
+  fiche: particules-de-base
+- id: neutron
+  terme: { fr: "neutron", en: "neutron" }
+  definition:
+    fr: "Particule du noyau qui n’a pas de charge électrique (elle est « neutre »)."
+    en: "A particle in the nucleus that has no electric charge (it is “neutral”)."
+  fiche: particules-de-base
+- id: electron
+  terme: { fr: "électron", en: "electron" }
+  definition:
+    fr: "Particule très légère, de charge électrique négative, qui se trouve autour du noyau."
+    en: "A very light particle with a negative electric charge, found around the nucleus."
+  fiche: leptons
+- id: element-chimique
+  terme: { fr: "élément chimique", en: "chemical element" }
+  definition:
+    fr: "Une sorte d’atome, définie par son nombre de protons. Exemples : hydrogène, carbone, or."
+    en: "A kind of atom, defined by its number of protons. Examples: hydrogen, carbon, gold."
+  fiche: tableau-periodique
+- id: nanometre
+  terme: { fr: "nanomètre", en: "nanometre" }
+  definition:
+    fr: "Un milliardième de mètre (0,000 000 001 m)."
+    en: "A billionth of a metre (0.000 000 001 m)."
+  fiche: echelles
+- id: femtometre
+  terme: { fr: "femtomètre", en: "femtometre" }
+  definition:
+    fr: "Un millionième de milliardième de mètre (0,000 000 000 000 001 m)."
+    en: "A millionth of a billionth of a metre (0.000 000 000 000 001 m)."
+  fiche: echelles
+- id: longueur-onde-de-broglie
+  terme: { fr: "longueur d’onde de de Broglie", en: "de Broglie wavelength" }
+  definition:
+    fr: "La longueur de l’onde associée à un objet en mouvement, d’après de Broglie. Plus l’objet est lourd et rapide, plus elle est petite."
+    en: "The wavelength associated with a moving object, according to de Broglie. The heavier and faster the object, the smaller it is."
+  fiche: dualite-onde-corpuscule
+- id: onde-electromagnetique
+  terme: { fr: "onde électromagnétique", en: "electromagnetic wave" }
+  definition:
+    fr: "Une onde faite d’un champ électrique et d’un champ magnétique qui oscillent ensemble et se propagent, même dans le vide."
+    en: "A wave made of an electric field and a magnetic field oscillating together and travelling, even through empty space."
+  fiche: lumiere-photons
+- id: longueur-onde
+  terme: { fr: "longueur d’onde", en: "wavelength" }
+  definition:
+    fr: "La distance entre deux bosses d’une onde."
+    en: "The distance between two crests of a wave."
+  fiche: lumiere-photons
+- id: photon
+  terme: { fr: "photon", en: "photon" }
+  definition:
+    fr: "Le plus petit « grain » de lumière. Un photon ne se coupe pas en morceaux."
+    en: "The smallest “grain” of light. A photon cannot be cut into pieces."
+  fiche: lumiere-photons
+- id: orbitale
+  terme: { fr: "orbitale", en: "orbital" }
+  definition:
+    fr: "La « place » d’un électron dans l’atome, décrite par un nuage de probabilité avec une forme et une énergie précises."
+    en: "The “place” of an electron in an atom, described by a probability cloud with a precise shape and energy."
+  fiche: modeles-atome
+- id: etat-fondamental
+  terme: { fr: "état fondamental", en: "ground state" }
+  definition:
+    fr: "Le niveau d’énergie le plus bas d’un atome. C’est là que l’électron se trouve quand on ne lui fournit pas d’énergie."
+    en: "The lowest energy level of an atom. This is where the electron sits when it is not given any energy."
+  fiche: niveaux-energie
+- id: etat-excite
+  terme: { fr: "état excité", en: "excited state" }
+  definition:
+    fr: "L’état d’un atome dont un électron est sur un niveau d’énergie plus haut que d’habitude. Il finit par redescendre en émettant de la lumière."
+    en: "The state of an atom with an electron on a higher energy level than usual. It ends up coming back down by giving off light."
+  fiche: niveaux-energie
+- id: spectre
+  terme: { fr: "spectre", en: "spectrum" }
+  definition:
+    fr: "L’ensemble des couleurs (ou longueurs d’onde) qu’un atome émet ou absorbe, vues séparément, par exemple à travers un prisme."
+    en: "The set of colours (or wavelengths) an atom gives off or absorbs, seen separately, for example through a prism."
+  fiche: niveaux-energie
+- id: neutrino
+  terme: { fr: "neutrino", en: "neutrino" }
+  definition:
+    fr: "Particule sans charge électrique, extrêmement légère, qui traverse la matière presque sans jamais rien toucher."
+    en: "A particle with no electric charge, extremely light, that passes through matter almost without ever touching anything."
+  fiche: leptons
+- id: particule-elementaire
+  terme: { fr: "particule élémentaire", en: "elementary particle" }
+  definition:
+    fr: "Une particule dans laquelle on n’a jamais trouvé de morceaux plus petits."
+    en: "A particle in which no smaller pieces have ever been found."
+  fiche: particules-de-base
+- id: interaction-forte
+  terme: { fr: "interaction forte", en: "strong interaction" }
+  definition:
+    fr: "La force qui colle les quarks entre eux et qui tient le noyau de l’atome. C’est la plus intense des forces connues."
+    en: "The force that glues quarks together and holds the atomic nucleus together. It is the most intense force known."
+  fiche: qcd
+- id: gluon
+  terme: { fr: "gluon", en: "gluon" }
+  definition:
+    fr: "Particule qui transmet l’interaction forte entre les quarks (de l’anglais glue, « colle »)."
+    en: "A particle that carries the strong interaction between quarks (from “glue”)."
+  fiche: qcd
+- id: numero-atomique
+  terme: { fr: "numéro atomique", en: "atomic number" }
+  definition:
+    fr: "Le nombre de protons dans le noyau d’un atome. Il décide de quel élément il s’agit."
+    en: "The number of protons in an atom’s nucleus. It decides which element the atom is."
+  fiche: tableau-periodique
+- id: couche-electronique
+  terme: { fr: "couche électronique", en: "electron shell" }
+  definition:
+    fr: "Groupe de places possibles pour les électrons, à peu près à la même distance du noyau et avec à peu près la même énergie."
+    en: "A group of possible places for electrons, at roughly the same distance from the nucleus and with roughly the same energy."
+  fiche: tableau-periodique
+- id: brisure-symetrie
+  terme: { fr: "brisure spontanée de symétrie", en: "spontaneous symmetry breaking" }
+  definition:
+    fr: "Situation où les lois sont symétriques, mais où l’état réalisé (ici, le vide) ne l’est pas, comme une bille qui doit choisir un point du creux d’un chapeau parfaitement rond."
+    en: "A situation where the laws are symmetric but the actual state (here, the vacuum) is not, like a marble that has to pick one point of the trough in a perfectly round hat."
+  fiche: champ-higgs
+- id: confinement
+  terme: { fr: "confinement", en: "confinement" }
+  definition:
+    fr: "Le fait que les quarks et les gluons restent toujours enfermés dans des particules composées et ne peuvent jamais être isolés."
+    en: "The fact that quarks and gluons always stay locked inside composite particles and can never be isolated."
+  fiche: qcd
+- id: constante-structure-fine
+  terme: { fr: "constante de structure fine", en: "fine-structure constant" }
+  definition:
+    fr: "Un nombre sans unité, environ 1/137, qui mesure l’intensité de l’interaction entre la lumière et les particules chargées."
+    en: "A dimensionless number, about 1/137, that measures the strength of the interaction between light and charged particles."
+  fiche: qed
+- id: renormalisation
+  terme: { fr: "renormalisation", en: "renormalisation" }
+  definition:
+    fr: "Une méthode qui permet d’éliminer les infinis des calculs en les absorbant dans les valeurs mesurées de la masse et de la charge."
+    en: "A method that removes infinities from calculations by absorbing them into the measured values of mass and charge."
+  fiche: qed
+- id: hadron
+  terme: { fr: "hadron", en: "hadron" }
+  definition:
+    fr: "Particule faite de quarks : les baryons (trois quarks, comme le proton) et les mésons (un quark et un antiquark)."
+    en: "A particle made of quarks: baryons (three quarks, like the proton) and mesons (a quark and an antiquark)."
+  fiche: quarks
+- id: champ
+  terme: { fr: "champ", en: "field" }
+  definition:
+    fr: "Une grandeur qui a une valeur en chaque point de l’espace et à chaque instant, comme la température dans une pièce ou le champ électrique."
+    en: "A quantity that has a value at every point in space and at every instant, like the temperature in a room or the electric field."
+  fiche: theorie-quantique-champs
+- id: vecteur
+  terme: { fr: "vecteur", en: "vector" }
+  definition:
+    fr: "Une grandeur qui a une direction et une longueur, comme une flèche. En physique quantique, les vecteurs d’état vivent dans un espace abstrait, pas dans l’espace ordinaire."
+    en: "A quantity with a direction and a length, like an arrow. In quantum physics, state vectors live in an abstract space, not in ordinary space."
+  fiche: bra-ket
+- id: amplitude
+  terme: { fr: "amplitude", en: "amplitude" }
+  definition:
+    fr: "Les nombres qui disent « combien » un état contient de chaque résultat possible. La probabilité est le carré de leur longueur."
+    en: "The numbers that say “how much” of each possible result a state contains. The probability is the square of their size."
+  fiche: bra-ket
+- id: qubit
+  terme: { fr: "qubit", en: "qubit" }
+  definition:
+    fr: "Le « bit quantique » d’un ordinateur quantique : un système à deux états qui peut être dans une superposition des deux."
+    en: "The “quantum bit” of a quantum computer: a two-state system that can be in a superposition of both."
+  fiche: ordinateur-quantique
+- id: regle-born
+  terme: { fr: "règle de Born", en: "Born rule" }
+  definition:
+    fr: "La règle qui relie ψ aux résultats de mesure : la probabilité de trouver la particule à un endroit est égale au carré de la « longueur » de ψ à cet endroit, qu’on écrit |ψ|²."
+    en: "The rule linking ψ to measurement results: the probability of finding the particle at a place equals the square of the “length” of ψ there, written |ψ|²."
+  fiche: fonction-onde
+- id: quantite-mouvement
+  terme: { fr: "quantité de mouvement", en: "momentum" }
+  definition:
+    fr: "La masse multipliée par la vitesse. Elle décrit « l’élan » d’un objet en mouvement."
+    en: "Mass multiplied by velocity. It describes the “oomph” of a moving object."
+  fiche: heisenberg
+- id: fermion
+  terme: { fr: "fermion", en: "fermion" }
+  definition:
+    fr: "Une particule (ou un atome) de spin demi-entier. Deux fermions identiques ne peuvent pas être dans le même état."
+    en: "A particle (or atom) with half-integer spin. Two identical fermions cannot be in the same state."
+  fiche: pauli
+- id: boson
+  terme: { fr: "boson", en: "boson" }
+  definition:
+    fr: "Une particule (ou un atome) de spin entier. Plusieurs bosons identiques peuvent occuper le même état quantique."
+    en: "A particle (or atom) with integer spin. Several identical bosons can occupy the same quantum state."
+  fiche: bosons
+- id: etat-stationnaire
+  terme: { fr: "état stationnaire", en: "stationary state" }
+  definition:
+    fr: "Des états dont la carte des probabilités ne change pas avec le temps. Chacun a une énergie précise."
+    en: "States whose probability map does not change over time. Each has a precise energy."
+  fiche: schrodinger
+- id: spin
+  terme: { fr: "spin", en: "spin" }
+  definition:
+    fr: "Une propriété des particules qui ressemble à une rotation sur elles-mêmes et les rend magnétiques, mais qui n’est pas une vraie rotation."
+    en: "A property of particles that resembles spinning on themselves and makes them magnetic, but is not a real rotation."
+  fiche: spin
+- id: polarisation
+  terme: { fr: "polarisation", en: "polarisation" }
+  definition:
+    fr: "La direction dans laquelle vibre la lumière : par exemple verticale, horizontale, ou en biais."
+    en: "The direction in which light vibrates: for example vertical, horizontal, or slanted."
+  fiche: lumiere-photons
+- id: decoherence
+  terme: { fr: "décohérence", en: "decoherence" }
+  definition:
+    fr: "La perte rapide des effets de superposition quand un objet interagit avec son environnement (air, lumière, chaleur…)."
+    en: "The rapid loss of superposition effects when an object interacts with its surroundings (air, light, heat…)."
+  fiche: decoherence
+- id: notation-dirac
+  terme: { fr: "notation de Dirac", en: "Dirac notation" }
+  definition:
+    fr: "Une façon d’écrire les états quantiques, inventée par Paul Dirac : |…⟩ désigne un état."
+    en: "A way of writing quantum states, invented by Paul Dirac: |…⟩ stands for a state."
+  fiche: bra-ket
+- id: reseau-spins
+  terme: { fr: "réseau de spins", en: "spin network" }
+  definition:
+    fr: "Un graphe dont les liens portent des nombres (des « spins ») : dans la gravité quantique à boucles, il décrit l’état quantique de la géométrie de l’espace."
+    en: "A graph whose links carry numbers (“spins”): in loop quantum gravity, it describes the quantum state of the geometry of space."
+  fiche: gravite-boucles
+- id: longueur-planck
+  terme: { fr: "longueur de Planck", en: "Planck length" }
+  definition:
+    fr: "La plus petite longueur où l’on s’attend à ce que les effets quantiques de la gravité deviennent importants : environ 1,6 × 10⁻³⁵ mètre."
+    en: "The smallest length at which the quantum effects of gravity are expected to become important: about 1.6 × 10⁻³⁵ metres."
+  fiche: gravite-quantique
+- id: realisme-local
+  terme: { fr: "réalisme local", en: "local realism" }
+  definition:
+    fr: "L’ensemble des explications où chaque particule porte ses propres instructions fixées à l’avance, sans aucune influence instantanée à distance."
+    en: "All explanations in which each particle carries its own instructions fixed in advance, with no instantaneous influence at a distance."
+  fiche: inegalites-bell
+- id: inegalite-bell
+  terme: { fr: "inégalité de Bell", en: "Bell inequality" }
+  definition:
+    fr: "Une limite mathématique que doivent respecter tous les modèles où chaque particule emporte des « instructions » fixées à l’avance."
+    en: "A mathematical limit that must be obeyed by every model in which each particle carries “instructions” fixed in advance."
+  fiche: inegalites-bell
+- id: variables-cachees
+  terme: { fr: "variables cachées", en: "hidden variables" }
+  definition:
+    fr: "Des informations supplémentaires, que la physique quantique ne contient pas, qui décideraient à l’avance du résultat de chaque mesure."
+    en: "Extra information, not contained in quantum physics, that would decide the result of each measurement in advance."
+  fiche: variables-cachees
+- id: corps-noir
+  terme: { fr: "corps noir", en: "black body" }
+  definition:
+    fr: "Un objet idéal qui absorbe toute la lumière qu’il reçoit, quelle que soit sa couleur. Quand il est chaud, la lumière qu’il émet ne dépend que de sa température."
+    en: "An ideal object that absorbs all the light it receives, whatever its colour. When hot, the light it gives off depends only on its temperature."
+  fiche: corps-noir
+- id: quantum
+  terme: { fr: "quantum (pluriel : quanta)", en: "quantum (plural: quanta)" }
+  definition:
+    fr: "Le plus petit paquet d’énergie qui peut être échangé. Le mot vient du latin quantum, « combien »."
+    en: "The smallest packet of energy that can be exchanged. The word comes from the Latin quantum, “how much”."
+  fiche: quantification
+- id: fond-diffus
+  terme: { fr: "fond diffus cosmologique", en: "cosmic microwave background" }
+  definition:
+    fr: "Une lumière très faible, venue de toutes les directions du ciel, émise quand l’Univers avait environ 380 000 ans."
+    en: "A very faint light, coming from every direction in the sky, given off when the Universe was about 380,000 years old."
+  fiche: cosmologie-quantique
+- id: interference
+  terme: { fr: "interférence", en: "interference" }
+  definition:
+    fr: "Ce qui se produit quand deux ondes se rencontrent : elles s’ajoutent là où elles sont en phase et s’annulent là où l’une monte pendant que l’autre descend."
+    en: "What happens when two waves meet: they add up where they are in step, and cancel where one goes up while the other goes down."
+  fiche: fentes-young
+- id: effet-photoelectrique
+  terme: { fr: "effet photoélectrique", en: "photoelectric effect" }
+  definition:
+    fr: "Quand de la lumière frappe un métal, elle peut en arracher des électrons. Cela ne marche que si la lumière a une couleur assez « énergique », quelle que soit sa puissance."
+    en: "When light hits a metal, it can knock electrons out of it. This only works if the light has a colour with enough “energy”, however bright the light is."
+  fiche: effet-photoelectrique
+- id: fonction-onde
+  terme: { fr: "fonction d’onde", en: "wave function" }
+  definition:
+    fr: "La « carte » qui donne, pour chaque endroit, la chance d’y trouver la particule. On la note ψ (la lettre grecque psi)."
+    en: "The “map” that gives, for each place, the chance of finding the particle there. It is written ψ (the Greek letter psi)."
+  fiche: fonction-onde
+- id: travail-extraction
+  terme: { fr: "travail d’extraction", en: "work function" }
+  definition:
+    fr: "L’énergie minimale qu’il faut fournir à un électron pour le faire sortir d’un métal. Elle dépend du métal."
+    en: "The minimum energy that must be given to an electron to get it out of a metal. It depends on the metal."
+  fiche: effet-photoelectrique
+- id: discret
+  terme: { fr: "discret", en: "discrete" }
+  definition:
+    fr: "Qui prend des valeurs séparées, comme les nombres entiers, et non toutes les valeurs possibles comme une règle graduée continue."
+    en: "Taking separate values, like whole numbers, rather than every possible value like a continuous ruler."
+  fiche: quantification
+- id: onde-stationnaire
+  terme: { fr: "onde stationnaire", en: "standing wave" }
+  definition:
+    fr: "Une onde qui vibre sur place, sans avancer, avec des points immobiles appelés nœuds."
+    en: "A wave that vibrates in place without moving along, with motionless points called nodes."
+  fiche: quantification
+- id: flux-magnetique
+  terme: { fr: "flux magnétique", en: "magnetic flux" }
+  definition:
+    fr: "La quantité totale de champ magnétique qui traverse une surface."
+    en: "The total amount of magnetic field passing through a surface."
+  fiche: aharonov-bohm
+- id: potentiel-vecteur
+  terme: { fr: "potentiel vecteur", en: "vector potential" }
+  definition:
+    fr: "Un outil mathématique dont on déduit le champ magnétique. Il peut être non nul là où le champ magnétique est nul."
+    en: "A mathematical tool from which the magnetic field is derived. It can be non-zero where the magnetic field is zero."
+  fiche: aharonov-bohm
+- id: deux-dimensions
+  terme: { fr: "à deux dimensions", en: "two-dimensional" }
+  definition:
+    fr: "Où les électrons ne peuvent se déplacer que dans un plan, comme sur une feuille infiniment mince."
+    en: "Where electrons can only move within a plane, as if on an infinitely thin sheet."
+  fiche: effet-hall-quantique
+- id: niveaux-landau
+  terme: { fr: "niveaux de Landau", en: "Landau levels" }
+  definition:
+    fr: "Les niveaux d’énergie permis pour un électron qui tourne dans un champ magnétique. Ils sont très régulièrement espacés."
+    en: "The allowed energy levels for an electron circling in a magnetic field. They are very evenly spaced."
+  fiche: effet-hall-quantique
+- id: barriere
+  terme: { fr: "barrière de potentiel", en: "potential barrier" }
+  definition:
+    fr: "Une zone que la particule n’a pas assez d’énergie pour traverser, comme une colline trop haute pour une bille. Ce n’est pas forcément un mur matériel : par exemple, une couche d’isolant ou une répulsion électrique."
+    en: "A region the particle does not have enough energy to cross, like a hill too high for a marble. It is not necessarily a material wall: for example, a layer of insulator or an electric repulsion."
+  fiche: effet-tunnel
+- id: temperature-critique
+  terme: { fr: "température critique", en: "critical temperature" }
+  definition:
+    fr: "La température en dessous de laquelle un matériau devient supraconducteur."
+    en: "The temperature below which a material becomes superconducting."
+  fiche: supraconductivite
+- id: effet-meissner
+  terme: { fr: "effet Meissner", en: "Meissner effect" }
+  definition:
+    fr: "Le fait qu’un supraconducteur chasse le champ magnétique de son intérieur. C’est ce qui permet de faire léviter un aimant."
+    en: "The fact that a superconductor drives the magnetic field out of its interior. This is what lets a magnet float."
+  fiche: supraconductivite

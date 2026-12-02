@@ -20,7 +20,7 @@ const intro = {
 
 <BaseLayout lang={lang} titre={titre} description={intro} urlAutreLangue={`/${autreLangue(lang)}/simulations/`} ambiance="nuit">
   <div class="mx-auto max-w-5xl px-5 pt-8 pb-20">
-    <nav aria-label="Fil d’Ariane" class="mb-6 text-sm text-doux">
+    <nav aria-label={t.filAriane} class="mb-6 text-sm text-doux">
       <a href={urlAccueil(lang)} class="hover:text-texte">{t.accueil}</a>
     </nav>
     <h1 class="text-4xl font-bold text-white">{titre}</h1>

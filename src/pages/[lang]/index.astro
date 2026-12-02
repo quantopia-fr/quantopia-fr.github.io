@@ -1,8 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Parcours from '../../components/ui/Parcours.astro';
+import Recherche from '../../components/ui/Recherche.astro';
 import { autreLangue, langues, nomSite, accroche, ui, parcoursDebutant, type Langue } from '../../i18n/ui';
-import { sectionsTriees, fichesParId, urlAccueil, urlSection, urlFiche, urlParcours } from '../../lib/contenu';
+import { sectionsTriees, fichesParId, urlAccueil, urlSection, urlFiche, urlParcours, urlRecherche } from '../../lib/contenu';
 
 export function getStaticPaths() {
   return langues.map((lang) => ({ params: { lang } }));
@@ -18,26 +19,28 @@ const intro = {
   fr: 'Une encyclopédie pour comprendre la physique quantique pas à pas. Chaque notion commence par une phrase qu’un enfant de 8 ans peut comprendre, puis va jusqu’aux vraies équations. Et chaque fiche dit clairement ce qui est prouvé, ce qui est interprété et ce qui reste une hypothèse.',
   en: 'An encyclopedia to understand quantum physics step by step. Every idea starts with a sentence an 8-year-old can understand, then goes all the way to the real equations. And every page says clearly what is proven, what is interpreted, and what is still a hypothesis.',
 }[lang];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: nomSite[lang],
+  description: accroche[lang],
+  inLanguage: lang,
+  url: new URL(urlAccueil(lang), Astro.site).href,
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: `${new URL(urlRecherche(lang), Astro.site).href}?q={search_term_string}`,
+    'query-input': 'required name=search_term_string',
+  },
+};
 ---
 
-<BaseLayout lang={lang} urlAutreLangue={urlAccueil(autreLangue(lang))} ambiance="nuit">
+<BaseLayout lang={lang} urlAutreLangue={urlAccueil(autreLangue(lang))} ambiance="nuit" jsonLd={jsonLd}>
   <section class="mx-auto max-w-5xl px-5 pt-16 pb-12 sm:pt-24">
     <h1 class="text-5xl leading-tight font-bold text-white sm:text-6xl">{nomSite[lang]}</h1>
     <p class="mt-3 text-2xl text-etoile">{accroche[lang]}</p>
     <p class="mt-6 max-w-2xl text-lg text-doux">{intro}</p>
 
-    <form role="search" class="mt-8 max-w-xl" onsubmit="return false">
-      <label for="recherche" class="sr-only">{t.rechercher}</label>
-      <input
-        id="recherche"
-        type="search"
-        placeholder={t.rechercher}
-        disabled
-        aria-describedby="recherche-aide"
-        class="w-full rounded-xl border border-ligne bg-nuit-2/80 px-5 py-3 text-lg text-texte placeholder:text-doux disabled:opacity-70"
-      />
-      <p id="recherche-aide" class="mt-2 text-sm text-doux">{t.rechercheBientot}</p>
-    </form>
+    <div class="mt-8"><Recherche lang={lang} /></div>
   </section>
 
   <section aria-labelledby="titre-parcours" class="mx-auto grid max-w-5xl gap-10 px-5 py-12 md:grid-cols-[1fr_1.2fr]">

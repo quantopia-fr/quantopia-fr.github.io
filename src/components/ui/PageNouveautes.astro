@@ -1,0 +1,47 @@
+---
+/** Page Nouveautés : mises à jour datées (collection `nouveautes`), les plus récentes en premier. */
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ui, autreLangue, type Langue } from '../../i18n/ui';
+import { sectionsTriees, urlNouveautes, urlId, titrePrevu, fichesParId } from '../../lib/contenu';
+
+interface Props { lang: Langue }
+const { lang } = Astro.props;
+const t = ui[lang];
+const sections = await sectionsTriees();
+const fiches = await fichesParId(lang);
+const entrees = (await getCollection('nouveautes')).map((e) => e.data).sort((a, b) => b.date.getTime() - a.date.getTime());
+const liens = await Promise.all(
+  entrees.map((e) =>
+    Promise.all(e.fiches.map(async (id) => ({ href: (await urlId(lang, id, sections))!, titre: fiches.get(id)?.data.titre ?? titrePrevu(id, lang, sections) ?? id }))),
+  ),
+);
+const format = (d: Date) => d.toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB', { year: 'numeric', month: 'long', day: 'numeric' });
+---
+
+<BaseLayout lang={lang} titre={t.nouveautes} description={t.nouveautesIntro} urlAutreLangue={urlNouveautes(autreLangue(lang))}>
+  <div class="mx-auto max-w-3xl px-5 pt-12 pb-20" data-pagefind-body>
+    <h1 class="text-4xl font-bold text-white sm:text-5xl">{t.nouveautes}</h1>
+    <p class="mt-4 text-xl text-doux">{t.nouveautesIntro}</p>
+    {entrees.length === 0 ? (
+      <p class="mt-10 rounded-xl border border-dashed border-ligne p-6 text-doux">{t.nouveautesVide}</p>
+    ) : (
+      <ol class="mt-10 space-y-8">
+        {entrees.map((e, i) => (
+          <li class="border-l-2 border-ligne pl-5">
+            <time datetime={e.date.toISOString().slice(0, 10)} class="text-sm text-doux">{format(e.date)}</time>
+            <h2 class="mt-1 text-2xl font-bold text-white">{e.titre[lang]}</h2>
+            {e.aConfirmer && <p class="mt-2 inline-block rounded border border-[#f5c76b]/50 px-2 py-0.5 text-sm text-[#f5c76b]">{t.aConfirmer}</p>}
+            <p class="mt-2">{e.texte[lang]}</p>
+            {liens[i].length > 0 && (
+              <p class="mt-2 text-base">{liens[i].map((l, j) => (<>{j > 0 && ' · '}<a href={l.href}>{l.titre}</a></>))}</p>
+            )}
+            {e.source && (
+              <p class="mt-1 text-sm text-doux">{t.sources} : {e.source.url ? <a href={e.source.url} class="underline">{e.source.titre}</a> : e.source.titre}</p>
+            )}
+          </li>
+        ))}
+      </ol>
+    )}
+  </div>
+</BaseLayout>

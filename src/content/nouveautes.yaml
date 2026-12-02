@@ -1,0 +1,12 @@
+# Nouveautés : mises à jour datées du site, reliées aux fiches concernées.
+# Ajoutées par la veille scientifique (sur une branche, relue avant fusion) ou à la main.
+# Un résultat isolé ou une prépublication est signalé « résultat récent, à confirmer » (champ aConfirmer).
+# Format :
+# - id: 2027-01-15-exemple
+#   date: 2027-01-15
+#   titre: { fr: "…", en: "…" }
+#   texte: { fr: "…", en: "…" }
+#   fiches: [intrication]
+#   source: { titre: "…", url: "…" }
+#   aConfirmer: true
+[]

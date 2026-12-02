@@ -1,15 +1,20 @@
 ---
 /** Cadre commun des schémas SVG animés : titre et description accessibles, légende visible.
  *  Chaque schéma met son dessin dans le slot ; ses animations doivent s'arrêter
- *  sous prefers-reduced-motion. */
+ *  sous prefers-reduced-motion. Un bouton pause/lecture (WCAG 2.2.2) fige les animations CSS ;
+ *  les schémas pilotés par script ont leur propre bouton et passent `pause={false}`. */
+import { estLangue } from '../../i18n/ui';
 interface Props {
   id: string;
   titre: string;
   legende: string;
   viewBox: string;
   largeur?: 'md' | 'xl' | '2xl';
+  pause?: boolean;
 }
-const { id, titre, legende, viewBox, largeur = 'md' } = Astro.props;
+const { id, titre, legende, viewBox, largeur = 'md', pause = true } = Astro.props;
+const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
+const libelles = lang === 'fr' ? { pause: 'Pause', lecture: 'Lecture', aria: 'Mettre en pause ou relancer l’animation' } : { pause: 'Pause', lecture: 'Play', aria: 'Pause or resume the animation' };
 const max = { md: 'max-w-md', xl: 'max-w-xl', '2xl': 'max-w-2xl' }[largeur];
 ---
 
@@ -20,4 +25,36 @@ const max = { md: 'max-w-md', xl: 'max-w-xl', '2xl': 'max-w-2xl' }[largeur];
     <slot />
   </svg>
   <figcaption class="mt-3 text-center text-sm leading-relaxed text-doux">{legende}</figcaption>
+  {pause && (
+    <div class="bouton-pause-schema mt-3 text-center">
+      <button type="button" aria-pressed="false" aria-label={libelles.aria} data-pause={libelles.pause} data-lecture={libelles.lecture}
+        class="rounded-lg border border-ligne px-3 py-1 text-sm text-doux hover:border-doux hover:text-texte">
+        ❚❚ {libelles.pause}
+      </button>
+    </div>
+  )}
 </figure>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.bouton-pause-schema button').forEach((b) => {
+    if (b.dataset.pret) return;
+    b.dataset.pret = '1';
+    // Schéma sans animation (tableau fixe) : pas de bouton.
+    if (b.closest('figure')!.getAnimations({ subtree: true }).length === 0) { b.parentElement!.remove(); return; }
+    b.addEventListener('click', () => {
+      const fig = b.closest('figure')!;
+      const enPause = fig.classList.toggle('en-pause');
+      b.setAttribute('aria-pressed', String(enPause));
+      b.textContent = enPause ? `▶ ${b.dataset.lecture}` : `❚❚ ${b.dataset.pause}`;
+    });
+  });
+</script>
+
+<style is:global>
+  figure.schema.en-pause *,
+  figure.schema.en-pause *::before,
+  figure.schema.en-pause *::after { animation-play-state: paused !important; }
+  @media (prefers-reduced-motion: reduce) {
+    .bouton-pause-schema { display: none; }
+  }
+</style>

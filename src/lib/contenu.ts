@@ -39,3 +39,39 @@ export function titrePrevu(id: string, lang: Langue, sections: Section[]): strin
 export function sectionDe(id: string, sections: Section[]): Section | undefined {
   return sections.find((s) => s.data.prevues.some((p) => p.id === id));
 }
+
+/** Pages de la section Ressources qui ont leur propre gabarit (pas des fiches MDX).
+ *  Clé = id du plan ; valeur = slug par langue. */
+export const pagesRessources: Record<string, Record<Langue, string>> = {
+  glossaire: { fr: 'glossaire', en: 'glossary' },
+  frise: { fr: 'frise', en: 'timeline' },
+};
+
+export function urlPageRessource(lang: Langue, id: string, sections: Section[]): string | undefined {
+  const slug = pagesRessources[id]?.[lang];
+  const s = sectionDe(id, sections);
+  return slug && s ? `/${lang}/${s.data.slug[lang]}/${slug}/` : undefined;
+}
+
+/** URL d'une entrée du plan, quelle qu'elle soit : fiche écrite, page Ressources, sinon sa section. */
+export async function urlId(lang: Langue, id: string, sections: Section[]): Promise<string | undefined> {
+  const fiche = (await fichesParId(lang)).get(id);
+  if (fiche) return urlFiche(lang, fiche, sections);
+  const page = urlPageRessource(lang, id, sections);
+  if (page) return page;
+  const s = sectionDe(id, sections);
+  return s ? urlSection(lang, s) : undefined;
+}
+
+/** Clé de tri alphabétique : sans article initial ni accents. */
+export function cleTri(texte: string): string {
+  return texte
+    .replace(/^(l’|l'|le |la |les |the |a |an )/i, '')
+    .replace(/^« ?/, '')
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase();
+}
+
+export const urlRecherche = (lang: Langue) => `/${lang}/${lang === 'fr' ? 'recherche' : 'search'}/`;
+export const urlNouveautes = (lang: Langue) => `/${lang}/${lang === 'fr' ? 'nouveautes' : 'whats-new'}/`;

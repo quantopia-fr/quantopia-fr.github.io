@@ -1,9 +1,18 @@
 ---
-/** Terme technique expliqué à sa première apparition.
- *  Étape 5 : la définition viendra automatiquement du glossaire (infobulle).
- *  En attendant, `def` donne une définition courte. */
-interface Props { def?: string }
-const { def } = Astro.props;
+/** Terme technique expliqué à sa première apparition (infobulle au survol et au clavier).
+ *  `id` : la définition vient du glossaire (src/content/glossaire.yaml) — à privilégier.
+ *  `def` : définition locale, pour un sens propre à la fiche. */
+import { getEntry } from 'astro:content';
+import { estLangue } from '../../i18n/ui';
+interface Props { id?: string; def?: string }
+const { id } = Astro.props;
+const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
+let def = Astro.props.def;
+if (id) {
+  const entree = await getEntry('glossaire', id);
+  if (!entree) throw new Error(`<Terme> : « ${id} » absent du glossaire`);
+  def ??= entree.data.definition[lang];
+}
 const idBulle = `terme-${Math.random().toString(36).slice(2, 9)}`;
 ---
 
@@ -25,7 +34,20 @@ const idBulle = `terme-${Math.random().toString(36).slice(2, 9)}`;
   )
 }
 
+<script>
+  // Échap masque l'infobulle sans déplacer le focus (WCAG 1.4.13) ; elle revient au prochain survol ou focus.
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') document.querySelectorAll<HTMLElement>('.terme').forEach((t) => (t.dataset.ferme = ''));
+  });
+  document.querySelectorAll<HTMLElement>('.terme').forEach((t) => {
+    const ouvrir = () => delete t.dataset.ferme;
+    t.addEventListener('mouseenter', ouvrir);
+    t.addEventListener('focusin', ouvrir);
+  });
+</script>
+
 <style>
+  .terme[data-ferme] .terme-bulle { opacity: 0 !important; visibility: hidden !important; }
   .terme-bulle {
     position: absolute;
     left: 0;

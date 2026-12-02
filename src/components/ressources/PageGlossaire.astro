@@ -1,0 +1,103 @@
+---
+/** Page Glossaire : entrées de src/content/glossaire.yaml + une entrée par fiche écrite
+ *  (titre et « en une phrase »), triées par ordre alphabétique avec un index des lettres.
+ *  Pour chaque terme : la fiche qui le détaille et les fiches où il est employé (<Terme id="…">). */
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ui, autreLangue, type Langue } from '../../i18n/ui';
+import { sectionsTriees, fichesDe, urlFiche, urlAccueil, urlSection, urlPageRessource, cleTri } from '../../lib/contenu';
+
+interface Props { lang: Langue }
+const { lang } = Astro.props;
+const t = ui[lang];
+const sections = await sectionsTriees();
+const ressources = sections.find((s) => s.id === 'ressources')!;
+const fiches = (await fichesDe(lang)).sort((a, b) => a.data.ordre - b.data.ordre);
+const ficheParId = new Map(fiches.map((f) => [f.data.id, f]));
+const glossaire = await getCollection('glossaire');
+
+type Entree = { ancre: string; terme: string; definition: string; lien?: { href: string; titre: string }; utilise: { href: string; titre: string }[]; estFiche: boolean };
+
+const entrees: Entree[] = glossaire.map((g) => {
+  const f = g.data.fiche ? ficheParId.get(g.data.fiche) : undefined;
+  const motif = `<Terme id="${g.id}"`;
+  return {
+    ancre: g.id,
+    terme: g.data.terme[lang],
+    definition: g.data.definition[lang],
+    lien: f ? { href: urlFiche(lang, f, sections), titre: f.data.titre } : undefined,
+    utilise: fiches
+      .filter((x) => x.body?.includes(motif) && x.data.id !== g.data.fiche)
+      .map((x) => ({ href: urlFiche(lang, x, sections), titre: x.data.titre })),
+    estFiche: false,
+  };
+});
+// Une fiche n'a pas d'entrée à part si un terme du glossaire la couvre déjà (ex. « boson » → « Les bosons »).
+const couverte = (f: (typeof fiches)[number]) =>
+  glossaire.some((g) => {
+    const k = cleTri(g.data.terme[lang]);
+    const titre = cleTri(f.data.titre);
+    return titre === k || (g.data.fiche === f.data.id && titre.startsWith(k));
+  });
+for (const f of fiches) {
+  if (couverte(f)) continue;
+  entrees.push({
+    ancre: `fiche-${f.data.id}`,
+    terme: f.data.titre,
+    definition: f.data.enUnePhrase,
+    lien: { href: urlFiche(lang, f, sections), titre: f.data.titre },
+    utilise: [],
+    estFiche: true,
+  });
+}
+entrees.sort((a, b) => cleTri(a.terme).localeCompare(cleTri(b.terme), lang));
+const lettre = (e: Entree) => cleTri(e.terme).charAt(0).toUpperCase();
+const lettres = [...new Set(entrees.map(lettre))];
+const groupes = lettres.map((l) => ({ l, items: entrees.filter((e) => lettre(e) === l) }));
+const urlAutre = urlPageRessource(autreLangue(lang), 'glossaire', sections)!;
+---
+
+<BaseLayout lang={lang} titre={t.glossaire} description={t.glossaireIntro} urlAutreLangue={urlAutre} accent={ressources.data.accent}>
+  <div class="mx-auto max-w-3xl px-5 pt-8 pb-20" data-pagefind-body data-pagefind-meta={`section:${ressources.data.titre[lang]}`}>
+    <nav aria-label={t.filAriane} class="mb-6 text-sm text-doux" data-pagefind-ignore>
+      <a href={urlAccueil(lang)} class="hover:text-texte">{t.accueil}</a> /
+      <a href={urlSection(lang, ressources)} class="hover:text-texte">{ressources.data.numero} · {ressources.data.titre[lang]}</a>
+    </nav>
+    <h1 class="text-4xl font-bold text-white sm:text-5xl">{t.glossaire}</h1>
+    <p class="mt-4 text-xl text-doux">{t.glossaireIntro}</p>
+
+    <nav aria-label={t.glossaireLettres} data-pagefind-ignore class="sticky top-0 z-10 -mx-5 mt-8 border-b border-ligne bg-ardoise/95 px-5 py-3 backdrop-blur">
+      <ul class="flex flex-wrap gap-1">
+        {lettres.map((l) => (
+          <li><a href={`#lettre-${l}`} class="block min-w-9 rounded-md px-2 py-1 text-center font-bold no-underline hover:bg-ardoise-2">{l}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    {groupes.map((g) => (
+      <section aria-labelledby={`lettre-${g.l}`} class="mt-10">
+        <h2 id={`lettre-${g.l}`} class="scroll-mt-20 text-3xl font-bold" style="color:var(--accent)">{g.l}</h2>
+        <dl class="mt-4 space-y-6">
+          {g.items.map((e) => (
+            <div id={e.ancre} class="scroll-mt-20 border-l-2 border-ligne pl-4">
+              <dt class="text-xl font-bold text-white">
+                {e.terme}
+                {e.estFiche && <span class="ml-2 rounded border border-ligne px-1.5 py-0.5 align-middle text-xs font-normal text-doux">{t.glossaireTypeFiche}</span>}
+              </dt>
+              <dd class="mt-1">{e.definition}</dd>
+              {e.lien && (
+                <dd class="mt-1 text-base"><a href={e.lien.href}>{t.glossaireFiche} : {e.lien.titre} →</a></dd>
+              )}
+              {e.utilise.length > 0 && (
+                <dd class="mt-1 text-base text-doux">
+                  {t.glossaireUtilise}{' '}
+                  {e.utilise.map((u, i) => (<>{i > 0 && ', '}<a href={u.href}>{u.titre}</a></>))}
+                </dd>
+              )}
+            </div>
+          ))}
+        </dl>
+      </section>
+    ))}
+  </div>
+</BaseLayout>

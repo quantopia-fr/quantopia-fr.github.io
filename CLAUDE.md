@@ -37,7 +37,7 @@ Les fiches forment un réseau (voisines, liens internes, glossaire).
 
 Frontmatter : `id` (commun FR/EN, doit figurer dans le plan de `sections.yaml`), `lang`, `slug` (localisé), `section` (id de section), `ordre`, `titre`, `enUnePhrase`, `statut` (demontre|interprete|speculatif), `schema`, `voisines`, `sources` (≥ 1), `relecture` (brouillon|relu), `derniereVerification`.
 
-Composants utilisables dans le MDX (fournis automatiquement, pas d'import) : `Simple`, `Vraiment`, `Experience`, `IdeesRecues`, `Mythe`, `PlusLoin`, `Statut type="…"`, `AVerifier note="…"`, `Terme def="…"`, `Lien id="…"` (lien interne par id ; mène à la section si la fiche n’existe pas encore — ne jamais écrire d’URL interne en dur).
+Composants utilisables dans le MDX (fournis automatiquement, pas d'import) : `Simple`, `Vraiment`, `Experience`, `IdeesRecues`, `Mythe`, `PlusLoin`, `Statut type="…"`, `AVerifier note="…"`, `Terme id="…"` (définition tirée de `glossaire.yaml`, à privilégier ; ou `def="…"` pour un sens propre à la fiche), `Lien id="…"` (lien interne par id ; mène à la section si la fiche n’existe pas encore — ne jamais écrire d’URL interne en dur).
 Fiche de référence : `src/content/fiches/fr/briques-matiere/atome.mdx`.
 
 ## Stack
@@ -48,7 +48,9 @@ Fiche de référence : `src/content/fiches/fr/briques-matiere/atome.mdx`.
 - i18n : routage manuel `src/pages/[lang]/…` ; URL localisées reliées par `id` ; `/` redirige selon la langue du navigateur. Pages hors fiches : `/fr/parcours/` ↔ `/en/path/`.
 - Simulations : TypeScript + canvas, chargées par `import()` quand elles deviennent visibles. Pour en ajouter une : dossier `src/simulations/<id>/`, entrée dans `registre.ts`, chargeur dans `Simulation.astro`. Une fiche l'affiche avec `schema: <id>`. Chaque simulation a sa page `/fr/simulations/<slug>/`. La physique simulée doit être exacte (formule en commentaire d'en-tête).
 - Recherche Pagefind (étape 5), police Atkinson Hyperlegible auto-hébergée (@fontsource).
-- `npm run verifier` (lancé automatiquement par `npm run build`) : couches présentes et dans l'ordre, paire FR/EN, ids du plan, voisines, `<AVerifier>` interdit dans une fiche « relu ».
+- `npm run verifier` (lancé automatiquement par `npm run build`) : couches présentes et dans l'ordre, paire FR/EN, ids du plan, voisines, `<AVerifier>` interdit dans une fiche « relu », `<Terme id>` présents dans le glossaire, glossaire / frise / nouveautés complets en FR + EN.
+- `npm run build` = vérificateur + `astro build` + `pagefind --site dist` (la recherche ne marche qu'après un build ; en `dev`, elle affiche un message).
+- Domaine du site : constante `SITE` dans `astro.config.mjs` (sitemap, canoniques, robots.txt, Open Graph).
 - Commandes : `npm run dev`, `npm run build`, `npm run check`.
 
 ## Arborescence
@@ -56,6 +58,13 @@ Fiche de référence : `src/content/fiches/fr/briques-matiere/atome.mdx`.
 ```
 src/content/sections.yaml        9 sections : accent, slugs FR/EN, titres, plan des fiches prévues
 src/content/fiches/{fr,en}/<id-section>/<slug>.mdx
+src/content/glossaire.yaml       glossaire FR/EN (ids utilisés par <Terme id>)
+src/content/frise.yaml           frise historique (chaque date renvoie à des fiches qui la sourcent)
+src/content/nouveautes.yaml      mises à jour datées (page Nouveautés, alimentée par la veille)
+src/components/ressources/       pages à gabarit propre de la section 8 (Glossaire, Frise) ; slugs dans `pagesRessources` (contenu.ts)
+src/components/ui/Recherche.astro  recherche Pagefind (index construit après le build)
+docs/veille-scientifique.md      cahier des charges de la tâche de veille
+.github/workflows/verification.yml  check + build sur chaque push et PR
 src/content.config.ts            schémas
 src/components/fiche/            couches, Mythe, Statut, AVerifier, Terme
 src/components/schemas/          schémas animés (Schema.astro = aiguillage par nom ; FigureSchema.astro = cadre commun SVG + légende accessible)
