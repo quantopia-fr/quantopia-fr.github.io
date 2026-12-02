@@ -1,0 +1,52 @@
+---
+/** Schéma animé (idée spéculative) : une corde fermée vibrant selon différents modes.
+ *  Forme : r(θ) = R + A·sin(nθ)·cos(ωt) ; on alterne entre les deux formes extrêmes (+A et −A) par fondu.
+ *  Chaque mode correspondrait, dans la théorie des cordes, à une particule différente. */
+import FigureSchema from './FigureSchema.astro';
+import { estLangue } from '../../i18n/ui';
+const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
+const fr = lang === 'fr';
+const t = {
+  titre: fr ? 'Des cordes qui vibrent (théorie non confirmée)' : 'Vibrating strings (unconfirmed theory)',
+  legende: fr
+    ? 'Selon la théorie des cordes, non confirmée par l’expérience, chaque particule serait une minuscule boucle de corde. Ici, trois boucles vibrent de trois façons différentes : dans cette théorie, chaque façon de vibrer correspondrait à une particule différente, comme chaque note d’une corde de guitare.'
+    : 'According to string theory, not confirmed by experiment, every particle would be a tiny loop of string. Here, three loops vibrate in three different ways: in this theory, each way of vibrating would correspond to a different particle, like each note of a guitar string.',
+  modes: fr ? ['mode 2', 'mode 3', 'mode 5'] : ['mode 2', 'mode 3', 'mode 5'],
+  hypothese: fr ? 'hypothèse non confirmée' : 'unconfirmed hypothesis',
+};
+const forme = (n: number, signe: number) => {
+  let d = '';
+  for (let i = 0; i <= 120; i++) {
+    const th = (i / 120) * 2 * Math.PI;
+    const r = 52 + signe * 12 * Math.sin(n * th);
+    d += `${i ? ' L' : 'M'}${(r * Math.cos(th)).toFixed(1)},${(r * Math.sin(th)).toFixed(1)}`;
+  }
+  return d + ' Z';
+};
+const modes = [2, 3, 5].map((n, i) => ({ n, x: 100 + i * 170, plus: forme(n, 1), moins: forme(n, -1), du: (1.4 / Math.sqrt(n)).toFixed(2) }));
+---
+
+<FigureSchema id="cordes-vibrantes" titre={t.titre} legende={t.legende} viewBox="0 0 540 210" largeur="xl">
+  {modes.map((m, i) => (
+    <g transform={`translate(${m.x},95)`}>
+      <path d={m.plus} class="corde plus" style={`animation-duration:${m.du}s`}></path>
+      <path d={m.moins} class="corde moins" style={`animation-duration:${m.du}s`}></path>
+      <text y="88" text-anchor="middle" class="petit">{t.modes[i]}</text>
+    </g>
+  ))}
+  <text x="270" y="204" text-anchor="middle" class="avertissement">{t.hypothese}</text>
+</FigureSchema>
+
+<style>
+  .corde { fill: none; stroke: var(--accent); stroke-width: 2.5; }
+  .plus { animation-name: plus; animation-iteration-count: infinite; animation-direction: alternate; animation-timing-function: ease-in-out; }
+  .moins { animation-name: moins; animation-iteration-count: infinite; animation-direction: alternate; animation-timing-function: ease-in-out; }
+  @keyframes plus { from { opacity: 1; } to { opacity: .1; } }
+  @keyframes moins { from { opacity: .1; } to { opacity: 1; } }
+  .petit { fill: #b4b9c4; font-size: 12px; }
+  .avertissement { fill: #c7a4ff; font-size: 12px; font-weight: 700; }
+  @media (prefers-reduced-motion: reduce) {
+    .plus, .moins { animation: none; }
+    .moins { opacity: .25; }
+  }
+</style>

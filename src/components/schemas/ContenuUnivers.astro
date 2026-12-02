@@ -1,0 +1,52 @@
+---
+/** Schéma animé : contenu énergétique de l'Univers aujourd'hui (Planck 2018, arrondi) :
+ *  énergie sombre ≈ 68 %, matière noire ≈ 27 %, matière ordinaire ≈ 5 %.
+ *  Plus, en bas, l'écart entre l'énergie du vide calculée (coupure de Planck) et l'énergie sombre observée : ≈ 10¹²⁰. */
+import FigureSchema from './FigureSchema.astro';
+import { estLangue } from '../../i18n/ui';
+const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
+const fr = lang === 'fr';
+const t = {
+  titre: fr ? 'De quoi est fait l’Univers ?' : 'What is the Universe made of?',
+  legende: fr
+    ? 'D’après les mesures du satellite Planck, environ 68 % du contenu de l’Univers est de l’énergie sombre, 27 % de la matière noire, et seulement 5 % de la matière ordinaire (atomes, étoiles, nous). L’énergie sombre pourrait être l’énergie du vide, mais le calcul de celle-ci donne une valeur environ 10¹²⁰ fois trop grande.'
+    : 'According to measurements by the Planck satellite, about 68% of the Universe’s content is dark energy, 27% dark matter, and only 5% ordinary matter (atoms, stars, us). Dark energy could be vacuum energy, but calculating the latter gives a value about 10¹²⁰ times too large.',
+  parts: fr ? ['énergie sombre', 'matière noire', 'matière ordinaire'] : ['dark energy', 'dark matter', 'ordinary matter'],
+  ecart: fr ? 'énergie du vide calculée ÷ énergie sombre observée ≈ 10¹²⁰' : 'calculated vacuum energy ÷ observed dark energy ≈ 10¹²⁰',
+};
+const parts = [0.68, 0.27, 0.05];
+const couleurs = ['#7fa6ff', '#c7a4ff', '#f2b84b'];
+const R = 90, CX = 150, CY = 120;
+let debut = -Math.PI / 2;
+const secteurs = parts.map((p, i) => {
+  const fin = debut + p * 2 * Math.PI;
+  const grand = p > 0.5 ? 1 : 0;
+  const d = `M${CX},${CY} L${(CX + R * Math.cos(debut)).toFixed(1)},${(CY + R * Math.sin(debut)).toFixed(1)} A${R},${R} 0 ${grand} 1 ${(CX + R * Math.cos(fin)).toFixed(1)},${(CY + R * Math.sin(fin)).toFixed(1)} Z`;
+  debut = fin;
+  return { d, c: couleurs[i] };
+});
+---
+
+<FigureSchema id="contenu-univers" titre={t.titre} legende={t.legende} viewBox="0 0 540 260" largeur="xl">
+  {secteurs.map((s, i) => <path d={s.d} fill={s.c} class={`secteur s${i}`}></path>)}
+  {t.parts.map((nom, i) => (
+    <g transform={`translate(290,${80 + i * 36})`} class={`legende-part s${i}`}>
+      <rect width="18" height="18" rx="3" fill={couleurs[i]}></rect>
+      <text x="28" y="14" class="etiquette">{Math.round(parts[i] * 100)}{fr ? ' %' : '%'} · {nom}</text>
+    </g>
+  ))}
+  <text x="270" y="246" text-anchor="middle" class="petit">{t.ecart}</text>
+</FigureSchema>
+
+<style>
+  .secteur { stroke: #070b18; stroke-width: 2; animation: secteur 9s ease-in-out infinite; opacity: .55; }
+  .legende-part { animation: secteur 9s ease-in-out infinite; opacity: .55; }
+  .s1 { animation-delay: 3s; }
+  .s2 { animation-delay: 6s; }
+  @keyframes secteur { 0%, 100% { opacity: .55; } 6%, 26% { opacity: 1; } 33% { opacity: .55; } }
+  .etiquette { fill: #ebe7df; font-size: 14px; }
+  .petit { fill: #b4b9c4; font-size: 12px; }
+  @media (prefers-reduced-motion: reduce) {
+    .secteur, .legende-part { animation: none; opacity: 1; }
+  }
+</style>

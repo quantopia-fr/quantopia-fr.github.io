@@ -1,0 +1,136 @@
+---
+id: rayonnement-hawking
+lang: en
+slug: hawking-radiation
+section: frontieres
+ordre: 4
+titre: "Hawking radiation"
+enUnePhrase: "According to a calculation by Stephen Hawking, black holes are not completely black: they would give off a very faint glow and eventually evaporate. This has never been observed for a real black hole."
+statut: speculatif
+schema: trou-noir-hawking
+voisines: [gravite-quantique, energie-vide, theorie-cordes, corps-noir, intrication, theorie-quantique-champs]
+sources:
+  - titre: "Black hole explosions?"
+    auteur: "S. W. Hawking"
+    annee: 1974
+    detail: "Nature 248, 30"
+  - titre: "Particle creation by black holes"
+    auteur: "S. W. Hawking"
+    annee: 1975
+    detail: "Communications in Mathematical Physics 43, 199"
+  - titre: "Black Holes and Entropy"
+    auteur: "J. D. Bekenstein"
+    annee: 1973
+    detail: "Physical Review D 7, 2333"
+  - titre: "Observation of quantum Hawking radiation and its entanglement in an analogue black hole"
+    auteur: "J. Steinhauer"
+    annee: 2016
+    detail: "Nature Physics 12, 959"
+  - titre: "Observation of thermal Hawking radiation and its temperature in an analogue black hole"
+    auteur: "J. R. Muñoz de Nova, K. Golubkov, V. I. Kolobov, J. Steinhauer"
+    annee: 2019
+    detail: "Nature 569, 688"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+A **black hole** is a region of space where gravity is so strong that nothing, not even light, can get out. Its boundary is called the **horizon**.
+
+In 1974, the British physicist **Stephen Hawking** made a surprising calculation. By adding quantum physics to the description of black holes, he found that they are **not quite black**: they would give off a very faint light, like a slightly warm object. By giving off this light, they would slowly lose mass, and eventually **evaporate** completely.
+
+For a black hole with the mass of the Sun, this glow would be incredibly faint, much colder than the space around it. And evaporation would take far, far longer than the current age of the Universe.
+
+That is why **nobody has ever observed** this radiation from a real black hole. But Hawking’s calculation is considered very solid by most physicists.
+
+</Simple>
+
+<Vraiment>
+
+<Statut type="speculatif">
+
+Hawking radiation is a **theoretical prediction**, considered robust by most physicists, but **never observed** for an astrophysical black hole. Laboratory analogues have been observed.
+
+</Statut>
+
+**The calculation.** Hawking applied <Lien id="theorie-quantique-champs">quantum field theory</Lien> to the curved spacetime around a black hole (without needing a complete theory of <Lien id="gravite-quantique">quantum gravity</Lien>). He found that a distant observer must receive **thermal** radiation, like that of a <Lien id="corps-noir">black body</Lien>, at a temperature that depends on the black hole’s mass.
+
+**The picture often given** (a picture, not the calculation): near the horizon, vacuum fluctuations create pairs of particles; one falls into the black hole, the other escapes. Hawking himself said this picture was only a way of talking about his calculation. The diagram at the top of the page uses this picture.
+
+**The smaller a black hole, the hotter it is.**
+
+- A black hole with the Sun’s mass: about 60 billionths of a degree above absolute zero. Much colder than the Universe’s fossil radiation (2.7 K): today, it absorbs more than it emits.
+- It would take about $10^{67}$ years to evaporate.
+- Tiny black holes, if they existed (“primordial black holes”), would be very hot and evaporate quickly. None has ever been detected.
+
+**The entropy of black holes.** Jacob Bekenstein had proposed in 1972–1973 that a black hole has an entropy proportional to the area of its horizon. Hawking’s calculation fixed the constant and gave black holes a real temperature: they obey the laws of thermodynamics.
+
+**The information paradox.** If a black hole evaporates completely into purely thermal radiation, what happens to the information about what fell in? Quantum physics forbids it from being destroyed. This “information paradox”, posed by Hawking in 1976, is one of the great puzzles of theoretical physics.
+
+<Statut type="speculatif">
+
+Since 2019, theoretical calculations (known as “islands”) suggest that information could indeed come back out in the radiation, as quantum physics requires. These results are much debated and rely on approximations; the question is not settled.
+
+</Statut>
+
+</Vraiment>
+
+<Experience>
+
+**No direct observation.** The Hawking radiation of a stellar-mass black hole is billions of times too faint to detect, drowned in the Universe’s fossil radiation. Gamma-ray telescopes also look for the final explosion of possible small primordial black holes: nothing has been found, which limits how many there could be.
+
+**“Lab” black holes.** The physicist William Unruh noticed in 1981 that a fluid flowing faster than the speed of sound creates a “horizon” for sound, analogous to a black hole’s horizon for light. At the Technion in Israel, Jeff Steinhauer created such horizons in Bose–Einstein condensates:
+
+- in **2016**, he observed pairs of correlated “sound particles” on either side of the horizon, as predicted by Hawking’s mechanism;
+- in **2019**, with colleagues, he measured that this radiation has a thermal spectrum, at the temperature predicted by Hawking’s formula applied to his system.
+
+These experiments confirm that Hawking’s **mechanism** works in analogue systems. They do not prove that real black holes radiate, and some physicists debate how these experiments should be interpreted.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="Black holes have been observed evaporating.">
+
+No. No Hawking radiation has been detected from a real black hole. The observations concern laboratory analogues.
+
+</Mythe>
+
+<Mythe idee="Black holes suck up everything around them like a vacuum cleaner.">
+
+From a distance, a black hole attracts like any object of the same mass. If the Sun were replaced by a black hole of the same mass, the Earth would keep orbiting it on the same orbit.
+
+</Mythe>
+
+<Mythe idee="Accelerators like the LHC could create a dangerous black hole.">
+
+Cosmic rays have produced far more energetic collisions on the Earth, the Moon and stars for billions of years, without any damage. Detailed safety studies have confirmed this. The LHC has not observed any micro black hole anyway.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Hawking temperature** of a black hole of mass $M$:
+
+$$
+T_H = \frac{\hbar c^3}{8\pi G M k_B} \approx 6.2 \times 10^{-8}\ \text{K} \times \frac{M_\odot}{M}
+$$
+
+**Bekenstein–Hawking entropy** (horizon area $A$):
+
+$$
+S = \frac{k_B c^3 A}{4 G \hbar} = \frac{k_B A}{4 \ell_P^2}
+$$
+
+**Evaporation time** (order of magnitude, counting only photons and a few massless particles):
+
+$$
+t_\text{evap} \approx \frac{5120\,\pi\, G^2 M^3}{\hbar c^4} \approx 2 \times 10^{67}\ \text{years} \times \left(\frac{M}{M_\odot}\right)^3
+$$
+
+**Acoustic analogue.** In a fluid whose flow speed $v$ exceeds the speed of sound $c_s$ at the “horizon”, the analogue Hawking temperature is $T = \hbar\kappa / (2\pi k_B)$, where $\kappa = |d(v - c_s)/dx|$ at the horizon.
+
+</PlusLoin>

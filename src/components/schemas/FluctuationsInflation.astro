@@ -1,0 +1,73 @@
+---
+/** Schéma animé : scénario de l'inflation (le mieux étayé, non prouvé).
+ *  1. fluctuations quantiques minuscules ; 2. inflation : étirement gigantesque ;
+ *  3. rayonnement fossile : variations de température d'environ 1/100 000 ; 4. galaxies formées par la gravité.
+ *  Panneaux qui s'allument tour à tour ; motifs tirés d'un générateur pseudo-aléatoire fixe. */
+import FigureSchema from './FigureSchema.astro';
+import { estLangue } from '../../i18n/ui';
+const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
+const fr = lang === 'fr';
+const t = {
+  titre: fr ? 'Des fluctuations quantiques aux galaxies' : 'From quantum fluctuations to galaxies',
+  legende: fr
+    ? 'Le scénario de l’inflation, le mieux étayé mais pas prouvé. 1 : dans l’Univers tout jeune et minuscule, des fluctuations quantiques. 2 : l’inflation les étire à des tailles gigantesques. 3 : elles deviennent de minuscules différences de température dans le rayonnement fossile, observées par les satellites. 4 : en des milliards d’années, la gravité rassemble la matière en galaxies.'
+    : 'The inflation scenario, the best supported but not proven. 1: in the very young, tiny Universe, quantum fluctuations. 2: inflation stretches them to gigantic sizes. 3: they become tiny temperature differences in the fossil radiation, observed by satellites. 4: over billions of years, gravity gathers matter into galaxies.',
+  etapes: fr
+    ? ['fluctuations quantiques', 'inflation', 'rayonnement fossile', 'galaxies']
+    : ['quantum fluctuations', 'inflation', 'fossil radiation', 'galaxies'],
+};
+let graine = 42;
+const alea = () => ((graine = (graine * 16807) % 2147483647) - 1) / 2147483646;
+const taches = Array.from({ length: 40 }, () => ({ x: alea() * 90 - 45, y: alea() * 90 - 45, r: 4 + alea() * 9, chaud: alea() < 0.5 }));
+const galaxies = Array.from({ length: 24 }, () => ({ x: alea() * 90 - 45, y: alea() * 90 - 45, r: 1 + alea() * 2.5 }));
+const points = Array.from({ length: 30 }, () => ({ x: alea() * 16 - 8, y: alea() * 16 - 8 }));
+---
+
+<FigureSchema id="fluctuations-inflation" titre={t.titre} legende={t.legende} viewBox="0 0 540 200" largeur="2xl">
+  <defs>
+    <clipPath id="fi-cadre"><rect x="-50" y="-50" width="100" height="100" rx="8"></rect></clipPath>
+  </defs>
+  <g transform="translate(70,90)" class="etape e0">
+    <rect x="-50" y="-50" width="100" height="100" rx="8" class="cadre"></rect>
+    <g class="tremble">{points.map((p) => <circle cx={p.x} cy={p.y} r="1.3" class="point"></circle>)}</g>
+  </g>
+  <g transform="translate(200,90)" class="etape e1">
+    <rect x="-50" y="-50" width="100" height="100" rx="8" class="cadre"></rect>
+    <g clip-path="url(#fi-cadre)"><g class="gonfle">{points.map((p) => <circle cx={p.x} cy={p.y} r="1.3" class="point"></circle>)}</g></g>
+  </g>
+  <g transform="translate(330,90)" class="etape e2">
+    <rect x="-50" y="-50" width="100" height="100" rx="8" class="fond-cmb"></rect>
+    <g clip-path="url(#fi-cadre)">{taches.map((s) => <circle cx={s.x} cy={s.y} r={s.r} fill={s.chaud ? '#ff8f66' : '#7fa6ff'} opacity=".35"></circle>)}</g>
+  </g>
+  <g transform="translate(460,90)" class="etape e3">
+    <rect x="-50" y="-50" width="100" height="100" rx="8" class="cadre"></rect>
+    {galaxies.map((g) => <ellipse cx={g.x} cy={g.y} rx={g.r * 2} ry={g.r} class="galaxie"></ellipse>)}
+  </g>
+  {t.etapes.map((e, i) => (
+    <text x={70 + i * 130} y="166" text-anchor="middle" class="etiquette">{i + 1}. {e}</text>
+  ))}
+  {[0, 1, 2].map((i) => <path d={`M${125 + i * 130},90 h20 m-6,-5 l6,5 l-6,5`} class="fleche"></path>)}
+</FigureSchema>
+
+<style>
+  .cadre { fill: #070b18; stroke: #2a3242; }
+  .fond-cmb { fill: #1c2230; stroke: #2a3242; }
+  .point { fill: #cfe0ff; }
+  .galaxie { fill: #ffd9a0; opacity: .8; }
+  .etiquette { fill: #ebe7df; font-size: 12px; }
+  .fleche { fill: none; stroke: #b4b9c4; stroke-width: 2; }
+  .etape { animation: etape 10s ease-in-out infinite; opacity: .4; }
+  .e1 { animation-delay: 2.5s; }
+  .e2 { animation-delay: 5s; }
+  .e3 { animation-delay: 7.5s; }
+  @keyframes etape { 0%, 100% { opacity: .4; } 5%, 25% { opacity: 1; } 32% { opacity: .4; } }
+  .tremble { animation: tremble .3s steps(2) infinite; }
+  @keyframes tremble { 0% { transform: translate(0.6px, -0.6px); } 100% { transform: translate(-0.6px, 0.6px); } }
+  .gonfle { animation: gonfle 10s ease-in infinite; animation-delay: 2.5s; }
+  @keyframes gonfle { 0% { transform: scale(1); } 20%, 100% { transform: scale(5.5); } }
+  @media (prefers-reduced-motion: reduce) {
+    .etape, .tremble, .gonfle { animation: none; }
+    .etape { opacity: 1; }
+    .gonfle { transform: scale(5.5); }
+  }
+</style>

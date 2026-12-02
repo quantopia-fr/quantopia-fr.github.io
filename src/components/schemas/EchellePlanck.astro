@@ -1,0 +1,56 @@
+---
+/** Schéma animé : échelle des longueurs (logarithmique), de l'humain à la longueur de Planck.
+ *  Repères : humain ~1 m ; atome ~10⁻¹⁰ m ; proton ~10⁻¹⁵ m ; LHC sonde ~10⁻¹⁹ m ; longueur de Planck 1,6 × 10⁻³⁵ m.
+ *  La zone entre 10⁻¹⁹ et 10⁻³⁵ m (≈ 16 ordres de grandeur) n'est accessible à aucune expérience. */
+import FigureSchema from './FigureSchema.astro';
+import { estLangue } from '../../i18n/ui';
+const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
+const fr = lang === 'fr';
+const t = {
+  titre: fr ? 'Jusqu’où peut-on regarder ?' : 'How far down can we look?',
+  legende: fr
+    ? 'Une échelle de longueurs où chaque graduation divise par 100 000. On a exploré la matière de la taille humaine jusqu’à environ un dix-millième de la taille d’un proton, grâce aux plus puissants accélérateurs. Les effets quantiques de la gravité ne deviendraient importants qu’à la longueur de Planck, encore environ dix millions de milliards de fois plus petite (10¹⁶). Personne ne peut aller y voir.'
+    : 'A length scale where each tick divides by 100,000. Matter has been explored from human size down to about a ten-thousandth of a proton’s size, thanks to the most powerful accelerators. The quantum effects of gravity would only become important at the Planck length, about ten million billion times smaller still (10¹⁶). Nobody can go and look there.',
+  reperes: fr
+    ? ['humain', 'atome', 'proton', 'LHC', 'longueur de Planck']
+    : ['human', 'atom', 'proton', 'LHC', 'Planck length'],
+  explore: fr ? 'exploré par l’expérience' : 'explored by experiment',
+  inconnu: fr ? 'inaccessible : 16 ordres de grandeur' : 'out of reach: 16 orders of magnitude',
+};
+const X = (log: number) => 30 + ((0 - log) / 35) * 480; // 10⁰ m → 30 ; 10⁻³⁵ m → 510
+const reperes = [0, -10, -15, -19, -34.8];
+---
+
+<FigureSchema id="echelle-planck" titre={t.titre} legende={t.legende} viewBox="0 0 540 200" largeur="xl">
+  <rect x={X(0)} y="80" width={X(-19) - X(0)} height="18" rx="4" class="explore"></rect>
+  <rect x={X(-19)} y="80" width={X(-34.8) - X(-19)} height="18" rx="4" class="inconnu"></rect>
+  <text x={(X(0) + X(-19)) / 2} y="72" text-anchor="middle" class="etiquette">{t.explore}</text>
+  <text x={(X(-19) + X(-34.8)) / 2} y="72" text-anchor="middle" class="etiquette inc">{t.inconnu}</text>
+  {[0, -5, -10, -15, -20, -25, -30, -35].map((l) => (
+    <g>
+      <line x1={X(l)} x2={X(l)} y1="100" y2="108" class="grad"></line>
+      <text x={X(l)} y="122" text-anchor="middle" class="petit">10<tspan dy="-5" font-size="8">{l === 0 ? '0' : '−' + -l}</tspan></text>
+    </g>
+  ))}
+  {reperes.map((l, i) => (
+    <g>
+      <line x1={X(l)} x2={X(l)} y1="134" y2="146" class="repere"></line>
+      <text x={X(l)} y={i % 2 ? 176 : 160} text-anchor="middle" class="nom">{t.reperes[i]}</text>
+    </g>
+  ))}
+  <circle cx={X(0)} cy="89" r="6" class="sonde"></circle>
+  <text x="510" y="194" text-anchor="end" class="petit">{fr ? 'mètres' : 'metres'}</text>
+</FigureSchema>
+
+<style>
+  .explore { fill: var(--accent); fill-opacity: .6; }
+  .inconnu { fill: none; stroke: #b4b9c4; stroke-dasharray: 4 4; }
+  .grad, .repere { stroke: #b4b9c4; }
+  .petit { fill: #b4b9c4; font-size: 11px; }
+  .nom { fill: #ebe7df; font-size: 12px; }
+  .etiquette { fill: #ebe7df; font-size: 12px; font-weight: 700; }
+  .inc { fill: #b4b9c4; }
+  .sonde { fill: #ffffff; animation: sonde 7s ease-in-out infinite; }
+  @keyframes sonde { 0% { transform: translateX(0); } 55%, 70% { transform: translateX(260px); opacity: 1; } 78% { transform: translateX(280px); opacity: .2; } 90% { transform: translateX(260px); opacity: 1; } 100% { transform: translateX(0); } }
+  @media (prefers-reduced-motion: reduce) { .sonde { animation: none; } }
+</style>

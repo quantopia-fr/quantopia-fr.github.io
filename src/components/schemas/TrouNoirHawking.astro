@@ -1,0 +1,65 @@
+---
+/** Schéma animé : l'image souvent utilisée pour le rayonnement de Hawking (une image, pas le calcul).
+ *  Des paires apparaissent près de l'horizon ; l'une tombe, l'autre s'échappe. Le trou noir rétrécit très légèrement
+ *  au fil du cycle (exagéré). Températures : T_H ≈ 6,2 × 10⁻⁸ K × (M☉/M). */
+import FigureSchema from './FigureSchema.astro';
+import { estLangue } from '../../i18n/ui';
+const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
+const fr = lang === 'fr';
+const t = {
+  titre: fr ? 'Un trou noir qui rayonne (prédiction non observée)' : 'A black hole that glows (unobserved prediction)',
+  legende: fr
+    ? 'L’image souvent utilisée pour expliquer le calcul de Hawking : près de l’horizon d’un trou noir, des paires de particules apparaissent ; l’une tombe dans le trou noir, l’autre s’échappe. Vu de loin, le trou noir émet une très faible lueur et perd lentement de la masse. Ce n’est qu’une image du calcul, et ce rayonnement n’a jamais été observé pour un vrai trou noir.'
+    : 'The picture often used to explain Hawking’s calculation: near a black hole’s horizon, pairs of particles appear; one falls into the black hole, the other escapes. Seen from afar, the black hole gives off a very faint glow and slowly loses mass. This is only a picture of the calculation, and the radiation has never been observed for a real black hole.',
+  horizon: fr ? 'horizon' : 'horizon',
+  tombe: fr ? 'tombe' : 'falls in',
+  echappe: fr ? 's’échappe' : 'escapes',
+  temp: fr ? 'masse du Soleil : environ 60 milliardièmes de degré' : 'mass of the Sun: about 60 billionths of a degree',
+};
+const paires = [0, 60, 130, 200, 260, 320].map((a, i) => ({ a, d: (i * 0.8).toFixed(1) }));
+---
+
+<FigureSchema id="trou-noir-hawking" titre={t.titre} legende={t.legende} viewBox="0 0 540 280" largeur="xl">
+  <defs>
+    <radialGradient id="tn-halo">
+      <stop offset=".6" stop-color="#000000" stop-opacity="1"></stop>
+      <stop offset=".75" stop-color="var(--accent)" stop-opacity=".35"></stop>
+      <stop offset="1" stop-color="var(--accent)" stop-opacity="0"></stop>
+    </radialGradient>
+  </defs>
+  <g transform="translate(270,130)">
+    <circle r="110" fill="url(#tn-halo)" class="halo"></circle>
+    <circle r="66" class="trou"></circle>
+    <circle r="66" class="horizon"></circle>
+    {paires.map((p) => (
+      <g transform={`rotate(${p.a})`}>
+        <g class="paire" style={`animation-delay:${p.d}s`}>
+          <circle cx="72" cy="0" r="4" class="entrante"></circle>
+          <circle cx="78" cy="0" r="4" class="sortante"></circle>
+        </g>
+      </g>
+    ))}
+  </g>
+  <text x="270" y="56" text-anchor="middle" class="petit">{t.horizon}</text>
+  <text x="270" y="272" text-anchor="middle" class="petit">{t.temp}</text>
+</FigureSchema>
+
+<style>
+  .trou { fill: #000000; }
+  .horizon { fill: none; stroke: #b4b9c4; stroke-dasharray: 3 4; }
+  .entrante { fill: #7fa6ff; }
+  .sortante { fill: #ffd9a0; }
+  .petit { fill: #b4b9c4; font-size: 12px; }
+  .paire { opacity: 0; animation: paire 4.8s ease-in infinite; }
+  .paire .entrante { animation: entre 4.8s ease-in infinite; animation-delay: inherit; }
+  .paire .sortante { animation: sort 4.8s ease-out infinite; animation-delay: inherit; }
+  .halo { animation: halo 4s ease-in-out infinite alternate; }
+  @keyframes paire { 0% { opacity: 0; } 5%, 60% { opacity: 1; } 75%, 100% { opacity: 0; } }
+  @keyframes entre { 0%, 10% { transform: translateX(0); opacity: 1; } 40% { transform: translateX(-12px); opacity: 0; } 100% { opacity: 0; } }
+  @keyframes sort { 0%, 10% { transform: translateX(0); } 70% { transform: translateX(110px); } 100% { transform: translateX(110px); } }
+  @keyframes halo { from { opacity: .6; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .paire, .paire .entrante, .paire .sortante, .halo { animation: none; }
+    .paire { opacity: 1; }
+  }
+</style>
