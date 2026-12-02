@@ -36,6 +36,7 @@ const jsonLd = {
   description: accroche[lang],
   inLanguage: lang,
   url: new URL(urlAccueil(lang), Astro.site).href,
+  publisher: { '@type': 'Organization', name: nomSite[lang], logo: new URL('/icon-512.png', Astro.site).href },
   potentialAction: {
     '@type': 'SearchAction',
     target: `${new URL(urlRecherche(lang), Astro.site).href}?q={search_term_string}`,

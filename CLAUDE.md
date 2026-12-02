@@ -64,6 +64,7 @@ src/content/frise.yaml           frise historique (chaque date renvoie à des fi
 src/content/nouveautes.yaml      mises à jour datées (page Nouveautés, alimentée par la veille)
 src/content/{experiences-cles,physiciens,pseudo-science}.yaml  pages de la section 8 (chaque entrée renvoie à des fiches)
 scripts/image-partage.mjs        génère public/partage-{fr,en}.png (image Open Graph)
+scripts/icones.mjs               génère le logo et les icônes (favicon.svg/.ico, apple-touch-icon, icon-192/512, site.webmanifest)
 src/components/ressources/       pages à gabarit propre de la section 8 (Glossaire, Frise) ; slugs dans `pagesRessources` (contenu.ts)
 src/components/ui/Recherche.astro  recherche Pagefind (index construit après le build)
 docs/veille-scientifique.md      cahier des charges de la tâche de veille
