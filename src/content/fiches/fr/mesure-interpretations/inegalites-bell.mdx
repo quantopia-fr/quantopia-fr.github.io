@@ -1,0 +1,137 @@
+---
+id: inegalites-bell
+lang: fr
+slug: inegalites-bell
+section: mesure-interpretations
+ordre: 6
+titre: "Les inégalités de Bell"
+enUnePhrase: "John Bell a trouvé une limite que doivent respecter toutes les explications « à l’ancienne » des particules intriquées ; les expériences dépassent cette limite."
+statut: demontre
+schema: jeu-bell
+voisines: [epr, variables-cachees, intrication, cryptographie-quantique, bohm, copenhague]
+sources:
+  - titre: "On the Einstein Podolsky Rosen paradox"
+    auteur: "J. S. Bell"
+    annee: 1964
+    detail: "Physics 1, 195"
+  - titre: "Proposed Experiment to Test Local Hidden-Variable Theories"
+    auteur: "J. F. Clauser, M. A. Horne, A. Shimony, R. A. Holt"
+    annee: 1969
+    detail: "Physical Review Letters 23, 880"
+  - titre: "Experimental Test of Bell’s Inequalities Using Time-Varying Analyzers"
+    auteur: "A. Aspect, J. Dalibard, G. Roger"
+    annee: 1982
+    detail: "Physical Review Letters 49, 1804"
+  - titre: "Loophole-free Bell inequality violation using electron spins separated by 1.3 kilometres"
+    auteur: "B. Hensen et al."
+    annee: 2015
+    detail: "Nature 526, 682"
+  - titre: "Challenging local realism with human choices"
+    auteur: "The BIG Bell Test Collaboration"
+    annee: 2018
+    detail: "Nature 557, 212"
+  - titre: "Prix Nobel de physique 2022 (A. Aspect, J. F. Clauser, A. Zeilinger)"
+    auteur: "Fondation Nobel"
+    url: "https://www.nobelprize.org/prizes/physics/2022/press-release/"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+Voici un jeu. Alice et Bob sont dans deux pièces séparées, sans téléphone. À chaque manche, un arbitre pose à chacun une question au hasard (« A » ou « B »), et chacun doit répondre « 0 » ou « 1 ».
+
+- Ils **gagnent** si leurs réponses sont **identiques**… sauf quand les deux ont reçu la question « B » : là, ils doivent répondre **différemment**.
+
+Avant de commencer, Alice et Bob peuvent se mettre d’accord sur une stratégie, mais ensuite ils ne peuvent plus communiquer. Quelle que soit leur stratégie, ils ne peuvent pas gagner plus de **3 manches sur 4** en moyenne. Essaie dans le jeu en haut de la page !
+
+Mais si Alice et Bob partagent des **particules intriquées**, et répondent en mesurant chacun la sienne, ils gagnent environ **85 manches sur 100**. Plus que ce que permet n’importe quelle stratégie décidée à l’avance.
+
+C’est exactement ce que l’on mesure en laboratoire. C’est la preuve que les particules intriquées ne se contentent pas de transporter des « instructions » préparées au départ.
+
+</Simple>
+
+<Vraiment>
+
+**L’idée de Bell (1964).** Pour expliquer les liens entre deux particules <Lien id="intrication">intriquées</Lien>, la solution la plus naturelle est celle d’<Lien id="epr">EPR</Lien> : chaque particule emporte, dès le départ, des instructions qui fixent sa réponse à chaque mesure possible, et rien ne voyage de l’une à l’autre (on parle de <Terme def="L’ensemble des explications où chaque particule porte ses propres instructions fixées à l’avance, sans aucune influence instantanée à distance.">réalisme local</Terme>). John Bell démontre que **toute** explication de ce type impose une limite aux corrélations : c’est une <Terme def="Une limite mathématique que doivent respecter tous les modèles où chaque particule emporte des « instructions » fixées à l’avance.">inégalité de Bell</Terme>. La physique quantique prédit qu’on peut la dépasser.
+
+**Le jeu, version physique.** Le jeu ci-dessus (appelé jeu CHSH, d’après Clauser, Horne, Shimony et Holt) en est une forme simple :
+
+- « question A ou B » = choix de l’angle du polariseur ;
+- « réponse 0 ou 1 » = le photon passe ou ne passe pas ;
+- stratégie décidée à l’avance = <Lien id="variables-cachees">variables cachées locales</Lien> : au mieux, **75 %** de victoires ;
+- photons intriqués avec les bons angles (0° et 45° pour Alice, 22,5° et −22,5° pour Bob) : **85,4 %** de victoires.
+
+**Ce qu’il faut retenir.** Les expériences dépassent la limite de Bell, toujours en accord avec la physique quantique. On ne peut donc pas expliquer les corrélations par des instructions emportées par chaque particule, **à moins d’abandonner** au moins une hypothèse très naturelle : la localité, l’existence de résultats uniques, ou le libre choix des réglages.
+
+**Ce que ça ne permet pas.** Malgré ces liens plus forts que tout lien classique, Alice ne peut **pas** envoyer de message à Bob : de chaque côté, les résultats restent parfaitement aléatoires. Les gains au jeu n’apparaissent qu’en comparant les deux listes.
+
+<Statut type="interprete">
+
+**Que faut-il en conclure sur la réalité ?** Pour certains, la nature est « non locale » (la <Lien id="bohm">mécanique de Bohm</Lien> le dit explicitement). Pour d’autres, il faut renoncer à l’idée que les mesures révèlent des propriétés préexistantes (<Lien id="copenhague">Copenhague</Lien>, approches informationnelles). Pour les <Lien id="mondes-multiples">mondes multiples</Lien>, l’hypothèse qui tombe est celle d’un résultat unique. Les expériences ne départagent pas ces lectures.
+
+</Statut>
+
+**À quoi ça sert ?** La violation des inégalités de Bell est la base de certaines méthodes de <Lien id="cryptographie-quantique">cryptographie quantique</Lien> et de générateurs de nombres vraiment aléatoires, dont on peut certifier le hasard sans faire confiance à l’appareil.
+
+</Vraiment>
+
+<Experience>
+
+**1972 : premier test.** John Clauser et Stuart Freedman, à Berkeley, mesurent des paires de photons intriqués : la limite est dépassée.
+
+**1982 : réglages changés en vol.** À Orsay, Alain Aspect, Jean Dalibard et Gérard Roger changent l’orientation des analyseurs **pendant** le trajet des photons, trop vite pour qu’un signal à la vitesse de la lumière relie les deux côtés. La limite est toujours dépassée.
+
+**2015 : sans échappatoire.** À Delft (électrons séparés de 1,3 km), Vienne et Boulder, trois équipes ferment en même temps les principales échappatoires (détecteurs imparfaits, signaux possibles entre les deux côtés).
+
+**2016-2018 : 100 000 joueurs.** Pour le « Big Bell Test », plus de 100 000 volontaires ont fourni, en jouant à un jeu en ligne le 30 novembre 2016, des choix imprévisibles qui ont servi à régler les appareils de 13 expériences dans le monde. Résultat publié en 2018 : la limite est dépassée.
+
+Alain Aspect, John Clauser et Anton Zeilinger ont reçu le prix Nobel de physique 2022.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="Les inégalités de Bell prouvent qu’on peut envoyer des informations plus vite que la lumière.">
+
+Non. Les résultats de chaque côté restent aléatoires ; aucune information ne passe. Les corrélations n’apparaissent qu’en comparant les listes.
+
+</Mythe>
+
+<Mythe idee="Les expériences de Bell prouvent que la réalité n’existe pas.">
+
+Elles excluent une catégorie précise d’explications (les variables cachées locales). Ce qu’elles disent de la « réalité » dépend de l’interprétation choisie ; aucune n’affirme que rien n’existe.
+
+</Mythe>
+
+<Mythe idee="Une stratégie astucieuse pourrait battre les 75 % sans intrication.">
+
+C’est démontré mathématiquement : aucune stratégie décidée à l’avance, même tirée au hasard, ne peut dépasser 75 % en moyenne.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Inégalité CHSH** (1969). Avec $E(a, b)$ la moyenne du produit des résultats ($\pm1$) pour les réglages $a$ et $b$ :
+
+$$
+S = E(a, b) + E(a, b') + E(a', b) - E(a', b'), \qquad |S|_\text{local} \le 2
+$$
+
+**Prédiction quantique** pour l’état $|\Phi^+\rangle$ de deux photons : $E(a, b) = \cos 2(a - b)$. Avec $a = 0°$, $a' = 45°$, $b = 22{,}5°$, $b' = -22{,}5°$ :
+
+$$
+S = 4\cos 45° = 2\sqrt 2 \approx 2{,}83
+$$
+
+C’est la valeur maximale permise par la physique quantique (borne de Tsirelson, 1980).
+
+**Lien avec le jeu.** La probabilité de gagner vaut $p = \tfrac12 + \tfrac{S}{8}$ :
+
+$$
+p_\text{local} \le \frac34, \qquad p_\text{quantique} = \frac12 + \frac{\sqrt2}{4} = \cos^2(22{,}5°) \approx 0{,}854
+$$
+
+</PlusLoin>

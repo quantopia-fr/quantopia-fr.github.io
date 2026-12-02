@@ -1,0 +1,91 @@
+---
+/** Schéma animé : la même mesure racontée par trois interprétations (mêmes prédictions).
+ *  Départ commun : une superposition « ici + là » (deux bosses), puis une mesure.
+ *  Copenhague : une seule bosse reste (effondrement, résultat au hasard).
+ *  Mondes multiples : les deux bosses restent, chacune dans une branche, avec un appareil qui indique un résultat différent.
+ *  Bohm : l'onde garde ses deux bosses, mais la particule (point) n'est que dans l'une, depuis le début. */
+import FigureSchema from './FigureSchema.astro';
+import { estLangue } from '../../i18n/ui';
+const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
+const t = {
+  fr: {
+    titre: 'Une même mesure, trois récits',
+    legende:
+      'Trois interprétations racontent la même expérience. Au départ, une particule est dans une superposition « ici et là » (deux bosses). On la mesure. Copenhague : une seule possibilité reste, au hasard. Mondes multiples : les deux possibilités restent, chacune dans une branche où l’appareil indique un résultat différent. Bohm : la particule (le point) était déjà à un seul endroit ; l’onde, elle, garde ses deux bosses. Les trois prédisent exactement les mêmes résultats.',
+    noms: ['Copenhague', 'Mondes multiples', 'Bohm'],
+    avant: 'avant',
+    apres: 'après la mesure',
+    branche: 'branche',
+  },
+  en: {
+    titre: 'One measurement, three stories',
+    legende:
+      'Three interpretations tell the same experiment. At the start, a particle is in a superposition “here and there” (two humps). It is measured. Copenhagen: only one possibility remains, at random. Many worlds: both possibilities remain, each in a branch where the device shows a different result. Bohm: the particle (the dot) was already in one place; the wave keeps its two humps. All three predict exactly the same results.',
+    noms: ['Copenhagen', 'Many worlds', 'Bohm'],
+    avant: 'before',
+    apres: 'after the measurement',
+    branche: 'branch',
+  },
+}[lang];
+// Bosse gaussienne centrée en cx, largeur 12 px, hauteur h.
+const bosse = (cx: number, h: number, y0: number) => {
+  let d = `M${cx - 30},${y0}`;
+  for (let x = -30; x <= 30; x += 2) d += ` L${cx + x},${(y0 - h * Math.exp(-(x * x) / (2 * 10 * 10))).toFixed(1)}`;
+  return d + ` L${cx + 30},${y0} Z`;
+};
+const cols = [100, 270, 440];
+---
+
+<FigureSchema id="interpretations" titre={t.titre} legende={t.legende} viewBox="0 0 540 300" largeur="2xl">
+  {cols.map((cx, i) => (
+    <g>
+      <text x={cx} y="20" text-anchor="middle" class="nom">{t.noms[i]}</text>
+      <text x={cx - 78} y="48" class="petit">{t.avant}</text>
+      <path d={bosse(cx - 30, 40, 90)} class="onde"></path>
+      <path d={bosse(cx + 30, 40, 90)} class="onde"></path>
+      {i === 2 && <circle cx={cx - 30} cy="84" r="5" class="particule"></circle>}
+      <path d={`M${cx},104 L${cx},130 M${cx - 6},122 L${cx},130 L${cx + 6},122`} class="fleche"></path>
+      <text x={cx - 78} y="160" class="petit">{t.apres}</text>
+    </g>
+  ))}
+
+  <!-- Copenhague : une seule bosse reste -->
+  <g class="apres">
+    <path d={bosse(cols[0] - 30, 70, 230)} class="onde forte"></path>
+    <path d={bosse(cols[0] + 30, 40, 230)} class="onde disparait"></path>
+  </g>
+
+  <!-- Mondes multiples : deux branches -->
+  <g class="apres">
+    <path d={`M${cols[1]},176 L${cols[1] - 40},196 M${cols[1]},176 L${cols[1] + 40},196`} class="branche"></path>
+    <path d={bosse(cols[1] - 40, 55, 260)} class="onde"></path>
+    <path d={bosse(cols[1] + 40, 55, 260)} class="onde"></path>
+    <text x={cols[1] - 40} y="282" text-anchor="middle" class="petit">{t.branche} 1</text>
+    <text x={cols[1] + 40} y="282" text-anchor="middle" class="petit">{t.branche} 2</text>
+  </g>
+
+  <!-- Bohm : l'onde garde deux bosses, la particule est dans l'une -->
+  <g class="apres">
+    <path d={bosse(cols[2] - 30, 40, 230)} class="onde"></path>
+    <path d={bosse(cols[2] + 30, 40, 230)} class="onde pale"></path>
+    <circle cx={cols[2] - 30} cy="224" r="6" class="particule"></circle>
+  </g>
+</FigureSchema>
+
+<style>
+  .nom { fill: #ebe7df; font-size: 15px; font-weight: 700; }
+  .petit { fill: #b4b9c4; font-size: 11px; }
+  .onde { fill: var(--accent); fill-opacity: .3; stroke: var(--accent); stroke-width: 1.5; }
+  .onde.pale { fill-opacity: .12; stroke-opacity: .5; }
+  .particule { fill: #ffffff; }
+  .fleche { fill: none; stroke: #b4b9c4; stroke-width: 2; }
+  .branche { fill: none; stroke: #b4b9c4; stroke-dasharray: 3 3; }
+  .apres { animation: apres 6s ease-in-out infinite; }
+  .disparait { animation: disparait 6s ease-in-out infinite; }
+  @keyframes apres { 0%, 25% { opacity: 0; } 40%, 90% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes disparait { 0%, 40% { opacity: 1; } 55%, 100% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .apres, .disparait { animation: none; }
+    .disparait { opacity: 0; }
+  }
+</style>

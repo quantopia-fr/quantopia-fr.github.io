@@ -1,0 +1,133 @@
+---
+/** Schéma animé : trajectoires de Bohm derrière deux fentes (calcul exact, approximation paraxiale).
+ *  Unités ħ = m = 1 ; σ = 0,25, demi-écart entre fentes d = 3, durée T = 4. Coordonnée transverse x, temps t (≈ distance parcourue vers l'écran).
+ *  Onde : ψ(x, t) = g(x − d, t) + g(x + d, t), paquets gaussiens libres de largeur initiale σ :
+ *    g(x, t) = a^(−1/2) exp(−x² / (4σ² a)),  a = 1 + i t / (2σ²)   (normalisation sans effet sur la vitesse)
+ *  Vitesse de Bohm : dx/dt = Im(∂ₓψ / ψ), intégrée par Runge-Kutta d'ordre 4.
+ *  Points de départ : quantiles de la gaussienne de chaque fente (distribution |ψ|², donc règle de Born respectée). */
+import FigureSchema from './FigureSchema.astro';
+import { estLangue } from '../../i18n/ui';
+const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
+const t = {
+  fr: {
+    titre: 'Trajectoires de la mécanique de Bohm',
+    legende:
+      'Selon la mécanique de Bohm, chaque électron passe par une seule fente (à gauche) et suit un chemin précis, guidé par l’onde qui, elle, passe par les deux. Les chemins, calculés exactement, ne se croisent jamais et se regroupent dans les bandes claires de l’écran (à droite). C’est une interprétation : elle donne les mêmes bandes que les autres.',
+    fentes: 'deux fentes',
+    ecran: 'écran',
+  },
+  en: {
+    titre: 'Trajectories in Bohmian mechanics',
+    legende:
+      'According to Bohmian mechanics, each electron goes through a single slit (left) and follows a precise path, guided by the wave, which goes through both. The paths, calculated exactly, never cross and gather in the bright bands of the screen (right). This is an interpretation: it gives the same bands as the others.',
+    fentes: 'two slits',
+    ecran: 'screen',
+  },
+}[lang];
+
+type C = { re: number; im: number };
+const sigma = 0.25, d = 3, T = 4;
+const g = (x: number, tt: number, x0: number): { v: C; dv: C } => {
+  const s2 = sigma * sigma;
+  // a = 1 + i tt/(2σ²) ; 1/a
+  const aRe = 1, aIm = tt / (2 * s2);
+  const den = aRe * aRe + aIm * aIm;
+  const invRe = aRe / den, invIm = -aIm / den;
+  const u = x - x0;
+  // exposant = −u²/(4σ²) · (1/a)
+  const k = -(u * u) / (4 * s2);
+  const eRe = k * invRe, eIm = k * invIm;
+  // a^(−1/2)
+  const modA = Math.sqrt(den), argA = Math.atan2(aIm, aRe);
+  const pMod = 1 / Math.sqrt(modA), pArg = -argA / 2;
+  const mod = pMod * Math.exp(eRe), arg = pArg + eIm;
+  const v = { re: mod * Math.cos(arg), im: mod * Math.sin(arg) };
+  // ∂ₓg = g · (−u / (2σ²)) · (1/a)
+  const fRe = (-u / (2 * s2)) * invRe, fIm = (-u / (2 * s2)) * invIm;
+  const dv = { re: v.re * fRe - v.im * fIm, im: v.re * fIm + v.im * fRe };
+  return { v, dv };
+};
+const vitesse = (x: number, tt: number) => {
+  const a = g(x, tt, d), b = g(x, tt, -d);
+  const psi = { re: a.v.re + b.v.re, im: a.v.im + b.v.im };
+  const dpsi = { re: a.dv.re + b.dv.re, im: a.dv.im + b.dv.im };
+  const n = psi.re * psi.re + psi.im * psi.im;
+  // Im(dψ/ψ) = (dψ.im ψ.re − dψ.re ψ.im) / |ψ|²
+  return (dpsi.im * psi.re - dpsi.re * psi.im) / n;
+};
+const densite = (x: number, tt: number) => {
+  const a = g(x, tt, d), b = g(x, tt, -d);
+  const re = a.v.re + b.v.re, im = a.v.im + b.v.im;
+  return re * re + im * im;
+};
+// Quantiles de la loi normale (pour p = (k + 0,5)/N), par bissection sur la fonction de répartition
+// (erf d'Abramowitz-Stegun 7.1.26, erreur < 1,5 × 10⁻⁷).
+const erf = (x: number) => {
+  const s = Math.sign(x), a = Math.abs(x), u = 1 / (1 + 0.3275911 * a);
+  return s * (1 - (((((1.061405429 * u - 1.453152027) * u + 1.421413741) * u - 0.284496736) * u + 0.254829592) * u) * Math.exp(-a * a));
+};
+const quantile = (p: number) => {
+  let lo = -6, hi = 6;
+  for (let i = 0; i < 60; i++) {
+    const m = (lo + hi) / 2;
+    if (0.5 * (1 + erf(m / Math.SQRT2)) < p) lo = m; else hi = m;
+  }
+  return (lo + hi) / 2;
+};
+const N_PAR_FENTE = 14;
+const quantiles = Array.from({ length: N_PAR_FENTE }, (_, k) => quantile((k + 0.5) / N_PAR_FENTE));
+const departs = [d, -d].flatMap((c) => quantiles.map((z) => c + z * sigma));
+// Échelles : t ∈ [0, T] → X ∈ [70, 450] ; x ∈ [−12, 12] → Y ∈ [250, 10].
+const X = (tt: number) => 70 + (tt / T) * 380;
+const Y = (x: number) => 130 - (x / 12) * 120;
+const trajectoires = departs.map((x0) => {
+  let x = x0, tt = 0;
+  const dt = 0.001;
+  const pts = [`${X(0).toFixed(1)},${Y(x).toFixed(1)}`];
+  for (let i = 1; i <= T / dt; i++) {
+    const k1 = vitesse(x, tt);
+    const k2 = vitesse(x + (dt / 2) * k1, tt + dt / 2);
+    const k3 = vitesse(x + (dt / 2) * k2, tt + dt / 2);
+    const k4 = vitesse(x + dt * k3, tt + dt);
+    x += (dt / 6) * (k1 + 2 * k2 + 2 * k3 + k4);
+    tt += dt;
+    if (i % 20 === 0) pts.push(`${X(tt).toFixed(1)},${Y(x).toFixed(1)}`);
+  }
+  return `M${pts.join(' L')}`;
+});
+// Figure sur l'écran : |ψ(x, T)|².
+let maxD = 0;
+for (let x = -12; x <= 12; x += 0.02) maxD = Math.max(maxD, densite(x, T));
+let ecran = `M460,${Y(-12).toFixed(1)}`;
+for (let x = -12; x <= 12; x += 0.02) ecran += ` L${(460 + (densite(x, T) / maxD) * 60).toFixed(1)},${Y(x).toFixed(1)}`;
+ecran += ` L460,${Y(12).toFixed(1)} Z`;
+---
+
+<FigureSchema id="onde-pilote" titre={t.titre} legende={t.legende} viewBox="0 0 540 270" largeur="xl">
+  <line x1="66" x2="66" y1="10" y2={Y(d) - 6} class="plaque"></line>
+  <line x1="66" x2="66" y1={Y(d) + 6} y2={Y(-d) - 6} class="plaque"></line>
+  <line x1="66" x2="66" y1={Y(-d) + 6} y2="250" class="plaque"></line>
+  <text x="66" y="262" text-anchor="middle" class="petit">{t.fentes}</text>
+  {trajectoires.map((p, i) => (
+    <g>
+      <path d={p} class="trace"></path>
+      <path d={p} class="trajectoire" style={`animation-delay:-${((i * 0.37) % 4).toFixed(2)}s`}></path>
+    </g>
+  ))}
+  <line x1="460" x2="460" y1="16" y2="244" class="ecran"></line>
+  <path d={ecran} class="figure"></path>
+  <text x="480" y="262" text-anchor="middle" class="petit">{t.ecran}</text>
+</FigureSchema>
+
+<style>
+  .plaque { stroke: #ebe7df; stroke-width: 4; }
+  .trace { fill: none; stroke: var(--accent); stroke-width: 1; stroke-opacity: .3; }
+  .trajectoire { fill: none; stroke: var(--accent); stroke-width: 1.3; stroke-opacity: .85; stroke-width: 2.5; stroke-dasharray: 8 600; animation: avance 4s linear infinite; }
+  .ecran { stroke: #b4b9c4; stroke-width: 2; }
+  .figure { fill: var(--accent); fill-opacity: .3; stroke: var(--accent); stroke-width: 1.2; }
+  .petit { fill: #b4b9c4; font-size: 12px; }
+  @keyframes avance { from { stroke-dashoffset: 8; } to { stroke-dashoffset: -600; } }
+  @media (prefers-reduced-motion: reduce) {
+    .trajectoire { animation: none; opacity: 0; }
+  }
+</style>

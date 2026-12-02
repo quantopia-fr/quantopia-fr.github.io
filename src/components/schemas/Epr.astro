@@ -1,0 +1,77 @@
+---
+/** Schéma animé : la situation EPR (version de Bohm, réglages identiques).
+ *  Une source envoie des paires intriquées ; Alice et Bob mesurent selon le même axe :
+ *  chaque résultat est aléatoire (tirage pseudo-aléatoire fixe), mais les deux sont toujours identiques
+ *  (état |Φ+⟩ ; pour l'état singulet ils seraient toujours opposés). */
+import FigureSchema from './FigureSchema.astro';
+import { estLangue } from '../../i18n/ui';
+const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
+const t = {
+  fr: {
+    titre: 'Deux particules intriquées, deux résultats toujours identiques',
+    legende:
+      'Une source au centre envoie des paires de particules intriquées vers Alice (à gauche) et Bob (à droite), qui mesurent avec le même réglage. Chaque résultat, de chaque côté, est imprévisible : tantôt doré, tantôt bleu. Mais les deux résultats d’une même paire sont toujours identiques. Pour Einstein, Podolsky et Rosen, cela prouvait que le résultat était écrit à l’avance dans chaque particule. Les tests de Bell ont montré que ce n’est pas possible.',
+    source: 'source',
+  },
+  en: {
+    titre: 'Two entangled particles, two results that always match',
+    legende:
+      'A source in the centre sends pairs of entangled particles to Alice (left) and Bob (right), who measure with the same setting. Each result, on each side, is unpredictable: sometimes gold, sometimes blue. But the two results of the same pair always match. For Einstein, Podolsky and Rosen, this proved that the result was written in advance in each particle. Bell tests showed that this is not possible.',
+    source: 'source',
+  },
+}[lang];
+let graine = 1935;
+const alea = () => ((graine = (graine * 16807) % 2147483647) - 1) / 2147483646;
+const N = 8, CYCLE = 2; // secondes par paire
+const paires = Array.from({ length: N }, () => alea() < 0.5);
+const total = N * CYCLE;
+const pc = (s: number) => ((s / total) * 100).toFixed(2);
+let css = '';
+paires.forEach((_, i) => {
+  const d = i * CYCLE;
+  css += `@keyframes epr-vol${i}{0%,${pc(d)}%{opacity:0;transform:translateX(0)}${pc(d + 0.05)}%{opacity:1;transform:translateX(0)}${pc(d + 1)}%{opacity:1;transform:translateX(var(--dx))}${pc(d + 1.05)}%,100%{opacity:0;transform:translateX(var(--dx))}}`;
+  css += `@keyframes epr-res${i}{0%,${pc(d + 1)}%{opacity:0}${pc(d + 1.1)}%,${pc(d + 1.9)}%{opacity:1}${pc(d + 2)}%,100%{opacity:0}}`;
+  css += `.epr-vol${i}{animation:epr-vol${i} ${total}s linear infinite}.epr-res${i}{animation:epr-res${i} ${total}s linear infinite}`;
+});
+css += '@media (prefers-reduced-motion: reduce){[class*="epr-vol"]{animation:none!important;opacity:0}[class*="epr-res"]{animation:none!important;opacity:0}.epr-res0{opacity:1}}';
+---
+
+<FigureSchema id="epr" titre={t.titre} legende={t.legende} viewBox="0 0 540 200" largeur="xl">
+  <circle cx="270" cy="90" r="16" class="source"></circle>
+  <text x="270" y="128" text-anchor="middle" class="petit">{t.source}</text>
+  <line x1="80" x2="460" y1="90" y2="90" class="trajet"></line>
+  <rect x="40" y="60" width="44" height="60" rx="6" class="detecteur"></rect>
+  <rect x="456" y="60" width="44" height="60" rx="6" class="detecteur"></rect>
+  <text x="62" y="146" text-anchor="middle" class="nom">Alice</text>
+  <text x="478" y="146" text-anchor="middle" class="nom">Bob</text>
+  {paires.map((dore, i) => (
+    <g>
+      <circle cx="270" cy="90" r="6" class={`particule epr-vol${i}`} style="--dx:-190px"></circle>
+      <circle cx="270" cy="90" r="6" class={`particule epr-vol${i}`} style="--dx:190px"></circle>
+      <g class={`epr-res${i}`}>
+        <rect x="46" y="66" width="32" height="48" rx="4" fill={dore ? '#f2b84b' : '#7fa6ff'}></rect>
+        <rect x="462" y="66" width="32" height="48" rx="4" fill={dore ? '#f2b84b' : '#7fa6ff'}></rect>
+      </g>
+    </g>
+  ))}
+  <g transform="translate(30,170)">
+    {paires.map((dore, i) => (
+      <rect x={i * 20} y="0" width="14" height="14" rx="2" fill={dore ? '#f2b84b' : '#7fa6ff'} opacity=".8"></rect>
+    ))}
+  </g>
+  <g transform="translate(350,170)">
+    {paires.map((dore, i) => (
+      <rect x={i * 20} y="0" width="14" height="14" rx="2" fill={dore ? '#f2b84b' : '#7fa6ff'} opacity=".8"></rect>
+    ))}
+  </g>
+</FigureSchema>
+
+<style is:inline set:html={css}></style>
+<style>
+  .source { fill: #ffd9a0; }
+  .trajet { stroke: #2a3242; stroke-dasharray: 4 4; }
+  .detecteur { fill: #1c2230; stroke: #b4b9c4; }
+  .particule { fill: #cfe0ff; }
+  .petit { fill: #b4b9c4; font-size: 12px; }
+  .nom { fill: #ebe7df; font-size: 14px; font-weight: 700; }
+</style>

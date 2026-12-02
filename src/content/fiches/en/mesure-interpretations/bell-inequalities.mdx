@@ -1,0 +1,137 @@
+---
+id: inegalites-bell
+lang: en
+slug: bell-inequalities
+section: mesure-interpretations
+ordre: 6
+titre: "Bell’s inequalities"
+enUnePhrase: "John Bell found a limit that every “old-fashioned” explanation of entangled particles must respect; experiments exceed this limit."
+statut: demontre
+schema: jeu-bell
+voisines: [epr, variables-cachees, intrication, cryptographie-quantique, bohm, copenhague]
+sources:
+  - titre: "On the Einstein Podolsky Rosen paradox"
+    auteur: "J. S. Bell"
+    annee: 1964
+    detail: "Physics 1, 195"
+  - titre: "Proposed Experiment to Test Local Hidden-Variable Theories"
+    auteur: "J. F. Clauser, M. A. Horne, A. Shimony, R. A. Holt"
+    annee: 1969
+    detail: "Physical Review Letters 23, 880"
+  - titre: "Experimental Test of Bell’s Inequalities Using Time-Varying Analyzers"
+    auteur: "A. Aspect, J. Dalibard, G. Roger"
+    annee: 1982
+    detail: "Physical Review Letters 49, 1804"
+  - titre: "Loophole-free Bell inequality violation using electron spins separated by 1.3 kilometres"
+    auteur: "B. Hensen et al."
+    annee: 2015
+    detail: "Nature 526, 682"
+  - titre: "Challenging local realism with human choices"
+    auteur: "The BIG Bell Test Collaboration"
+    annee: 2018
+    detail: "Nature 557, 212"
+  - titre: "Nobel Prize in Physics 2022 (A. Aspect, J. F. Clauser, A. Zeilinger)"
+    auteur: "Nobel Foundation"
+    url: "https://www.nobelprize.org/prizes/physics/2022/press-release/"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+Here is a game. Alice and Bob are in two separate rooms, with no phone. In each round, a referee asks each of them a random question (“A” or “B”), and each must answer “0” or “1”.
+
+- They **win** if their answers are **the same**… except when both got question “B”: then they must answer **differently**.
+
+Before starting, Alice and Bob can agree on a strategy, but after that they can no longer communicate. Whatever their strategy, they cannot win more than **3 rounds out of 4** on average. Try it in the game at the top of the page!
+
+But if Alice and Bob share **entangled particles**, and answer by each measuring their own, they win about **85 rounds out of 100**. More than any strategy decided in advance allows.
+
+This is exactly what is measured in the lab. It is proof that entangled particles do not just carry “instructions” prepared at the start.
+
+</Simple>
+
+<Vraiment>
+
+**Bell’s idea (1964).** To explain the links between two <Lien id="intrication">entangled</Lien> particles, the most natural solution is <Lien id="epr">EPR</Lien>’s: each particle carries, from the start, instructions that fix its answer to every possible measurement, and nothing travels from one to the other (this is called <Terme def="All explanations in which each particle carries its own instructions fixed in advance, with no instantaneous influence at a distance.">local realism</Terme>). John Bell proved that **any** explanation of this kind puts a limit on the correlations: a <Terme def="A mathematical limit that must be obeyed by every model in which each particle carries “instructions” fixed in advance.">Bell inequality</Terme>. Quantum physics predicts that it can be exceeded.
+
+**The game, physics version.** The game above (called the CHSH game, after Clauser, Horne, Shimony and Holt) is a simple form of it:
+
+- “question A or B” = choice of the polariser’s angle;
+- “answer 0 or 1” = the photon passes or does not;
+- strategy decided in advance = local <Lien id="variables-cachees">hidden variables</Lien>: at best, **75%** wins;
+- entangled photons with the right angles (0° and 45° for Alice, 22.5° and −22.5° for Bob): **85.4%** wins.
+
+**The key takeaway.** Experiments exceed Bell’s limit, always in agreement with quantum physics. So the correlations cannot be explained by instructions carried by each particle, **unless** at least one very natural assumption is dropped: locality, the existence of single results, or the free choice of settings.
+
+**What it does not allow.** Despite these links being stronger than any classical link, Alice **cannot** send a message to Bob: on each side, the results remain perfectly random. The game’s wins only show up when the two lists are compared.
+
+<Statut type="interprete">
+
+**What should we conclude about reality?** For some, nature is “non-local” (<Lien id="bohm">Bohmian mechanics</Lien> says so explicitly). For others, we must give up the idea that measurements reveal pre-existing properties (<Lien id="copenhague">Copenhagen</Lien>, information-based approaches). For <Lien id="mondes-multiples">many worlds</Lien>, the assumption that falls is that of a single result. Experiments do not decide between these readings.
+
+</Statut>
+
+**What is it used for?** The violation of Bell’s inequalities is the basis of some methods of <Lien id="cryptographie-quantique">quantum cryptography</Lien> and of truly random number generators, whose randomness can be certified without trusting the device.
+
+</Vraiment>
+
+<Experience>
+
+**1972: first test.** John Clauser and Stuart Freedman, in Berkeley, measured pairs of entangled photons: the limit was exceeded.
+
+**1982: settings changed in flight.** In Orsay, Alain Aspect, Jean Dalibard and Gérard Roger changed the orientation of the analysers **while** the photons were travelling, too fast for a light-speed signal to connect the two sides. The limit was still exceeded.
+
+**2015: no loopholes.** In Delft (electrons 1.3 km apart), Vienna and Boulder, three teams closed the main loopholes at the same time (imperfect detectors, possible signals between the two sides).
+
+**2016–2018: 100,000 players.** For the “Big Bell Test”, more than 100,000 volunteers playing an online game on 30 November 2016 supplied unpredictable choices that were used to set the devices of 13 experiments around the world. Result published in 2018: the limit is exceeded.
+
+Alain Aspect, John Clauser and Anton Zeilinger received the 2022 Nobel Prize in Physics.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="Bell’s inequalities prove that information can be sent faster than light.">
+
+No. The results on each side remain random; no information gets through. The correlations only show up when the lists are compared.
+
+</Mythe>
+
+<Mythe idee="Bell experiments prove that reality does not exist.">
+
+They rule out a precise category of explanations (local hidden variables). What they say about “reality” depends on the interpretation chosen; none claims that nothing exists.
+
+</Mythe>
+
+<Mythe idee="A clever strategy could beat 75% without entanglement.">
+
+It is proven mathematically: no strategy decided in advance, even a randomly drawn one, can exceed 75% on average.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**CHSH inequality** (1969). With $E(a, b)$ the average of the product of the results ($\pm1$) for settings $a$ and $b$:
+
+$$
+S = E(a, b) + E(a, b') + E(a', b) - E(a', b'), \qquad |S|_\text{local} \le 2
+$$
+
+**Quantum prediction** for the two-photon state $|\Phi^+\rangle$: $E(a, b) = \cos 2(a - b)$. With $a = 0°$, $a' = 45°$, $b = 22.5°$, $b' = -22.5°$:
+
+$$
+S = 4\cos 45° = 2\sqrt 2 \approx 2.83
+$$
+
+This is the maximum value allowed by quantum physics (Tsirelson’s bound, 1980).
+
+**Link with the game.** The probability of winning is $p = \tfrac12 + \tfrac{S}{8}$:
+
+$$
+p_\text{local} \le \frac34, \qquad p_\text{quantum} = \frac12 + \frac{\sqrt2}{4} = \cos^2(22.5°) \approx 0.854
+$$
+
+</PlusLoin>

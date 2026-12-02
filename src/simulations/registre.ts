@@ -81,6 +81,16 @@ export const simulations: InfoSimulation[] = [
     },
     fiche: 'effet-tunnel',
   },
+  {
+    id: 'jeu-bell',
+    slug: { fr: 'jeu-de-bell', en: 'bell-game' },
+    titre: { fr: 'Le jeu de Bell : stratégie contre intrication', en: 'The Bell game: strategy versus entanglement' },
+    description: {
+      fr: 'Un jeu à deux joueurs, Alice et Bob, qui ne peuvent pas communiquer. Chacun reçoit une question au hasard, A ou B, et répond 0 ou 1. Ils gagnent si leurs réponses sont identiques, sauf quand les deux ont reçu B. On choisit la stratégie d’une première équipe, décidée à l’avance : elle ne peut jamais dépasser 75 % de victoires. Une deuxième équipe répond en mesurant des photons intriqués et gagne environ 85 % des manches, comme dans les expériences réelles.',
+      en: 'A two-player game: Alice and Bob cannot communicate. Each gets a random question, A or B, and answers 0 or 1. They win if their answers are the same, except when both got B. You choose the strategy of a first team, decided in advance: it can never exceed 75% wins. A second team answers by measuring entangled photons and wins about 85% of rounds, as in real experiments.',
+    },
+    fiche: 'inegalites-bell',
+  },
 ];
 
 export const simulationParId = (id: string) => simulations.find((s) => s.id === id);

@@ -1,0 +1,134 @@
+---
+id: effondrement
+lang: fr
+slug: mesure-effondrement
+section: mesure-interpretations
+ordre: 2
+titre: "La mesure et l’effondrement"
+enUnePhrase: "Avant la mesure, la fonction d’onde donne plusieurs possibilités ; après, on n’en trouve qu’une. Comment ce passage se fait est l’une des grandes questions ouvertes de la physique."
+statut: interprete
+schema: effondrement
+voisines: [fonction-onde, superposition, schrodinger, decoherence, copenhague, mondes-multiples]
+sources:
+  - titre: "Mathematische Grundlagen der Quantenmechanik"
+    auteur: "J. von Neumann"
+    annee: 1932
+    detail: "Springer, Berlin"
+  - titre: "Unified dynamics for microscopic and macroscopic systems"
+    auteur: "G. C. Ghirardi, A. Rimini, T. Weber"
+    annee: 1986
+    detail: "Physical Review D 34, 470"
+  - titre: "Underground test of gravity-related wave function collapse"
+    auteur: "S. Donadi, K. Piscicchia, C. Curceanu, L. Diósi, M. Laubenstein, A. Bassi"
+    annee: 2021
+    detail: "Nature Physics 17, 74"
+  - titre: "Observation of Quantum Jumps"
+    auteur: "W. Nagourney, J. Sandberg, H. Dehmelt"
+    annee: 1986
+    detail: "Physical Review Letters 56, 2797"
+  - titre: "To catch and reverse a quantum jump mid-flight"
+    auteur: "Z. K. Minev et al."
+    annee: 2019
+    detail: "Nature 570, 200"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+Avant de lancer un dé, tu sais qu’il peut tomber sur 1, 2, 3, 4, 5 ou 6. Une fois lancé, un seul chiffre apparaît.
+
+En physique quantique, c’est un peu pareil, mais en plus étrange. Avant la mesure, la <Lien id="fonction-onde">fonction d’onde</Lien> d’un électron est une « carte » étalée de toutes les positions possibles. Dès qu’on mesure, on trouve l’électron **en un seul endroit**. Et si on le mesure à nouveau juste après, on le retrouve au même endroit : la carte s’est comme **resserrée d’un coup** autour du résultat.
+
+Les physiciens appellent ce resserrement l’**effondrement** de la fonction d’onde.
+
+Le mystère : les équations de la physique quantique ne décrivent pas ce saut. Elles décrivent une onde qui évolue tranquillement, sans jamais choisir. Comment, alors, un seul résultat apparaît-il ? Les physiciens ne sont pas d’accord sur la réponse.
+
+</Simple>
+
+<Vraiment>
+
+**Ce qui est démontré.**
+
+<Statut type="demontre">
+
+- Une mesure donne **toujours un seul résultat**, parmi ceux que permet la fonction d’onde.
+- Le résultat d’une mesure individuelle est imprévisible ; les **probabilités** suivent exactement la règle de Born ($|\psi|^2$).
+- **Remesurer** la même grandeur juste après redonne le même résultat. L’état après la mesure correspond donc au résultat obtenu.
+- Les « sauts » entre états peuvent être suivis dans le temps : ils ne sont pas tout à fait instantanés.
+
+</Statut>
+
+**Le problème de la mesure.** L’<Lien id="schrodinger">équation de Schrödinger</Lien>, qui décrit l’évolution de la fonction d’onde, est déterministe et ne choisit jamais. Si on l’applique à l’ensemble « particule + appareil de mesure », elle prédit une <Lien id="superposition">superposition</Lien> de l’appareil indiquant chaque résultat possible, et non un seul résultat. Les manuels ajoutent donc une deuxième règle : au moment de la mesure, la fonction d’onde « s’effondre » sur le résultat obtenu. Mais **qu’est-ce qui compte comme une mesure ?** Où passe la frontière ? La théorie ne le dit pas.
+
+La <Lien id="decoherence">décohérence</Lien> explique pourquoi les différentes possibilités ne peuvent plus interférer entre elles. Mais, pour la plupart des physiciens, elle n’explique pas à elle seule pourquoi une seule est observée.
+
+<Statut type="interprete">
+
+**Plusieurs réponses, toutes compatibles avec les expériences actuelles.**
+
+- **<Lien id="copenhague">Copenhague</Lien>** et les approches voisines : l’effondrement est une règle de la théorie, qui relie la fonction d’onde aux résultats ; certains y voient une simple mise à jour de nos informations.
+- **<Lien id="mondes-multiples">Mondes multiples</Lien>** : il n’y a jamais d’effondrement. Tous les résultats se réalisent, chacun dans une « branche » qui ne voit plus les autres.
+- **<Lien id="bohm">Mécanique de Bohm</Lien>** : pas d’effondrement non plus. La particule a toujours une position précise ; la mesure révèle laquelle.
+
+</Statut>
+
+<Statut type="speculatif">
+
+**Et si l’effondrement était un vrai processus physique ?** Des théories (Ghirardi, Rimini et Weber en 1986 ; Diósi et Penrose, qui font intervenir la gravité) proposent de modifier légèrement l’équation de Schrödinger pour que les grosses superpositions s’effondrent d’elles-mêmes. Contrairement aux interprétations, ces théories font des **prédictions différentes**, donc testables. Pour l’instant, aucune expérience n’a détecté un tel effondrement spontané, et la version la plus simple du modèle de Diósi-Penrose a été exclue en 2020.
+
+</Statut>
+
+</Vraiment>
+
+<Experience>
+
+**1986 : voir les sauts quantiques.** Trois équipes (dont celle de Hans Dehmelt à Seattle) piègent un seul ion et l’éclairent avec un laser. L’ion émet de la lumière tant qu’il est dans un certain état, et devient sombre quand il saute dans un autre. On voit alors la lumière s’allumer et s’éteindre au hasard : chaque saut est visible en direct.
+
+**2019 : rattraper un saut en plein vol.** À l’université Yale, Zlatko Minev et ses collègues surveillent un circuit quantique et parviennent à détecter qu’un saut est en train de se produire, puis à l’inverser. Le saut n’est donc pas instantané : il suit une évolution continue, prévisible dans ses derniers instants.
+
+**2020 : tester l’effondrement par la gravité.** Au laboratoire souterrain du Gran Sasso, en Italie, une équipe cherche le faible rayonnement que produirait l’effondrement prévu par le modèle de Diósi-Penrose. Elle ne le trouve pas, ce qui exclut la version la plus simple du modèle. D’autres versions restent possibles.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="Les physiciens savent exactement ce qui se passe pendant une mesure.">
+
+Ils savent prédire parfaitement les résultats et leurs probabilités. Mais ce qui se passe « vraiment » au moment de la mesure dépend de l’interprétation, et la question reste ouverte.
+
+</Mythe>
+
+<Mythe idee="L’effondrement est déclenché par l’esprit de celui qui regarde.">
+
+Aucune expérience ne soutient cette idée. Un appareil suffit à donner un résultat (voir <Lien id="effet-observateur">l’« effet observateur »</Lien>).
+
+</Mythe>
+
+<Mythe idee="Puisque tout le monde fait les mêmes calculs, la question n’a pas d’importance.">
+
+Elle a des conséquences pratiques : les théories d’effondrement physique font des prédictions différentes et sont testées en laboratoire. Et comprendre la mesure aide à concevoir les technologies quantiques.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Postulat de réduction** (von Neumann, 1932). Si l’on mesure une grandeur $\hat A$ de valeurs propres $a_k$ et d’états propres $|a_k\rangle$, sur un état $|\psi\rangle = \sum_k c_k |a_k\rangle$ :
+
+$$
+P(a_k) = |c_k|^2 = |\langle a_k | \psi \rangle|^2, \qquad |\psi\rangle \xrightarrow{\text{résultat } a_k} |a_k\rangle
+$$
+
+**Pourquoi c’est en tension avec l’équation de Schrödinger.** L’évolution de Schrödinger est **linéaire** et **unitaire** :
+
+$$
+\sum_k c_k |a_k\rangle|A_0\rangle \longrightarrow \sum_k c_k |a_k\rangle|A_k\rangle
+$$
+
+Elle ne produit jamais un seul terme $|a_k\rangle|A_k\rangle$. La réduction, elle, n’est ni linéaire ni unitaire.
+
+**Modèle GRW (1986).** Chaque particule subit, au hasard, à un taux $\lambda \approx 10^{-16}\ \text{s}^{-1}$, une localisation sur une distance $r_C \approx 10^{-7}$ m. Négligeable pour une particule isolée ; pour un objet de $10^{23}$ particules, la superposition s’effondre en environ $10^{-7}$ s. Ces paramètres sont contraints par les expériences.
+
+</PlusLoin>

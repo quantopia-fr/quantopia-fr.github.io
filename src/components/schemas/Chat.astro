@@ -1,0 +1,95 @@
+---
+/** Schéma animé : l'expérience de pensée du chat de Schrödinger (jamais réalisée avec un chat).
+ *  Boîte fermée : atome radioactif, détecteur, marteau, fiole ; deux bulles alternent « vivant » / « mort »
+ *  pour représenter la question posée (superposition si l'on applique naïvement la règle à tout le contenu). */
+import FigureSchema from './FigureSchema.astro';
+import { estLangue } from '../../i18n/ui';
+const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
+const t = {
+  fr: {
+    titre: 'L’expérience de pensée du chat de Schrödinger',
+    legende:
+      'Une boîte fermée contient un chat, un atome radioactif, un détecteur et une fiole de poison reliée à un marteau. Si l’atome se désintègre, le détecteur déclenche le marteau. Au bout d’une heure, il y a une chance sur deux que ce soit arrivé. Les deux bulles montrent la question de Schrödinger : si l’on appliquait la superposition à tout, le chat serait-il vivant et mort à la fois ? En réalité, la décohérence fait qu’il est l’un ou l’autre.',
+    atome: 'atome',
+    detecteur: 'détecteur',
+    fiole: 'fiole',
+    vivant: 'vivant ?',
+    mort: 'mort ?',
+    pensee: 'expérience de pensée',
+  },
+  en: {
+    titre: 'The Schrödinger’s cat thought experiment',
+    legende:
+      'A closed box holds a cat, a radioactive atom, a detector and a vial of poison linked to a hammer. If the atom decays, the detector triggers the hammer. After an hour, there is a one-in-two chance that this has happened. The two bubbles show Schrödinger’s question: if superposition were applied to everything, would the cat be alive and dead at once? In reality, decoherence makes it one or the other.',
+    atome: 'atom',
+    detecteur: 'detector',
+    fiole: 'vial',
+    vivant: 'alive?',
+    mort: 'dead?',
+    pensee: 'thought experiment',
+  },
+}[lang];
+---
+
+<FigureSchema id="chat" titre={t.titre} legende={t.legende} viewBox="0 0 540 280" largeur="xl">
+  <rect x="40" y="60" width="300" height="190" rx="8" class="boite"></rect>
+  <path d="M40,60 L80,30 L380,30 L340,60" class="couvercle"></path>
+  <path d="M340,60 L380,30 L380,220 L340,250" class="cote"></path>
+  <text x="190" y="272" text-anchor="middle" class="petit">{t.pensee}</text>
+
+  <circle cx="80" cy="110" r="10" class="atome"></circle>
+  <text x="80" y="138" text-anchor="middle" class="petit">{t.atome}</text>
+  <rect x="110" y="96" width="40" height="28" rx="4" class="detecteur"></rect>
+  <text x="130" y="138" text-anchor="middle" class="petit">{t.detecteur}</text>
+  <path d="M150,110 L180,110 L180,90 L200,90" class="fil"></path>
+  <rect x="196" y="78" width="24" height="12" rx="2" class="marteau"></rect>
+  <path d="M232,100 L232,124 Q232,132 240,132 L248,132 Q256,132 256,124 L256,100 Z" class="fiole"></path>
+  <text x="244" y="148" text-anchor="middle" class="petit">{t.fiole}</text>
+
+  <g transform="translate(110,215)">
+    <ellipse cx="0" cy="0" rx="34" ry="18" class="corps"></ellipse>
+    <circle cx="30" cy="-18" r="15" class="corps"></circle>
+    <path d="M20,-30 L24,-44 L31,-32 M33,-32 L40,-44 L42,-29" class="oreilles"></path>
+    <path d="M-32,4 Q-56,-4 -50,-26" class="queue"></path>
+  </g>
+
+  <g class="bulle vivant">
+    <circle cx="440" cy="80" r="52" class="fond-bulle"></circle>
+    <circle cx="440" cy="72" r="20" class="corps"></circle>
+    <path d="M428,58 L431,44 L439,56 M442,56 L450,44 L452,59" class="oreilles"></path>
+    <circle cx="433" cy="70" r="3" class="oeil"></circle><circle cx="447" cy="70" r="3" class="oeil"></circle>
+    <text x="440" y="116" text-anchor="middle" class="etiquette">{t.vivant}</text>
+  </g>
+  <g class="bulle mort">
+    <circle cx="440" cy="200" r="52" class="fond-bulle"></circle>
+    <ellipse cx="440" cy="200" rx="30" ry="12" class="corps"></ellipse>
+    <path d="M426,196 l6,0 M448,196 l6,0" class="ferme"></path>
+    <text x="440" y="236" text-anchor="middle" class="etiquette">{t.mort}</text>
+  </g>
+  <path d="M342,150 Q370,110 388,96 M342,150 Q370,190 388,200" class="pensee"></path>
+</FigureSchema>
+
+<style>
+  .boite { fill: #1c2230; stroke: #b4b9c4; stroke-width: 2; }
+  .couvercle, .cote { fill: #141922; stroke: #b4b9c4; stroke-width: 2; }
+  .petit { fill: #b4b9c4; font-size: 12px; }
+  .atome { fill: #56d98a; animation: atome 1.2s ease-in-out infinite alternate; }
+  .detecteur { fill: #2a3242; stroke: #b4b9c4; }
+  .fil { fill: none; stroke: #b4b9c4; }
+  .marteau { fill: #b4b9c4; }
+  .fiole { fill: #7fa6ff; fill-opacity: .4; stroke: #b4b9c4; }
+  .corps { fill: #d2a679; }
+  .oreilles, .queue { fill: none; stroke: #d2a679; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+  .oeil { fill: #070b18; }
+  .ferme { stroke: #070b18; stroke-width: 2; }
+  .fond-bulle { fill: #1c2230; stroke: var(--accent); stroke-width: 2; }
+  .etiquette { fill: #ebe7df; font-size: 14px; font-weight: 700; }
+  .pensee { fill: none; stroke: var(--accent); stroke-dasharray: 3 5; }
+  .bulle { animation: bulle 4s ease-in-out infinite; }
+  .mort { animation-delay: -2s; }
+  @keyframes bulle { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+  @keyframes atome { from { opacity: .5; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .bulle, .atome { animation: none; }
+  }
+</style>

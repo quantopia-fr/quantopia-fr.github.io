@@ -1,0 +1,119 @@
+---
+id: epr
+lang: en
+slug: epr-paradox
+section: mesure-interpretations
+ordre: 4
+titre: "The EPR paradox"
+enUnePhrase: "In 1935, Einstein and two colleagues tried to prove that quantum physics was incomplete, using two entangled particles; thirty years later, their reasoning could be tested, and nature proved them wrong."
+statut: demontre
+schema: epr
+voisines: [intrication, variables-cachees, inegalites-bell, copenhague, bohm, complementarite]
+sources:
+  - titre: "Can Quantum-Mechanical Description of Physical Reality Be Considered Complete?"
+    auteur: "A. Einstein, B. Podolsky, N. Rosen"
+    annee: 1935
+    detail: "Physical Review 47, 777"
+  - titre: "Can Quantum-Mechanical Description of Physical Reality Be Considered Complete?"
+    auteur: "N. Bohr"
+    annee: 1935
+    detail: "Physical Review 48, 696"
+  - titre: "Quantum Theory"
+    auteur: "D. Bohm"
+    annee: 1951
+    detail: "Prentice-Hall (spin version of the EPR argument)"
+  - titre: "On the Einstein Podolsky Rosen paradox"
+    auteur: "J. S. Bell"
+    annee: 1964
+    detail: "Physics 1, 195"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+Imagine two envelopes. One holds a red card; the other, a blue card. You keep one, and your friend takes the other to the far side of the world. You open yours: red. You **instantly** know your friend has the blue one.
+
+Nothing magic: the colour was decided from the start, in the envelopes.
+
+In 1935, **Albert Einstein**, **Boris Podolsky** and **Nathan Rosen** (hence “EPR”) noticed that quantum physics predicts the same kind of links between two <Lien id="intrication">entangled</Lien> particles. But quantum physics also says that the result is **not** decided before measurement. For Einstein, this was impossible: if you can know a result for sure from afar, without touching the particle, then that result must already have been written somewhere. So quantum physics must be **incomplete**: it must be missing some hidden information.
+
+It was a very deep question. It could only be settled by experiment decades later… and the answer surprised everyone.
+
+</Simple>
+
+<Vraiment>
+
+**The EPR reasoning**, in three steps:
+
+1. **Perfect correlations.** For two particles entangled in a certain way, if you measure a property on the first, you can predict **for certain** the result of the same measurement on the second.
+2. **The “element of reality”.** If you can predict a value with certainty **without disturbing** an object, then that value corresponds to something real in the object, even before it is measured.
+3. **Locality.** A measurement made here cannot instantly change what happens over there, very far away.
+
+With these assumptions, each particle must carry in advance the answers to every question that could be asked of it. But quantum physics does not contain these answers. EPR’s conclusion: it is **incomplete**; there must be <Lien id="variables-cachees">hidden variables</Lien>.
+
+**Bohr’s reply.** Niels Bohr replied the same year that the reasoning does not hold: in quantum physics, you cannot talk about the value of a property independently of the measuring device chosen (see <Lien id="complementarite">complementarity</Lien>). For nearly thirty years, the discussion stayed philosophical: nobody saw how to settle it by experiment.
+
+**The turning point: Bell, 1964.** John Bell showed that the EPR assumption (answers written in advance + locality) leads to **numerical predictions different** from those of quantum physics when the two particles are measured at different angles. So it can be settled by experiment (see <Lien id="inegalites-bell">Bell’s inequalities</Lien>).
+
+**The verdict.** Experiments, increasingly perfect since 1972, side with quantum physics. The EPR assumptions cannot **all** be true at once: one cannot keep both answers written in advance and locality in the EPR sense.
+
+<Statut type="interprete">
+
+**Which assumption to drop?** This is where interpretations diverge. For some, you must give up values written in advance (Copenhagen); <Lien id="bohm">Bohmian mechanics</Lien> keeps well-defined values but accepts a non-local influence; <Lien id="mondes-multiples">many worlds</Lien> denies that a measurement has a single result. In every case, **entanglement cannot be used to send a message** faster than light.
+
+</Statut>
+
+</Vraiment>
+
+<Experience>
+
+**1935: the paper.** “Can quantum-mechanical description of physical reality be considered complete?”, published in *Physical Review*. Einstein would later call these links at a distance “spooky action at a distance” (*spukhafte Fernwirkung*), in a 1947 letter to Max Born.
+
+**1951: a simpler version.** David Bohm reformulated the paradox with the <Lien id="spin">spin</Lien> of two particles. This is the version Bell would use, and that experiments test.
+
+**1972–2015: the tests.** John Clauser and Stuart Freedman (1972), then Alain Aspect and his team in Orsay (1982), then loophole-free experiments in Delft, Vienna and Boulder (2015) measured correlations incompatible with the EPR assumption. Aspect, Clauser and Anton Zeilinger received the 2022 Nobel Prize in Physics.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="Einstein was wrong and didn’t understand quantum physics.">
+
+Einstein understood the theory very well and had identified one of its strangest aspects, entanglement. His assumption (answers written in advance) was reasonable; it was experiment, decades later, that showed nature does not work that way.
+
+</Mythe>
+
+<Mythe idee="The EPR paradox proves we can communicate instantly.">
+
+No. Each side sees random results; the link only appears when the lists are compared, which requires ordinary communication.
+
+</Mythe>
+
+<Mythe idee="It is like the two envelopes with the red and blue cards.">
+
+That is exactly the EPR picture, and it is what experiments have ruled out. With measurements at several angles, the observed links are stronger than any system of “envelopes prepared in advance” allows.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Bohm’s version.** Two spin-½ particles in the singlet state:
+
+$$
+|\Psi^-\rangle = \frac{1}{\sqrt 2}\big(|{\uparrow}\rangle_A|{\downarrow}\rangle_B - |{\downarrow}\rangle_A|{\uparrow}\rangle_B\big)
+$$
+
+For **any** common measurement axis, the results are certainly opposite. EPR infer that each particle has a value for every axis in advance.
+
+**Quantum correlation** for axes at an angle $\theta$:
+
+$$
+E(\theta) = \langle \sigma_A \sigma_B \rangle = -\cos\theta
+$$
+
+**“Envelope” model.** If each particle carries a hidden vector $\vec\lambda$ drawn at random and answers according to the sign of $\vec\lambda\cdot\vec a$, we get $E(\theta) = -1 + 2\theta/\pi$: a straight line, which coincides with $-\cos\theta$ at $0°$, $90°$ and $180°$, but **not** in between. Bell showed that no local model can reproduce the quantum curve for all angles.
+
+</PlusLoin>

@@ -1,0 +1,110 @@
+---
+id: effet-observateur
+lang: en
+slug: observer-effect
+section: mesure-interpretations
+ordre: 1
+titre: "The “observer effect”"
+enUnePhrase: "In quantum physics, “observing” means making an object interact with a measuring device; it is not a gaze or a mind that changes the result."
+statut: demontre
+schema: fentes-young
+voisines: [fentes-young, complementarite, effondrement, decoherence, dualite-onde-corpuscule, chat-schrodinger]
+sources:
+  - titre: "Dephasing in electron interference by a “which-path” detector"
+    auteur: "E. Buks, R. Schuster, M. Heiblum, D. Mahalu, V. Umansky"
+    annee: 1998
+    detail: "Nature 391, 871"
+  - titre: "Origin of quantum-mechanical complementarity probed by a “which-way” experiment in an atom interferometer"
+    auteur: "S. Dürr, T. Nonn, G. Rempe"
+    annee: 1998
+    detail: "Nature 395, 33"
+  - titre: "Collisional Decoherence Observed in Matter Wave Interferometry"
+    auteur: "K. Hornberger et al."
+    annee: 2003
+    detail: "Physical Review Letters 90, 160401"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+You often hear: “In quantum physics, just looking changes reality.” It is a phrase that makes people dream… but it is misleading.
+
+To see an object, a little light has to bounce off it and reach your eyes. For a table, that light changes nothing. But for an electron, tiny and light, anything used to “see” it necessarily touches it: a grain of light, an electric field, a detector.
+
+In physics, **observing therefore means interacting**: having the object touched by a device that records something. It is this interaction that can change the result, for example making the bands of the <Lien id="fentes-young">double slit</Lien> disappear.
+
+No one needs to look: a device that records, even if nobody ever reads the result, is enough.
+
+</Simple>
+
+<Vraiment>
+
+**Where the phrase comes from.** In the <Lien id="fentes-young">double slit</Lien>, if a device records which slit each electron goes through, the interference bands disappear (try it with the detector in the simulation at the top of the page). This result is sometimes summed up as “observation changes the electron’s behaviour”. The word “observation” was then taken in its everyday sense (a gaze, a mind), which gave rise to many misunderstandings.
+
+**What experiments show.**
+
+- What makes the bands disappear is that **path information is recorded** somewhere, in a device or in the surroundings (see <Lien id="complementarite">complementarity</Lien>).
+- It does not matter whether anyone reads that information. A detector whose screen is never looked at has the same effect.
+- It is not necessarily a “jostle”: the information can be recorded while barely disturbing the particle, and the effect is still there.
+- Even the natural surroundings (air molecules, ambient light) act as an “observer”: this is <Lien id="decoherence">decoherence</Lien>.
+
+**What quantum physics says.** A measurement is an interaction that links the state of the object to the state of a device. Before, the object can be in a <Lien id="superposition">superposition</Lien>; after, a single result is obtained, with a probability given by Born’s rule.
+
+<Statut type="interprete">
+
+**Does the mind play a role?** A few physicists (such as Eugene Wigner in the 1960s, who later changed his mind) considered that consciousness causes <Lien id="effondrement">collapse</Lien>. This is now a very minority position, and no experiment supports it. Almost all interpretations give no special role to consciousness: a device is enough.
+
+</Statut>
+
+**Not to be confused with the “observer effect” in other fields.** In psychology or sociology, people who know they are being watched change their behaviour. In classical physics, a thermometer dipped in a glass of water changes its temperature very slightly. These effects exist, but they have nothing to do with quantum physics.
+
+</Vraiment>
+
+<Experience>
+
+**1998: a detector that doesn’t “look”.** At the Weizmann Institute in Israel, Eyal Buks, Moty Heiblum and colleagues made electrons interfere in a tiny circuit. Near one of the two paths, they placed a very sensitive electrical detector. The better this detector could tell which way the electrons went, the more the interference disappeared, exactly as theory predicts. No person “looks” at the electrons: it is the interaction with the detector that counts.
+
+**1998: no jostling.** In Konstanz, Gerhard Rempe’s team showed with atoms that the bands disappear even when marking the path gives the atoms practically no kick (see <Lien id="complementarite">complementarity</Lien>).
+
+**2003: air as an observer.** In Vienna, interfering molecules lost their bands when gas was added to the apparatus: each gas molecule hitting them acts as a tiny detector (see <Lien id="decoherence">decoherence</Lien>).
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="It is the observer’s mind that changes reality.">
+
+No experiment shows any role for the mind. The effects appear as soon as a device, or even the surroundings, records information, whether or not anyone reads it.
+
+</Mythe>
+
+<Mythe idee="Quantum physics proves you can change the world with your thoughts.">
+
+This is a misuse of physics, common in self-help books. Nothing in quantum physics lets you act on matter by thought.
+
+</Mythe>
+
+<Mythe idee="Electrons “know” they are being watched.">
+
+An electron has no knowledge. What changes is the physical state of the electron + detector system after they interact.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Measurement model** (von Neumann). An object in state $\alpha|a\rangle + \beta|b\rangle$ interacts with a device initially in state $|A_0\rangle$. The interaction links them:
+
+$$
+\big(\alpha|a\rangle + \beta|b\rangle\big)|A_0\rangle \;\longrightarrow\; \alpha|a\rangle|A_a\rangle + \beta|b\rangle|A_b\rangle
+$$
+
+The device is now <Lien id="intrication">entangled</Lien> with the object. No human observer appears in this calculation.
+
+**Disappearance of interference.** For the object alone, the interference term between $a$ and $b$ is multiplied by $\langle A_b | A_a \rangle$. If the two device states are distinguishable ($\langle A_b | A_a \rangle = 0$), interference disappears, whether or not the device is “read”.
+
+**After the measurement,** result $a$ is obtained with probability $|\alpha|^2$ and $b$ with probability $|\beta|^2$ (Born’s rule). How a single result comes about is the “measurement problem”: see <Lien id="effondrement">measurement and collapse</Lien>.
+
+</PlusLoin>

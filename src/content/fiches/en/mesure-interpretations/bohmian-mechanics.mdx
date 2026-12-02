@@ -1,0 +1,133 @@
+---
+id: bohm
+lang: en
+slug: bohmian-mechanics
+section: mesure-interpretations
+ordre: 9
+titre: "Bohmian mechanics (pilot wave)"
+enUnePhrase: "According to this interpretation, every particle always has a precise position and follows a trajectory, guided by a wave that goes everywhere."
+statut: interprete
+schema: onde-pilote
+voisines: [variables-cachees, fentes-young, copenhague, mondes-multiples, epr, inegalites-bell]
+sources:
+  - titre: "A Suggested Interpretation of the Quantum Theory in Terms of “Hidden” Variables. I and II"
+    auteur: "D. Bohm"
+    annee: 1952
+    detail: "Physical Review 85, 166 and 180"
+  - titre: "La mécanique ondulatoire et la structure atomique de la matière et du rayonnement"
+    auteur: "L. de Broglie"
+    annee: 1927
+    detail: "Journal de Physique et le Radium 8, 225"
+  - titre: "On the Problem of Hidden Variables in Quantum Mechanics"
+    auteur: "J. S. Bell"
+    annee: 1966
+    detail: "Reviews of Modern Physics 38, 447"
+  - titre: "Observing the Average Trajectories of Single Photons in a Two-Slit Interferometer"
+    auteur: "S. Kocsis, B. Braverman, S. Ravets, M. J. Stevens, R. P. Mirin, L. K. Shalm, A. M. Steinberg"
+    annee: 2011
+    detail: "Science 332, 1170"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+Imagine a little boat on a choppy river. The boat is **always in a precise place**. But it does not choose its route: the river’s waves push it one way or the other.
+
+**Bohmian mechanics** sees particles like that:
+
+- the electron is a **real little particle**, which **always** has a position and follows a precise path;
+- it is accompanied by a **wave** (the <Lien id="fonction-onde">wave function</Lien>), which spreads everywhere and goes, for example, through both <Lien id="fentes-young">slits</Lien> at once;
+- the wave **guides** the electron, as the waves guide the boat. That is why it is also called the “pilot-wave theory”.
+
+In the double slit, each electron goes through **just one** slit, but the wave that goes through both pushes it towards the bright bands. The bands still appear!
+
+This idea predicts exactly the same results as the other interpretations. It is **not a proven fact**, but another, consistent way of understanding quantum physics.
+
+</Simple>
+
+<Vraiment>
+
+<Statut type="interprete">
+
+This whole card describes an **interpretation**. It makes the same predictions as ordinary quantum physics for every experiment carried out.
+
+</Statut>
+
+**An old idea rediscovered.** Louis de Broglie proposed a “pilot wave” as early as 1927, at the Solvay conference, but abandoned it in the face of criticism. In 1952, David Bohm took it up and completed it: he showed that it reproduces **all** the predictions of quantum physics, including for measurement. It was proof that a <Lien id="variables-cachees">hidden-variable</Lien> theory is possible, contrary to what had been believed since von Neumann’s “proof”.
+
+**How it works.**
+
+- The wave function evolves according to the <Lien id="schrodinger">Schrödinger equation</Lien>, never collapsing.
+- Each particle has a precise position; its velocity is set at every instant by the wave function (the “guidance equation”).
+- We never know the starting position exactly. If the starting positions are distributed according to $|\psi|^2$, they stay that way, and the quantum probabilities are recovered exactly. Randomness comes from our ignorance of the initial positions, as with a die.
+
+**Measurement, without collapse.** During a measurement, the wave splits into pieces that no longer overlap; the particle is in one of them, and the others no longer affect it. Everything happens **as if** the wave function had collapsed.
+
+**The price to pay: non-locality.** For several particles, the velocity of each depends **instantly** on the position of all the others, even very far away. This is what allows it to reproduce the violations of <Lien id="inegalites-bell">Bell’s inequalities</Lien>. John Bell, a great admirer of this theory, was in part guided by it. This influence does not allow a message to be sent faster than light.
+
+**Its strengths.** A clear picture: real particles, trajectories, no vague boundary for measurement.
+
+**Its difficulties.** Non-locality fits poorly with relativity; it is hard to extend the theory to particles that are created and destroyed (<Lien id="theorie-quantique-champs">quantum field theory</Lien>), even though proposals exist. And the trajectories themselves cannot be observed directly better than the uncertainty principle allows. In *Nature*’s 2025 survey, about 7% of the researchers surveyed chose it.
+
+</Vraiment>
+
+<Experience>
+
+No experiment can tell Bohmian mechanics apart from the other interpretations: they predict the same results.
+
+**2011: “average trajectories”.** In Toronto, Aephraim Steinberg’s team used “weak measurements” (very gentle measurements repeated over many photons) to reconstruct the **average** paths of photons going through two slits. These paths look strikingly like the trajectories predicted by Bohmian mechanics. But beware: they are averages over many photons, and they can also be interpreted within ordinary quantum physics. So it is not proof in favour of Bohm.
+
+**Bouncing droplets: an analogy, not a proof.** Since 2005, oil droplets bouncing on a vibrating bath, guided by the waves they create, have reproduced some behaviours reminiscent of the pilot wave. It is an interesting classical model, but it does not reproduce all of quantum physics and is not a test of Bohm’s theory.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="Bohmian mechanics was refuted by Bell’s inequalities.">
+
+No: Bell ruled out **local** hidden variables. Bohm’s theory is non-local and reproduces the violations of Bell’s inequalities.
+
+</Mythe>
+
+<Mythe idee="With Bohm, we could predict every result and get rid of randomness in practice.">
+
+In principle, the result is fixed by the starting position. But the theory itself forbids knowing that position better than quantum physics allows: in practice, predictions remain probabilistic.
+
+</Mythe>
+
+<Mythe idee="Bouncing oil droplets prove that Bohm was right.">
+
+They are instructive classical analogies, but limited; they do not test Bohmian mechanics.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Guidance equation** (one particle of mass $m$, wave function $\psi = R\,e^{iS/\hbar}$):
+
+$$
+\frac{d\vec x}{dt} = \frac{\hbar}{m}\,\mathrm{Im}\!\left(\frac{\nabla\psi}{\psi}\right) = \frac{\nabla S}{m}
+$$
+
+The wave function obeys the usual Schrödinger equation.
+
+**Equivariance.** If, at one instant, positions are distributed according to $\rho = |\psi|^2$, the continuity equation
+
+$$
+\frac{\partial |\psi|^2}{\partial t} + \nabla \cdot \left(|\psi|^2\, \vec v\right) = 0
+$$
+
+guarantees that $\rho = |\psi|^2$ at all times: Born’s rule is recovered.
+
+**Several particles.** The velocity of particle $k$ depends on the wave function evaluated at the positions of **all** the particles:
+
+$$
+\frac{d\vec x_k}{dt} = \frac{\hbar}{m_k}\,\mathrm{Im}\!\left(\frac{\nabla_k \Psi}{\Psi}\right)(\vec x_1, \dots, \vec x_N, t)
+$$
+
+this is the source of non-locality.
+
+</PlusLoin>

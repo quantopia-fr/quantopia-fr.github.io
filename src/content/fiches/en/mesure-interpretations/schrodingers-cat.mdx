@@ -1,0 +1,131 @@
+---
+id: chat-schrodinger
+lang: en
+slug: schrodingers-cat
+section: mesure-interpretations
+ordre: 3
+titre: "Schrödinger’s cat"
+enUnePhrase: "A thought experiment, invented in 1935 to show that it is absurd to naively apply superposition to everyday objects: a cat both alive and dead?"
+statut: interprete
+schema: chat
+voisines: [superposition, effondrement, decoherence, mondes-multiples, copenhague, intrication]
+sources:
+  - titre: "Die gegenwärtige Situation in der Quantenmechanik"
+    auteur: "E. Schrödinger"
+    annee: 1935
+    detail: "Die Naturwissenschaften 23, 807, 823 and 844"
+  - titre: "A “Schrödinger Cat” Superposition State of an Atom"
+    auteur: "C. Monroe, D. M. Meekhof, B. E. King, D. J. Wineland"
+    annee: 1996
+    detail: "Science 272, 1131"
+  - titre: "Observing the Progressive Decoherence of the “Meter” in a Quantum Measurement"
+    auteur: "M. Brune et al."
+    annee: 1996
+    detail: "Physical Review Letters 77, 4887"
+  - titre: "Schrödinger cat states of a 16-microgram mechanical oscillator"
+    auteur: "M. Bild, M. Fadel, Y. Yang, U. von Lüpke, P. Martin, A. Bruno, Y. Chu"
+    annee: 2023
+    detail: "Science 380, 274"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+In 1935, the Austrian physicist **Erwin Schrödinger** imagined a story, **without ever carrying it out**. A cat is shut in a box, with a mechanism:
+
+- a radioactive atom, which has a one-in-two chance of decaying within the hour;
+- if it decays, a detector triggers a little hammer that breaks a vial of poison.
+
+After an hour, without opening the box, what can we say? According to quantum physics, the atom is in a <Lien id="superposition">superposition</Lien>: “decayed” **and** “not decayed”. If the same rule is applied to everything in the box, the cat should be in a superposition of “alive” **and** “dead”.
+
+Schrödinger did not believe at all that the cat could be half alive! He wanted to show that something goes wrong when quantum physics is applied without thinking to objects our size. Almost a century later, physicists are still discussing it.
+
+</Simple>
+
+<Vraiment>
+
+**Schrödinger’s real aim.** In a long 1935 article, Schrödinger criticised the idea that the wave function completely describes reality. The cat is a deliberately absurd example: it links a microscopic event (the decay of an atom) to a macroscopic object (the cat). It is in this same article that he named the link between two systems <Lien id="intrication">entanglement</Lien> (*Verschränkung*): here, between the atom and the cat.
+
+**The question asked.** Where does superposition stop? For the atom, it is demonstrated. For a cat, nobody has ever observed interference between “alive” and “dead”. The answer depends on how <Lien id="effondrement">measurement</Lien> is understood.
+
+**What physics can explain today: decoherence.** A cat is never isolated. It breathes, it is warm, it constantly exchanges light and molecules with the air in the box. These exchanges record its state in an unimaginably short time. The result: the two possibilities can never interfere again, and the cat behaves exactly like a cat that is **either** alive **or** dead (see <Lien id="decoherence">decoherence</Lien>). In fact, the radioactivity detector itself has already “measured” the atom long before the cat is involved.
+
+<Statut type="interprete">
+
+**But which one, and when?** Depending on the interpretation:
+
+- **<Lien id="copenhague">Copenhagen</Lien>**: the detector (a macroscopic measuring device) gives a result, and the question of a cat in superposition does not really arise;
+- **<Lien id="mondes-multiples">many worlds</Lien>**: both stories exist, in two branches that no longer communicate; in one the cat is alive, in the other it is dead;
+- **<Lien id="bohm">Bohmian mechanics</Lien>**: there is always a single reality; the cat is alive or dead, even with the box closed;
+- **physical collapse theories**: a large superposition collapses by itself very quickly (speculative, not confirmed).
+
+All predict the same observations.
+
+</Statut>
+
+</Vraiment>
+
+<Experience>
+
+No cat has ever been put in a box for this experiment. But physicists make “cat states”: superpositions of two clearly distinct states of bigger and bigger objects.
+
+**1996: an atom.** At NIST in Boulder, the team of Christopher Monroe and David Wineland placed a single beryllium ion in a superposition of two positions some 80 nanometres apart, far more than the size of the ion.
+
+**1996: light.** At the École normale supérieure in Paris, Serge Haroche’s team prepared a light field in a superposition of two distinct states, and watched this superposition degrade through decoherence, faster the further apart the two states were.
+
+**2023: a 16-microgram crystal.** At ETH Zurich, Yiwen Chu’s team put a small sapphire crystal (16 micrograms, roughly the mass of a grain of sand) into a superposition of two opposite vibrations. It is the heaviest “cat” of this kind made so far.
+
+David Wineland and Serge Haroche received the 2012 Nobel Prize in Physics.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="Schrödinger thought the cat was both dead and alive.">
+
+On the contrary: he invented this example to show that this conclusion is absurd, and to criticise the way quantum physics was being interpreted.
+
+</Mythe>
+
+<Mythe idee="Opening the box decides the cat’s fate.">
+
+It is not our gaze that counts. The detector and the cat itself, by interacting with their surroundings, have long since fixed the observable result (see <Lien id="effet-observateur">the “observer effect”</Lien>).
+
+</Mythe>
+
+<Mythe idee="Scientists have done the experiment with real cats.">
+
+Never. It is a thought experiment. The “cat states” made in the lab involve atoms, light or tiny crystals.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**The state of the system** (atom A and cat C) after one half-life, if the Schrödinger equation is applied to everything:
+
+$$
+|\Psi\rangle = \frac{1}{\sqrt 2}\Big(|\text{not decayed}\rangle_A |\text{alive}\rangle_C + |\text{decayed}\rangle_A |\text{dead}\rangle_C\Big)
+$$
+
+It is an **entangled** state: no state of its own can be given to the cat alone.
+
+**Decoherence.** Including the environment E:
+
+$$
+\frac{1}{\sqrt 2}\Big(|\ldots\rangle|\text{alive}\rangle|E_a\rangle + |\ldots\rangle|\text{dead}\rangle|E_d\rangle\Big), \qquad \langle E_a | E_d \rangle \approx 0
+$$
+
+The interference terms between “alive” and “dead” are multiplied by $\langle E_a | E_d \rangle$, which becomes zero in a time immensely shorter than a second. The statistics are then those of a cat **either** alive **or** dead, with a one-in-two chance.
+
+**Cat states in optics.** A light “cat” is a superposition of two coherent states with opposite phases:
+
+$$
+|\text{cat}\rangle \propto |\alpha\rangle + |{-\alpha}\rangle
+$$
+
+the larger $|\alpha|$, the more distinct the two components, and the faster the decoherence.
+
+</PlusLoin>

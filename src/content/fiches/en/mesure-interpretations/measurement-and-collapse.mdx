@@ -1,0 +1,134 @@
+---
+id: effondrement
+lang: en
+slug: measurement-and-collapse
+section: mesure-interpretations
+ordre: 2
+titre: "Measurement and collapse"
+enUnePhrase: "Before measurement, the wave function gives several possibilities; afterwards, only one is found. How this happens is one of the great open questions in physics."
+statut: interprete
+schema: effondrement
+voisines: [fonction-onde, superposition, schrodinger, decoherence, copenhague, mondes-multiples]
+sources:
+  - titre: "Mathematische Grundlagen der Quantenmechanik"
+    auteur: "J. von Neumann"
+    annee: 1932
+    detail: "Springer, Berlin"
+  - titre: "Unified dynamics for microscopic and macroscopic systems"
+    auteur: "G. C. Ghirardi, A. Rimini, T. Weber"
+    annee: 1986
+    detail: "Physical Review D 34, 470"
+  - titre: "Underground test of gravity-related wave function collapse"
+    auteur: "S. Donadi, K. Piscicchia, C. Curceanu, L. Diósi, M. Laubenstein, A. Bassi"
+    annee: 2021
+    detail: "Nature Physics 17, 74"
+  - titre: "Observation of Quantum Jumps"
+    auteur: "W. Nagourney, J. Sandberg, H. Dehmelt"
+    annee: 1986
+    detail: "Physical Review Letters 56, 2797"
+  - titre: "To catch and reverse a quantum jump mid-flight"
+    auteur: "Z. K. Minev et al."
+    annee: 2019
+    detail: "Nature 570, 200"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+Before you roll a die, you know it can land on 1, 2, 3, 4, 5 or 6. Once rolled, only one number shows.
+
+In quantum physics, it is a bit like that, but stranger. Before measurement, an electron’s <Lien id="fonction-onde">wave function</Lien> is a spread-out “map” of all possible positions. As soon as you measure, you find the electron **in a single place**. And if you measure it again right after, you find it in the same place: the map seems to have **tightened all at once** around the result.
+
+Physicists call this tightening the **collapse** of the wave function.
+
+The mystery: the equations of quantum physics do not describe this jump. They describe a wave that evolves smoothly and never chooses. So how does a single result appear? Physicists do not agree on the answer.
+
+</Simple>
+
+<Vraiment>
+
+**What is demonstrated.**
+
+<Statut type="demontre">
+
+- A measurement **always gives a single result**, among those allowed by the wave function.
+- The result of an individual measurement is unpredictable; the **probabilities** follow Born’s rule ($|\psi|^2$) exactly.
+- **Measuring** the same quantity again right after gives the same result. So the state after measurement matches the result obtained.
+- “Jumps” between states can be followed in time: they are not quite instantaneous.
+
+</Statut>
+
+**The measurement problem.** The <Lien id="schrodinger">Schrödinger equation</Lien>, which describes how the wave function evolves, is deterministic and never chooses. Applied to the whole “particle + measuring device”, it predicts a <Lien id="superposition">superposition</Lien> of the device showing each possible result, not a single result. So textbooks add a second rule: at the moment of measurement, the wave function “collapses” onto the result obtained. But **what counts as a measurement?** Where is the boundary? The theory does not say.
+
+<Lien id="decoherence">Decoherence</Lien> explains why the different possibilities can no longer interfere with each other. But for most physicists, it does not on its own explain why only one is observed.
+
+<Statut type="interprete">
+
+**Several answers, all compatible with current experiments.**
+
+- **<Lien id="copenhague">Copenhagen</Lien>** and related approaches: collapse is a rule of the theory, linking the wave function to results; some see it as a simple update of our information.
+- **<Lien id="mondes-multiples">Many worlds</Lien>**: there is never any collapse. All results happen, each in a “branch” that no longer sees the others.
+- **<Lien id="bohm">Bohmian mechanics</Lien>**: no collapse either. The particle always has a precise position; the measurement reveals which.
+
+</Statut>
+
+<Statut type="speculatif">
+
+**What if collapse were a real physical process?** Some theories (Ghirardi, Rimini and Weber in 1986; Diósi and Penrose, who bring in gravity) propose modifying the Schrödinger equation slightly so that large superpositions collapse by themselves. Unlike interpretations, these theories make **different predictions**, so they can be tested. So far, no experiment has detected such spontaneous collapse, and the simplest version of the Diósi–Penrose model was ruled out in 2020.
+
+</Statut>
+
+</Vraiment>
+
+<Experience>
+
+**1986: seeing quantum jumps.** Three teams (including Hans Dehmelt’s in Seattle) trapped a single ion and lit it with a laser. The ion glows as long as it is in a certain state, and goes dark when it jumps into another. The light can then be seen switching on and off at random: each jump is visible live.
+
+**2019: catching a jump mid-flight.** At Yale University, Zlatko Minev and colleagues monitored a quantum circuit and managed to detect that a jump was under way, then reverse it. So the jump is not instantaneous: it follows a continuous evolution, predictable in its last moments.
+
+**2020: testing gravity-driven collapse.** At the Gran Sasso underground laboratory in Italy, a team looked for the faint radiation that collapse as predicted by the Diósi–Penrose model would produce. They did not find it, which rules out the simplest version of the model. Other versions remain possible.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="Physicists know exactly what happens during a measurement.">
+
+They can predict the results and their probabilities perfectly. But what “really” happens at the moment of measurement depends on the interpretation, and the question remains open.
+
+</Mythe>
+
+<Mythe idee="Collapse is triggered by the mind of whoever is looking.">
+
+No experiment supports this idea. A device is enough to produce a result (see <Lien id="effet-observateur">the “observer effect”</Lien>).
+
+</Mythe>
+
+<Mythe idee="Since everyone does the same calculations, the question doesn’t matter.">
+
+It has practical consequences: physical collapse theories make different predictions and are tested in the lab. And understanding measurement helps design quantum technologies.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Reduction postulate** (von Neumann, 1932). Measuring a quantity $\hat A$ with eigenvalues $a_k$ and eigenstates $|a_k\rangle$, on a state $|\psi\rangle = \sum_k c_k |a_k\rangle$:
+
+$$
+P(a_k) = |c_k|^2 = |\langle a_k | \psi \rangle|^2, \qquad |\psi\rangle \xrightarrow{\text{result } a_k} |a_k\rangle
+$$
+
+**Why it clashes with the Schrödinger equation.** Schrödinger evolution is **linear** and **unitary**:
+
+$$
+\sum_k c_k |a_k\rangle|A_0\rangle \longrightarrow \sum_k c_k |a_k\rangle|A_k\rangle
+$$
+
+It never produces a single term $|a_k\rangle|A_k\rangle$. Reduction is neither linear nor unitary.
+
+**GRW model (1986).** Each particle undergoes, at random, at a rate $\lambda \approx 10^{-16}\ \text{s}^{-1}$, a localisation over a distance $r_C \approx 10^{-7}$ m. Negligible for an isolated particle; for an object of $10^{23}$ particles, the superposition collapses in about $10^{-7}$ s. These parameters are constrained by experiments.
+
+</PlusLoin>

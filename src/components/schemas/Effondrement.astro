@@ -1,0 +1,90 @@
+---
+/** Schéma animé : avant/après une mesure de position.
+ *  Avant : carte des chances |ψ|² étalée (deux bosses). Mesure : un seul résultat, tiré selon |ψ|².
+ *  Après : la carte est resserrée autour du résultat (une remesure immédiate redonne le même endroit).
+ *  Trois mesures successives sur trois particules préparées de la même façon, résultats tirés une fois pour toutes
+ *  (générateur pseudo-aléatoire fixe) selon |ψ|². */
+import FigureSchema from './FigureSchema.astro';
+import { estLangue } from '../../i18n/ui';
+const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
+const t = {
+  fr: {
+    titre: 'Avant et après une mesure',
+    legende:
+      'Avant la mesure, la carte des chances de trouver la particule est étalée (ici, deux bosses). La mesure donne un seul endroit, au hasard, plus souvent là où la carte est haute. Juste après, si on remesure, on retrouve la particule au même endroit : la carte s’est resserrée autour du résultat. L’animation répète l’expérience trois fois, avec trois particules préparées de la même façon.',
+    avant: 'avant la mesure',
+    apres: 'après la mesure',
+    mesure: 'mesure',
+  },
+  en: {
+    titre: 'Before and after a measurement',
+    legende:
+      'Before the measurement, the map of chances of finding the particle is spread out (here, two humps). The measurement gives a single place, at random, more often where the map is high. Right after, if you measure again, you find the particle in the same place: the map has tightened around the result. The animation repeats the experiment three times, with three particles prepared the same way.',
+    avant: 'before the measurement',
+    apres: 'after the measurement',
+    mesure: 'measurement',
+  },
+}[lang];
+// |ψ|² : deux gaussiennes (poids 0,6 et 0,4) sur x ∈ [0, 1].
+const dens = (x: number) => 0.6 * Math.exp(-((x - 0.32) ** 2) / (2 * 0.07 ** 2)) + 0.4 * Math.exp(-((x - 0.7) ** 2) / (2 * 0.06 ** 2));
+let graine = 11;
+const alea = () => ((graine = (graine * 16807) % 2147483647) - 1) / 2147483646;
+const tirer = () => {
+  for (;;) {
+    const x = alea();
+    if (alea() * 0.62 < dens(x)) return x;
+  }
+};
+const resultats = [tirer(), tirer(), tirer()];
+const X = (x: number) => 40 + x * 460;
+let carte = `M${X(0)},150`;
+for (let i = 0; i <= 200; i++) carte += ` L${X(i / 200).toFixed(1)},${(150 - dens(i / 200) * 170).toFixed(1)}`;
+carte += ` L${X(1)},150 Z`;
+const pic = (x0: number) => {
+  let d = `M${X(0)},150`;
+  for (let i = 0; i <= 200; i++) {
+    const x = i / 200;
+    d += ` L${X(x).toFixed(1)},${(150 - Math.exp(-((x - x0) ** 2) / (2 * 0.012 ** 2)) * 120).toFixed(1)}`;
+  }
+  return d + ` L${X(1)},150 Z`;
+};
+---
+
+<FigureSchema id="effondrement" titre={t.titre} legende={t.legende} viewBox="0 0 540 200" largeur="xl">
+  <line x1="40" x2="500" y1="150" y2="150" class="axe"></line>
+  <path d={carte} class="carte"></path>
+  {resultats.map((r, i) => (
+    <g class={`resultat r${i}`}>
+      <path d={pic(r)} class="pic"></path>
+      <circle cx={X(r)} cy="150" r="6" class="point"></circle>
+    </g>
+  ))}
+  <text x="40" y="180" class="etiquette etat-avant">{t.avant}</text>
+  <text x="40" y="180" class="etiquette etat-apres">{t.apres}</text>
+  <text x="500" y="180" text-anchor="end" class="flash">⚡ {t.mesure}</text>
+</FigureSchema>
+
+<style>
+  .axe { stroke: #b4b9c4; }
+  .carte { fill: var(--accent); fill-opacity: .3; stroke: var(--accent); stroke-width: 2; animation: carte 12s infinite; }
+  .pic { fill: #cfe0ff; fill-opacity: .35; stroke: #cfe0ff; stroke-width: 2; }
+  .point { fill: #ffffff; }
+  .etiquette { fill: #ebe7df; font-size: 14px; }
+  .flash { fill: #ffd9a0; font-size: 14px; font-weight: 700; animation: flash 4s infinite; }
+  .resultat { opacity: 0; animation: resultat 12s infinite; }
+  .r1 { animation-delay: 4s; }
+  .r2 { animation-delay: 8s; }
+  .etat-avant { animation: avant 4s infinite; }
+  .etat-apres { animation: apres 4s infinite; }
+  /* Chaque cycle de 4 s : carte étalée (0-40 %), mesure (40-45 %), résultat (45-95 %). */
+  @keyframes carte { 0%, 13%, 33.3%, 46%, 66.6%, 79%, 100% { opacity: 1; } 15%, 31%, 48%, 64%, 81%, 98% { opacity: .1; } }
+  @keyframes resultat { 0%, 13% { opacity: 0; } 15%, 31% { opacity: 1; } 33%, 100% { opacity: 0; } }
+  @keyframes avant { 0%, 38% { opacity: 1; } 45%, 95% { opacity: 0; } 100% { opacity: 1; } }
+  @keyframes apres { 0%, 40% { opacity: 0; } 46%, 94% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes flash { 0%, 36% { opacity: 0; } 40%, 46% { opacity: 1; } 52%, 100% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .carte, .resultat, .etat-avant, .etat-apres, .flash { animation: none; }
+    .r0 { opacity: 1; }
+    .etat-apres, .flash { opacity: 0; }
+  }
+</style>

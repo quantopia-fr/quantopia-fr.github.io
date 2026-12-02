@@ -27,6 +27,12 @@ import Superfluide from './Superfluide.astro';
 import Condensat from './Condensat.astro';
 import HallQuantique from './HallQuantique.astro';
 import AharonovBohm from './AharonovBohm.astro';
+import OndePilote from './OndePilote.astro';
+import CourbeBell from './CourbeBell.astro';
+import Effondrement from './Effondrement.astro';
+import Chat from './Chat.astro';
+import Epr from './Epr.astro';
+import Interpretations from './Interpretations.astro';
 import Simulation from '../simulations/Simulation.astro';
 import { simulationParId } from '../../simulations/registre';
 
@@ -59,6 +65,12 @@ const schemas: Record<string, any> = {
   'condensat': Condensat,
   'hall-quantique': HallQuantique,
   'aharonov-bohm': AharonovBohm,
+  'onde-pilote': OndePilote,
+  'courbe-bell': CourbeBell,
+  'effondrement': Effondrement,
+  'chat': Chat,
+  'epr': Epr,
+  'interpretations': Interpretations,
 };
 const Composant = schemas[nom];
 const estSimulation = !!simulationParId(nom);
