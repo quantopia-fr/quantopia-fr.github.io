@@ -7,7 +7,7 @@ import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 
 // Domaine du site : un seul endroit à changer au moment du déploiement (sert au sitemap, aux URL canoniques et au partage).
-const SITE = 'https://ferrettitufanojason-cpu.github.io';
+const SITE = 'https://quantopia-fr.github.io';
 
 export default defineConfig({
   site: SITE,
