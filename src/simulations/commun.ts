@@ -33,7 +33,16 @@ export function creerCanvas(parent: HTMLElement, ratio: number, surRedim: () => 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     surRedim();
   };
-  const ro = new ResizeObserver(ajuster);
+  // On ne réagit qu'aux changements de largeur, au prochain rafraîchissement : modifier la hauteur
+  // du canvas observé dans le rappel provoquait l'avertissement « ResizeObserver loop ».
+  let largeurPrecedente = -1;
+  let attente = 0;
+  const ro = new ResizeObserver(() => {
+    if (canvas.clientWidth === largeurPrecedente) return;
+    largeurPrecedente = canvas.clientWidth;
+    cancelAnimationFrame(attente);
+    attente = requestAnimationFrame(ajuster);
+  });
   ro.observe(canvas);
   return { canvas, ctx, dim, detruire: () => ro.disconnect() };
 }
