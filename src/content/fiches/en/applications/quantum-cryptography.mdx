@@ -1,0 +1,124 @@
+---
+id: cryptographie-quantique
+lang: en
+slug: quantum-cryptography
+section: applications
+ordre: 7
+titre: "Quantum cryptography"
+enUnePhrase: "Quantum cryptography lets two people create a shared secret key: if a spy tries to listen in, quantum physics forces them to leave traces."
+statut: demontre
+schema: bb84
+voisines: [superposition, intrication, inegalites-bell, ordinateur-quantique, spin, effondrement]
+sources:
+  - titre: "Quantum cryptography: Public key distribution and coin tossing"
+    auteur: "C. H. Bennett, G. Brassard"
+    annee: 1984
+    detail: "Proceedings of IEEE International Conference on Computers, Systems and Signal Processing, Bangalore, p. 175"
+  - titre: "Quantum cryptography based on Bell’s theorem"
+    auteur: "A. K. Ekert"
+    annee: 1991
+    detail: "Physical Review Letters 67, 661"
+  - titre: "Satellite-to-ground quantum key distribution"
+    auteur: "S.-K. Liao et al."
+    annee: 2017
+    detail: "Nature 549, 43"
+  - titre: "Hacking commercial quantum cryptography systems by tailored bright illumination"
+    auteur: "L. Lydersen et al."
+    annee: 2010
+    detail: "Nature Photonics 4, 686"
+  - titre: "Post-Quantum Cryptography: FIPS 203, 204 and 205"
+    auteur: "NIST"
+    annee: 2024
+    url: "https://csrc.nist.gov/projects/post-quantum-cryptography"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+Alice wants to send a secret message to Bob. To encrypt it, they need a **secret key** that nobody else knows. But how can they exchange it without a spy, let’s call her Eve, intercepting it?
+
+**Quantum cryptography** uses a rule of quantum physics: **you cannot measure a quantum system without risking disturbing it**, and you cannot copy it perfectly.
+
+Alice sends Bob grains of light (photons), one at a time, each polarised in a randomly chosen direction. If Eve tries to intercept them to measure them, she is bound to change some of them. Alice and Bob then compare, in public, a small sample of their results: if there are too many errors, they know they have been spied on and throw the key away. Otherwise, the key is safe.
+
+It is not a matter of complicated calculations that the spy might one day solve: it is guaranteed by the laws of physics (provided the devices are well designed).
+
+</Simple>
+
+<Vraiment>
+
+**The BB84 protocol** (Charles Bennett and Gilles Brassard, 1984), shown in the diagram at the top of the page:
+
+1. Alice sends photons one by one. For each, she chooses at random a **basis** (“straight”: vertical/horizontal, or “diagonal”: 45°/135°) and a bit (0 or 1).
+2. Bob measures each photon in a basis he also chooses at random.
+3. They announce publicly the **bases** they used (not the bits), and keep only the photons where they match (about half). In that case, Bob has the same bit as Alice.
+4. They sacrifice some of these bits to check the error rate.
+
+**Why the spy is caught.** Eve does not know Alice’s bases. If she measures a photon in the wrong basis (half the time), she gets a random result and sends on a photon in the wrong state (see <Lien id="superposition">superposition</Lien> and <Lien id="effondrement">measurement</Lien>). The result: about 25% errors appear in Alice and Bob’s key. Nor can she copy the photons to measure later: an unknown quantum state cannot be cloned (the no-cloning theorem).
+
+**With entanglement.** In 1991, Artur Ekert proposed a version using pairs of <Lien id="intrication">entangled</Lien> photons, where security is checked by testing <Lien id="inegalites-bell">Bell’s inequalities</Lien>.
+
+**What it does not do.** Quantum cryptography is for **distributing a key**; the message itself is then encrypted with this key in the classical way. It requires special equipment (optical fibres, satellites), and its range remains limited without trusted relays.
+
+**Practical limits.** Security is perfect in theory, but real devices have flaws. In 2010, researchers showed that the detectors of commercial systems could be “blinded” with bright light and the key stolen without being noticed. These flaws were then fixed, and new, more robust protocols were designed.
+
+**Not to be confused with “post-quantum” cryptography.** These are new **classical** encryption methods (calculations on ordinary computers), designed to resist future <Lien id="ordinateur-quantique">quantum computers</Lien>. The US NIST published the first standards in 2024.
+
+</Vraiment>
+
+<Experience>
+
+**1989: 32 centimetres.** Charles Bennett, Gilles Brassard and colleagues carried out the first demonstration of quantum key distribution, on a table, between two devices 32 cm apart.
+
+**1990s–2000s: in fibres.** Demonstrations over tens, then hundreds of kilometres of optical fibre were carried out, notably in Switzerland (Geneva) and the United States. Commercial systems appeared.
+
+**2017: from space.** The Chinese satellite Micius distributed a quantum key to ground stations, over distances up to 1,200 km. In 2017, it enabled an encrypted video call between China and Austria, acting as a trusted relay.
+
+Bennett and Brassard have received many awards for this invention, including the Wolf Prize in Physics in 2018.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="Quantum cryptography makes any communication impossible to hack.">
+
+The laws of physics protect the key distribution, but real devices can have exploitable flaws, and the other links in the chain (computers, people) remain vulnerable.
+
+</Mythe>
+
+<Mythe idee="Quantum cryptography lets you communicate faster than light thanks to entanglement.">
+
+No. The photons travel at the speed of light, and Alice and Bob must also exchange information over an ordinary channel.
+
+</Mythe>
+
+<Mythe idee="Quantum cryptography and post-quantum cryptography are the same thing.">
+
+The first uses photons and quantum physics. The second is a set of classical mathematical methods that resist quantum computers.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**States used in BB84**:
+
+$$
+\text{straight basis: } |0\rangle = |{\updownarrow}\rangle,\ |1\rangle = |{\leftrightarrow}\rangle; \qquad \text{diagonal basis: } |{+}\rangle = \frac{|0\rangle + |1\rangle}{\sqrt2},\ |{-}\rangle = \frac{|0\rangle - |1\rangle}{\sqrt2}
+$$
+
+Measuring $|{+}\rangle$ in the straight basis gives 0 or 1 with probability $\tfrac12$ each.
+
+**Error rate caused by an “intercept-resend” attack**: Eve picks the wrong basis with probability $\tfrac12$; in that case, Bob gets the wrong bit with probability $\tfrac12$. Error rate on the key:
+
+$$
+Q = \tfrac12 \times \tfrac12 = 25\%
+$$
+
+**Security threshold.** For BB84 with error correction and privacy amplification, a secure key can be extracted as long as $Q \lesssim 11\%$.
+
+**No-cloning theorem** (Wootters, Zurek, Dieks, 1982): no quantum operation achieves $|\psi\rangle|0\rangle \to |\psi\rangle|\psi\rangle$ for every unknown state $|\psi\rangle$, because it would contradict the linearity of quantum mechanics.
+
+</PlusLoin>

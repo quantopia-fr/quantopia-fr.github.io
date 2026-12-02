@@ -1,0 +1,110 @@
+---
+id: tep
+lang: en
+slug: pet-scan
+section: applications
+ordre: 4
+titre: "PET scans"
+enUnePhrase: "PET (positron emission tomography) shows the activity of organs using antimatter: positrons that, as they vanish, emit two back-to-back photons."
+statut: demontre
+schema: tep-anneau
+voisines: [antimatiere, radioactivite, irm, lumiere-photons, leptons, theorie-quantique-champs]
+sources:
+  - titre: "Application of annihilation coincidence detection to transaxial reconstruction tomography"
+    auteur: "M. E. Phelps, E. J. Hoffman, N. A. Mullani, M. M. Ter-Pogossian"
+    annee: 1975
+    detail: "Journal of Nuclear Medicine 16, 210"
+  - titre: "The Positive Electron"
+    auteur: "C. D. Anderson"
+    annee: 1933
+    detail: "Physical Review 43, 491"
+  - titre: "NuDat (half-life of fluorine-18)"
+    auteur: "National Nuclear Data Center, Brookhaven"
+    url: "https://www.nndc.bnl.gov/nudat3/"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+Imagine wanting to know which parts of a city use the most electricity at night, seen from a plane. The busiest neighbourhoods shine brightest.
+
+**PET** does something similar with the body. The patient is injected with a tiny amount of a special sugar, tagged with a **slightly radioactive** atom. Organs and cells that work hard (the brain while thinking, the heart, or some fast-growing tumours) use more sugar, and build up more of it.
+
+The radioactive atom emits **antimatter**: a **positron**. It almost immediately meets an electron, and both vanish, sending out **two grains of light** in exactly opposite directions. A ring of detectors around the patient picks up these pairs, and a computer works out where they were born.
+
+It is a very concrete use of antimatter, in hospitals all over the world.
+
+</Simple>
+
+<Vraiment>
+
+**The tracer.** The most widely used is **FDG** (fluorodeoxyglucose), a molecule similar to glucose in which one atom has been replaced by **fluorine-18**. Fluorine-18 is radioactive: it turns into oxygen-18 by emitting a <Lien id="antimatiere">positron</Lien> (beta-plus radioactivity, see <Lien id="radioactivite">radioactivity</Lien>). Its half-life is about 110 minutes: it has to be made in an accelerator (a cyclotron) shortly before the scan.
+
+**Annihilation.** The positron travels about a millimetre in tissue, then annihilates with an electron. Their mass turns into two photons of 511 keV each, going off **back to back**, because momentum is conserved.
+
+**Coincidence detection.** A ring of detectors surrounds the patient. When two opposite detectors each receive a photon **at the same moment** (within a few billionths of a second), we know the annihilation happened somewhere on the line joining them. By accumulating millions of these lines, a computer rebuilds a three-dimensional image of where the tracer is. The diagram at the top of the page shows this principle.
+
+**Time of flight.** Modern scanners even measure the small difference in arrival time of the two photons, which indicates where on the line the annihilation took place. This improves the image.
+
+**What it is used for.** Mainly in oncology (spotting tumours and following the effect of treatment), but also in neurology (Alzheimer’s disease, epilepsy) and cardiology. It is often combined with a CT or <Lien id="irm">MRI</Lien> scan, which show anatomy, while PET shows activity.
+
+</Vraiment>
+
+<Experience>
+
+**1932: the positron.** Carl Anderson discovered the anti-electron in cosmic rays (1936 Nobel Prize; see <Lien id="antimatiere">antimatter</Lien>).
+
+**1975: the first PET.** At Washington University in St. Louis, Michael Phelps, Edward Hoffman, Nizar Mullani and Michel Ter-Pogossian built a device made of detectors in a ring that rebuilt images from annihilation photons detected in coincidence.
+
+**Late 1970s: FDG.** Teams at Brookhaven National Laboratory and the University of Pennsylvania developed fluorine-18-labelled FDG, which made it possible to measure glucose use in the brain, then in many other organs.
+
+**Today.** PET is a routine scan in hospitals worldwide, with several million scans a year.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="PET makes the patient radioactive for a long time.">
+
+Fluorine-18 has a half-life of about two hours: its radioactivity halves every two hours, and some is removed in the urine. After a day, practically nothing is left. The dose received is low and justified by the medical benefit.
+
+</Mythe>
+
+<Mythe idee="The antimatter used in hospitals could explode.">
+
+There is only ever a tiny number of positrons at a time, which immediately vanish into photons. The energy involved is minuscule.
+
+</Mythe>
+
+<Mythe idee="PET and MRI are the same thing.">
+
+MRI mainly shows the shape of organs and uses no radioactivity; PET shows their activity using a radioactive tracer. They complement each other.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Decay of fluorine-18**:
+
+$$
+{}^{18}\text{F} \to {}^{18}\text{O} + e^+ + \nu_e, \qquad T_{1/2} \approx 109.8\ \text{min}
+$$
+
+(about 97% of decays are by positron emission, the rest by electron capture).
+
+**Annihilation**: $e^+ + e^- \to 2\gamma$, with $E_\gamma = m_e c^2 \approx 511$ keV each, emitted almost 180° apart (the slight departure from 180° comes from the pair’s residual motion and slightly limits image sharpness).
+
+**Time of flight.** If the two photons arrive with a time difference $\Delta t$, the annihilation position on the line is shifted from the midpoint by
+
+$$
+\Delta x = \frac{c\,\Delta t}{2}
+$$
+
+A time resolution of 200 picoseconds gives $\Delta x \approx 3$ cm.
+
+**Remaining activity** after a time $t$: $A(t) = A_0\,2^{-t/T_{1/2}}$. After 24 hours (about 13 half-lives): $A/A_0 \approx 10^{-4}$.
+
+</PlusLoin>

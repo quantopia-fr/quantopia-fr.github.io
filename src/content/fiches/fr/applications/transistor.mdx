@@ -1,0 +1,120 @@
+---
+id: transistor
+lang: fr
+slug: transistor
+section: applications
+ordre: 2
+titre: "Le transistor"
+enUnePhrase: "Le transistor est un minuscule interrupteur électrique ; il fonctionne grâce à la physique quantique des électrons dans les cristaux, et il y en a des dizaines de milliards dans ton téléphone."
+statut: demontre
+schema: bandes-energie
+voisines: [pauli, niveaux-energie, effet-tunnel, laser, ordinateur-quantique, liaisons]
+sources:
+  - titre: "Über die Quantenmechanik der Elektronen in Kristallgittern"
+    auteur: "F. Bloch"
+    annee: 1929
+    detail: "Zeitschrift für Physik 52, 555"
+  - titre: "The Transistor, A Semi-Conductor Triode"
+    auteur: "J. Bardeen, W. H. Brattain"
+    annee: 1948
+    detail: "Physical Review 74, 230"
+  - titre: "Prix Nobel de physique 1956 (W. Shockley, J. Bardeen, W. H. Brattain)"
+    auteur: "Fondation Nobel"
+    url: "https://www.nobelprize.org/prizes/physics/1956/summary/"
+  - titre: "Prix Nobel de physique 2000 (Z. I. Alferov, H. Kroemer ; J. S. Kilby)"
+    auteur: "Fondation Nobel"
+    url: "https://www.nobelprize.org/prizes/physics/2000/summary/"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+Un ordinateur, au fond, c’est une énorme quantité de **petits interrupteurs** qui s’allument et s’éteignent : allumé = 1, éteint = 0. Ces interrupteurs s’appellent des **transistors**.
+
+Ils sont si petits qu’on en met **des dizaines de milliards** sur une puce grande comme un ongle. Ils sont dans ton téléphone, ta console, ta télé, ta voiture.
+
+Et ils fonctionnent grâce à la **physique quantique**. Ils sont faits de matériaux un peu spéciaux, les **semi-conducteurs** (comme le silicium, tiré du sable), qui sont « à moitié » conducteurs. La physique quantique explique pourquoi certains matériaux conduisent l’électricité, d’autres non, et comment on peut contrôler les électrons dans un semi-conducteur, pour faire passer ou bloquer le courant à volonté.
+
+Sans la physique quantique, il n’y aurait ni ordinateurs, ni smartphones, ni Internet.
+
+</Simple>
+
+<Vraiment>
+
+**Pourquoi certains matériaux conduisent.** Dans un atome isolé, les électrons occupent des <Lien id="niveaux-energie">niveaux d’énergie</Lien> bien précis. Dans un cristal, où des milliards de milliards d’atomes sont collés ensemble, ces niveaux s’élargissent en **bandes d’énergie**, séparées par des zones interdites. À cause du <Lien id="pauli">principe de Pauli</Lien>, les électrons remplissent les places une à une, en partant du bas. Le schéma en haut de la page montre trois cas :
+
+- **un conducteur** (métal) : la dernière bande occupée n’est pas pleine ; les électrons peuvent bouger facilement : le courant passe ;
+- **un isolant** : la dernière bande est pleine, et la suivante est très loin au-dessus ; aucun électron ne peut bouger ;
+- **un semi-conducteur** : comme un isolant, mais avec un petit écart. Un peu d’énergie (chaleur, lumière, tension électrique) suffit à faire passer des électrons dans la bande du dessus, où ils conduisent.
+
+**Le dopage.** En ajoutant au silicium une infime quantité d’autres atomes (du phosphore, qui apporte des électrons en plus ; du bore, qui en retire et crée des « trous »), on contrôle très précisément sa conduction.
+
+**Le transistor.** Il combine des zones dopées différemment. Dans le type le plus courant aujourd’hui (le MOSFET), une tension sur une électrode, la **grille**, attire ou repousse les électrons et ouvre ou ferme un canal par où passe le courant. C’est un interrupteur commandé électriquement, sans pièce mobile, qui peut basculer des milliards de fois par seconde.
+
+**Quand la physique quantique devient gênante.** Les transistors les plus récents ont des parties de quelques nanomètres. À cette taille, les électrons peuvent traverser les couches isolantes par <Lien id="effet-tunnel">effet tunnel</Lien>, ce qui crée des fuites. Les ingénieurs inventent sans cesse de nouvelles formes pour limiter ces effets.
+
+</Vraiment>
+
+<Experience>
+
+**1928-1931 : la théorie des bandes.** Felix Bloch montre comment les électrons se comportent comme des ondes dans un cristal ; Alan Wilson explique ensuite la différence entre métaux, isolants et semi-conducteurs grâce aux bandes.
+
+**Décembre 1947 : le premier transistor.** Aux laboratoires Bell, aux États-Unis, John Bardeen et Walter Brattain fabriquent un transistor « à pointes » en germanium. William Shockley invente peu après le transistor à jonction, plus robuste. Les trois reçoivent le prix Nobel de physique 1956.
+
+**1958-1959 : le circuit intégré.** Jack Kilby (Texas Instruments) puis Robert Noyce (Fairchild) placent plusieurs transistors sur une même puce. Kilby reçoit le prix Nobel 2000, partagé avec Zhores Alferov et Herbert Kroemer pour les hétérostructures de semi-conducteurs (utilisées dans les lasers et l’électronique rapide).
+
+**Aujourd’hui.** Les plus grosses puces contiennent plus de cent milliards de transistors. Au total, l’humanité en fabrique bien plus que n’importe quel autre objet.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="Les ordinateurs actuels sont des ordinateurs quantiques puisqu’ils utilisent la physique quantique.">
+
+Leurs composants fonctionnent grâce à la physique quantique, mais ils calculent avec des bits ordinaires (0 ou 1). Un <Lien id="ordinateur-quantique">ordinateur quantique</Lien> utilise des qubits, en superposition et intriqués : c’est très différent.
+
+</Mythe>
+
+<Mythe idee="Le silicium conduit l’électricité comme un métal.">
+
+Le silicium pur conduit très mal à température ambiante. C’est en le dopant et en contrôlant les tensions qu’on le rend conducteur à volonté.
+
+</Mythe>
+
+<Mythe idee="On pourra rendre les transistors aussi petits qu’on veut.">
+
+À quelques atomes de large, l’effet tunnel et les fluctuations quantiques empêchent un interrupteur fiable. Il y a une limite physique, même si les ingénieurs la repoussent sans cesse.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Bande interdite** (« gap ») de quelques matériaux, à température ambiante (valeurs arrondies) :
+
+| Matériau | Gap |
+|---|---|
+| silicium | $\approx 1{,}12$ eV |
+| germanium | $\approx 0{,}66$ eV |
+| arséniure de gallium | $\approx 1{,}42$ eV |
+| diamant (isolant) | $\approx 5{,}5$ eV |
+
+**Électrons excités par la chaleur.** La densité d’électrons dans la bande de conduction d’un semi-conducteur pur varie comme
+
+$$
+n_i \propto T^{3/2}\, e^{-E_g / (2 k_B T)}
+$$
+
+Pour le silicium à 300 K : $n_i \approx 10^{10}$ cm⁻³, contre environ $10^{22}$ électrons libres par cm³ dans un métal.
+
+**Théorème de Bloch.** Dans un potentiel périodique de période $a$, les fonctions d’onde s’écrivent
+
+$$
+\psi_k(x) = e^{ikx}\,u_k(x), \qquad u_k(x + a) = u_k(x)
+$$
+
+et les énergies $E_n(k)$ forment des bandes séparées par des gaps.
+
+</PlusLoin>

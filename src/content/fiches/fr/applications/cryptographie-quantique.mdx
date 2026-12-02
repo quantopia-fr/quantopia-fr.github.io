@@ -1,0 +1,124 @@
+---
+id: cryptographie-quantique
+lang: fr
+slug: cryptographie-quantique
+section: applications
+ordre: 7
+titre: "La cryptographie quantique"
+enUnePhrase: "La cryptographie quantique permet à deux personnes de fabriquer une clé secrète partagée : si un espion essaie d’écouter, la physique quantique l’oblige à laisser des traces."
+statut: demontre
+schema: bb84
+voisines: [superposition, intrication, inegalites-bell, ordinateur-quantique, spin, effondrement]
+sources:
+  - titre: "Quantum cryptography: Public key distribution and coin tossing"
+    auteur: "C. H. Bennett, G. Brassard"
+    annee: 1984
+    detail: "Proceedings of IEEE International Conference on Computers, Systems and Signal Processing, Bangalore, p. 175"
+  - titre: "Quantum cryptography based on Bell’s theorem"
+    auteur: "A. K. Ekert"
+    annee: 1991
+    detail: "Physical Review Letters 67, 661"
+  - titre: "Satellite-to-ground quantum key distribution"
+    auteur: "S.-K. Liao et al."
+    annee: 2017
+    detail: "Nature 549, 43"
+  - titre: "Hacking commercial quantum cryptography systems by tailored bright illumination"
+    auteur: "L. Lydersen et al."
+    annee: 2010
+    detail: "Nature Photonics 4, 686"
+  - titre: "Post-Quantum Cryptography: FIPS 203, 204 et 205"
+    auteur: "NIST"
+    annee: 2024
+    url: "https://csrc.nist.gov/projects/post-quantum-cryptography"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+Alice veut envoyer un message secret à Bob. Pour le chiffrer, il leur faut une **clé secrète** que personne d’autre ne connaît. Mais comment se l’échanger sans qu’un espion, appelons-la Ève, l’intercepte ?
+
+La **cryptographie quantique** utilise une règle de la physique quantique : **on ne peut pas mesurer un système quantique sans risquer de le perturber**, et on ne peut pas le copier parfaitement.
+
+Alice envoie à Bob des grains de lumière (des photons), un par un, chacun polarisé dans une direction choisie au hasard. Si Ève essaie de les intercepter pour les mesurer, elle en modifie forcément certains. Alice et Bob comparent ensuite, en public, un petit échantillon de leurs résultats : s’il y a trop d’erreurs, ils savent qu’on les a espionnés et jettent la clé. Sinon, la clé est sûre.
+
+Ce n’est pas une question de calculs compliqués que l’espion pourrait un jour résoudre : c’est garanti par les lois de la physique (à condition que les appareils soient bien conçus).
+
+</Simple>
+
+<Vraiment>
+
+**Le protocole BB84** (Charles Bennett et Gilles Brassard, 1984), illustré par le schéma en haut de la page :
+
+1. Alice envoie des photons un par un. Pour chacun, elle choisit au hasard une **base** (« droite » : vertical/horizontal, ou « diagonale » : 45°/135°) et un bit (0 ou 1).
+2. Bob mesure chaque photon dans une base qu’il choisit, lui aussi, au hasard.
+3. Ils annoncent publiquement les **bases** utilisées (pas les bits), et ne gardent que les photons où elles coïncident (environ la moitié). Dans ce cas, Bob a le même bit qu’Alice.
+4. Ils sacrifient une partie de ces bits pour vérifier le taux d’erreur.
+
+**Pourquoi l’espion est repéré.** Ève ne connaît pas les bases d’Alice. Si elle mesure un photon dans la mauvaise base (une fois sur deux), elle obtient un résultat au hasard et renvoie un photon dans un mauvais état (voir <Lien id="superposition">la superposition</Lien> et <Lien id="effondrement">la mesure</Lien>). Résultat : environ 25 % d’erreurs apparaissent dans la clé d’Alice et Bob. Elle ne peut pas non plus copier les photons pour les mesurer plus tard : un état quantique inconnu ne peut pas être cloné (théorème de non-clonage).
+
+**Avec l’intrication.** En 1991, Artur Ekert propose une version utilisant des paires de photons <Lien id="intrication">intriqués</Lien>, où la sécurité se vérifie en testant les <Lien id="inegalites-bell">inégalités de Bell</Lien>.
+
+**Ce que ça ne fait pas.** La cryptographie quantique sert à **distribuer une clé** ; le message lui-même est ensuite chiffré avec cette clé de façon classique. Elle demande des équipements spéciaux (fibres optiques, satellites) et sa portée reste limitée sans relais de confiance.
+
+**Les limites pratiques.** La sécurité est parfaite en théorie, mais les appareils réels ont des défauts. En 2010, des chercheurs ont montré qu’on pouvait « aveugler » les détecteurs de systèmes commerciaux avec une lumière intense et voler la clé sans être repéré. Ces failles ont ensuite été corrigées, et de nouveaux protocoles plus robustes ont été conçus.
+
+**À ne pas confondre avec la cryptographie « post-quantique ».** Ce sont de nouvelles méthodes de chiffrement **classiques** (des calculs sur ordinateur ordinaire), conçues pour résister aux futurs <Lien id="ordinateur-quantique">ordinateurs quantiques</Lien>. Le NIST américain en a publié les premières normes en 2024.
+
+</Vraiment>
+
+<Experience>
+
+**1989 : 32 centimètres.** Charles Bennett, Gilles Brassard et leurs collègues réalisent la première démonstration de distribution quantique de clé, sur une table, entre deux appareils séparés de 32 cm.
+
+**Années 1990-2000 : dans les fibres.** Des démonstrations sur des dizaines puis des centaines de kilomètres de fibre optique sont réalisées, notamment en Suisse (Genève) et aux États-Unis. Des systèmes commerciaux apparaissent.
+
+**2017 : depuis l’espace.** Le satellite chinois Micius distribue une clé quantique vers des stations au sol, sur des distances jusqu’à 1 200 km. En 2017, il permet une visioconférence chiffrée entre la Chine et l’Autriche, en servant de relais de confiance.
+
+Bennett et Brassard ont reçu de nombreux prix pour cette invention, dont le prix Wolf de physique en 2018.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="La cryptographie quantique rend toute communication impossible à pirater.">
+
+Les lois de la physique protègent la distribution de la clé, mais les appareils réels peuvent avoir des défauts exploitables, et les autres maillons (ordinateurs, personnes) restent vulnérables.
+
+</Mythe>
+
+<Mythe idee="La cryptographie quantique permet de communiquer plus vite que la lumière grâce à l’intrication.">
+
+Non. Les photons voyagent à la vitesse de la lumière, et Alice et Bob doivent aussi échanger des informations par un canal ordinaire.
+
+</Mythe>
+
+<Mythe idee="Cryptographie quantique et cryptographie post-quantique, c’est pareil.">
+
+La première utilise des photons et la physique quantique. La seconde est un ensemble de méthodes mathématiques classiques, résistantes aux ordinateurs quantiques.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**États utilisés dans BB84** :
+
+$$
+\text{base droite : } |0\rangle = |{\updownarrow}\rangle,\ |1\rangle = |{\leftrightarrow}\rangle; \qquad \text{base diagonale : } |{+}\rangle = \frac{|0\rangle + |1\rangle}{\sqrt2},\ |{-}\rangle = \frac{|0\rangle - |1\rangle}{\sqrt2}
+$$
+
+Mesurer $|{+}\rangle$ dans la base droite donne 0 ou 1 avec la probabilité $\tfrac12$ chacun.
+
+**Taux d’erreur dû à une attaque « intercepter-renvoyer »** : Ève se trompe de base avec la probabilité $\tfrac12$ ; dans ce cas, Bob obtient le mauvais bit avec la probabilité $\tfrac12$. Taux d’erreur sur la clé :
+
+$$
+Q = \tfrac12 \times \tfrac12 = 25\ \%
+$$
+
+**Seuil de sécurité.** Pour BB84 avec correction d’erreurs et amplification de confidentialité, une clé sûre peut être extraite tant que $Q \lesssim 11\ \%$.
+
+**Théorème de non-clonage** (Wootters, Zurek, Dieks, 1982) : aucune opération quantique ne réalise $|\psi\rangle|0\rangle \to |\psi\rangle|\psi\rangle$ pour tout état $|\psi\rangle$ inconnu, car cela contredirait la linéarité de la mécanique quantique.
+
+</PlusLoin>

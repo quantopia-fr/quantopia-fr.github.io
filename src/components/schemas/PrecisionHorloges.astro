@@ -1,0 +1,105 @@
+---
+/** Schéma animé : incertitude relative des meilleures horloges atomiques au fil du temps (échelle logarithmique).
+ *  Points : 1955 césium (Essen & Parry, ≈ 1e-9, ordre de grandeur), ≈ 1999 fontaine à césium (≈ 1e-15, ordre de grandeur),
+ *  2015 réseau optique au strontium (JILA, 2,1e-18), 2019 ion aluminium (NIST, 9,4e-19), 2025 ion aluminium (NIST, 5,5e-19).
+ *  Dérive d'une seconde au bout de T ≈ 1/ε secondes (axe de droite). */
+import FigureSchema from './FigureSchema.astro';
+import { estLangue } from '../../i18n/ui';
+const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
+const t = {
+  fr: {
+    titre: 'Des horloges de plus en plus précises',
+    legende:
+      'Chaque point est l’une des meilleures horloges de son époque. Vers le haut : plus l’horloge est précise. Chaque graduation correspond à une précision 10 fois meilleure. À droite : le temps qu’il faudrait à l’horloge pour se décaler d’une seconde. Les deux premiers points (horloges au césium, en bleu) sont des ordres de grandeur ; les horloges optiques sont en jaune.',
+    annee: 'année',
+    axe: 'précision',
+    derive: 'se décale d’1 s en…',
+    ans30: '≈ 30 ans',
+    ans3e7: '≈ 30 millions d’années',
+    ans6e10: '≈ 60 milliards d’années',
+    cesium: 'césium',
+    optique: 'optique',
+    noms: ['1ʳᵉ horloge au césium', 'fontaine au césium', 'strontium', '', 'ions aluminium (2019, 2025)'],
+  },
+  en: {
+    titre: 'Ever more precise clocks',
+    legende:
+      'Each point is one of the best clocks of its time. Higher up: the more precise the clock. Each gridline means 10 times better precision. On the right: the time the clock would take to drift by one second. The first two points (caesium clocks, in blue) are orders of magnitude; optical clocks are in yellow.',
+    annee: 'year',
+    axe: 'precision',
+    derive: 'drifts by 1 s in…',
+    ans30: '≈ 30 years',
+    ans3e7: '≈ 30 million years',
+    ans6e10: '≈ 60 billion years',
+    cesium: 'caesium',
+    optique: 'optical',
+    noms: ['1st caesium clock', 'caesium fountain', 'strontium', '', 'aluminium ions (2019, 2025)'],
+  },
+}[lang];
+const g = 70, d = 400, haut = 30, bas = 250; // zone du graphique
+const an0 = 1950, an1 = 2030, e0 = -8, e1 = -19; // exposants de 1e-8 (bas) à 1e-19 (haut)
+const X = (a: number) => g + ((a - an0) / (an1 - an0)) * (d - g);
+const Y = (eps: number) => bas - ((Math.log10(eps) - e0) / (e1 - e0)) * (bas - haut);
+const points = [
+  { a: 1955, eps: 1e-9, optique: false, approx: true },
+  { a: 1999, eps: 1e-15, optique: false, approx: true },
+  { a: 2015, eps: 2.1e-18, optique: true, approx: false },
+  { a: 2019, eps: 9.4e-19, optique: true, approx: false },
+  { a: 2025, eps: 5.5e-19, optique: true, approx: false },
+].map((p, i) => ({ ...p, x: X(p.a), y: Y(p.eps), nom: t.noms[i], i }));
+const exposants = [-9, -11, -13, -15, -17, -19];
+const trace = points.map((p, i) => `${i ? 'L' : 'M'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+const derives = [
+  { eps: 1e-9, txt: t.ans30 },
+  { eps: 1e-15, txt: t.ans3e7 },
+  { eps: 5.5e-19, txt: t.ans6e10 },
+];
+const sup = (n: number) => String(n).split('').map((c) => ({ '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' } as Record<string, string>)[c]).join('');
+---
+
+<FigureSchema id="precision-horloges" titre={t.titre} legende={t.legende} viewBox="0 0 560 300" largeur="2xl">
+  {exposants.map((e) => (
+    <g>
+      <line x1={g} x2={d} y1={Y(10 ** e)} y2={Y(10 ** e)} class="grille"></line>
+      <text x={g - 6} y={Y(10 ** e) + 4} text-anchor="end" class="petit">10{sup(e)}</text>
+    </g>
+  ))}
+  <line x1={g} x2={d} y1={bas} y2={bas} class="axe"></line>
+  <line x1={g} x2={g} y1={bas} y2={haut - 5} class="axe"></line>
+  {[1960, 1980, 2000, 2020].map((a) => <text x={X(a)} y={bas + 18} text-anchor="middle" class="petit">{a}</text>)}
+  <text x={(g + d) / 2} y={bas + 38} text-anchor="middle" class="petit">{t.annee}</text>
+  <text x={g - 50} y={(haut + bas) / 2} text-anchor="middle" class="petit" transform={`rotate(-90 ${g - 50} ${(haut + bas) / 2})`}>{t.axe} ↑</text>
+  <path d={trace} pathLength="1" class="trace"></path>
+  {points.map((p) => (
+    <g class="point" style={`animation-delay:${(p.i * 0.9).toFixed(1)}s`}>
+      <circle cx={p.x} cy={p.y} r="6" class:list={[p.optique ? 'optique' : 'cesium', p.approx && 'approx']}></circle>
+      {p.nom && <text x={p.x + (p.i >= 2 ? -10 : 10)} y={p.y + (p.i === 2 ? 20 : p.i === 4 ? -12 : 4)} text-anchor={p.i >= 2 ? 'end' : 'start'} class="nom">{p.approx ? '≈ ' : ''}{p.nom}</text>}
+    </g>
+  ))}
+  <text x={d + 14} y={haut - 8} class="petit">{t.derive}</text>
+  {derives.map((v) => <text x={d + 14} y={Y(v.eps) + 4} class="derive">{v.txt}</text>)}
+  <circle cx="420" cy="282" r="5" class="cesium"></circle>
+  <text x="430" y="286" class="petit">{t.cesium}</text>
+  <circle cx="490" cy="282" r="5" class="optique"></circle>
+  <text x="500" y="286" class="petit">{t.optique}</text>
+</FigureSchema>
+
+<style>
+  .axe { stroke: #b4b9c4; stroke-width: 1.5; }
+  .grille { stroke: #2a3242; stroke-dasharray: 3 4; }
+  .petit { fill: #b4b9c4; font-size: 12px; }
+  .nom { fill: #ebe7df; font-size: 12px; }
+  .derive { fill: #56d98a; font-size: 12px; }
+  .trace { fill: none; stroke: #b4b9c4; stroke-width: 1.5; stroke-dasharray: 1 1; animation: trace 9s ease-in-out infinite; }
+  .cesium { fill: #7fa6ff; }
+  .optique { fill: #f2b84b; }
+  .approx { fill-opacity: 0.25; stroke: #7fa6ff; stroke-width: 2; }
+  .point { opacity: 0; animation: point 9s ease-out infinite; }
+  @keyframes trace { 0% { stroke-dashoffset: 1; } 50%, 92% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+  @keyframes point { 0% { opacity: 0; } 5%, 88% { opacity: 1; } 96%, 100% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .trace, .point { animation: none; }
+    .point { opacity: 1; }
+    .trace { stroke-dashoffset: 0; }
+  }
+</style>

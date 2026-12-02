@@ -1,0 +1,133 @@
+---
+id: ordinateur-quantique
+lang: en
+slug: quantum-computer
+section: applications
+ordre: 6
+titre: "Quantum computers"
+enUnePhrase: "A quantum computer calculates with qubits, which can be in superposition and entangled; for some problems it could be much faster than an ordinary computer, but it is still very fragile."
+statut: demontre
+schema: qubits-registre
+voisines: [superposition, intrication, decoherence, cryptographie-quantique, bra-ket, transistor]
+sources:
+  - titre: "Simulating physics with computers"
+    auteur: "R. P. Feynman"
+    annee: 1982
+    detail: "International Journal of Theoretical Physics 21, 467"
+  - titre: "Algorithms for quantum computation: discrete logarithms and factoring"
+    auteur: "P. W. Shor"
+    annee: 1994
+    detail: "Proceedings of the 35th Annual Symposium on Foundations of Computer Science, p. 124"
+  - titre: "Quantum supremacy using a programmable superconducting processor"
+    auteur: "F. Arute et al. (Google)"
+    annee: 2019
+    detail: "Nature 574, 505"
+  - titre: "Quantum error correction below the surface code threshold"
+    auteur: "Google Quantum AI"
+    annee: 2025
+    detail: "Nature (Willow chip, announced December 2024)"
+  - titre: "How to factor 2048 bit RSA integers with less than a million noisy qubits"
+    auteur: "C. Gidney"
+    annee: 2025
+    url: "https://arxiv.org/abs/2505.15917"
+  - titre: "Nobel Prize in Physics 2025 (J. Clarke, M. H. Devoret, J. M. Martinis)"
+    auteur: "Nobel Foundation"
+    url: "https://www.nobelprize.org/prizes/physics/2025/summary/"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+An ordinary computer calculates with **bits**: tiny switches that are either **0** or **1**.
+
+A **quantum computer** calculates with **qubits** (quantum bits). A qubit can be in a <Lien id="superposition">superposition</Lien> of 0 and 1. And several qubits can be <Lien id="intrication">entangled</Lien>: their shared state cannot be described qubit by qubit.
+
+Beware of a very common misconception: a quantum computer **does not try every answer at once** and pick the right one. When it is measured, you only get **one** result, at random. The trick is to organise the calculation so that wrong answers **cancel each other out** (like waves that neutralise each other) and right ones **reinforce**.
+
+This only works for certain problems: simulating molecules, factoring large numbers, some kinds of search… For sending an email or playing a game, an ordinary computer remains better.
+
+And it is very hard to build: qubits lose their quantum properties at the slightest disturbance.
+
+</Simple>
+
+<Vraiment>
+
+**The qubit.** It is a two-state quantum system, written $|0\rangle$ and $|1\rangle$ (see <Lien id="bra-ket">bra–ket notation</Lien>), that can be in any superposition $\alpha|0\rangle + \beta|1\rangle$. Qubits are made in several ways: superconducting circuits, trapped ions, neutral atoms, photons, spins in semiconductors…
+
+**The power… and its limits.** Describing the state of $n$ qubits generally takes $2^n$ numbers: with 300 qubits, more than there are atoms in the observable Universe. But these numbers cannot be read out: a measurement gives only $n$ bits. A useful quantum algorithm must therefore exploit **interference** between possibilities so that the measurement gives the right answer with high probability. The diagram at the top of the page shows a three-qubit register, its eight possibilities, and a measurement that keeps only one.
+
+**What it could do better.**
+
+- **Simulate nature**: molecules, materials, chemical reactions. This was Richard Feynman’s original idea in 1982, and it is probably the most promising application.
+- **Factor large numbers** (Peter Shor’s algorithm, 1994), which would break part of today’s internet encryption (see <Lien id="cryptographie-quantique">quantum cryptography</Lien>).
+- **Speed up some searches** (Lov Grover’s algorithm, 1996), but more modestly.
+
+**The big obstacle: errors.** Qubits are extremely fragile: the slightest interaction with the environment destroys their superpositions (this is <Lien id="decoherence">decoherence</Lien>). Operations are also imperfect. The solution is **quantum error correction**: encoding a reliable “logical” qubit in many “physical” qubits. But errors must already be rare enough for this to help rather than make things worse.
+
+<Statut type="speculatif">
+
+**Where do things stand?** Current machines have from a few dozen to over a thousand physical qubits, still too imperfect for most useful applications. According to a 2025 estimate (Craig Gidney, Google), breaking a 2048-bit RSA encryption key would take about a million good-quality physical qubits running for a week, far beyond existing machines. When a quantum computer will be truly useful and faster than the best classical computers for real problems remains an open question; announcements should be read with care.
+
+</Statut>
+
+</Vraiment>
+
+<Experience>
+
+**1982–1994: the ideas.** Richard Feynman proposed using quantum systems to simulate nature (1982). David Deutsch described a universal quantum computer (1985). Peter Shor published his factoring algorithm (1994).
+
+**1984–1985: macroscopic quantum circuits.** John Clarke, Michel Devoret and John Martinis showed that a superconducting electric circuit can behave like a quantum object, with energy levels and <Lien id="effet-tunnel">tunnelling</Lien>. These circuits became the basis of many qubits. Nobel Prize in Physics 2025.
+
+**2019: a calculation out of reach?** Google announced that its Sycamore chip (53 qubits) had performed in about 200 seconds a calculation (with no practical use) that, according to Google, would take a supercomputer thousands of years. Researchers later found classical methods much faster than expected: the significance of this “supremacy” was debated.
+
+**2024–2025: correcting errors.** With its Willow chip (105 qubits), Google showed that by enlarging the error-correcting code, the error rate of the logical qubit **decreases** instead of increasing: going “below threshold”, a key step towards reliable machines. Other teams (trapped ions, neutral atoms) are making comparable progress.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="A quantum computer tries all solutions at once and picks the right one.">
+
+A measurement gives only one random result. Quantum algorithms use interference to favour the right answer, which only works for certain problems.
+
+</Mythe>
+
+<Mythe idee="Quantum computers will replace our computers.">
+
+They would be specialised tools for certain calculations. For most uses, ordinary computers are better suited and will remain so.
+
+</Mythe>
+
+<Mythe idee="Quantum computers can already crack every password.">
+
+No. Current machines are very far from it. And new encryption methods, designed to resist quantum computers, are already standardised.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Register of $n$ qubits**:
+
+$$
+|\psi\rangle = \sum_{x=0}^{2^n - 1} \alpha_x\,|x\rangle, \qquad \sum_x |\alpha_x|^2 = 1
+$$
+
+A measurement gives $x$ with probability $|\alpha_x|^2$.
+
+**Hadamard gate** (creates a superposition):
+
+$$
+H|0\rangle = \frac{|0\rangle + |1\rangle}{\sqrt2}, \qquad H^{\otimes n}|0\ldots0\rangle = \frac{1}{\sqrt{2^n}}\sum_x |x\rangle
+$$
+
+**Known speed-ups.**
+
+- Factoring an $N$-bit number (Shor): polynomial time, roughly $N^3$, compared with a time that grows faster than any polynomial for the best known classical algorithms.
+- Unstructured search among $M$ items (Grover): about $\sqrt M$ steps instead of $M$.
+
+**Error-correction threshold.** For a surface code of distance $d$, the logical error rate falls as $\varepsilon_L \propto (p/p_\text{threshold})^{(d+1)/2}$ if the physical error rate $p$ is below the threshold $p_\text{threshold}$ (of order 1%). Willow measured a reduction factor $\Lambda \approx 2.1$ when $d$ goes from 5 to 7.
+
+</PlusLoin>

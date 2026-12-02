@@ -1,0 +1,102 @@
+---
+/** Schéma animé : principe du laser. Entre deux miroirs, un photon passe près d'atomes excités
+ *  (inversion de population) ; chaque émission stimulée produit un photon jumeau (même fréquence,
+ *  même direction, même phase) et l'atome redescend. 1 → 2 → 4 → 8 photons, puis le faisceau
+ *  sort par le miroir partiellement transparent. */
+import FigureSchema from './FigureSchema.astro';
+import { estLangue } from '../../i18n/ui';
+const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
+const t = {
+  fr: {
+    titre: 'L’avalanche de photons jumeaux dans un laser',
+    legende:
+      'Entre deux miroirs, un milieu rempli d’atomes excités (en jaune). Un photon passe près d’un atome excité : l’atome redescend (en bleu) et émet un photon jumeau, identique au premier. 1 photon devient 2, puis 4, puis 8… Le miroir de droite laisse passer une partie de la lumière : c’est le faisceau laser.',
+    miroir: 'miroir',
+    miroirPartiel: 'miroir semi-transparent',
+    excite: 'atome excité',
+    repos: 'atome redescendu',
+    faisceau: 'faisceau laser',
+  },
+  en: {
+    titre: 'The avalanche of twin photons in a laser',
+    legende:
+      'Between two mirrors, a medium full of excited atoms (in yellow). A photon passes near an excited atom: the atom drops back down (in blue) and emits a twin photon, identical to the first. 1 photon becomes 2, then 4, then 8… The right-hand mirror lets part of the light through: that is the laser beam.',
+    miroir: 'mirror',
+    miroirPartiel: 'partly transparent mirror',
+    excite: 'excited atom',
+    repos: 'atom back down',
+    faisceau: 'laser beam',
+  },
+}[lang];
+
+// Géométrie : les photons partent de x0 et avancent ensemble jusqu'à x1 (miroir de droite) pendant 0 → 60 % du cycle.
+const x0 = 95, x1 = 425, fin = 0.6;
+const voies = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => 62 + i * 17);
+// Photon i : voie, abscisse de naissance (0 = photon initial), photon « parent » qui le stimule.
+const naissance = [x0, 175, 255, 255, 335, 335, 335, 335];
+const photons = naissance.map((xb, i) => ({ i, y: voies[i], xb, p: (fin * (xb - x0)) / (x1 - x0) }));
+const atomesStimules = photons.filter((p) => p.i > 0).map((p) => ({ x: p.xb + 6, y: p.y + 6, p: p.p, i: p.i }));
+// Quelques atomes excités qui ne seront pas touchés pendant ce passage (inversion de population).
+const atomesFixes = [
+  [130, 120], [210, 80], [290, 175], [370, 110], [150, 180], [310, 70], [395, 160], [235, 150],
+];
+const pc = (v: number) => (v * 100).toFixed(1) + '%';
+const css = [
+  ...photons.map(
+    (p) =>
+      `@keyframes ph${p.i} { 0%, ${pc(Math.max(p.p - 0.005, 0))} { opacity: 0; } ${pc(p.p + 0.01)}, 78% { opacity: 1; } 86%, 100% { opacity: 0; } }
+       .ph${p.i} { animation: ph${p.i} 9s linear infinite; }`,
+  ),
+  ...atomesStimules.map(
+    (a) =>
+      `@keyframes at${a.i} { 0%, ${pc(a.p)} { fill: #f2b84b; } ${pc(a.p + 0.02)}, 90% { fill: #7fa6ff; } 97%, 100% { fill: #f2b84b; } }
+       .at${a.i} { animation: at${a.i} 9s linear infinite; }`,
+  ),
+].join('\n');
+const onde = (() => {
+  let d = 'M-18,0';
+  for (let x = -18; x <= 0; x += 1) d += ` L${x},${(3.5 * Math.sin((x * Math.PI) / 4.5)).toFixed(1)}`;
+  return d;
+})();
+---
+
+<FigureSchema id="emission-stimulee" titre={t.titre} legende={t.legende} viewBox="0 0 560 250" largeur="2xl">
+  <rect x="80" y="48" width="350" height="150" rx="10" class="milieu"></rect>
+  <rect x="62" y="40" width="10" height="166" rx="3" class="miroir"></rect>
+  <rect x="436" y="40" width="10" height="166" rx="3" class="miroir partiel"></rect>
+  {atomesFixes.map(([x, y]) => <circle cx={x} cy={y} r="5" class="atome"></circle>)}
+  {atomesStimules.map((a) => <circle cx={a.x} cy={a.y} r="5" class={`atome at${a.i}`}></circle>)}
+  <g class="paquet">
+    {photons.map((p) => (
+      <g transform={`translate(${x0},${p.y})`}>
+        <path d={onde} class={`photon ph${p.i}`}></path>
+      </g>
+    ))}
+  </g>
+  <text x="67" y="226" text-anchor="middle" class="petit">{t.miroir}</text>
+  <text x="441" y="226" text-anchor="middle" class="petit">{t.miroirPartiel}</text>
+  <text x="545" y="32" text-anchor="end" class="petit faisceau-etq">{t.faisceau} →</text>
+  <circle cx="92" cy="20" r="5" fill="#f2b84b"></circle>
+  <text x="102" y="24" class="petit">{t.excite}</text>
+  <circle cx="232" cy="20" r="5" fill="#7fa6ff"></circle>
+  <text x="242" y="24" class="petit">{t.repos}</text>
+  <style is:inline set:html={css}></style>
+</FigureSchema>
+
+<style>
+  .milieu { fill: #1a2234; stroke: #3a4458; stroke-width: 1.5; }
+  .miroir { fill: #c9d3e6; }
+  .partiel { fill: #c9d3e6; opacity: 0.55; }
+  .atome { fill: #f2b84b; }
+  .photon { fill: none; stroke: #ff6b6b; stroke-width: 2.5; stroke-linecap: round; }
+  .petit { fill: #b4b9c4; font-size: 12px; }
+  .paquet { animation: avance 9s linear infinite; }
+  .faisceau-etq { opacity: 0; animation: faisceau 9s linear infinite; }
+  @keyframes avance { 0% { transform: translateX(0); } 60% { transform: translateX(330px); } 82%, 100% { transform: translateX(450px); } }
+  @keyframes faisceau { 0%, 62% { opacity: 0; } 68%, 84% { opacity: 1; } 90%, 100% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .paquet, .faisceau-etq, .photon, .atome { animation: none !important; }
+    .paquet { transform: translateX(300px); }
+    .photon { opacity: 1; }
+  }
+</style>

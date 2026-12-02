@@ -1,0 +1,117 @@
+---
+id: laser
+lang: en
+slug: laser
+section: applications
+ordre: 1
+titre: "The laser"
+enUnePhrase: "A laser makes light in which all the photons are perfect copies of each other, thanks to a quantum effect predicted by Einstein: stimulated emission."
+statut: demontre
+schema: emission-stimulee
+voisines: [niveaux-energie, lumiere-photons, bosons, horloges-atomiques, condensat-bose-einstein, effet-photoelectrique]
+sources:
+  - titre: "Zur Quantentheorie der Strahlung"
+    auteur: "A. Einstein"
+    annee: 1917
+    detail: "Physikalische Zeitschrift 18, 121"
+  - titre: "Stimulated Optical Radiation in Ruby"
+    auteur: "T. H. Maiman"
+    annee: 1960
+    detail: "Nature 187, 493"
+  - titre: "Nobel Prize in Physics 1964 (C. H. Townes, N. G. Basov, A. M. Prokhorov)"
+    auteur: "Nobel Foundation"
+    url: "https://www.nobelprize.org/prizes/physics/1964/summary/"
+  - titre: "Nobel Prize in Physics 2018 (A. Ashkin; G. Mourou, D. Strickland)"
+    auteur: "Nobel Foundation"
+    url: "https://www.nobelprize.org/prizes/physics/2018/summary/"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+Light from a bulb is like a crowd leaving a stadium: everyone goes their own way, at their own pace, with their own colour.
+
+Light from a **laser** is more like an **army marching in step**: all the grains of light (photons) have exactly the same colour, go in the same direction and wave perfectly together.
+
+The secret is a quantum effect discovered by **Albert Einstein** in 1917. When a photon passes an atom “charged” with energy, it can push the atom to emit a **second, identical photon**: same colour, same direction. These two photons trigger two more, then four, then eight… An avalanche of twin photons.
+
+Lasers are everywhere: barcode scanners, the optical fibres of the internet, eye surgery, metal cutting, pointers…
+
+</Simple>
+
+<Vraiment>
+
+**Three ways to exchange light.** An atom has <Lien id="niveaux-energie">energy levels</Lien>. With light, it can:
+
+- **absorb** a photon and go up a level;
+- **spontaneously emit** a photon as it comes back down, at random, in any direction (the light of a bulb or the Sun);
+- **emit in a stimulated way**: a passing photon of the right energy triggers the atom’s descent, and the emitted photon is an **exact copy** of the first (same frequency, direction, phase and polarisation).
+
+This third possibility was predicted by Einstein in 1917. It comes from the fact that photons are <Lien id="bosons">bosons</Lien>: they tend to gather in the same state.
+
+**The laser recipe** (the word stands for *Light Amplification by Stimulated Emission of Radiation*):
+
+1. **An active medium** (a crystal, a gas, a semiconductor…) whose atoms are “pumped” into an excited level, with light or electricity. There must be more atoms up than down: this is called a **population inversion**.
+2. **Two mirrors**, facing each other, that send the light back through the medium over and over. At each pass, stimulated emission amplifies it.
+3. **One of the mirrors lets** a little light through: that is the laser beam.
+
+The diagram at the top of the page shows this avalanche between the two mirrors.
+
+**What makes laser light special.** It has a single, very pure colour, can stay very narrow over long distances, and all its waves oscillate in phase (it is **coherent**). It can also be concentrated into extremely short and intense pulses.
+
+</Vraiment>
+
+<Experience>
+
+**1954: the maser.** Charles Townes and colleagues at Columbia University built an amplifier using stimulated emission for microwaves (the “maser”). Nikolay Basov and Alexander Prokhorov, in the USSR, worked on the same ideas. Nobel Prize in Physics 1964.
+
+**1960: the first laser.** On 16 May 1960, at Hughes Research Laboratories in California, Theodore Maiman got the first laser working, with a small ruby crystal lit by a flash lamp. It emitted red light (694 nm). The laser was then nicknamed “a solution looking for a problem”: nobody yet knew what it would be used for.
+
+**Since then: everywhere.** Semiconductor lasers (1962, now in telecommunications and readers), lasers in medicine, industry and research. In 2018, Gérard Mourou and Donna Strickland received the Nobel Prize for a method producing ultrashort, ultra-intense laser pulses (used notably in eye surgery), and Arthur Ashkin for “optical tweezers” that move cells with light.
+
+**Lasers serving quantum physics.** Lasers made it possible to cool atoms close to absolute zero, to create <Lien id="condensat-bose-einstein">Bose–Einstein condensates</Lien> and to build the most precise <Lien id="horloges-atomiques">atomic clocks</Lien>.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="A laser is just a very bright light.">
+
+A laser pointer is often less powerful than a torch. What sets it apart is that its light has a single colour, is very directional and coherent. That is why it can be focused on a tiny spot, and be dangerous for the eyes.
+
+</Mythe>
+
+<Mythe idee="You can see a laser beam crossing the air, like in films.">
+
+In clean air, you cannot see the beam: only the spot where it lands. You see it only if there is dust, smoke or fog to scatter the light. And in the vacuum of space, you would see no beam (and hear no sound).
+
+</Mythe>
+
+<Mythe idee="There is nothing quantum about lasers.">
+
+They rely entirely on stimulated emission and on the quantised energy levels of atoms: two ideas from quantum physics.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Einstein coefficients.** For two levels of energies $E_1 < E_2$ (populations $N_1$, $N_2$) in radiation of spectral density $u(\nu)$:
+
+$$
+\frac{dN_2}{dt} = -A_{21}N_2 - B_{21}\,u(\nu)\,N_2 + B_{12}\,u(\nu)\,N_1
+$$
+
+with $h\nu = E_2 - E_1$. Einstein showed that, to recover Planck’s law at equilibrium, we need $B_{12} = B_{21}$ (non-degenerate levels) and
+
+$$
+\frac{A_{21}}{B_{21}} = \frac{8\pi h \nu^3}{c^3}
+$$
+
+**Amplification condition.** The gain is positive only if $N_2 > N_1$ (population inversion). At thermal equilibrium, $N_2/N_1 = e^{-h\nu/k_BT} < 1$: the medium must be pumped out of equilibrium.
+
+**Ruby laser**: wavelength $\lambda = 694.3$ nm, i.e. photons of $h c/\lambda \approx 1.79$ eV.
+
+</PlusLoin>

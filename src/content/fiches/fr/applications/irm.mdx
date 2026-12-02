@@ -1,0 +1,119 @@
+---
+id: irm
+lang: fr
+slug: irm
+section: applications
+ordre: 3
+titre: "L’IRM"
+enUnePhrase: "L’IRM photographie l’intérieur du corps en « faisant chanter » le spin des noyaux d’hydrogène de nos tissus avec un aimant géant et des ondes radio."
+statut: demontre
+schema: precession-spins
+voisines: [spin, supraconductivite, quantification, tep, niveaux-energie, theorie-quantique-champs]
+sources:
+  - titre: "A New Method of Measuring Nuclear Magnetic Moment"
+    auteur: "I. I. Rabi, J. R. Zacharias, S. Millman, P. Kusch"
+    annee: 1938
+    detail: "Physical Review 53, 318"
+  - titre: "Prix Nobel de physique 1952 (F. Bloch, E. M. Purcell)"
+    auteur: "Fondation Nobel"
+    url: "https://www.nobelprize.org/prizes/physics/1952/summary/"
+  - titre: "Image Formation by Induced Local Interactions: Examples Employing Nuclear Magnetic Resonance"
+    auteur: "P. C. Lauterbur"
+    annee: 1973
+    detail: "Nature 242, 190"
+  - titre: "Prix Nobel de physiologie ou médecine 2003 (P. C. Lauterbur, P. Mansfield)"
+    auteur: "Fondation Nobel"
+    url: "https://www.nobelprize.org/prizes/medicine/2003/summary/"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+Ton corps contient énormément d’**eau**, et donc d’atomes d’**hydrogène**. Le noyau de chaque atome d’hydrogène est un proton, qui se comporte comme un minuscule aimant : c’est son <Lien id="spin">spin</Lien>.
+
+Dans un appareil d’**IRM** (imagerie par résonance magnétique) :
+
+1. Un **aimant géant**, des dizaines de milliers de fois plus fort que celui de la Terre, aligne un peu ces petits aimants.
+2. Une **onde radio**, de la bonne fréquence, les fait basculer, comme on pousse une balançoire au bon rythme.
+3. Quand l’onde s’arrête, les petits aimants reviennent en place en **émettant à leur tour un faible signal radio**, qu’on capte.
+
+Ce signal dépend des tissus : il n’est pas le même dans la graisse, les muscles, le cerveau ou une tumeur. Un ordinateur en tire des images très détaillées de l’intérieur du corps, **sans rayons X**.
+
+</Simple>
+
+<Vraiment>
+
+**Le spin du proton.** Le proton a un <Lien id="spin">spin</Lien> ½ et un petit moment magnétique. Dans un champ magnétique, son énergie ne peut prendre que **deux valeurs** (spin aligné ou opposé au champ) : c’est de la <Lien id="quantification">quantification</Lien>. L’écart entre ces deux niveaux correspond exactement à l’énergie d’un photon d’onde radio d’une fréquence précise, proportionnelle au champ (environ 64 MHz dans un appareil de 1,5 tesla, 128 MHz à 3 teslas).
+
+**La résonance.** En envoyant des ondes radio à cette fréquence, on fait passer des protons d’un niveau à l’autre ; vu de l’extérieur, l’aimantation de l’ensemble des protons bascule et tourne autour du champ (on dit qu’elle « précesse »). C’est la <Terme def="Le fait qu’un système réagit fortement quand on l’excite exactement à sa fréquence propre, comme une balançoire poussée au bon rythme.">résonance</Terme> magnétique nucléaire. Le schéma en haut de la page représente cette précession.
+
+**Le retour à l’équilibre.** Après l’impulsion, l’aimantation revient à sa position de départ en émettant un signal radio. La vitesse de ce retour (les temps de « relaxation ») dépend de l’environnement des protons : c’est ce qui fait le contraste entre les tissus.
+
+**Comment on fait une image.** En ajoutant de petites variations du champ magnétique selon la position (des « gradients »), la fréquence du signal dépend de l’endroit d’où il vient. Un calcul (transformée de Fourier) reconstruit l’image. C’est l’idée de Paul Lauterbur (1973), rendue rapide par Peter Mansfield.
+
+**Les aimants supraconducteurs.** Pour produire un champ aussi fort et stable, les appareils utilisent des bobines <Lien id="supraconductivite">supraconductrices</Lien> refroidies à l’hélium liquide. La physique quantique intervient donc deux fois.
+
+**Pas de rayonnement ionisant.** Contrairement aux radiographies ou au scanner, l’IRM n’utilise pas de rayons X : les ondes radio employées n’ont pas assez d’énergie par photon pour abîmer les molécules.
+
+</Vraiment>
+
+<Experience>
+
+**1938 : mesurer le magnétisme des noyaux.** Isidor Rabi et son équipe, à l’université Columbia, font passer un jet de molécules dans un champ magnétique et détectent la résonance des noyaux avec une onde radio. Rabi reçoit le prix Nobel 1944.
+
+**1946 : la résonance dans la matière.** Felix Bloch (Stanford) et Edward Purcell (Harvard) observent indépendamment la résonance magnétique nucléaire dans des liquides et des solides. Prix Nobel 1952. La RMN devient un outil majeur de la chimie.
+
+**1973 : la première image.** Paul Lauterbur publie dans *Nature* une méthode pour faire des images avec la RMN, d’abord refusée par la revue. Peter Mansfield, à Nottingham, développe des méthodes rapides. Ils reçoivent le prix Nobel de physiologie ou médecine 2003.
+
+**Aujourd’hui.** Des dizaines de millions d’examens d’IRM sont réalisés chaque année dans le monde. L’IRM « fonctionnelle » permet même de suivre l’activité du cerveau, grâce à la différence de magnétisme entre le sang riche et pauvre en oxygène.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="L’IRM est radioactive ou utilise des rayons X.">
+
+Non. L’IRM utilise un aimant et des ondes radio, qui ne sont pas ionisants. C’est la TEP et le scanner qui utilisent des rayonnements ionisants.
+
+</Mythe>
+
+<Mythe idee="Le mot « nucléaire » de RMN veut dire qu’il y a du nucléaire dangereux.">
+
+« Nucléaire » veut seulement dire qu’on mesure le spin des **noyaux** d’atomes. Il n’y a aucune réaction nucléaire. C’est d’ailleurs pour éviter cette confusion qu’on dit « IRM » et non « IRMN ».
+
+</Mythe>
+
+<Mythe idee="L’aimant de l’IRM est sans danger dans tous les cas.">
+
+Les champs magnétiques utilisés sont sans effet connu sur le corps à ces niveaux, mais l’aimant attire violemment les objets en fer : c’est pourquoi on vérifie soigneusement l’absence d’objets métalliques et certains implants avant l’examen.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Fréquence de Larmor** (fréquence de résonance) pour un noyau de rapport gyromagnétique $\gamma$ dans un champ $B_0$ :
+
+$$
+f_0 = \frac{\gamma}{2\pi}\,B_0, \qquad \frac{\gamma_p}{2\pi} \approx 42{,}58\ \text{MHz/T}\ \text{(proton)}
+$$
+
+**Écart d’énergie** entre les deux états du spin du proton :
+
+$$
+\Delta E = h f_0 \approx 2{,}6 \times 10^{-7}\ \text{eV}\ \text{à}\ 1{,}5\ \text{T}
+$$
+
+Bien plus petit que l’agitation thermique ($k_BT \approx 0{,}027$ eV) : l’excès de protons alignés n’est que de quelques millionièmes, mais le corps contient tellement de protons (environ $10^{27}$) que le signal reste mesurable.
+
+**Équations de Bloch** (aimantation $\vec M$, temps de relaxation $T_1$ et $T_2$) :
+
+$$
+\frac{dM_z}{dt} = -\frac{M_z - M_0}{T_1}, \qquad \frac{dM_{xy}}{dt} = -\frac{M_{xy}}{T_2} \quad \text{(dans le repère tournant)}
+$$
+
+$T_1$ et $T_2$ varient selon les tissus : c’est l’origine du contraste des images.
+
+</PlusLoin>

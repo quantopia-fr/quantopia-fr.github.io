@@ -1,0 +1,131 @@
+---
+/** Schéma animé : résonance magnétique nucléaire (principe de l'IRM).
+ *  Aimantation M des protons dans le champ B0 (vertical). Impulsion radio de 90° : M bascule dans le plan
+ *  horizontal tout en tournant autour de B0 (précession de Larmor). Puis relaxation selon les équations de Bloch :
+ *  M_xy(t) = e^(−t/T2) (décroît vite), M_z(t) = 1 − e^(−t/T1) (revient lentement), avec T2 < T1.
+ *  Le signal capté est la composante horizontale qui tourne : M_xy(t)·cos(ωt).
+ *  Projection en perspective simple (ellipse aplatie). Précession ralentie énormément pour être visible. */
+import FigureSchema from './FigureSchema.astro';
+import { estLangue } from '../../i18n/ui';
+const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
+const t = {
+  fr: {
+    titre: 'Les protons basculent, tournent, puis reviennent en émettant un signal',
+    legende:
+      'La flèche représente l’aimantation de tous les protons, alignée sur le champ du gros aimant (B₀, vers le haut). Une onde radio la fait basculer : elle tourne alors autour du champ, comme une toupie qui penche. En revenant peu à peu à sa place, elle émet un signal radio qui faiblit (à droite). La vitesse de ce retour dépend du tissu : c’est ce qui fait le contraste des images. Mouvement très ralenti.',
+    champ: 'B₀',
+    radio: 'onde radio',
+    signal: 'signal capté',
+    aimantation: 'aimantation',
+  },
+  en: {
+    titre: 'The protons tip over, spin round, then return while sending out a signal',
+    legende:
+      'The arrow represents the magnetisation of all the protons, lined up with the field of the big magnet (B₀, upwards). A radio wave tips it over: it then turns around the field, like a leaning spinning top. As it gradually returns to its place, it sends out a radio signal that fades (on the right). How fast it returns depends on the tissue: this is what creates contrast in the images. Motion greatly slowed down.',
+    champ: 'B₀',
+    radio: 'radio wave',
+    signal: 'signal picked up',
+    aimantation: 'magnetisation',
+  },
+}[lang];
+
+const cx = 150, cy = 175, L = 100, aplat = 0.32;
+const DUREE = 12; // secondes
+// Phases (fraction du cycle) : repos, impulsion, relaxation, repos.
+const tImp0 = 0.1, tImp1 = 0.2, tFin = 0.85;
+const tours = 6; // tours de précession pendant la relaxation
+const T1 = 0.45, T2 = 0.25; // en fraction de la durée de relaxation
+function etat(f: number) {
+  // renvoie [mxy, mz, phi]
+  if (f <= tImp0) return [0, 1, 0];
+  if (f <= tImp1) {
+    const u = (f - tImp0) / (tImp1 - tImp0);
+    const th = (u * Math.PI) / 2;
+    return [Math.sin(th), Math.cos(th), u * 2 * Math.PI];
+  }
+  if (f <= tFin) {
+    const s = (f - tImp1) / (tFin - tImp1);
+    return [Math.exp(-s / T2), 1 - Math.exp(-s / T1), 2 * Math.PI + s * tours * 2 * Math.PI];
+  }
+  return [0, 1, 0];
+}
+const pas = 160;
+const imgs: string[] = [];
+const tetes: string[] = [];
+for (let k = 0; k <= pas; k++) {
+  const f = k / pas;
+  const [mxy, mz, phi] = etat(f);
+  const dx = L * mxy * Math.cos(phi);
+  const dy = -L * mz + L * aplat * mxy * Math.sin(phi);
+  const len = Math.max(Math.hypot(dx, dy), 0.001);
+  const ang = (Math.atan2(dx, -dy) * 180) / Math.PI;
+  const p = (f * 100).toFixed(2) + '%';
+  imgs.push(`${p} { transform: rotate(${ang.toFixed(2)}deg) scaleY(${(len / L).toFixed(4)}); }`);
+  tetes.push(`${p} { transform: rotate(${ang.toFixed(2)}deg) translateY(${(-len).toFixed(2)}px); }`);
+}
+// Trace du signal : M_xy·cos(ωt) pendant la relaxation.
+const sx0 = 330, sx1 = 540, sy = 175, amp = 55;
+let signal = "";
+for (let k = 0; k <= 400; k++) {
+  const s = k / 400;
+  const v = Math.exp(-s / T2) * Math.cos(s * tours * 2 * Math.PI);
+  signal += `${k ? " L" : "M"}${(sx0 + s * (sx1 - sx0)).toFixed(1)},${(sy - amp * v).toFixed(1)}`;
+}
+const pc = (v: number) => (v * 100).toFixed(1) + '%';
+const css = `
+  @keyframes ps-tige { ${imgs.join(' ')} }
+  @keyframes ps-tete { ${tetes.join(' ')} }
+  .ps-tige { animation: ps-tige ${DUREE}s linear infinite; }
+  .ps-tete { animation: ps-tete ${DUREE}s linear infinite; }
+  @keyframes ps-radio { 0%, ${pc(tImp0 - 0.01)} { opacity: 0; } ${pc(tImp0)}, ${pc(tImp1)} { opacity: 1; } ${pc(tImp1 + 0.02)}, 100% { opacity: 0; } }
+  .ps-radio { animation: ps-radio ${DUREE}s linear infinite; }
+  @keyframes ps-signal { 0%, ${pc(tImp1)} { stroke-dashoffset: 1; } ${pc(tFin)} { stroke-dashoffset: 0; } 95% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+  .ps-signal { animation: ps-signal ${DUREE}s linear infinite; }
+`;
+---
+
+<FigureSchema id="precession-spins" titre={t.titre} legende={t.legende} viewBox="0 0 560 300" largeur="2xl">
+  <defs>
+    <marker id="ps-fleche" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#b4b9c4"></path>
+    </marker>
+  </defs>
+  <line x1="40" y1="270" x2="40" y2="40" class="champ" marker-end="url(#ps-fleche)"></line>
+  <text x="48" y="48" class="etq">{t.champ}</text>
+  <ellipse cx={cx} cy={cy} rx={L} ry={L * aplat} class="plan"></ellipse>
+  <line x1={cx} y1={cy} x2={cx} y2={cy - L - 15} class="axe"></line>
+  <g transform={`translate(${cx},${cy})`}>
+    <line x1="0" y1="0" x2="0" y2={-L + 6} class="ps-tige tige"></line>
+    <path d="M-8,4 L0,-10 L8,4 z" class="ps-tete tete"></path>
+  </g>
+  <circle cx={cx} cy={cy} r="4" fill="#ebe7df"></circle>
+  <text x={cx} y={cy + L * aplat + 26} text-anchor="middle" class="petit">{t.aimantation}</text>
+  <g class="ps-radio">
+    <path d="M245,270 q8,-12 16,0 t16,0 t16,0 t16,0 t16,0" class="radio"></path>
+    <text x="285" y="292" text-anchor="middle" class="petit">{t.radio}</text>
+  </g>
+  <line x1={sx0} x2={sx1} y1={sy} y2={sy} class="grille"></line>
+  <path d={signal} pathLength="1" class="ps-signal signal"></path>
+  <text x={(sx0 + sx1) / 2} y="270" text-anchor="middle" class="petit">{t.signal}</text>
+  <style is:inline set:html={css}></style>
+</FigureSchema>
+
+<style>
+  .champ { stroke: #b4b9c4; stroke-width: 2; }
+  .etq { fill: #ebe7df; font-size: 14px; font-weight: 700; }
+  .plan { fill: none; stroke: #3a4458; stroke-dasharray: 4 4; }
+  .axe { stroke: #3a4458; stroke-dasharray: 3 3; }
+  .tige { stroke: var(--accent); stroke-width: 4; stroke-linecap: round; transform-origin: 0 0; }
+  .tete { fill: var(--accent); transform-origin: 0 0; }
+  .radio { fill: none; stroke: #c7a4ff; stroke-width: 2.5; }
+  .grille { stroke: #2a3242; }
+  .signal { fill: none; stroke: #56d98a; stroke-width: 2; stroke-dasharray: 1 1; }
+  .petit { fill: #b4b9c4; font-size: 12px; }
+  @media (prefers-reduced-motion: reduce) {
+    .ps-tige, .ps-tete, .ps-radio, .ps-signal { animation: none !important; }
+    .ps-tige { transform: rotate(50deg) scaleY(0.85); }
+    .ps-tete { transform: rotate(50deg) translateY(-85px); }
+    .ps-radio { opacity: 0; }
+    .ps-signal { stroke-dashoffset: 0; }
+  }
+</style>

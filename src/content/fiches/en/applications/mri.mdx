@@ -1,0 +1,119 @@
+---
+id: irm
+lang: en
+slug: mri
+section: applications
+ordre: 3
+titre: "MRI"
+enUnePhrase: "MRI takes pictures inside the body by making the spin of hydrogen nuclei in our tissues “sing”, with a giant magnet and radio waves."
+statut: demontre
+schema: precession-spins
+voisines: [spin, supraconductivite, quantification, tep, niveaux-energie, theorie-quantique-champs]
+sources:
+  - titre: "A New Method of Measuring Nuclear Magnetic Moment"
+    auteur: "I. I. Rabi, J. R. Zacharias, S. Millman, P. Kusch"
+    annee: 1938
+    detail: "Physical Review 53, 318"
+  - titre: "Nobel Prize in Physics 1952 (F. Bloch, E. M. Purcell)"
+    auteur: "Nobel Foundation"
+    url: "https://www.nobelprize.org/prizes/physics/1952/summary/"
+  - titre: "Image Formation by Induced Local Interactions: Examples Employing Nuclear Magnetic Resonance"
+    auteur: "P. C. Lauterbur"
+    annee: 1973
+    detail: "Nature 242, 190"
+  - titre: "Nobel Prize in Physiology or Medicine 2003 (P. C. Lauterbur, P. Mansfield)"
+    auteur: "Nobel Foundation"
+    url: "https://www.nobelprize.org/prizes/medicine/2003/summary/"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+Your body contains a lot of **water**, and so a lot of **hydrogen** atoms. The nucleus of each hydrogen atom is a proton, which behaves like a tiny magnet: this is its <Lien id="spin">spin</Lien>.
+
+In an **MRI** scanner (magnetic resonance imaging):
+
+1. A **giant magnet**, tens of thousands of times stronger than the Earth’s, lines these tiny magnets up a little.
+2. A **radio wave** of just the right frequency tips them over, like pushing a swing in rhythm.
+3. When the wave stops, the tiny magnets go back into place, **sending out a faint radio signal** of their own, which is picked up.
+
+This signal depends on the tissue: it is not the same in fat, muscle, the brain or a tumour. A computer turns it into very detailed images of the inside of the body, **without X-rays**.
+
+</Simple>
+
+<Vraiment>
+
+**The proton’s spin.** The proton has spin ½ and a small magnetic moment. In a magnetic field, its energy can only take **two values** (spin aligned with or against the field): this is <Lien id="quantification">quantisation</Lien>. The gap between these two levels corresponds exactly to the energy of a radio-wave photon of a precise frequency, proportional to the field (about 64 MHz in a 1.5 tesla scanner, 128 MHz at 3 tesla).
+
+**Resonance.** Sending radio waves at this frequency moves protons from one level to the other; seen from outside, the magnetisation of all the protons tips over and turns around the field (it “precesses”). This is nuclear magnetic <Terme def="When a system responds strongly because it is driven exactly at its natural frequency, like a swing pushed in rhythm.">resonance</Terme>. The diagram at the top of the page shows this precession.
+
+**Return to equilibrium.** After the pulse, the magnetisation returns to its starting position while giving off a radio signal. How fast it returns (the “relaxation” times) depends on the protons’ surroundings: that is what creates contrast between tissues.
+
+**How an image is made.** By adding small variations of the magnetic field depending on position (“gradients”), the frequency of the signal depends on where it comes from. A calculation (Fourier transform) rebuilds the image. This was Paul Lauterbur’s idea (1973), made fast by Peter Mansfield.
+
+**Superconducting magnets.** To produce such a strong, stable field, scanners use <Lien id="supraconductivite">superconducting</Lien> coils cooled by liquid helium. So quantum physics comes in twice.
+
+**No ionising radiation.** Unlike X-rays or CT scans, MRI does not use X-rays: the radio waves used do not have enough energy per photon to damage molecules.
+
+</Vraiment>
+
+<Experience>
+
+**1938: measuring the magnetism of nuclei.** Isidor Rabi and his team at Columbia University sent a beam of molecules through a magnetic field and detected the resonance of nuclei with a radio wave. Rabi received the 1944 Nobel Prize.
+
+**1946: resonance in matter.** Felix Bloch (Stanford) and Edward Purcell (Harvard) independently observed nuclear magnetic resonance in liquids and solids. Nobel Prize 1952. NMR became a major tool in chemistry.
+
+**1973: the first image.** Paul Lauterbur published in *Nature* a method for making images with NMR, at first rejected by the journal. Peter Mansfield, in Nottingham, developed fast methods. They received the 2003 Nobel Prize in Physiology or Medicine.
+
+**Today.** Tens of millions of MRI scans are carried out every year worldwide. “Functional” MRI can even follow brain activity, thanks to the difference in magnetism between oxygen-rich and oxygen-poor blood.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="MRI is radioactive or uses X-rays.">
+
+No. MRI uses a magnet and radio waves, which are not ionising. It is PET and CT scans that use ionising radiation.
+
+</Mythe>
+
+<Mythe idee="The word “nuclear” in NMR means there is dangerous nuclear stuff.">
+
+“Nuclear” only means that the spin of atomic **nuclei** is measured. There is no nuclear reaction. That is partly why the medical technique is called “MRI” rather than “NMRI”.
+
+</Mythe>
+
+<Mythe idee="The MRI magnet is harmless in every case.">
+
+The magnetic fields used have no known effect on the body at these levels, but the magnet violently attracts iron objects: that is why the absence of metal objects and certain implants is carefully checked before the scan.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Larmor frequency** (resonance frequency) for a nucleus of gyromagnetic ratio $\gamma$ in a field $B_0$:
+
+$$
+f_0 = \frac{\gamma}{2\pi}\,B_0, \qquad \frac{\gamma_p}{2\pi} \approx 42.58\ \text{MHz/T}\ \text{(proton)}
+$$
+
+**Energy gap** between the two spin states of the proton:
+
+$$
+\Delta E = h f_0 \approx 2.6 \times 10^{-7}\ \text{eV}\ \text{at}\ 1.5\ \text{T}
+$$
+
+Far smaller than thermal agitation ($k_BT \approx 0.027$ eV): the excess of aligned protons is only a few parts per million, but the body contains so many protons (about $10^{27}$) that the signal remains measurable.
+
+**Bloch equations** (magnetisation $\vec M$, relaxation times $T_1$ and $T_2$):
+
+$$
+\frac{dM_z}{dt} = -\frac{M_z - M_0}{T_1}, \qquad \frac{dM_{xy}}{dt} = -\frac{M_{xy}}{T_2} \quad \text{(in the rotating frame)}
+$$
+
+$T_1$ and $T_2$ vary between tissues: this is the origin of image contrast.
+
+</PlusLoin>

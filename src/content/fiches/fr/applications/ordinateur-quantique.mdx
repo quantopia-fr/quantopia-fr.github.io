@@ -1,0 +1,133 @@
+---
+id: ordinateur-quantique
+lang: fr
+slug: ordinateur-quantique
+section: applications
+ordre: 6
+titre: "L’ordinateur quantique"
+enUnePhrase: "Un ordinateur quantique calcule avec des qubits, qui peuvent être en superposition et intriqués ; pour certains problèmes, il pourrait aller beaucoup plus vite qu’un ordinateur ordinaire, mais il est encore très fragile."
+statut: demontre
+schema: qubits-registre
+voisines: [superposition, intrication, decoherence, cryptographie-quantique, bra-ket, transistor]
+sources:
+  - titre: "Simulating physics with computers"
+    auteur: "R. P. Feynman"
+    annee: 1982
+    detail: "International Journal of Theoretical Physics 21, 467"
+  - titre: "Algorithms for quantum computation: discrete logarithms and factoring"
+    auteur: "P. W. Shor"
+    annee: 1994
+    detail: "Proceedings of the 35th Annual Symposium on Foundations of Computer Science, p. 124"
+  - titre: "Quantum supremacy using a programmable superconducting processor"
+    auteur: "F. Arute et al. (Google)"
+    annee: 2019
+    detail: "Nature 574, 505"
+  - titre: "Quantum error correction below the surface code threshold"
+    auteur: "Google Quantum AI"
+    annee: 2025
+    detail: "Nature (puce Willow, annoncée en décembre 2024)"
+  - titre: "How to factor 2048 bit RSA integers with less than a million noisy qubits"
+    auteur: "C. Gidney"
+    annee: 2025
+    url: "https://arxiv.org/abs/2505.15917"
+  - titre: "Prix Nobel de physique 2025 (J. Clarke, M. H. Devoret, J. M. Martinis)"
+    auteur: "Fondation Nobel"
+    url: "https://www.nobelprize.org/prizes/physics/2025/summary/"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+Un ordinateur ordinaire calcule avec des **bits** : des petits interrupteurs qui valent soit **0**, soit **1**.
+
+Un **ordinateur quantique** calcule avec des **qubits** (bits quantiques). Un qubit peut être dans une <Lien id="superposition">superposition</Lien> de 0 et de 1. Et plusieurs qubits peuvent être <Lien id="intrication">intriqués</Lien> : leur état commun ne peut pas se décrire qubit par qubit.
+
+Attention à une idée fausse très répandue : un ordinateur quantique **n’essaie pas toutes les réponses en même temps** pour choisir la bonne. Quand on le mesure, on n’obtient qu’**un seul** résultat, au hasard. L’astuce consiste à organiser le calcul pour que les mauvaises réponses **s’annulent** entre elles (comme des vagues qui se neutralisent) et que les bonnes **se renforcent**.
+
+Cela ne marche que pour certains problèmes : simuler des molécules, factoriser de grands nombres, certaines recherches… Pour envoyer un e-mail ou jouer à un jeu, un ordinateur ordinaire reste meilleur.
+
+Et c’est très difficile à construire : les qubits perdent leurs propriétés quantiques au moindre dérangement.
+
+</Simple>
+
+<Vraiment>
+
+**Le qubit.** C’est un système quantique à deux états, noté $|0\rangle$ et $|1\rangle$ (voir <Lien id="bra-ket">la notation bra-ket</Lien>), qui peut être dans n’importe quelle superposition $\alpha|0\rangle + \beta|1\rangle$. On en fabrique de plusieurs façons : circuits supraconducteurs, ions piégés, atomes neutres, photons, spins dans des semi-conducteurs…
+
+**La puissance… et ses limites.** Pour décrire l’état de $n$ qubits, il faut en général $2^n$ nombres : avec 300 qubits, plus qu’il n’y a d’atomes dans l’Univers observable. Mais on ne peut pas lire ces nombres : une mesure ne donne que $n$ bits. Un algorithme quantique utile doit donc exploiter les **interférences** entre les possibilités pour que la mesure donne, avec une forte probabilité, la bonne réponse. Le schéma en haut de la page montre un registre de trois qubits, ses huit possibilités, et une mesure qui n’en retient qu’une.
+
+**Ce qu’il pourrait faire de mieux.**
+
+- **Simuler la nature** : molécules, matériaux, réactions chimiques. C’était l’idée de départ de Richard Feynman en 1982, et c’est sans doute l’application la plus prometteuse.
+- **Factoriser de grands nombres** (algorithme de Peter Shor, 1994), ce qui casserait une partie du chiffrement actuel d’Internet (voir <Lien id="cryptographie-quantique">la cryptographie quantique</Lien>).
+- **Accélérer certaines recherches** (algorithme de Lov Grover, 1996), mais de façon plus modeste.
+
+**Le grand obstacle : les erreurs.** Les qubits sont extrêmement fragiles : la moindre interaction avec l’environnement détruit leurs superpositions (c’est la <Lien id="decoherence">décohérence</Lien>). Les opérations sont aussi imparfaites. La solution est la **correction d’erreurs quantique** : coder un qubit « logique » fiable dans de nombreux qubits « physiques ». Mais il faut que les erreurs soient déjà assez rares pour que cela améliore les choses au lieu de les aggraver.
+
+<Statut type="speculatif">
+
+**Où en est-on ?** Les machines actuelles comptent de quelques dizaines à plus d’un millier de qubits physiques, encore trop imparfaits pour la plupart des applications utiles. Selon une estimation de 2025 (Craig Gidney, Google), casser une clé de chiffrement RSA de 2048 bits demanderait environ un million de qubits physiques de bonne qualité fonctionnant pendant une semaine, bien au-delà des machines existantes. Quand un ordinateur quantique sera vraiment utile et plus rapide que les meilleurs ordinateurs classiques pour des problèmes concrets reste une question ouverte ; les annonces doivent être lues avec prudence.
+
+</Statut>
+
+</Vraiment>
+
+<Experience>
+
+**1982-1994 : les idées.** Richard Feynman propose d’utiliser des systèmes quantiques pour simuler la nature (1982). David Deutsch décrit un ordinateur quantique universel (1985). Peter Shor publie son algorithme de factorisation (1994).
+
+**1984-1985 : des circuits quantiques macroscopiques.** John Clarke, Michel Devoret et John Martinis montrent qu’un circuit électrique supraconducteur peut se comporter comme un objet quantique, avec des niveaux d’énergie et de l’<Lien id="effet-tunnel">effet tunnel</Lien>. Ces circuits sont devenus la base de nombreux qubits. Prix Nobel de physique 2025.
+
+**2019 : un calcul hors de portée ?** Google annonce que sa puce Sycamore (53 qubits) a réalisé en environ 200 secondes un calcul (sans utilité pratique) qui prendrait, selon elle, des milliers d’années à un superordinateur. Des chercheurs ont ensuite montré des méthodes classiques bien plus rapides que prévu : la portée de cette « suprématie » a été discutée.
+
+**2024-2025 : corriger les erreurs.** Google montre avec sa puce Willow (105 qubits) qu’en agrandissant le code de correction d’erreurs, le taux d’erreur du qubit logique **diminue** au lieu d’augmenter : c’est le passage « sous le seuil », une étape clé vers des machines fiables. D’autres équipes (ions piégés, atomes neutres) font des progrès comparables.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="Un ordinateur quantique essaie toutes les solutions à la fois et prend la bonne.">
+
+Une mesure ne donne qu’un résultat au hasard. Les algorithmes quantiques utilisent les interférences pour favoriser la bonne réponse, ce qui ne marche que pour certains problèmes.
+
+</Mythe>
+
+<Mythe idee="Les ordinateurs quantiques vont remplacer nos ordinateurs.">
+
+Ils seraient des outils spécialisés pour certains calculs. Pour la plupart des usages, les ordinateurs ordinaires restent plus adaptés et le resteront.
+
+</Mythe>
+
+<Mythe idee="Les ordinateurs quantiques peuvent déjà casser tous les mots de passe.">
+
+Non. Les machines actuelles en sont très loin. Et de nouvelles méthodes de chiffrement, conçues pour résister aux ordinateurs quantiques, sont déjà normalisées.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Registre de $n$ qubits** :
+
+$$
+|\psi\rangle = \sum_{x=0}^{2^n - 1} \alpha_x\,|x\rangle, \qquad \sum_x |\alpha_x|^2 = 1
+$$
+
+Une mesure donne $x$ avec la probabilité $|\alpha_x|^2$.
+
+**Porte de Hadamard** (crée une superposition) :
+
+$$
+H|0\rangle = \frac{|0\rangle + |1\rangle}{\sqrt2}, \qquad H^{\otimes n}|0\ldots0\rangle = \frac{1}{\sqrt{2^n}}\sum_x |x\rangle
+$$
+
+**Accélérations connues.**
+
+- Factorisation d’un nombre de $N$ bits (Shor) : temps polynomial, environ $N^3$, contre un temps qui croît plus vite que tout polynôme pour les meilleurs algorithmes classiques connus.
+- Recherche non structurée parmi $M$ éléments (Grover) : environ $\sqrt M$ étapes au lieu de $M$.
+
+**Seuil de correction d’erreurs.** Pour le code de surface de distance $d$, le taux d’erreur logique décroît comme $\varepsilon_L \propto (p/p_\text{seuil})^{(d+1)/2}$ si le taux d’erreur physique $p$ est sous le seuil $p_\text{seuil}$ (de l’ordre de 1 %). Willow mesure un facteur $\Lambda \approx 2{,}1$ de réduction quand $d$ passe de 5 à 7.
+
+</PlusLoin>

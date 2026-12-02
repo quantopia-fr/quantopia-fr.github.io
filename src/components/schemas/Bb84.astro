@@ -1,0 +1,86 @@
+---
+/** Schéma animé : protocole BB84 (Bennett & Brassard, 1984), 8 photons, données fixes et cohérentes.
+ *  Base « + » : 0 = vertical, 1 = horizontal ; base « × » : 0 = 45°, 1 = 135°.
+ *  Même base → Bob obtient le bit d'Alice ; base différente → résultat au hasard (colonne écartée).
+ *  Phase 2 : Eve intercepte et renvoie. Colonne 1 : Eve choisit la mauvaise base (×) → renvoie un photon à 135° ;
+ *  Bob, en base +, obtient 1 au lieu de 0 : erreur détectable. Les autres colonnes gardées restent justes
+ *  (Eve a eu la bonne base, ou de la chance). En moyenne : 25 % d'erreurs sur la clé gardée. */
+import FigureSchema from './FigureSchema.astro';
+import { estLangue } from '../../i18n/ui';
+const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
+const t = {
+  fr: {
+    titre: 'Alice et Bob fabriquent une clé secrète (BB84)',
+    legende:
+      'Alice envoie 8 photons, chacun avec un bit (0 ou 1) codé dans une base choisie au hasard (+ ou ×). Bob mesure chaque photon dans une base au hasard. Ils comparent leurs bases en public et ne gardent que les colonnes où elles sont identiques (en vert) : leurs bits y sont les mêmes, c’est la clé. Puis une espionne, Eve, intercepte les photons : quand elle se trompe de base, elle modifie le photon, et une erreur apparaît (en rouge). Alice et Bob la repèrent en comparant une partie de la clé.',
+    lignes: ['bit d’Alice', 'base d’Alice', 'photon', 'base d’Eve', 'base de Bob', 'bit de Bob', 'gardé ?'],
+    sans: 'Sans espionne : clés identiques',
+    avec: 'Avec Eve : une erreur trahit l’espionne',
+  },
+  en: {
+    titre: 'Alice and Bob make a secret key (BB84)',
+    legende:
+      'Alice sends 8 photons, each carrying a bit (0 or 1) encoded in a randomly chosen basis (+ or ×). Bob measures each photon in a random basis. They compare their bases in public and keep only the columns where they match (in green): their bits there are the same, that is the key. Then a spy, Eve, intercepts the photons: when she picks the wrong basis, she changes the photon, and an error appears (in red). Alice and Bob spot it by comparing part of the key.',
+    lignes: ['Alice’s bit', 'Alice’s basis', 'photon', 'Eve’s basis', 'Bob’s basis', 'Bob’s bit', 'kept?'],
+    sans: 'No spy: identical keys',
+    avec: 'With Eve: an error gives the spy away',
+  },
+}[lang];
+const bitA = [0, 1, 1, 0, 1, 0, 0, 1];
+const baseA = ['+', '×', '+', '+', '×', '×', '+', '×'];
+const baseE = ['×', '+', '+', '×', '×', '+', '×', '×'];
+const baseB = ['+', '+', '×', '+', '×', '+', '+', '×'];
+const bitBSans = [0, 0, 1, 0, 1, 1, 0, 1];
+const bitBAvec = [1, 0, 1, 0, 1, 1, 0, 1];
+const garde = baseA.map((b, i) => b === baseB[i]);
+// Angle de polarisation (degrés, 0 = horizontal) du photon envoyé par Alice.
+const angle = (base: string, bit: number) => (base === '+' ? (bit ? 0 : 90) : bit ? 135 : 45);
+const g = 150, pasX = 48, y0 = 40, pasY = 30;
+const cx = (i: number) => g + i * pasX + pasX / 2;
+const cy = (r: number) => y0 + r * pasY;
+---
+
+<FigureSchema id="bb84" titre={t.titre} legende={t.legende} viewBox="0 0 560 300" largeur="2xl">
+  {garde.map((ok, i) => ok && <rect x={g + i * pasX + 3} y={y0 - 20} width={pasX - 6} height={pasY * 7 + 4} rx="6" class="garde"></rect>)}
+  {t.lignes.map((nom, r) => (
+    <text x={g - 12} y={cy(r) + 5} text-anchor="end" class:list={['nom', r === 3 && 'eve']}>{nom}</text>
+  ))}
+  {bitA.map((b, i) => (
+    <g>
+      <text x={cx(i)} y={cy(0) + 5} text-anchor="middle" class="val">{b}</text>
+      <text x={cx(i)} y={cy(1) + 5} text-anchor="middle" class="val">{baseA[i]}</text>
+      <line x1="-11" x2="11" y1="0" y2="0" class="pol" transform={`translate(${cx(i)},${cy(2)}) rotate(${-angle(baseA[i], b)})`}></line>
+      <text x={cx(i)} y={cy(3) + 5} text-anchor="middle" class="val eve">{baseE[i]}</text>
+      <text x={cx(i)} y={cy(4) + 5} text-anchor="middle" class="val">{baseB[i]}</text>
+      <text x={cx(i)} y={cy(5) + 5} text-anchor="middle" class="val sans">{bitBSans[i]}</text>
+      <text x={cx(i)} y={cy(5) + 5} text-anchor="middle" class:list={['val avec', garde[i] && bitBAvec[i] !== bitA[i] && 'erreur']}>{bitBAvec[i]}</text>
+      <text x={cx(i)} y={cy(6) + 5} text-anchor="middle" class:list={['val', garde[i] ? 'oui' : 'non']}>{garde[i] ? '✓' : '✗'}</text>
+    </g>
+  ))}
+  {garde.map((ok, i) => ok && bitBAvec[i] !== bitA[i] && <circle cx={cx(i)} cy={cy(5)} r="13" class="cercle-erreur avec"></circle>)}
+  <text x="280" y="285" text-anchor="middle" class="phase sans">{t.sans}</text>
+  <text x="280" y="285" text-anchor="middle" class="phase avec erreur-txt">{t.avec}</text>
+</FigureSchema>
+
+<style>
+  .garde { fill: #56d98a; opacity: 0.12; }
+  .nom { fill: #b4b9c4; font-size: 12px; }
+  .val { fill: #ebe7df; font-size: 15px; font-family: ui-monospace, monospace; }
+  .pol { stroke: #f2b84b; stroke-width: 3; stroke-linecap: round; }
+  .oui { fill: #56d98a; }
+  .non { fill: #6b7385; }
+  .eve { fill: #f27bbd; }
+  .erreur, .erreur-txt { fill: #ff6b6b; }
+  .cercle-erreur { fill: none; stroke: #ff6b6b; stroke-width: 2; }
+  .phase { font-size: 14px; font-weight: 700; }
+  .phase.sans { fill: #56d98a; }
+  .sans { animation: sans 12s infinite; }
+  .avec, .eve { opacity: 0; animation: avec 12s infinite; }
+  @keyframes sans { 0%, 45% { opacity: 1; } 50%, 95% { opacity: 0; } 100% { opacity: 1; } }
+  @keyframes avec { 0%, 45% { opacity: 0; } 50%, 95% { opacity: 1; } 100% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .sans, .avec, .eve { animation: none; }
+    .sans { opacity: 0; }
+    .avec, .eve { opacity: 1; }
+  }
+</style>

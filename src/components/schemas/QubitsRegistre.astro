@@ -1,0 +1,88 @@
+---
+/** Schéma animé : registre de 3 qubits, probabilités |α_x|² des 8 résultats possibles.
+ *  Étape 1 : |000⟩ (probabilité 1). Étape 2 : portes de Hadamard sur chaque qubit → 8 résultats à 1/8 chacun.
+ *  Étape 3 : un algorithme fait interférer les amplitudes ; exemple illustratif : 101 à ≈ 0,79, les 7 autres à 0,03
+ *  (total 1). Étape 4 : la mesure ne donne qu'un seul résultat (ici 101) ; le registre est alors dans cet état. */
+import FigureSchema from './FigureSchema.astro';
+import { estLangue } from '../../i18n/ui';
+const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
+const t = {
+  fr: {
+    titre: 'Trois qubits, huit possibilités, un seul résultat',
+    legende:
+      'Les barres montrent la probabilité d’obtenir chacun des 8 résultats possibles avec 3 qubits. 1) Au départ : 000 à coup sûr. 2) Superposition : les 8 résultats sont également probables. 3) Le calcul fait interférer les possibilités : la bonne réponse (ici 101) se renforce, les autres s’affaiblissent. 4) La mesure ne donne qu’un seul résultat. Les probabilités de l’étape 3 sont un exemple.',
+    etapes: ['1. départ', '2. superposition', '3. interférences', '4. mesure : 101'],
+    proba: 'probabilité',
+  },
+  en: {
+    titre: 'Three qubits, eight possibilities, one single result',
+    legende:
+      'The bars show the probability of getting each of the 8 possible results with 3 qubits. 1) At the start: 000 for sure. 2) Superposition: all 8 results are equally likely. 3) The calculation makes the possibilities interfere: the right answer (here 101) is reinforced, the others are weakened. 4) The measurement gives only one result. The probabilities in step 3 are an example.',
+    etapes: ['1. start', '2. superposition', '3. interference', '4. measurement: 101'],
+    proba: 'probability',
+  },
+}[lang];
+const etats = ['000', '001', '010', '011', '100', '101', '110', '111'];
+const cible = 5;
+// Probabilités à chaque étape.
+const etapes = [
+  etats.map((_, i) => (i === 0 ? 1 : 0)),
+  etats.map(() => 1 / 8),
+  etats.map((_, i) => (i === cible ? 0.79 : 0.03)),
+  etats.map((_, i) => (i === cible ? 1 : 0)),
+];
+const H = 180, base = 230, g = 70, pasX = 56;
+const DUREE = 14;
+// Chaque étape occupe un quart du cycle : transition sur 5 %, puis maintien.
+const css =
+  etats
+    .map((_, i) => {
+      const k = etapes.map((pr, e) => {
+        const debut = e * 25;
+        return `${debut}% { transform: scaleY(${Math.max(pr[i], 0.002).toFixed(3)}); } ${debut + 20}% { transform: scaleY(${Math.max(pr[i], 0.002).toFixed(3)}); }`;
+      });
+      return `@keyframes qr-b${i} { ${k.join(' ')} 100% { transform: scaleY(1e-3); } } .qr-b${i} { animation: qr-b${i} ${DUREE}s ease-in-out infinite; }`;
+    })
+    .join('\n') +
+  '\n' +
+  etapes
+    .map((_, e) => {
+      const a = e * 25;
+      return `@keyframes qr-e${e} { 0% { opacity: 0; } ${a === 0 ? '0%' : `${a - 0.1}%`} { opacity: 0; } ${a + 1}%, ${a + 22}% { opacity: 1; } ${a + 24}%, 100% { opacity: 0; } } .qr-e${e} { opacity: 0; animation: qr-e${e} ${DUREE}s linear infinite; }`;
+    })
+    .join('\n');
+---
+
+<FigureSchema id="qubits-registre" titre={t.titre} legende={t.legende} viewBox="0 0 560 290" largeur="2xl">
+  <line x1={g - 10} x2={g + pasX * 8} y1={base} y2={base} class="axe"></line>
+  {[0, 0.5, 1].map((v) => (
+    <g>
+      <line x1={g - 14} x2={g + pasX * 8} y1={base - H * v} y2={base - H * v} class="grille"></line>
+      <text x={g - 18} y={base - H * v + 4} text-anchor="end" class="petit">{String(v).replace('.', lang === 'fr' ? ',' : '.')}</text>
+    </g>
+  ))}
+  <text x={g - 18} y={base - H - 16} class="petit">{t.proba}</text>
+  {etats.map((s, i) => (
+    <g>
+      <rect x={g + i * pasX} y={base - H} width="38" height={H} rx="3" class:list={['barre', `qr-b${i}`, i === cible && 'cible']}></rect>
+      <text x={g + i * pasX + 19} y={base + 20} text-anchor="middle" class="etat">{s}</text>
+    </g>
+  ))}
+  {t.etapes.map((txt, e) => <text x="300" y="275" text-anchor="middle" class={`etape qr-e${e}`}>{txt}</text>)}
+  <style is:inline set:html={css}></style>
+</FigureSchema>
+
+<style>
+  .axe { stroke: #b4b9c4; stroke-width: 1.5; }
+  .grille { stroke: #2a3242; stroke-dasharray: 3 4; }
+  .petit { fill: #b4b9c4; font-size: 12px; }
+  .etat { fill: #ebe7df; font-size: 14px; font-family: ui-monospace, monospace; }
+  .etape { fill: #ebe7df; font-size: 15px; font-weight: 700; }
+  .barre { fill: #7fa6ff; transform-box: fill-box; transform-origin: bottom; }
+  .cible { fill: var(--accent); }
+  @media (prefers-reduced-motion: reduce) {
+    [class*='qr-b'] { animation: none !important; transform: scaleY(0.125); }
+    [class*='qr-e'] { animation: none !important; }
+    .qr-e1 { opacity: 1 !important; }
+  }
+</style>

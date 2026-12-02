@@ -1,0 +1,120 @@
+---
+id: transistor
+lang: en
+slug: transistor
+section: applications
+ordre: 2
+titre: "The transistor"
+enUnePhrase: "The transistor is a tiny electrical switch; it works thanks to the quantum physics of electrons in crystals, and there are tens of billions of them in your phone."
+statut: demontre
+schema: bandes-energie
+voisines: [pauli, niveaux-energie, effet-tunnel, laser, ordinateur-quantique, liaisons]
+sources:
+  - titre: "Über die Quantenmechanik der Elektronen in Kristallgittern"
+    auteur: "F. Bloch"
+    annee: 1929
+    detail: "Zeitschrift für Physik 52, 555"
+  - titre: "The Transistor, A Semi-Conductor Triode"
+    auteur: "J. Bardeen, W. H. Brattain"
+    annee: 1948
+    detail: "Physical Review 74, 230"
+  - titre: "Nobel Prize in Physics 1956 (W. Shockley, J. Bardeen, W. H. Brattain)"
+    auteur: "Nobel Foundation"
+    url: "https://www.nobelprize.org/prizes/physics/1956/summary/"
+  - titre: "Nobel Prize in Physics 2000 (Z. I. Alferov, H. Kroemer; J. S. Kilby)"
+    auteur: "Nobel Foundation"
+    url: "https://www.nobelprize.org/prizes/physics/2000/summary/"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+A computer, deep down, is a huge number of **tiny switches** turning on and off: on = 1, off = 0. These switches are called **transistors**.
+
+They are so small that **tens of billions** fit on a chip the size of a fingernail. They are in your phone, your games console, your TV, your car.
+
+And they work thanks to **quantum physics**. They are made of rather special materials, **semiconductors** (such as silicon, made from sand), which are “half” conductors. Quantum physics explains why some materials conduct electricity and others don’t, and how electrons in a semiconductor can be controlled to let current through or block it at will.
+
+Without quantum physics, there would be no computers, no smartphones, no internet.
+
+</Simple>
+
+<Vraiment>
+
+**Why some materials conduct.** In an isolated atom, electrons occupy precise <Lien id="niveaux-energie">energy levels</Lien>. In a crystal, where billions of billions of atoms are stuck together, these levels broaden into **energy bands**, separated by forbidden zones. Because of the <Lien id="pauli">Pauli principle</Lien>, electrons fill the places one by one, from the bottom up. The diagram at the top of the page shows three cases:
+
+- **a conductor** (metal): the last occupied band is not full; electrons can move easily: current flows;
+- **an insulator**: the last band is full, and the next one is far above; no electron can move;
+- **a semiconductor**: like an insulator, but with a small gap. A little energy (heat, light, an electric voltage) is enough to lift electrons into the band above, where they conduct.
+
+**Doping.** By adding a tiny amount of other atoms to silicon (phosphorus, which brings extra electrons; boron, which removes some and creates “holes”), its conduction can be controlled very precisely.
+
+**The transistor.** It combines regions doped differently. In the most common type today (the MOSFET), a voltage on an electrode, the **gate**, attracts or repels electrons and opens or closes a channel through which current flows. It is an electrically controlled switch, with no moving parts, that can flip billions of times per second.
+
+**When quantum physics gets in the way.** The newest transistors have parts a few nanometres in size. At that size, electrons can cross insulating layers by <Lien id="effet-tunnel">tunnelling</Lien>, which causes leaks. Engineers keep inventing new shapes to limit these effects.
+
+</Vraiment>
+
+<Experience>
+
+**1928–1931: band theory.** Felix Bloch showed how electrons behave like waves in a crystal; Alan Wilson then explained the difference between metals, insulators and semiconductors using bands.
+
+**December 1947: the first transistor.** At Bell Labs in the United States, John Bardeen and Walter Brattain built a “point-contact” transistor in germanium. William Shockley soon invented the sturdier junction transistor. All three received the 1956 Nobel Prize in Physics.
+
+**1958–1959: the integrated circuit.** Jack Kilby (Texas Instruments) then Robert Noyce (Fairchild) put several transistors on the same chip. Kilby received the 2000 Nobel Prize, shared with Zhores Alferov and Herbert Kroemer for semiconductor heterostructures (used in lasers and fast electronics).
+
+**Today.** The largest chips contain more than a hundred billion transistors. In total, humanity makes far more of them than of any other object.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="Today’s computers are quantum computers since they use quantum physics.">
+
+Their components work thanks to quantum physics, but they compute with ordinary bits (0 or 1). A <Lien id="ordinateur-quantique">quantum computer</Lien> uses qubits, in superposition and entangled: something very different.
+
+</Mythe>
+
+<Mythe idee="Silicon conducts electricity like a metal.">
+
+Pure silicon conducts very poorly at room temperature. It is by doping it and controlling voltages that it can be made to conduct at will.
+
+</Mythe>
+
+<Mythe idee="Transistors can be made as small as we like.">
+
+At a few atoms wide, tunnelling and quantum fluctuations prevent a reliable switch. There is a physical limit, even though engineers keep pushing it back.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Band gap** of some materials, at room temperature (rounded values):
+
+| Material | Gap |
+|---|---|
+| silicon | $\approx 1.12$ eV |
+| germanium | $\approx 0.66$ eV |
+| gallium arsenide | $\approx 1.42$ eV |
+| diamond (insulator) | $\approx 5.5$ eV |
+
+**Electrons excited by heat.** The density of electrons in the conduction band of a pure semiconductor varies as
+
+$$
+n_i \propto T^{3/2}\, e^{-E_g / (2 k_B T)}
+$$
+
+For silicon at 300 K: $n_i \approx 10^{10}$ cm⁻³, compared with about $10^{22}$ free electrons per cm³ in a metal.
+
+**Bloch’s theorem.** In a periodic potential of period $a$, wave functions can be written
+
+$$
+\psi_k(x) = e^{ikx}\,u_k(x), \qquad u_k(x + a) = u_k(x)
+$$
+
+and the energies $E_n(k)$ form bands separated by gaps.
+
+</PlusLoin>

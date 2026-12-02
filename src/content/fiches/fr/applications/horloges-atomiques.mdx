@@ -1,0 +1,121 @@
+---
+id: horloges-atomiques
+lang: fr
+slug: horloges-atomiques
+section: applications
+ordre: 5
+titre: "Les horloges atomiques"
+enUnePhrase: "Les meilleures horloges du monde comptent les « battements » d’atomes, toujours exactement les mêmes ; les plus précises ne dériveraient pas d’une seconde depuis la naissance de l’Univers."
+statut: demontre
+schema: precision-horloges
+voisines: [niveaux-energie, laser, quantification, lumiere-photons, gravite-quantique, spin]
+sources:
+  - titre: "An Atomic Standard of Frequency and Time Interval: A Caesium Resonator"
+    auteur: "L. Essen, J. V. L. Parry"
+    annee: 1955
+    detail: "Nature 176, 280"
+  - titre: "Le Système international d’unités (définition de la seconde)"
+    auteur: "BIPM"
+    annee: 2019
+    detail: "Brochure sur le SI, 9e édition"
+  - titre: "Resolving the gravitational redshift across a millimetre-scale atomic sample"
+    auteur: "T. Bothwell, C. J. Kennedy, A. Aeppli, D. Kedar, J. M. Robinson, E. Oelker, A. Staron, J. Ye"
+    annee: 2022
+    detail: "Nature 602, 420"
+  - titre: "Horloge à ion aluminium d’incertitude 5,5 × 10⁻¹⁹"
+    auteur: "NIST"
+    annee: 2025
+    detail: "Physical Review Letters (juillet 2025)"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+Une horloge, c’est toujours quelque chose qui oscille régulièrement, et un compteur de ces oscillations : le balancier d’une horloge ancienne, le petit cristal de quartz d’une montre.
+
+Le problème : un balancier ou un cristal ne sont jamais parfaitement identiques, et ils changent un peu avec la température ou l’usure.
+
+Les **horloges atomiques** utilisent quelque chose de bien meilleur : des **atomes**. Tous les atomes d’une même sorte sont rigoureusement identiques, et leurs <Lien id="niveaux-energie">niveaux d’énergie</Lien> sont fixés par les lois de la physique quantique. On fait osciller une onde (radio ou lumière) exactement à la fréquence qui fait « sauter » l’électron d’un niveau à l’autre, et l’on compte ses oscillations.
+
+Depuis 1967, la **seconde** est définie grâce à des atomes de césium : elle dure exactement **9 192 631 770** oscillations.
+
+Les horloges atomiques font fonctionner le GPS de ton téléphone : sans elles, il se tromperait de plusieurs kilomètres en une journée.
+
+</Simple>
+
+<Vraiment>
+
+**Le principe.** Deux <Lien id="niveaux-energie">niveaux d’énergie</Lien> d’un atome sont séparés par une énergie précise, qui correspond à une fréquence précise ($E = hf$). On règle un oscillateur (une onde radio, ou un <Lien id="laser">laser</Lien>) pour qu’il fasse sauter un maximum d’atomes d’un niveau à l’autre : il est alors exactement à la bonne fréquence. Un système électronique le maintient calé sur les atomes, et compte ses oscillations.
+
+**Les horloges au césium.** Elles utilisent une transition entre deux niveaux très proches de l’atome de césium 133, liés au <Lien id="spin">spin</Lien> de son électron et de son noyau, dans le domaine des micro-ondes (environ 9,2 GHz). C’est elle qui définit la seconde depuis 1967.
+
+**Les horloges optiques.** Elles utilisent des transitions dans le domaine de la lumière visible ou ultraviolette (strontium, ytterbium, ion aluminium…), dont la fréquence est environ 100 000 fois plus élevée : on « découpe » la seconde en tranches beaucoup plus fines. Elles sont aujourd’hui environ 100 fois plus précises que les meilleures horloges au césium. Le schéma en haut de la page montre les progrès depuis 1955.
+
+**Une précision vertigineuse.** Les meilleures horloges optiques atteignent une incertitude d’environ $5 \times 10^{-19}$ : elles ne dériveraient pas d’une seconde en plusieurs dizaines de milliards d’années, plus que l’âge de l’Univers (environ 13,8 milliards d’années). Les physiciens préparent une **nouvelle définition de la seconde** fondée sur ces horloges optiques, envisagée par le Bureau international des poids et mesures à partir de 2030.
+
+**Elles mesurent la relativité.** D’après la relativité générale, le temps s’écoule un peu plus lentement près d’une masse. Les horloges optiques sont si précises qu’elles voient la différence de rythme entre deux hauteurs séparées… d’un millimètre.
+
+**Le GPS.** Chaque satellite GPS embarque des horloges atomiques. Votre téléphone calcule sa position à partir des temps de trajet des signaux. Une erreur d’un millionième de seconde correspondrait à 300 mètres. Et il faut corriger les effets de la relativité (vitesse et altitude des satellites), qui sinon fausseraient la position d’environ 10 km par jour.
+
+</Vraiment>
+
+<Experience>
+
+**1955 : la première horloge au césium.** Au National Physical Laboratory, au Royaume-Uni, Louis Essen et Jack Parry construisent la première horloge atomique au césium vraiment utilisable.
+
+**1967 : nouvelle définition de la seconde.** La seconde, autrefois définie par la rotation de la Terre (qui n’est pas parfaitement régulière), est redéfinie à partir de l’atome de césium.
+
+**2022 : le temps à l’échelle du millimètre.** Au JILA, à Boulder, l’équipe de Jun Ye mesure, à l’intérieur d’un même nuage d’atomes de strontium haut d’un millimètre, que les atomes du haut « battent » légèrement plus vite que ceux du bas, comme le prévoit la relativité générale.
+
+**2025 : un nouveau record.** Au NIST, une horloge à ion aluminium atteint une incertitude de $5{,}5 \times 10^{-19}$. Des équipes du monde entier annoncent régulièrement de nouveaux progrès.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="Une horloge atomique est radioactive.">
+
+Non. « Atomique » veut dire qu’elle utilise les niveaux d’énergie des atomes. Il n’y a ni radioactivité ni réaction nucléaire.
+
+</Mythe>
+
+<Mythe idee="Ma montre « radio-pilotée » est une horloge atomique.">
+
+Elle contient un simple quartz, mais elle se recale régulièrement sur un signal radio émis depuis une horloge atomique. Elle n’a pas d’atomes « qui battent » à l’intérieur.
+
+</Mythe>
+
+<Mythe idee="Une horloge aussi précise ne sert à rien.">
+
+Elles servent au GPS, à synchroniser les réseaux télécoms et les marchés financiers, à tester la relativité et à chercher de la nouvelle physique (par exemple, une éventuelle variation des constantes fondamentales).
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Définition de la seconde** (SI) : la fréquence de la transition hyperfine de l’état fondamental du césium 133 non perturbé vaut exactement
+
+$$
+\Delta\nu_\text{Cs} = 9\,192\,631\,770\ \text{Hz}
+$$
+
+**Incertitude et dérive.** Une incertitude relative $\varepsilon$ correspond à une dérive d’une seconde en un temps $T \approx 1/\varepsilon$ secondes. Pour $\varepsilon = 5{,}5\times10^{-19}$ :
+
+$$
+T \approx 1{,}8\times10^{18}\ \text{s} \approx 6 \times 10^{10}\ \text{ans}
+$$
+
+**Décalage gravitationnel.** Deux horloges séparées d’une hauteur $\Delta h$ près de la Terre ont des fréquences qui diffèrent de
+
+$$
+\frac{\Delta f}{f} \approx \frac{g\,\Delta h}{c^2} \approx 1{,}1 \times 10^{-16}\ \text{par mètre}
+$$
+
+soit environ $10^{-19}$ pour un millimètre : c’est l’effet mesuré en 2022.
+
+**GPS.** Les horloges en orbite (altitude ≈ 20 200 km, vitesse ≈ 3,9 km/s) avancent d’environ 45 µs par jour à cause de la gravité plus faible et retardent d’environ 7 µs par jour à cause de leur vitesse : bilan ≈ +38 µs par jour, soit environ 11 km d’erreur de distance si on ne le corrigeait pas.
+
+</PlusLoin>

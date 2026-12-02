@@ -1,0 +1,110 @@
+---
+id: tep
+lang: fr
+slug: tep
+section: applications
+ordre: 4
+titre: "La TEP"
+enUnePhrase: "La TEP (tomographie par émission de positons) montre l’activité des organes grâce à de l’antimatière : des positrons qui, en disparaissant, émettent deux photons dos à dos."
+statut: demontre
+schema: tep-anneau
+voisines: [antimatiere, radioactivite, irm, lumiere-photons, leptons, theorie-quantique-champs]
+sources:
+  - titre: "Application of annihilation coincidence detection to transaxial reconstruction tomography"
+    auteur: "M. E. Phelps, E. J. Hoffman, N. A. Mullani, M. M. Ter-Pogossian"
+    annee: 1975
+    detail: "Journal of Nuclear Medicine 16, 210"
+  - titre: "The Positive Electron"
+    auteur: "C. D. Anderson"
+    annee: 1933
+    detail: "Physical Review 43, 491"
+  - titre: "NuDat (demi-vie du fluor 18)"
+    auteur: "National Nuclear Data Center, Brookhaven"
+    url: "https://www.nndc.bnl.gov/nudat3/"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+Imagine que tu veuilles savoir quelles parties d’une ville consomment le plus d’électricité, la nuit, vue d’avion. Les quartiers les plus actifs brillent le plus.
+
+La **TEP** fait quelque chose de semblable avec le corps. On injecte au patient une toute petite quantité d’un sucre spécial, marqué avec un atome **légèrement radioactif**. Les organes et les cellules qui travaillent beaucoup (le cerveau qui réfléchit, le cœur, ou certaines tumeurs qui grandissent vite) consomment plus de sucre, et en accumulent davantage.
+
+L’atome radioactif émet de l’**antimatière** : un **positron**. Celui-ci rencontre presque aussitôt un électron, et les deux disparaissent en lançant **deux grains de lumière** dans des directions exactement opposées. Un anneau de détecteurs autour du patient capte ces paires, et un ordinateur reconstruit où elles sont nées.
+
+C’est une utilisation très concrète de l’antimatière, dans les hôpitaux du monde entier.
+
+</Simple>
+
+<Vraiment>
+
+**Le traceur.** Le plus utilisé est le **FDG** (fluorodésoxyglucose), une molécule semblable au glucose dans laquelle un atome a été remplacé par du **fluor 18**. Le fluor 18 est radioactif : il se transforme en oxygène 18 en émettant un <Lien id="antimatiere">positron</Lien> (radioactivité bêta plus, voir <Lien id="radioactivite">la radioactivité</Lien>). Sa demi-vie est d’environ 110 minutes : il faut le fabriquer dans un accélérateur (un cyclotron) peu de temps avant l’examen.
+
+**L’annihilation.** Le positron parcourt environ un millimètre dans les tissus, puis s’annihile avec un électron. Leur masse se transforme en deux photons de 511 keV chacun, partant **dos à dos**, à cause de la conservation de la quantité de mouvement.
+
+**La détection en coïncidence.** Un anneau de détecteurs entoure le patient. Quand deux détecteurs opposés reçoivent un photon **au même moment** (à quelques milliardièmes de seconde près), on sait que l’annihilation a eu lieu quelque part sur la ligne qui les relie. En accumulant des millions de ces lignes, un ordinateur reconstruit une image en trois dimensions de la répartition du traceur. Le schéma en haut de la page montre ce principe.
+
+**Le temps de vol.** Les appareils modernes mesurent même la petite différence de temps d’arrivée des deux photons, ce qui indique où, sur la ligne, l’annihilation s’est produite. Cela améliore l’image.
+
+**À quoi ça sert.** Surtout en cancérologie (repérer des tumeurs et suivre l’effet d’un traitement), mais aussi en neurologie (maladie d’Alzheimer, épilepsie) et en cardiologie. On la combine souvent avec un scanner ou une <Lien id="irm">IRM</Lien>, qui montrent l’anatomie, alors que la TEP montre l’activité.
+
+</Vraiment>
+
+<Experience>
+
+**1932 : le positron.** Carl Anderson découvre l’antiélectron dans les rayons cosmiques (prix Nobel 1936 ; voir <Lien id="antimatiere">l’antimatière</Lien>).
+
+**1975 : la première TEP.** À l’université Washington de Saint-Louis, Michael Phelps, Edward Hoffman, Nizar Mullani et Michel Ter-Pogossian construisent un appareil formé de détecteurs en anneau qui reconstruit des images à partir des photons d’annihilation détectés en coïncidence.
+
+**Fin des années 1970 : le FDG.** Des équipes du laboratoire national de Brookhaven et de l’université de Pennsylvanie mettent au point le FDG marqué au fluor 18, qui permet de mesurer la consommation de glucose du cerveau, puis de nombreux autres organes.
+
+**Aujourd’hui.** La TEP est un examen courant dans les hôpitaux du monde entier, avec plusieurs millions d’examens par an.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="La TEP rend le patient radioactif pour longtemps.">
+
+Le fluor 18 a une demi-vie d’environ deux heures : sa radioactivité diminue de moitié toutes les deux heures, et le reste est en partie éliminé dans les urines. Après une journée, il n’en reste pratiquement plus. La dose reçue est faible et justifiée par le bénéfice médical.
+
+</Mythe>
+
+<Mythe idee="L’antimatière utilisée à l’hôpital pourrait exploser.">
+
+Il n’y a jamais qu’une quantité infime de positrons à la fois, qui disparaissent immédiatement en photons. L’énergie en jeu est minuscule.
+
+</Mythe>
+
+<Mythe idee="La TEP et l’IRM, c’est la même chose.">
+
+L’IRM montre surtout la forme des organes et ne fait pas appel à la radioactivité ; la TEP montre leur activité grâce à un traceur radioactif. Elles se complètent.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Désintégration du fluor 18** :
+
+$$
+{}^{18}\text{F} \to {}^{18}\text{O} + e^+ + \nu_e, \qquad T_{1/2} \approx 109{,}8\ \text{min}
+$$
+
+(environ 97 % des désintégrations se font par émission de positron, le reste par capture électronique).
+
+**Annihilation** : $e^+ + e^- \to 2\gamma$, avec $E_\gamma = m_e c^2 \approx 511$ keV chacun, émis presque à 180° l’un de l’autre (le léger écart à 180° vient du mouvement résiduel de la paire et limite un peu la netteté de l’image).
+
+**Temps de vol.** Si les deux photons arrivent avec un écart $\Delta t$, la position de l’annihilation sur la ligne est décalée du milieu de
+
+$$
+\Delta x = \frac{c\,\Delta t}{2}
+$$
+
+Une résolution temporelle de 200 picosecondes donne $\Delta x \approx 3$ cm.
+
+**Activité restante** après un temps $t$ : $A(t) = A_0\,2^{-t/T_{1/2}}$. Après 24 heures (environ 13 demi-vies) : $A/A_0 \approx 10^{-4}$.
+
+</PlusLoin>

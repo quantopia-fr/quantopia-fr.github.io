@@ -1,0 +1,116 @@
+---
+/** Schéma animé : bandes d'énergie dans un solide (théorie des bandes, Bloch 1928, Wilson 1931).
+ *  Conducteur : dernière bande partiellement remplie, les électrons du haut bougent librement.
+ *  Isolant : bande de valence pleine, grand écart (ex. diamant ≈ 5,5 eV).
+ *  Semi-conducteur : petit écart (ex. silicium ≈ 1,1 eV) ; quelques électrons sautent dans la bande
+ *  de conduction (agitation thermique, lumière) et laissent des « trous ». Échelle verticale indicative. */
+import FigureSchema from './FigureSchema.astro';
+import { estLangue } from '../../i18n/ui';
+const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
+const t = {
+  fr: {
+    titre: 'Conducteur, isolant, semi-conducteur : une histoire de bandes',
+    legende:
+      'Dans un solide, les électrons ne peuvent avoir que certaines énergies, regroupées en bandes (zones colorées), séparées par des zones interdites. Les places occupées sont en bleu. Conducteur : la bande n’est pas pleine, les électrons du haut bougent librement. Isolant : la bande est pleine et la suivante est très loin au-dessus. Semi-conducteur : l’écart est petit, et quelques électrons peuvent sauter dans la bande du dessus, où ils conduisent.',
+    energie: 'énergie',
+    cond: 'conducteur',
+    iso: 'isolant',
+    semi: 'semi-conducteur',
+    grand: 'grand écart',
+    petitEcart: 'petit écart',
+    vide: 'places libres',
+    pleine: 'places occupées',
+  },
+  en: {
+    titre: 'Conductor, insulator, semiconductor: a story of bands',
+    legende:
+      'In a solid, electrons can only have certain energies, grouped into bands (coloured areas), separated by forbidden zones. Occupied places are in blue. Conductor: the band is not full, the electrons at the top move freely. Insulator: the band is full and the next one is far above. Semiconductor: the gap is small, and a few electrons can jump into the band above, where they conduct.',
+    energie: 'energy',
+    cond: 'conductor',
+    iso: 'insulator',
+    semi: 'semiconductor',
+    grand: 'large gap',
+    petitEcart: 'small gap',
+    vide: 'free places',
+    pleine: 'occupied places',
+  },
+}[lang];
+const largeur = 120;
+const colonnes = [
+  { x: 70, nom: t.cond },
+  { x: 240, nom: t.iso },
+  { x: 410, nom: t.semi },
+];
+// Électrons mobiles du conducteur (en haut de la partie remplie).
+const mobiles = [0, 1, 2, 3, 4].map((i) => ({ x: 70 + 14 + i * 22, d: (i * 0.7).toFixed(1) }));
+// Électrons du semi-conducteur qui sautent (x, décalage du départ de l'animation).
+const sauteurs = [
+  { x: 432, d: '0s' },
+  { x: 470, d: '2.2s' },
+  { x: 505, d: '4.4s' },
+];
+---
+
+<FigureSchema id="bandes-energie" titre={t.titre} legende={t.legende} viewBox="0 0 560 290" largeur="2xl">
+  <line x1="30" y1="250" x2="30" y2="30" class="axe" marker-end="url(#be-fleche)"></line>
+  <defs>
+    <marker id="be-fleche" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#b4b9c4"></path>
+    </marker>
+  </defs>
+  <text x="22" y="140" text-anchor="middle" class="petit" transform="rotate(-90 22 140)">{t.energie}</text>
+
+  {/* Conducteur : une bande à moitié remplie */}
+  <rect x="70" y="110" width={largeur} height="110" rx="6" class="bande"></rect>
+  <rect x="70" y="160" width={largeur} height="60" rx="6" class="rempli"></rect>
+  {mobiles.map((m) => <circle cx={m.x} cy="166" r="5" class="electron mobile" style={`animation-delay:${m.d}s`}></circle>)}
+
+  {/* Isolant : bande pleine, grand écart */}
+  <rect x="240" y="40" width={largeur} height="45" rx="6" class="bande"></rect>
+  <rect x="240" y="175" width={largeur} height="45" rx="6" class="rempli"></rect>
+  <line x1="300" y1="90" x2="300" y2="170" class="ecart"></line>
+  <text x="306" y="134" class="petit">{t.grand}</text>
+
+  {/* Semi-conducteur : petit écart, quelques électrons sautent */}
+  <rect x="410" y="120" width={largeur} height="45" rx="6" class="bande"></rect>
+  <rect x="410" y="175" width={largeur} height="45" rx="6" class="rempli"></rect>
+  <text x="470" y="113" text-anchor="middle" class="petit">{t.petitEcart}</text>
+  {sauteurs.map((s) => (
+    <g>
+      <circle cx={s.x} cy="181" r="5" class="trou" style={`animation-delay:${s.d}`}></circle>
+      <circle cx={s.x} cy="181" r="5" class="electron sauteur" style={`animation-delay:${s.d}`}></circle>
+    </g>
+  ))}
+
+  {colonnes.map((c) => <text x={c.x + largeur / 2} y="245" text-anchor="middle" class="nom">{c.nom}</text>)}
+  <rect x="70" y="262" width="14" height="10" rx="2" class="bande"></rect>
+  <text x="90" y="271" class="petit">{t.vide}</text>
+  <rect x="230" y="262" width="14" height="10" rx="2" class="rempli"></rect>
+  <text x="250" y="271" class="petit">{t.pleine}</text>
+</FigureSchema>
+
+<style>
+  .axe { stroke: #b4b9c4; stroke-width: 1.5; }
+  .bande { fill: #2a3448; stroke: #4a5670; stroke-width: 1; }
+  .rempli { fill: #3d5fa8; }
+  .ecart { stroke: #b4b9c4; stroke-dasharray: 4 4; }
+  .petit { fill: #b4b9c4; font-size: 12px; }
+  .nom { fill: #ebe7df; font-size: 14px; font-weight: 700; }
+  .electron { fill: #7fa6ff; stroke: #dfe8ff; stroke-width: 1; }
+  .trou { fill: #1a2234; stroke: #dfe8ff; stroke-width: 1; stroke-dasharray: 2 2; opacity: 0; }
+  .mobile { animation: derive 3.5s ease-in-out infinite alternate; }
+  .sauteur { animation: saute 6.6s ease-in-out infinite; }
+  .trou { animation: trou 6.6s ease-in-out infinite; }
+  @keyframes derive { from { transform: translateX(-8px); } to { transform: translateX(10px); } }
+  @keyframes saute {
+    0%, 10% { transform: translate(0, 0); }
+    20% { transform: translate(0, -50px); }
+    45% { transform: translate(14px, -50px); }
+    55% { transform: translate(14px, -50px); }
+    65%, 100% { transform: translate(0, 0); }
+  }
+  @keyframes trou { 0%, 12% { opacity: 0; } 18%, 58% { opacity: 1; } 64%, 100% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .mobile, .sauteur, .trou { animation: none; }
+  }
+</style>

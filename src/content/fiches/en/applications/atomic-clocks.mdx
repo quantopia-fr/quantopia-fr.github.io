@@ -1,0 +1,121 @@
+---
+id: horloges-atomiques
+lang: en
+slug: atomic-clocks
+section: applications
+ordre: 5
+titre: "Atomic clocks"
+enUnePhrase: "The world’s best clocks count the “ticks” of atoms, which are always exactly the same; the most precise would not have drifted by a second since the birth of the Universe."
+statut: demontre
+schema: precision-horloges
+voisines: [niveaux-energie, laser, quantification, lumiere-photons, gravite-quantique, spin]
+sources:
+  - titre: "An Atomic Standard of Frequency and Time Interval: A Caesium Resonator"
+    auteur: "L. Essen, J. V. L. Parry"
+    annee: 1955
+    detail: "Nature 176, 280"
+  - titre: "The International System of Units (definition of the second)"
+    auteur: "BIPM"
+    annee: 2019
+    detail: "SI Brochure, 9th edition"
+  - titre: "Resolving the gravitational redshift across a millimetre-scale atomic sample"
+    auteur: "T. Bothwell, C. J. Kennedy, A. Aeppli, D. Kedar, J. M. Robinson, E. Oelker, A. Staron, J. Ye"
+    annee: 2022
+    detail: "Nature 602, 420"
+  - titre: "Aluminium-ion clock with an uncertainty of 5.5 × 10⁻¹⁹"
+    auteur: "NIST"
+    annee: 2025
+    detail: "Physical Review Letters (July 2025)"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+A clock is always something that oscillates regularly, plus a counter of those oscillations: the pendulum of an old clock, the little quartz crystal in a watch.
+
+The problem: a pendulum or a crystal is never perfectly identical to another, and it changes a little with temperature or wear.
+
+**Atomic clocks** use something much better: **atoms**. All atoms of the same kind are strictly identical, and their <Lien id="niveaux-energie">energy levels</Lien> are set by the laws of quantum physics. A wave (radio or light) is made to oscillate exactly at the frequency that makes the electron “jump” from one level to another, and its oscillations are counted.
+
+Since 1967, the **second** has been defined using caesium atoms: it lasts exactly **9,192,631,770** oscillations.
+
+Atomic clocks make your phone’s GPS work: without them, it would be off by several kilometres in a single day.
+
+</Simple>
+
+<Vraiment>
+
+**The principle.** Two <Lien id="niveaux-energie">energy levels</Lien> of an atom are separated by a precise energy, which corresponds to a precise frequency ($E = hf$). An oscillator (a radio wave, or a <Lien id="laser">laser</Lien>) is tuned so that it makes as many atoms as possible jump from one level to the other: it is then exactly at the right frequency. Electronics keep it locked to the atoms and count its oscillations.
+
+**Caesium clocks.** They use a transition between two very close levels of the caesium-133 atom, linked to the <Lien id="spin">spin</Lien> of its electron and nucleus, in the microwave range (about 9.2 GHz). This transition has defined the second since 1967.
+
+**Optical clocks.** They use transitions in the visible or ultraviolet range (strontium, ytterbium, aluminium ion…), whose frequency is about 100,000 times higher: the second is “sliced” much more finely. They are now about 100 times more precise than the best caesium clocks. The diagram at the top of the page shows the progress since 1955.
+
+**Dizzying precision.** The best optical clocks reach an uncertainty of about $5 \times 10^{-19}$: they would not drift by a second in several tens of billions of years, longer than the age of the Universe (about 13.8 billion years). Physicists are preparing a **new definition of the second** based on optical clocks, being considered by the International Bureau of Weights and Measures from 2030 onwards.
+
+**They measure relativity.** According to general relativity, time passes a little more slowly near a mass. Optical clocks are so precise that they see the difference in rate between two heights separated by… a millimetre.
+
+**GPS.** Every GPS satellite carries atomic clocks. Your phone works out its position from the travel times of the signals. An error of one millionth of a second would correspond to 300 metres. And relativity effects (the satellites’ speed and altitude) must be corrected, as they would otherwise skew the position by about 10 km per day.
+
+</Vraiment>
+
+<Experience>
+
+**1955: the first caesium clock.** At the National Physical Laboratory in the United Kingdom, Louis Essen and Jack Parry built the first truly usable caesium atomic clock.
+
+**1967: a new definition of the second.** The second, once defined by the Earth’s rotation (which is not perfectly regular), was redefined using the caesium atom.
+
+**2022: time at the millimetre scale.** At JILA in Boulder, Jun Ye’s team measured, inside a single cloud of strontium atoms one millimetre tall, that the atoms at the top “tick” slightly faster than those at the bottom, as general relativity predicts.
+
+**2025: a new record.** At NIST, an aluminium-ion clock reached an uncertainty of $5.5 \times 10^{-19}$. Teams around the world regularly announce new progress.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="An atomic clock is radioactive.">
+
+No. “Atomic” means that it uses the energy levels of atoms. There is no radioactivity and no nuclear reaction.
+
+</Mythe>
+
+<Mythe idee="My “radio-controlled” watch is an atomic clock.">
+
+It contains an ordinary quartz crystal, but it regularly resets itself using a radio signal sent from an atomic clock. It has no atoms “ticking” inside.
+
+</Mythe>
+
+<Mythe idee="A clock this precise is useless.">
+
+They are used for GPS, for synchronising telecom networks and financial markets, for testing relativity and for searching for new physics (for example, a possible variation of the fundamental constants).
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Definition of the second** (SI): the frequency of the ground-state hyperfine transition of the unperturbed caesium-133 atom is exactly
+
+$$
+\Delta\nu_\text{Cs} = 9\,192\,631\,770\ \text{Hz}
+$$
+
+**Uncertainty and drift.** A relative uncertainty $\varepsilon$ corresponds to a drift of one second over a time $T \approx 1/\varepsilon$ seconds. For $\varepsilon = 5.5\times10^{-19}$:
+
+$$
+T \approx 1.8\times10^{18}\ \text{s} \approx 6 \times 10^{10}\ \text{years}
+$$
+
+**Gravitational shift.** Two clocks separated by a height $\Delta h$ near the Earth have frequencies that differ by
+
+$$
+\frac{\Delta f}{f} \approx \frac{g\,\Delta h}{c^2} \approx 1.1 \times 10^{-16}\ \text{per metre}
+$$
+
+about $10^{-19}$ for a millimetre: the effect measured in 2022.
+
+**GPS.** Clocks in orbit (altitude ≈ 20,200 km, speed ≈ 3.9 km/s) run fast by about 45 µs per day because of the weaker gravity, and slow by about 7 µs per day because of their speed: net ≈ +38 µs per day, or about 11 km of distance error if left uncorrected.
+
+</PlusLoin>
