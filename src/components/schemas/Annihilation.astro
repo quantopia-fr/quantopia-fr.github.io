@@ -1,0 +1,65 @@
+---
+/** Schéma animé : annihilation électron-positron au repos, e⁻ + e⁺ → γ + γ.
+ *  Les deux photons de 511 keV partent dos à dos (conservation de la quantité de mouvement) : c'est le principe de la TEP. */
+import FigureSchema from './FigureSchema.astro';
+import { estLangue } from '../../i18n/ui';
+const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
+const t = {
+  fr: {
+    titre: 'Un électron et un positron s’annihilent',
+    legende:
+      'Un électron (charge négative) et son antiparticule, le positron (charge positive), se rencontrent. Ils disparaissent tous les deux, et leur masse devient de l’énergie : deux grains de lumière de 511 keV, qui partent dans des directions exactement opposées. C’est ce que détectent les appareils de TEP à l’hôpital.',
+    electron: 'électron',
+    positron: 'positron',
+    photon: 'photon 511 keV',
+  },
+  en: {
+    titre: 'An electron and a positron annihilate',
+    legende:
+      'An electron (negative charge) and its antiparticle, the positron (positive charge), meet. Both vanish, and their mass becomes energy: two grains of light of 511 keV, which go off in exactly opposite directions. This is what PET scanners detect in hospitals.',
+    electron: 'electron',
+    positron: 'positron',
+    photon: '511 keV photon',
+  },
+}[lang];
+const onde = (() => {
+  let d = 'M0,0';
+  for (let x = 0; x <= 70; x += 1) d += ` L${x},${(6 * Math.sin(x / 3)).toFixed(1)}`;
+  return d;
+})();
+---
+
+<FigureSchema id="annihilation" titre={t.titre} legende={t.legende} viewBox="0 0 540 220" largeur="xl">
+  <g class="electron"><circle cx="270" cy="110" r="14" fill="#7fa6ff"></circle><text x="270" y="115" text-anchor="middle" class="signe">−</text></g>
+  <g class="positron"><circle cx="270" cy="110" r="14" fill="#f2b84b"></circle><text x="270" y="115" text-anchor="middle" class="signe">+</text></g>
+  <circle cx="270" cy="110" r="26" class="eclair"></circle>
+  <g transform="translate(270,110) rotate(-30)"><g class="photon1"><path d={onde} class="photon"></path></g></g>
+  <g transform="translate(270,110) rotate(150)"><g class="photon2"><path d={onde} class="photon"></path></g></g>
+  <text x="60" y="200" class="petit etq-avant">{t.electron} →</text>
+  <text x="480" y="200" text-anchor="end" class="petit etq-avant">← {t.positron}</text>
+  <text x="525" y="60" text-anchor="end" class="petit etq-apres">{t.photon} ↗</text>
+  <text x="15" y="160" class="petit etq-apres">↙ {t.photon}</text>
+</FigureSchema>
+
+<style>
+  .signe { fill: #070b18; font-size: 18px; font-weight: 700; }
+  .photon { fill: none; stroke: #ffd9a0; stroke-width: 3; }
+  .petit { fill: #b4b9c4; font-size: 12px; }
+  .eclair { fill: #ffffff; opacity: 0; animation: eclair 6s infinite; }
+  .electron { animation: electron 6s ease-in infinite; }
+  .positron { animation: positron 6s ease-in infinite; }
+  .photon1, .photon2 { opacity: 0; animation: photon 6s linear infinite; }
+  .etq-avant { animation: avant 6s infinite; }
+  .etq-apres { opacity: 0; animation: apres 6s infinite; }
+  @keyframes electron { 0% { transform: translateX(-200px); opacity: 1; } 40% { transform: translateX(-14px); opacity: 1; } 44%, 100% { transform: translateX(-14px); opacity: 0; } }
+  @keyframes positron { 0% { transform: translateX(200px); opacity: 1; } 40% { transform: translateX(14px); opacity: 1; } 44%, 100% { transform: translateX(14px); opacity: 0; } }
+  @keyframes eclair { 0%, 40% { opacity: 0; } 43% { opacity: .9; } 50%, 100% { opacity: 0; } }
+  @keyframes photon { 0%, 42% { opacity: 0; transform: translateX(0); } 44% { opacity: 1; } 90% { opacity: 1; transform: translateX(170px); } 95%, 100% { opacity: 0; transform: translateX(170px); } }
+  @keyframes avant { 0%, 38% { opacity: 1; } 44%, 96% { opacity: 0; } 100% { opacity: 1; } }
+  @keyframes apres { 0%, 46% { opacity: 0; } 52%, 90% { opacity: 1; } 96%, 100% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .electron, .positron, .eclair, .photon1, .photon2, .etq-avant, .etq-apres { animation: none; }
+    .electron { transform: translateX(-60px); }
+    .positron { transform: translateX(60px); }
+  }
+</style>

@@ -1,0 +1,122 @@
+---
+id: qed
+lang: en
+slug: quantum-electrodynamics
+section: champs-particules
+ordre: 2
+titre: "Quantum electrodynamics (QED)"
+enUnePhrase: "The quantum theory of light and electrons: it explains almost everything around us, and it is the most precisely tested theory in all of science."
+statut: demontre
+schema: chiffres-qed
+voisines: [theorie-quantique-champs, diagrammes-feynman, lumiere-photons, spin, effet-casimir, qcd]
+sources:
+  - titre: "Fine Structure of the Hydrogen Atom by a Microwave Method"
+    auteur: "W. E. Lamb, R. C. Retherford"
+    annee: 1947
+    detail: "Physical Review 72, 241"
+  - titre: "Nobel Prize in Physics 1965 (S. Tomonaga, J. Schwinger, R. P. Feynman)"
+    auteur: "Nobel Foundation"
+    url: "https://www.nobelprize.org/prizes/physics/1965/summary/"
+  - titre: "Measurement of the Electron Magnetic Moment"
+    auteur: "X. Fan, T. G. Myers, B. A. D. Sukra, G. Gabrielse"
+    annee: 2023
+    detail: "Physical Review Letters 130, 071801"
+  - titre: "Tenth-Order QED Contribution to the Electron g−2 and an Improved Value of the Fine Structure Constant"
+    auteur: "T. Aoyama, M. Hayakawa, T. Kinoshita, M. Nio"
+    annee: 2012
+    detail: "Physical Review Letters 109, 111807"
+  - titre: "QED: The Strange Theory of Light and Matter"
+    auteur: "R. P. Feynman"
+    annee: 1985
+    detail: "Princeton University Press"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+Almost everything you see and touch depends on two things: **light** and **electrons**. The colour of objects, the solidity of a table, electricity, the chemistry of your body: all of it comes from the way light and electrons act together.
+
+**Quantum electrodynamics**, often shortened to **QED**, is the theory that describes this dance, with the rules of quantum physics.
+
+It is famous for one reason: it is the **most precise** theory ever built. For some measurements, its predictions and the experimental results agree to more than ten decimal places. It is like measuring the distance between London and Edinburgh to within the width of a hair.
+
+</Simple>
+
+<Vraiment>
+
+**What QED describes.** Charged particles (electrons, positrons…) and the electromagnetic field, whose quanta are <Lien id="lumiere-photons">photons</Lien>. In QED, two electrons repel each other because they interact with the electromagnetic field; this interaction is represented by the exchange of photons (see <Lien id="diagrammes-feynman">Feynman diagrams</Lien>).
+
+**One small number rules it all.** The strength of the interaction between light and charges is set by the <Terme def="A dimensionless number, about 1/137, that measures the strength of the interaction between light and charged particles.">fine-structure constant</Terme>, $\alpha \approx 1/137$. Because this number is small, predictions can be calculated step by step: a first result, then small corrections, then even smaller corrections… Each step improves the precision.
+
+**The problem of infinities, and its solution.** In the 1930s, calculations of corrections gave infinite results. In the late 1940s, Sin-Itiro Tomonaga, Julian Schwinger and Richard Feynman (then Freeman Dyson, who showed their methods were equivalent) found how to get rid of them consistently: this is <Terme def="A method that removes infinities from calculations by absorbing them into the measured values of mass and charge.">renormalisation</Terme>. The predictions become finite and extremely precise.
+
+**What QED explains.** All of chemistry, light given off and absorbed by atoms, lasers, electronics… In practice, all everyday physics, except gravity and what happens inside nuclei.
+
+**The most precise test.** The tiny magnet of the electron (its <Lien id="spin">spin</Lien>) has a strength measured in 2023 to a precision of 0.13 parts per trillion. QED, with calculations involving more than 12,000 <Lien id="diagrammes-feynman">Feynman diagrams</Lien>, predicts this value. The agreement is remarkable; the comparison is now limited mainly by how precisely $\alpha$ is known (two recent measurements of $\alpha$ do not agree perfectly with each other).
+
+</Vraiment>
+
+<Experience>
+
+**1947: the Lamb shift.** At Columbia University, Willis Lamb and Robert Retherford discovered that two energy levels of hydrogen, which should be identical according to Dirac’s theory, are separated by a tiny amount (about four millionths of an electronvolt). Hans Bethe calculated the effect almost immediately, taking into account the interaction of the electron with the electromagnetic field of the vacuum. This was the start of modern QED. Lamb received the 1955 Nobel Prize.
+
+**1947: the electron’s magnetism.** The same year, Polykarp Kusch measured that the electron’s tiny magnet is slightly stronger than Dirac predicted (by about 0.1%). Schwinger calculated the correction in 1948: $\alpha/2\pi$. Kusch received the 1955 Nobel Prize.
+
+**2023: record precision.** At Northwestern University, Gerald Gabrielse’s team measured the magnetism of a single trapped electron with record precision, in agreement with QED.
+
+Tomonaga, Schwinger and Feynman received the 1965 Nobel Prize in Physics.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="Electrons repel each other by throwing real photons, like balls.">
+
+This picture comes from Feynman diagrams. The “exchanged photons” are terms in the calculation (virtual photons); they are not observed in flight.
+
+</Mythe>
+
+<Mythe idee="A theory this precise must be the final theory.">
+
+QED includes neither gravity, nor the strong interaction, nor the weak interaction. It is part of the Standard Model, which is itself incomplete.
+
+</Mythe>
+
+<Mythe idee="Renormalisation is cheating to hide the infinities.">
+
+It is a consistent mathematical method, now well understood, that gives predictions confirmed with extreme precision. It shows that the theory describes physics well at accessible energies.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Fine-structure constant**:
+
+$$
+\alpha = \frac{e^2}{4\pi\varepsilon_0\hbar c} \approx \frac{1}{137.036}
+$$
+
+**Electron magnetic anomaly.** Write $g = 2(1 + a_e)$. QED gives a series in powers of $\alpha/\pi$:
+
+$$
+a_e = \frac12\left(\frac{\alpha}{\pi}\right) - 0.328\,478\ldots\left(\frac{\alpha}{\pi}\right)^2 + 1.181\,241\ldots\left(\frac{\alpha}{\pi}\right)^3 + \ldots
+$$
+
+The first term (Schwinger, 1948) is $\alpha/2\pi \approx 0.001\,161$. The $(\alpha/\pi)^5$ term requires 12,672 diagrams.
+
+**Measurement (2023)**:
+
+$$
+\frac{g}{2} = 1.001\,159\,652\,180\,59\,(13)
+$$
+
+**QED Lagrangian** (natural units):
+
+$$
+\mathcal L = \bar\psi\,(i\gamma^\mu D_\mu - m)\,\psi - \frac14 F_{\mu\nu}F^{\mu\nu}, \qquad D_\mu = \partial_\mu + ieA_\mu
+$$
+
+</PlusLoin>

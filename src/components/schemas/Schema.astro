@@ -33,6 +33,15 @@ import Effondrement from './Effondrement.astro';
 import Chat from './Chat.astro';
 import Epr from './Epr.astro';
 import Interpretations from './Interpretations.astro';
+import ChampVibration from './ChampVibration.astro';
+import ChiffresQed from './ChiffresQed.astro';
+import Confinement from './Confinement.astro';
+import TableauModeleStandard from './TableauModeleStandard.astro';
+import PotentielHiggs from './PotentielHiggs.astro';
+import MassesFermions from './MassesFermions.astro';
+import BosonsFermions from './BosonsFermions.astro';
+import Annihilation from './Annihilation.astro';
+import DiagrammeFeynman from './DiagrammeFeynman.astro';
 import Simulation from '../simulations/Simulation.astro';
 import { simulationParId } from '../../simulations/registre';
 
@@ -71,6 +80,15 @@ const schemas: Record<string, any> = {
   'chat': Chat,
   'epr': Epr,
   'interpretations': Interpretations,
+  'champ-vibration': ChampVibration,
+  'chiffres-qed': ChiffresQed,
+  'confinement': Confinement,
+  'tableau-modele-standard': TableauModeleStandard,
+  'potentiel-higgs': PotentielHiggs,
+  'masses-fermions': MassesFermions,
+  'bosons-fermions': BosonsFermions,
+  'annihilation': Annihilation,
+  'diagramme-feynman': DiagrammeFeynman,
 };
 const Composant = schemas[nom];
 const estSimulation = !!simulationParId(nom);

@@ -1,0 +1,61 @@
+---
+/** Schéma animé : un champ représenté par une rangée de points (sa valeur en chaque endroit) ;
+ *  une particule = un petit paquet d'onde qui se propage sur le champ.
+ *  Déplacement du point i : y_i(t) = A · exp(−((t − t_i)/w)²) · sin(ω (t − t_i)), avec t_i proportionnel à sa position
+ *  (le paquet avance à vitesse constante). Images-clés générées point par point (cycle de 6 s). */
+import FigureSchema from './FigureSchema.astro';
+import { estLangue } from '../../i18n/ui';
+const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
+const t = {
+  fr: {
+    titre: 'Une particule, vague sur un champ',
+    legende:
+      'Chaque point représente la valeur d’un champ à un endroit de l’espace. Au repos, ils sont tous alignés : c’est le vide. Une particule est une petite vague qui se déplace sur le champ. Les points eux-mêmes ne voyagent pas : ils oscillent sur place au passage de la vague, comme l’eau d’un lac au passage d’une vaguelette.',
+    champ: 'champ',
+    particule: 'particule = vaguelette du champ',
+  },
+  en: {
+    titre: 'A particle, a ripple on a field',
+    legende:
+      'Each dot represents the value of a field at one place in space. At rest, they are all lined up: that is the vacuum. A particle is a small wave travelling along the field. The dots themselves do not travel: they oscillate in place as the wave passes, like the water of a lake as a ripple goes by.',
+    champ: 'field',
+    particule: 'particle = ripple in the field',
+  },
+}[lang];
+const N = 56, CYCLE = 6, A = 36, W = 0.32, OMEGA = 2 * Math.PI * 2.2;
+const pas = 40;
+let css = '';
+const points = Array.from({ length: N }, (_, i) => {
+  const ti = 0.5 + (i / (N - 1)) * (CYCLE - 1); // instant de passage du paquet
+  const t0 = Math.max(0, ti - 2.2 * W), t1 = Math.min(CYCLE, ti + 2.2 * W);
+  let k = `@keyframes cv${i}{0%{transform:translateY(0)}`;
+  for (let s = 0; s <= pas; s++) {
+    const tt = t0 + ((t1 - t0) * s) / pas;
+    const y = A * Math.exp(-(((tt - ti) / W) ** 2)) * Math.sin(OMEGA * (tt - ti));
+    k += `${((tt / CYCLE) * 100).toFixed(2)}%{transform:translateY(${y.toFixed(1)}px)}`;
+  }
+  k += `100%{transform:translateY(0)}}.cv${i}{animation:cv${i} ${CYCLE}s linear infinite}`;
+  css += k;
+  return { x: 22 + i * 9 };
+});
+css += '@media (prefers-reduced-motion: reduce){[class^="cv"]{animation:none!important}}';
+---
+
+<FigureSchema id="champ-vibration" titre={t.titre} legende={t.legende} viewBox="0 0 540 180" largeur="xl">
+  <line x1="16" x2="524" y1="90" y2="90" class="repos"></line>
+  {points.map((p, i) => (
+    <g transform={`translate(${p.x},90)`}>
+      <circle r="3.4" class={`point cv${i}`}></circle>
+    </g>
+  ))}
+  <text x="20" y="160" class="petit">{t.champ}</text>
+  <text x="520" y="160" text-anchor="end" class="etiquette">{t.particule}</text>
+</FigureSchema>
+
+<style is:inline set:html={css}></style>
+<style>
+  .repos { stroke: #2a3242; stroke-dasharray: 2 4; }
+  .point { fill: #cfe0ff; }
+  .petit { fill: #b4b9c4; font-size: 12px; }
+  .etiquette { fill: var(--accent); font-size: 13px; font-weight: 700; }
+</style>

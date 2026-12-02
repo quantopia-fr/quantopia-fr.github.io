@@ -1,0 +1,61 @@
+---
+/** Schéma animé : comparaison chiffre par chiffre du magnétisme de l'électron (g/2).
+ *  Mesure 2023 (Fan et al.) : g/2 = 1,001 159 652 180 59 (13).
+ *  Les chiffres s'allument un par un ; incertitude sur les deux derniers chiffres affichés.
+ *  Les prédictions théoriques dépendent de la valeur de α utilisée et sont en accord à ce niveau de précision
+ *  (à une ou deux incertitudes près selon la mesure de α retenue) : on n'affiche donc que la mesure. */
+import FigureSchema from './FigureSchema.astro';
+import { estLangue } from '../../i18n/ui';
+const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
+const t = {
+  fr: {
+    titre: 'Le magnétisme de l’électron, chiffre par chiffre',
+    legende:
+      'La force du petit aimant de l’électron, mesurée en 2023 : 1,001 159 652 180 59. Les chiffres s’allument un à un : l’incertitude ne porte que sur les deux derniers. L’électrodynamique quantique prédit cette valeur avec des calculs de plus de 12 000 diagrammes, en accord avec la mesure. C’est l’un des accords les plus précis entre théorie et expérience de toute la science.',
+    mesure: 'mesure (2023)',
+    dirac: 'Dirac (1928) prédisait : 1 exactement',
+    schwinger: 'première correction quantique (Schwinger, 1948) : 1,001 16…',
+    precision: 'incertitude : 0,13 partie pour mille milliards',
+    sep: ',',
+  },
+  en: {
+    titre: 'The electron’s magnetism, digit by digit',
+    legende:
+      'The strength of the electron’s tiny magnet, measured in 2023: 1.001 159 652 180 59. The digits light up one by one: the uncertainty only affects the last two. Quantum electrodynamics predicts this value with calculations involving more than 12,000 diagrams, in agreement with the measurement. It is one of the most precise agreements between theory and experiment in all of science.',
+    mesure: 'measurement (2023)',
+    dirac: 'Dirac (1928) predicted: exactly 1',
+    schwinger: 'first quantum correction (Schwinger, 1948): 1.001 16…',
+    precision: 'uncertainty: 0.13 parts per trillion',
+    sep: '.',
+  },
+}[lang];
+const chiffres = ['1', t.sep, '0', '0', '1', ' ', '1', '5', '9', ' ', '6', '5', '2', ' ', '1', '8', '0', ' ', '5', '9'];
+let n = 0;
+const cases = chiffres.map((c) => {
+  const vide = c === ' ';
+  const x = 30 + n * 23;
+  n += vide ? 0.5 : 1;
+  return { c, vide, x };
+});
+---
+
+<FigureSchema id="chiffres-qed" titre={t.titre} legende={t.legende} viewBox="0 0 540 200" largeur="xl">
+  <text x="30" y="34" class="petit">{t.dirac}</text>
+  <text x="30" y="56" class="petit">{t.schwinger}</text>
+  <text x="30" y="92" class="etiquette">g/2 · {t.mesure}</text>
+  {cases.filter((k) => !k.vide).map((k, i, tab) => (
+    <text x={k.x} y="140" class={i >= tab.length - 2 ? 'chiffre incertain' : 'chiffre'} style={`animation-delay:${(i * 0.35).toFixed(2)}s`}>{k.c}</text>
+  ))}
+  <text x="30" y="178" class="petit">{t.precision}</text>
+</FigureSchema>
+
+<style>
+  .petit { fill: #b4b9c4; font-size: 13px; }
+  .etiquette { fill: #ebe7df; font-size: 14px; font-weight: 700; }
+  .chiffre { fill: var(--accent); font-size: 34px; font-weight: 700; font-variant-numeric: tabular-nums; opacity: .15; animation: allume 9s ease-out infinite; }
+  .incertain { fill: #b4b9c4; }
+  @keyframes allume { 0% { opacity: .15; } 4%, 85% { opacity: 1; } 100% { opacity: .15; } }
+  @media (prefers-reduced-motion: reduce) {
+    .chiffre { animation: none; opacity: 1; }
+  }
+</style>

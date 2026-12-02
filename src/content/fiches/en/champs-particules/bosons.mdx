@@ -1,0 +1,131 @@
+---
+id: bosons
+lang: en
+slug: bosons
+section: champs-particules
+ordre: 8
+titre: "Bosons"
+enUnePhrase: "Particles fall into two big families: fermions, which refuse to share their place, and bosons, which love to pile into the same state."
+statut: demontre
+schema: bosons-fermions
+voisines: [pauli, spin, modele-standard, condensat-bose-einstein, laser, champ-higgs]
+sources:
+  - titre: "Plancks Gesetz und Lichtquantenhypothese"
+    auteur: "S. N. Bose"
+    annee: 1924
+    detail: "Zeitschrift für Physik 26, 178"
+  - titre: "The Connection Between Spin and Statistics"
+    auteur: "W. Pauli"
+    annee: 1940
+    detail: "Physical Review 58, 716"
+  - titre: "Nobel Prize in Physics 2001 (E. A. Cornell, W. Ketterle, C. E. Wieman)"
+    auteur: "Nobel Foundation"
+    url: "https://www.nobelprize.org/prizes/physics/2001/summary/"
+  - titre: "Review of Particle Physics"
+    auteur: "Particle Data Group (S. Navas et al.)"
+    annee: 2024
+    detail: "Physical Review D 110, 030001"
+    url: "https://pdg.lbl.gov/"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+Imagine two kinds of children in a playground.
+
+- The first kind are very **independent**: each wants a place of their own, and no two ever stand in exactly the same spot. When the best places are taken, newcomers go further away.
+- The second kind are very **sociable**: they love to squeeze together in the same spot, and the more of them there are in one place, the more the others want to join.
+
+Every particle in the Universe belongs to one of these two families:
+
+- **fermions** (the independent ones): electrons, protons, neutrons, quarks… these are the particles of **matter**;
+- **bosons** (the sociable ones): the photon (light), gluons, the W and Z bosons, the Higgs boson… these are mostly the particles of **forces**.
+
+The name “boson” comes from the Indian physicist **Satyendra Nath Bose**; “fermion” from the Italian **Enrico Fermi**.
+
+</Simple>
+
+<Vraiment>
+
+**What makes the difference: spin.** A particle’s <Lien id="spin">spin</Lien> is measured in units of ħ.
+
+- **Fermions** have **half-integer** spin (½, 3/2…). They obey the <Lien id="pauli">Pauli exclusion principle</Lien>: two identical fermions cannot occupy the same state.
+- **Bosons** have **integer** spin (0, 1, 2…). Several identical bosons can occupy the same state, and they even tend to gather in it.
+
+This link between spin and behaviour was proven by Wolfgang Pauli in 1940 (the spin–statistics theorem). The diagram at the top of the page shows the difference: fermions fill the energy levels one by one, bosons all pile into the lowest.
+
+**The elementary bosons of the Standard Model.**
+
+| Boson | Spin | Role | Mass |
+|---|---|---|---|
+| photon | 1 | electromagnetic force | 0 |
+| gluons (8) | 1 | strong force | 0 |
+| W⁺, W⁻ | 1 | weak force | ≈ 80.4 GeV/c² |
+| Z | 1 | weak force | ≈ 91.2 GeV/c² |
+| Higgs | 0 | mass of particles | ≈ 125 GeV/c² |
+
+The **graviton**, which would carry gravity (spin 2), is a hypothesis: it has never been observed.
+
+**Composite bosons.** A group of fermions can behave like a boson if it contains an **even number** of fermions: for example the helium-4 atom (2 protons, 2 neutrons, 2 electrons), or the electron pairs in a superconductor.
+
+**What bosons make possible.**
+
+- The <Lien id="laser">laser</Lien>: billions of photons in exactly the same state.
+- <Lien id="condensat-bose-einstein">Bose–Einstein condensates</Lien>, <Lien id="superfluidite">superfluidity</Lien> and <Lien id="supraconductivite">superconductivity</Lien>.
+
+</Vraiment>
+
+<Experience>
+
+**1924: counting differently.** Satyendra Nath Bose sent Einstein a paper that derived the <Lien id="corps-noir">black-body</Lien> law by counting photons as **indistinguishable** particles. Einstein had it published and extended the idea to atoms, predicting condensates.
+
+**1983 and 2012: the last bosons discovered.** The W and Z bosons at CERN in 1983, then the Higgs boson in 2012 (see <Lien id="champ-higgs">the Higgs field</Lien>).
+
+**1995: thousands of atoms in the same state.** The first Bose–Einstein condensates (rubidium, sodium) directly showed the sociable behaviour of bosons (2001 Nobel Prize).
+
+**The laser.** Since 1960, every laser has shown photons piling into the same state: this is “stimulated emission”, predicted by Einstein in 1917.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="Bosons = forces, fermions = matter, without exception.">
+
+It is a good rule for elementary particles, but not absolute: the Higgs boson does not carry a force in the usual sense, and whole atoms (helium-4) behave like bosons.
+
+</Mythe>
+
+<Mythe idee="The Higgs boson is the only “boson”.">
+
+“Boson” refers to a large family. The photon, gluons, W and Z are bosons too.
+
+</Mythe>
+
+<Mythe idee="Bosons attract each other through a special force.">
+
+There is no force: their tendency to gather comes from the way identical particles are counted in quantum physics.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Symmetry of the wave function** under the exchange of two identical particles:
+
+$$
+\Psi(x_2, x_1) = +\Psi(x_1, x_2) \ \text{(bosons)}, \qquad \Psi(x_2, x_1) = -\Psi(x_1, x_2) \ \text{(fermions)}
+$$
+
+**Average number of particles** in a state of energy $E$, at temperature $T$ (chemical potential $\mu$):
+
+$$
+\bar n_\text{Bose} = \frac{1}{e^{(E - \mu)/k_BT} - 1}, \qquad \bar n_\text{Fermi} = \frac{1}{e^{(E - \mu)/k_BT} + 1}
+$$
+
+The $+1$ for fermions stops $\bar n$ from exceeding 1 (Pauli); the $-1$ for bosons lets $\bar n$ become very large (condensation, lasers).
+
+**Stimulated emission.** The probability that an atom emits a photon into a mode already holding $n$ photons is proportional to $n + 1$: bosons “call” bosons.
+
+</PlusLoin>

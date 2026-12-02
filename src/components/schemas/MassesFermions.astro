@@ -1,0 +1,63 @@
+---
+/** Schéma animé : masses des 12 fermions élémentaires sur une échelle logarithmique (en électronvolts).
+ *  Valeurs PDG 2024 arrondies ; quarks u, d, s : masses MS-bar à 2 GeV ; c, b : masses MS-bar ;
+ *  neutrinos : limite supérieure de KATRIN (2025), m < 0,45 eV (barre en pointillés avec flèche).
+ *  Échelle : de 0,1 eV à 10¹² eV, chaque graduation = ×1000. */
+import FigureSchema from './FigureSchema.astro';
+import { estLangue } from '../../i18n/ui';
+const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
+const fr = lang === 'fr';
+const t = {
+  titre: fr ? 'Des masses très différentes' : 'Wildly different masses',
+  legende: fr
+    ? 'La masse des douze particules de matière, sur une échelle où chaque graduation multiplie par mille. Les quarks (en doré) vont du quark up au quark top, 80 000 fois plus lourd. Les leptons chargés (en vert) vont de l’électron au tau. Les neutrinos (en pointillés) sont si légers qu’on ne connaît qu’une limite : moins de 0,45 électronvolt.'
+    : 'The mass of the twelve matter particles, on a scale where each tick multiplies by a thousand. Quarks (gold) range from the up quark to the top quark, 80,000 times heavier. Charged leptons (green) range from the electron to the tau. Neutrinos (dotted) are so light that only a limit is known: less than 0.45 electronvolts.',
+  limite: fr ? 'moins de' : 'less than',
+};
+type F = { nom: string; eV: number; fam: 'q' | 'l' | 'n' };
+const F: F[] = [
+  { nom: 'top', eV: 172.6e9, fam: 'q' },
+  { nom: 'bottom', eV: 4.18e9, fam: 'q' },
+  { nom: fr ? 'charme' : 'charm', eV: 1.27e9, fam: 'q' },
+  { nom: fr ? 'étrange' : 'strange', eV: 93e6, fam: 'q' },
+  { nom: 'down', eV: 4.7e6, fam: 'q' },
+  { nom: 'up', eV: 2.2e6, fam: 'q' },
+  { nom: 'tau', eV: 1.777e9, fam: 'l' },
+  { nom: 'muon', eV: 105.7e6, fam: 'l' },
+  { nom: fr ? 'électron' : 'electron', eV: 0.511e6, fam: 'l' },
+  { nom: fr ? 'neutrinos (3)' : 'neutrinos (3)', eV: 0.45, fam: 'n' },
+];
+const LMIN = -1, LMAX = 12;
+const X = (eV: number) => 130 + ((Math.log10(eV) - LMIN) / (LMAX - LMIN)) * 390;
+const couleur = { q: '#f2b84b', l: '#56d98a', n: '#cfe0ff' };
+const graduations = [
+  { l: 0, txt: '1 eV' }, { l: 3, txt: '1 keV' }, { l: 6, txt: '1 MeV' }, { l: 9, txt: '1 GeV' }, { l: 12, txt: '1 TeV' },
+];
+---
+
+<FigureSchema id="masses-fermions" titre={t.titre} legende={t.legende} viewBox="0 0 540 300" largeur="xl">
+  {graduations.map((g) => (
+    <g>
+      <line x1={X(10 ** g.l)} x2={X(10 ** g.l)} y1="14" y2="276" class="grille"></line>
+      <text x={X(10 ** g.l)} y="292" text-anchor="middle" class="petit">{g.txt}</text>
+    </g>
+  ))}
+  {F.map((f, i) => (
+    <g transform={`translate(0,${20 + i * 25})`}>
+      <text x="122" y="13" text-anchor="end" class="nom">{f.nom}</text>
+      <rect x={X(0.1)} y="3" width={X(f.eV) - X(0.1)} height="14" rx="3" fill={couleur[f.fam]} fill-opacity={f.fam === 'n' ? 0.15 : 0.8} stroke={f.fam === 'n' ? couleur.n : 'none'} stroke-dasharray="3 3" class="barre" style={`animation-delay:${(i * 0.25).toFixed(2)}s`}></rect>
+      {f.fam === 'n' && <text x={X(f.eV) + 6} y="14" class="petit">← {t.limite} 0{fr ? ',' : '.'}45 eV</text>}
+    </g>
+  ))}
+</FigureSchema>
+
+<style>
+  .grille { stroke: #2a3242; stroke-dasharray: 2 4; }
+  .petit { fill: #b4b9c4; font-size: 11px; }
+  .nom { fill: #ebe7df; font-size: 12px; }
+  .barre { transform-box: fill-box; transform-origin: left; animation: pousse 10s ease-out infinite; }
+  @keyframes pousse { 0% { transform: scaleX(0); } 12%, 90% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+  @media (prefers-reduced-motion: reduce) {
+    .barre { animation: none; }
+  }
+</style>

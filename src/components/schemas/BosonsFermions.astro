@@ -1,0 +1,68 @@
+---
+/** Schéma animé : 6 fermions identiques et 6 bosons identiques ajoutés un à un sur une échelle de niveaux d'énergie,
+ *  à très basse température. Fermions (spin ½) : au plus 2 par niveau (spins opposés), Pauli.
+ *  Bosons : tous dans le niveau le plus bas. */
+import FigureSchema from './FigureSchema.astro';
+import { estLangue } from '../../i18n/ui';
+const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
+const t = {
+  fr: {
+    titre: 'Fermions et bosons',
+    legende:
+      'Six particules identiques arrivent une à une, à très basse température. À gauche, des fermions : au plus deux par niveau d’énergie (un de chaque spin), les suivants doivent monter. À droite, des bosons : ils se placent tous dans le niveau le plus bas.',
+    fermions: 'fermions',
+    bosons: 'bosons',
+    energie: 'énergie',
+  },
+  en: {
+    titre: 'Fermions and bosons',
+    legende:
+      'Six identical particles arrive one by one, at very low temperature. On the left, fermions: at most two per energy level (one of each spin), so the next ones must go higher. On the right, bosons: they all settle in the lowest level.',
+    fermions: 'fermions',
+    bosons: 'bosons',
+    energie: 'energy',
+  },
+}[lang];
+const niveaux = [220, 160, 100, 40];
+const fermions = [0, 1, 2, 3, 4, 5].map((i) => ({ x: 120 + (i % 2) * 40, y: niveaux[Math.floor(i / 2)] - 12, d: i }));
+const bosons = [0, 1, 2, 3, 4, 5].map((i) => ({ x: 340 + i * 26, y: niveaux[0] - 12, d: i }));
+---
+
+<FigureSchema id="bosons-fermions" titre={t.titre} legende={t.legende} viewBox="0 0 540 270" largeur="xl">
+  <path d="M40,240 L40,24 M34,34 L40,22 L46,34" class="axe"></path>
+  <text x="30" y="130" text-anchor="middle" class="petit" transform="rotate(-90 30 130)">{t.energie}</text>
+  {niveaux.map((y) => (
+    <g>
+      <line x1="90" x2="220" y1={y} y2={y} class="niveau"></line>
+      <line x1="310" x2="510" y1={y} y2={y} class="niveau"></line>
+    </g>
+  ))}
+  {fermions.map((f) => (
+    <g class="arrive" style={`animation-delay:${(f.d * 0.8).toFixed(1)}s`}>
+      <circle cx={f.x} cy={f.y} r="10" class="fermion"></circle>
+      <text x={f.x} y={f.y + 5} text-anchor="middle" class="spin">{f.d % 2 ? '↓' : '↑'}</text>
+    </g>
+  ))}
+  {bosons.map((b) => (
+    <g class="arrive" style={`animation-delay:${(b.d * 0.8).toFixed(1)}s`}>
+      <circle cx={b.x} cy={b.y} r="10" class="boson"></circle>
+    </g>
+  ))}
+  <text x="155" y="262" text-anchor="middle" class="etiquette">{t.fermions}</text>
+  <text x="410" y="262" text-anchor="middle" class="etiquette">{t.bosons}</text>
+</FigureSchema>
+
+<style>
+  .axe { fill: none; stroke: #b4b9c4; stroke-width: 1.5; }
+  .niveau { stroke: #b4b9c4; stroke-width: 2; }
+  .petit { fill: #b4b9c4; font-size: 12px; }
+  .etiquette { fill: #ebe7df; font-size: 14px; font-weight: 700; }
+  .fermion { fill: #f2b84b; }
+  .boson { fill: #7fa6ff; }
+  .spin { fill: #070b18; font-size: 13px; font-weight: 700; }
+  .arrive { opacity: 0; animation: arrive 9s ease-out infinite; }
+  @keyframes arrive { 0% { opacity: 0; transform: translateY(-30px); } 5%, 88% { opacity: 1; transform: none; } 95%, 100% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .arrive { animation: none; opacity: 1; }
+  }
+</style>

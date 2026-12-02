@@ -1,0 +1,127 @@
+---
+id: qcd
+lang: en
+slug: quantum-chromodynamics
+section: champs-particules
+ordre: 3
+titre: "Quantum chromodynamics (QCD)"
+enUnePhrase: "The theory of the strong force: it explains how gluons glue quarks together so tightly that they can never be separated."
+statut: demontre
+schema: confinement
+voisines: [quarks, origine-masse, modele-standard, theorie-quantique-champs, forces-fondamentales, qed]
+sources:
+  - titre: "Ultraviolet Behavior of Non-Abelian Gauge Theories"
+    auteur: "D. J. Gross, F. Wilczek"
+    annee: 1973
+    detail: "Physical Review Letters 30, 1343"
+  - titre: "Reliable Perturbative Results for Strong Interactions?"
+    auteur: "H. D. Politzer"
+    annee: 1973
+    detail: "Physical Review Letters 30, 1346"
+  - titre: "Nobel Prize in Physics 2004 (D. J. Gross, H. D. Politzer, F. Wilczek)"
+    auteur: "Nobel Foundation"
+    url: "https://www.nobelprize.org/prizes/physics/2004/summary/"
+  - titre: "Ab Initio Determination of Light Hadron Masses"
+    auteur: "S. Dürr et al."
+    annee: 2008
+    detail: "Science 322, 1224"
+  - titre: "Observation of J/ψp Resonances Consistent with Pentaquark States"
+    auteur: "LHCb Collaboration"
+    annee: 2015
+    detail: "Physical Review Letters 115, 072001"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+Inside every proton and every neutron there are three **quarks**. They are held together by “glue” particles called **gluons**.
+
+This glue is very strange. Imagine two marbles linked by a rubber band:
+
+- when the marbles are close, the band is slack: they move almost freely;
+- when you try to pull them apart, the band pulls harder and harder;
+- and if you pull really hard, the band doesn’t leave you with a single marble: it snaps and makes **two new marbles** at its ends!
+
+That is why **a single quark has never been seen on its own**. The theory describing this glue is called **quantum chromodynamics**, or **QCD**.
+
+</Simple>
+
+<Vraiment>
+
+**“Colour” charge.** For the electric force, there is one kind of charge (positive or negative). For the strong force there are three, which physicists playfully named **red**, **green** and **blue**. The word “chromodynamics” comes from the Greek *chroma*, colour. These “colours” have **nothing to do** with real colours: they are just names.
+
+**Gluons are coloured themselves.** This is the big difference from light: the <Lien id="lumiere-photons">photon</Lien> has no electric charge, but gluons carry colour charge. So they attract each other. There are eight kinds of gluons.
+
+**Two astonishing properties.**
+
+- **Asymptotic freedom**: at very short distances (or very high energies), the strong force becomes weak, and quarks behave almost like free particles. Discovered in 1973 by David Gross, Frank Wilczek and David Politzer.
+- **<Terme def="The fact that quarks and gluons always stay locked inside composite particles and can never be isolated.">Confinement</Terme>**: at large distances, the force does not decrease. Quarks always stay locked inside “colourless” particles: three quarks of three colours (protons, neutrons), or a quark and an antiquark (mesons). The diagram at the top of the page shows what happens when you try to pull them apart.
+
+**QCD makes almost all the mass of matter.** The energy of the quarks and gluons locked inside a proton accounts for about 99% of its mass (see <Lien id="origine-masse">where mass comes from</Lien>).
+
+<Statut type="demontre">
+
+Confinement is observed in every experiment and reproduced by numerical QCD calculations. But it has **never been proven mathematically** from the equations: it is one of the Clay Institute’s seven “Millennium Problems”, with a prize of one million dollars.
+
+</Statut>
+
+</Vraiment>
+
+<Experience>
+
+**1968–1973: almost free quarks.** At SLAC in California, very fast electrons bounced off tiny grains inside protons, which behaved as if they were almost free (see <Lien id="particules-de-base">the basic particles</Lien>). Asymptotic freedom, discovered in 1973, explains this behaviour. Gross, Politzer and Wilczek received the 2004 Nobel Prize in Physics.
+
+**1979: gluons.** At the PETRA accelerator in Hamburg (DESY), electron–positron collisions sometimes produced **three** sprays of particles instead of two. The third came from a gluon emitted by a quark. This was the first direct observation of gluons.
+
+**2000–2005: a quark soup.** At CERN, then at the RHIC collider at Brookhaven, collisions of heavy nuclei briefly produced a state in which quarks and gluons are no longer confined: the “quark–gluon plasma”, which behaves like an almost perfect liquid.
+
+**2008: calculating the proton’s mass.** Using supercomputer calculations (“lattice QCD”), a European team recovered the mass of the proton and other particles to within a few per cent.
+
+**2015: pentaquarks.** At CERN, the LHCb experiment observed particles made of five quarks (four quarks and an antiquark), still “colourless” overall, as QCD predicts.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="Quarks are really red, green or blue.">
+
+No. The “colours” are names for charges, chosen because three colours mixed together give “white”, just as three quarks form a particle with no colour charge.
+
+</Mythe>
+
+<Mythe idee="With a powerful enough accelerator, we will eventually isolate a quark.">
+
+According to QCD, it is impossible: the energy spent pulling quarks apart creates new quark–antiquark pairs, which form new colourless particles.
+
+</Mythe>
+
+<Mythe idee="The strong force is strong at all distances.">
+
+It becomes weak at very short distances (asymptotic freedom). It is at the scale of the proton and beyond that it is intense.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**A coupling that changes with energy.** To lowest order, for a collision energy $Q$:
+
+$$
+\alpha_s(Q^2) = \frac{12\pi}{(33 - 2 n_f)\,\ln\!\left(Q^2 / \Lambda^2\right)}
+$$
+
+where $n_f$ is the number of accessible quark flavours and $\Lambda \approx 0.2$ GeV. As long as $n_f \le 16$, $\alpha_s$ **decreases** as $Q$ increases: this is asymptotic freedom. Measured value: $\alpha_s(M_Z) \approx 0.118$.
+
+**Potential between two heavy quarks** (approximate form, used to describe charmonium):
+
+$$
+V(r) \approx -\frac{4}{3}\,\frac{\alpha_s \hbar c}{r} + \sigma r, \qquad \sigma \approx 0.9\ \text{GeV/fm}
+$$
+
+The $\sigma r$ term grows without limit: that is the rubber band. It “snaps” when the stored energy is enough to create a quark–antiquark pair, at around 1 to 1.5 fm.
+
+**Symmetry.** QCD is a gauge theory with group $SU(3)$: 3 colours, $3^2 - 1 = 8$ gluons.
+
+</PlusLoin>

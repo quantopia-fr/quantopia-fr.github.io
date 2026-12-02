@@ -1,0 +1,117 @@
+---
+id: diagrammes-feynman
+lang: en
+slug: feynman-diagrams
+section: champs-particules
+ordre: 10
+titre: "Feynman diagrams"
+enUnePhrase: "Little drawings invented by Richard Feynman for doing particle-physics calculations: every line and every point stands for a piece of a formula."
+statut: demontre
+schema: diagramme-feynman
+voisines: [qed, theorie-quantique-champs, antimatiere, bosons, qcd, modele-standard]
+sources:
+  - titre: "Space-Time Approach to Quantum Electrodynamics"
+    auteur: "R. P. Feynman"
+    annee: 1949
+    detail: "Physical Review 76, 769"
+  - titre: "The Radiation Theories of Tomonaga, Schwinger, and Feynman"
+    auteur: "F. J. Dyson"
+    annee: 1949
+    detail: "Physical Review 75, 486"
+  - titre: "Tenth-Order QED Contribution to the Electron g−2 and an Improved Value of the Fine Structure Constant"
+    auteur: "T. Aoyama, M. Hayakawa, T. Kinoshita, M. Nio"
+    annee: 2012
+    detail: "Physical Review Letters 109, 111807"
+  - titre: "QED: The Strange Theory of Light and Matter"
+    auteur: "R. P. Feynman"
+    annee: 1985
+    detail: "Princeton University Press"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+Particle-physics calculations are very long and very complicated. Around 1948, the American physicist **Richard Feynman** came up with a trick: instead of writing pages of equations, he drew **little sketches**.
+
+- A **straight line** with an arrow stands for a matter particle, such as an electron.
+- A **wavy line** stands for a photon.
+- A **point** where lines meet stands for an interaction.
+
+For example, two electrons repelling each other are drawn as two lines that come closer, “exchange” a wavy line, then move apart.
+
+Each drawing corresponds exactly to a formula. Physicists draw them, then translate them into calculations. These drawings became so famous that Feynman had them painted on his van!
+
+</Simple>
+
+<Vraiment>
+
+**A drawing = a formula.** A Feynman diagram represents one contribution to the calculation of the probability of a process (a collision, a decay). Each element has its translation rule:
+
+- each **external line** is a particle coming in or going out, actually observed;
+- each **internal line** (between two points) is a “virtual” particle, a term in the calculation that does not correspond to a particle observable in flight;
+- each **point** (vertex) brings a factor related to the strength of the interaction. In <Lien id="qed">quantum electrodynamics</Lien>, this factor involves the fine-structure constant, $\alpha \approx 1/137$.
+
+**Many drawings are added up.** To get the full prediction, **all** possible diagrams must be added. Fortunately, in QED, each extra loop (two more points) makes the contribution several hundred times smaller (because $\alpha$ is small). The simple diagrams give most of the answer; diagrams with “loops” add finer and finer corrections. The diagram at the top of the page shows the simplest diagram for the repulsion between two electrons.
+
+**A record.** To predict the electron’s magnetism with the precision of current measurements, a Japanese team had to calculate, among others, the 12,672 diagrams with ten vertices (five loops). These very difficult calculations are still being cross-checked by other teams.
+
+**Antiparticles.** In diagrams, an antiparticle is drawn as a particle whose arrow runs backwards in time. It is a calculation convention, which does not mean that anything really travels into the past.
+
+**Where it works less well.** For the <Lien id="qcd">strong force</Lien> at low energy, the strength of the interaction is too large: complicated diagrams are no longer smaller than simple ones. Other methods are then used, such as lattice calculations on computers.
+
+</Vraiment>
+
+<Experience>
+
+**1948–1949: the birth.** Feynman presented his diagrams at a conference in 1948, where they were at first misunderstood. In 1949, Freeman Dyson proved that they give exactly the same results as Schwinger’s and Tomonaga’s far heavier methods. They became the standard tool of all particle physics.
+
+**Predictions confirmed.** Calculations done with Feynman diagrams predict:
+
+- the **Lamb shift** of hydrogen and the **magnetism of the electron**, in agreement with measurements to extreme precision (see <Lien id="qed">QED</Lien>);
+- the **production rates** of particles in colliders such as the LHC, which are used to pick out the Higgs boson or the top quark from the “noise” of other collisions.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="Feynman diagrams show the real paths of particles.">
+
+They represent terms in a calculation, not photos of trajectories. The angles and lengths of the lines mean nothing.
+
+</Mythe>
+
+<Mythe idee="Virtual particles are real particles that could be detected.">
+
+Internal lines are calculation steps. Only external lines correspond to particles that are observed.
+
+</Mythe>
+
+<Mythe idee="Positrons really travel back in time.">
+
+It is a convenient convention for drawing antiparticles. Nothing is sent into the past in experiments.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Perturbative expansion.** The amplitude $\mathcal M$ of a process in QED is a sum over diagrams, organised by the number of loops $n$:
+
+$$
+\mathcal M = \mathcal M^{(0)} + \mathcal M^{(1)} + \mathcal M^{(2)} + \dots, \qquad \frac{|\mathcal M^{(n+1)}|}{|\mathcal M^{(n)}|} \sim \frac{\alpha}{\pi} \approx 0.002
+$$
+
+**Feynman rules (QED, schematically)**:
+
+- vertex: factor $-ie\gamma^\mu$;
+- internal photon of four-momentum $q$: propagator $\dfrac{-i g_{\mu\nu}}{q^2}$;
+- internal electron: propagator $\dfrac{i(\gamma^\mu p_\mu + m)}{p^2 - m^2}$;
+- integrate over loop momenta.
+
+**Electron–electron scattering (Møller)**: at lowest order, two diagrams (exchange of one photon, with and without swapping the outgoing electrons, since they are identical). In the non-relativistic limit, they give back Coulomb’s law.
+
+**Number of diagrams for the electron’s magnetic moment** (pure QED): 1 (one loop), 7 (two loops), 72 (three), 891 (four), 12,672 (five).
+
+</PlusLoin>

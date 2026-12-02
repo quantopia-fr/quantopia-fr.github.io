@@ -1,0 +1,129 @@
+---
+id: champ-higgs
+lang: en
+slug: higgs-field
+section: champs-particules
+ordre: 5
+titre: "The Higgs field"
+enUnePhrase: "An invisible field fills the whole Universe; by interacting with it, elementary particles get their mass, and the Higgs boson is a small ripple in it."
+statut: demontre
+schema: potentiel-higgs
+voisines: [origine-masse, modele-standard, bosons, theorie-quantique-champs, forces-fondamentales, quarks]
+sources:
+  - titre: "Broken Symmetry and the Mass of Gauge Vector Mesons"
+    auteur: "F. Englert, R. Brout"
+    annee: 1964
+    detail: "Physical Review Letters 13, 321"
+  - titre: "Broken Symmetries and the Masses of Gauge Bosons"
+    auteur: "P. W. Higgs"
+    annee: 1964
+    detail: "Physical Review Letters 13, 508"
+  - titre: "Global Conservation Laws and Massless Particles"
+    auteur: "G. S. Guralnik, C. R. Hagen, T. W. B. Kibble"
+    annee: 1964
+    detail: "Physical Review Letters 13, 585"
+  - titre: "Observation of a new particle in the search for the Standard Model Higgs boson with the ATLAS detector at the LHC"
+    auteur: "ATLAS Collaboration"
+    annee: 2012
+    detail: "Physics Letters B 716, 1"
+  - titre: "Observation of a new boson at a mass of 125 GeV with the CMS experiment at the LHC"
+    auteur: "CMS Collaboration"
+    annee: 2012
+    detail: "Physics Letters B 716, 30"
+  - titre: "Nobel Prize in Physics 2013 (F. Englert, P. W. Higgs)"
+    auteur: "Nobel Foundation"
+    url: "https://www.nobelprize.org/prizes/physics/2013/summary/"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+Imagine a big bowl shaped like a Mexican hat: a bump in the middle and a trough all around. Put a marble on top of the bump: it doesn’t stay balanced; it rolls and ends up in the trough, off to the side.
+
+The **Higgs field** behaves a bit like that marble. Just after the Big Bang, it was “on top of the bump”, at zero. Very quickly, as the Universe cooled, it “rolled into the trough”: since then, it has **a value that is not zero, everywhere**, throughout the Universe, even in empty space.
+
+Elementary particles, like the electron or quarks, interact with this field that is everywhere. That is what gives them their **mass**. The more a particle interacts with the field, the heavier it is. The photon doesn’t interact at all: it has no mass.
+
+And the **Higgs boson**? It is a small vibration of this field, like a wave on a lake. Discovering it in 2012 proved that the field exists.
+
+</Simple>
+
+<Vraiment>
+
+**The starting problem.** In the 1960s, physicists were building the theory of the weak force. The symmetries that make the theory consistent require the particles carrying the force to be **massless**. But the weak force has a tiny range, which requires very heavy messengers (the W and Z bosons). How can both be true?
+
+**The 1964 solution.** Three independent groups (François Englert and Robert Brout; Peter Higgs; Gerald Guralnik, Carl Richard Hagen and Tom Kibble) proposed a mechanism: a field that fills space and takes a non-zero value in the vacuum. The equations keep their symmetry, but the state of the vacuum does not: this is <Terme def="A situation where the laws are symmetric but the actual state (here, the vacuum) is not, like a marble that has to pick one point of the trough in a perfectly round hat.">spontaneous symmetry breaking</Terme>. The diagram at the top of the page shows the “Mexican hat” shape of this field’s energy, and the marble rolling into the trough.
+
+**What the Higgs field does.**
+
+- It gives mass to the **W and Z bosons**, which explains the short range of the weak force.
+- It gives mass to **quarks** and **charged leptons** (electron, muon, tau), in proportion to how strongly they interact with it.
+- The photon and gluons do not interact with it: they stay massless.
+- The origin of **neutrino** masses remains an open question.
+
+**Note:** the Higgs field accounts for only about 1% of a proton’s mass. The rest comes from the energy of the strong interaction (see <Lien id="origine-masse">where mass comes from</Lien>).
+
+**The Higgs boson.** A vibration of the field around its vacuum value is a particle: the Higgs boson, with a mass of about 125 GeV/c² (roughly 133 times the mass of a proton). It has no <Lien id="spin">spin</Lien>: it is the only known elementary particle with spin 0. It lives about $10^{-22}$ seconds before decaying.
+
+**What we don’t know yet.** The exact shape of the “hat” (how strongly the Higgs interacts with itself) has not yet been measured directly; it is one of the major goals of the LHC in the coming years.
+
+</Vraiment>
+
+<Experience>
+
+**2012: the discovery.** On 4 July 2012, at CERN, the ATLAS and CMS experiments each announced the discovery of a new particle at around 125 GeV, seen mainly through its decay into two photons or into four leptons. François Englert and Peter Higgs received the 2013 Nobel Prize in Physics (Robert Brout had died in 2011).
+
+**Since then: checking its properties.** Measurements show that:
+
+- it really is a spin-0 particle;
+- it interacts with particles **in proportion to their mass**, as predicted: this is established for the W and Z bosons and the third-generation particles (top and bottom quarks, tau lepton, observations from 2018), and there is evidence for the muon;
+- all measurements so far agree with the Standard Model.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="The Higgs boson gives all objects their mass.">
+
+It is the Higgs **field** (not the boson) that gives elementary particles their mass. And most of the mass of ordinary objects comes from the strong interaction inside protons and neutrons.
+
+</Mythe>
+
+<Mythe idee="The Higgs field slows particles down like treacle.">
+
+This is a common but misleading image: a particle moving at constant speed is not slowed down. The field changes how the particle propagates, which amounts to giving it a mass.
+
+</Mythe>
+
+<Mythe idee="The Higgs boson is the “God particle”.">
+
+It is a nickname invented for the title of a popular-science book. It has no scientific meaning.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Higgs potential** (field $\phi$, diagram at the top):
+
+$$
+V(\phi) = -\mu^2\,|\phi|^2 + \lambda\,|\phi|^4, \qquad \mu^2 > 0,\ \lambda > 0
+$$
+
+The minimum is not at $\phi = 0$ but on the circle $|\phi| = v/\sqrt2$, with
+
+$$
+v = \sqrt{\mu^2 / \lambda} \approx 246\ \text{GeV}
+$$
+
+**Masses generated.**
+
+$$
+m_W = \frac{g\,v}{2}, \qquad m_Z = \frac{\sqrt{g^2 + g'^2}\,v}{2}, \qquad m_f = \frac{y_f\, v}{\sqrt 2}, \qquad m_H = \sqrt{2\lambda}\,v
+$$
+
+where $g$, $g'$ are the electroweak couplings and $y_f$ the Yukawa coupling of fermion $f$. With $m_H \approx 125$ GeV, this gives $\lambda \approx 0.13$, a value experiments are trying to check by measuring the production of **pairs** of Higgs bosons.
+
+</PlusLoin>

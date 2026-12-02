@@ -1,0 +1,82 @@
+---
+/** Schéma animé : potentiel de Higgs (coupe du « chapeau mexicain »), V(φ) = −μ²φ² + λφ⁴, unités arbitraires.
+ *  Minimum en φ = ±v (ici v = 1, V normalisé). Une bille part du sommet (φ = 0, état symétrique)
+ *  et roule dans un creux : le champ prend une valeur non nulle dans le vide. Puis elle oscille autour du minimum :
+ *  ces oscillations sont le boson de Higgs. */
+import FigureSchema from './FigureSchema.astro';
+import { estLangue } from '../../i18n/ui';
+const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
+const t = {
+  fr: {
+    titre: 'Le « chapeau mexicain » du champ de Higgs',
+    legende:
+      'L’énergie du champ de Higgs selon sa valeur. Au centre, la valeur zéro est un sommet instable : la bille ne peut pas y rester. Elle roule dans le creux, où le champ a une valeur non nulle : c’est l’état du vide de notre Univers. Les petites oscillations de la bille autour du fond du creux représentent le boson de Higgs.',
+    energie: 'énergie',
+    valeur: 'valeur du champ',
+    zero: 'zéro : instable',
+    vide: 'vide : valeur non nulle',
+    boson: 'oscillations = boson de Higgs',
+  },
+  en: {
+    titre: 'The “Mexican hat” of the Higgs field',
+    legende:
+      'The energy of the Higgs field as a function of its value. In the centre, the value zero is an unstable peak: the marble cannot stay there. It rolls into the trough, where the field has a non-zero value: this is the vacuum state of our Universe. The marble’s small oscillations around the bottom of the trough represent the Higgs boson.',
+    energie: 'energy',
+    valeur: 'field value',
+    zero: 'zero: unstable',
+    vide: 'vacuum: non-zero value',
+    boson: 'oscillations = Higgs boson',
+  },
+}[lang];
+// V(φ) = φ⁴ − 2φ² (minimum −1 en φ = ±1), φ ∈ [−1,6 ; 1,6].
+const V = (p: number) => p ** 4 - 2 * p * p;
+const X = (p: number) => 270 + p * 140;
+const Y = (v: number) => 220 - (v + 1) * 90; // énergie vers le haut
+let courbe = '';
+for (let i = 0; i <= 200; i++) {
+  const p = -1.55 + (3.1 * i) / 200;
+  courbe += `${i ? ' L' : 'M'}${X(p).toFixed(1)},${Y(V(p)).toFixed(1)}`;
+}
+// Trajectoire de la bille : du sommet vers le creux de droite, puis oscillations amorties autour de φ = 1.
+const traj: string[] = [];
+for (let i = 0; i <= 60; i++) {
+  const p = Math.min(1, 0.02 + (i / 60) * 1.0);
+  traj.push(`${X(p).toFixed(1)},${(Y(V(p)) - 9).toFixed(1)}`);
+}
+const chemin = `M${traj.join(' L')}`;
+---
+
+<FigureSchema id="potentiel-higgs" titre={t.titre} legende={t.legende} viewBox="0 0 540 280" largeur="xl">
+  <line x1="40" x2="500" y1={Y(0)} y2={Y(0)} class="axe-faible"></line>
+  <line x1={X(0)} x2={X(0)} y1="20" y2="240" class="axe-faible"></line>
+  <path d={courbe} class="courbe"></path>
+  <circle r="9" class="bille" style={`offset-path: path('${chemin}')`}></circle>
+  <text x={X(0) + 8} y={Y(0) - 14} class="petit">{t.zero}</text>
+  <text x={X(1)} y={Y(-1) + 30} text-anchor="middle" class="etiquette">{t.vide}</text>
+  <text x={X(1)} y={Y(-1) + 48} text-anchor="middle" class="petit">{t.boson}</text>
+  <text x="500" y={Y(0) - 6} text-anchor="end" class="petit">{t.valeur} →</text>
+  <text x={X(0) - 8} y="30" text-anchor="end" class="petit">{t.energie} ↑</text>
+</FigureSchema>
+
+<style>
+  .axe-faible { stroke: #2a3242; }
+  .courbe { fill: none; stroke: var(--accent); stroke-width: 3; }
+  .bille { fill: #ebe7df; offset-rotate: 0deg; animation: roule 8s ease-in infinite; }
+  .petit { fill: #b4b9c4; font-size: 12px; }
+  .etiquette { fill: #ebe7df; font-size: 13px; font-weight: 700; }
+  /* 0-10 % : au sommet ; 10-40 % : roule ; 40-90 % : oscille autour du minimum ; puis retour. */
+  @keyframes roule {
+    0%, 10% { offset-distance: 0%; }
+    40% { offset-distance: 100%; }
+    48% { offset-distance: 88%; }
+    56% { offset-distance: 100%; }
+    62% { offset-distance: 92%; }
+    68% { offset-distance: 100%; }
+    74% { offset-distance: 95%; }
+    80%, 94% { offset-distance: 100%; }
+    100% { offset-distance: 0%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bille { animation: none; offset-distance: 100%; }
+  }
+</style>

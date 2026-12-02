@@ -1,0 +1,77 @@
+---
+/** Schéma animé : tableau des 17 particules du Modèle standard (masses PDG 2024, arrondies).
+ *  Colonnes : trois générations de quarks et de leptons, puis bosons de jauge et Higgs.
+ *  Les familles s'éclairent tour à tour (quarks, leptons, bosons de jauge, Higgs). */
+import FigureSchema from './FigureSchema.astro';
+import { estLangue } from '../../i18n/ui';
+const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
+const fr = lang === 'fr';
+const t = {
+  titre: fr ? 'Les 17 particules du Modèle standard' : 'The 17 particles of the Standard Model',
+  legende: fr
+    ? 'Le tableau du Modèle standard. À gauche, les particules de matière en trois générations : six quarks (en haut) et six leptons (en bas). À droite, les bosons : le photon, les gluons, les bosons Z et W, et le boson de Higgs. Chaque case indique la masse de la particule. Les familles s’éclairent tour à tour.'
+    : 'The Standard Model table. On the left, the matter particles in three generations: six quarks (top) and six leptons (bottom). On the right, the bosons: the photon, gluons, the Z and W bosons, and the Higgs boson. Each box shows the particle’s mass. The families light up in turn.',
+  quarks: 'quarks',
+  leptons: 'leptons',
+  jauge: fr ? 'bosons de jauge' : 'gauge bosons',
+  gen: fr ? ['1ʳᵉ', '2ᵉ', '3ᵉ'] : ['1st', '2nd', '3rd'],
+  generation: fr ? 'génération' : 'generation',
+};
+const d = fr ? ',' : '.';
+const m = (s: string) => s.replace('.', d);
+type P = { s: string; nom: string; masse: string; col: number; lig: number; fam: string };
+const P: P[] = [
+  { s: 'u', nom: 'up', masse: m('2.2 MeV'), col: 0, lig: 0, fam: 'q' },
+  { s: 'c', nom: fr ? 'charme' : 'charm', masse: m('1.27 GeV'), col: 1, lig: 0, fam: 'q' },
+  { s: 't', nom: 'top', masse: m('172.6 GeV'), col: 2, lig: 0, fam: 'q' },
+  { s: 'd', nom: 'down', masse: m('4.7 MeV'), col: 0, lig: 1, fam: 'q' },
+  { s: 's', nom: fr ? 'étrange' : 'strange', masse: '93 MeV', col: 1, lig: 1, fam: 'q' },
+  { s: 'b', nom: 'bottom', masse: m('4.18 GeV'), col: 2, lig: 1, fam: 'q' },
+  { s: 'e', nom: fr ? 'électron' : 'electron', masse: m('0.511 MeV'), col: 0, lig: 2, fam: 'l' },
+  { s: 'μ', nom: 'muon', masse: m('105.7 MeV'), col: 1, lig: 2, fam: 'l' },
+  { s: 'τ', nom: 'tau', masse: '1 777 MeV'.replace(' ', fr ? ' ' : ','), col: 2, lig: 2, fam: 'l' },
+  { s: 'νₑ', nom: fr ? 'neutrino e' : 'e neutrino', masse: m('< 0.45 eV'), col: 0, lig: 3, fam: 'l' },
+  { s: 'ν_μ', nom: fr ? 'neutrino μ' : 'μ neutrino', masse: m('< 0.45 eV'), col: 1, lig: 3, fam: 'l' },
+  { s: 'ν_τ', nom: fr ? 'neutrino τ' : 'τ neutrino', masse: m('< 0.45 eV'), col: 2, lig: 3, fam: 'l' },
+  { s: 'g', nom: 'gluons', masse: '0', col: 3, lig: 0, fam: 'j' },
+  { s: 'γ', nom: 'photon', masse: '0', col: 3, lig: 1, fam: 'j' },
+  { s: 'Z', nom: fr ? 'boson Z' : 'Z boson', masse: m('91.19 GeV'), col: 3, lig: 2, fam: 'j' },
+  { s: 'W', nom: fr ? 'bosons W' : 'W bosons', masse: m('80.37 GeV'), col: 3, lig: 3, fam: 'j' },
+  { s: 'H', nom: 'Higgs', masse: '≈ 125 GeV', col: 4, lig: 0, fam: 'h' },
+];
+const W = 92, H = 64, X0 = 16, Y0 = 40;
+const couleur: Record<string, string> = { q: '#f2b84b', l: '#56d98a', j: '#f27bbd', h: '#7fa6ff' };
+---
+
+<FigureSchema id="tableau-modele-standard" titre={t.titre} legende={t.legende} viewBox="0 0 520 330" largeur="2xl">
+  {t.gen.map((g, i) => (
+    <text x={X0 + i * (W + 6) + W / 2} y="28" text-anchor="middle" class="petit">{g} {t.generation}</text>
+  ))}
+  {P.map((p) => (
+    <g transform={`translate(${X0 + p.col * (W + 6)},${Y0 + p.lig * (H + 6)})`} class={`case f-${p.fam}`}>
+      <rect width={W} height={H} rx="8" fill={couleur[p.fam]} fill-opacity=".14" stroke={couleur[p.fam]} stroke-opacity=".8"></rect>
+      <text x="10" y="30" class="symbole" fill={couleur[p.fam]}>{p.s.includes('_') ? <>{p.s.split('_')[0]}<tspan font-size="12" dy="4">{p.s.split('_')[1]}</tspan></> : p.s}</text>
+      <text x="10" y="46" class="nom">{p.nom}</text>
+      <text x="10" y="59" class="masse">{p.masse}</text>
+    </g>
+  ))}
+  <text x={X0 - 4} y={Y0 + H + 3} class="famille" transform={`rotate(-90 ${X0 - 4} ${Y0 + H + 3})`} text-anchor="middle" fill="#f2b84b">{t.quarks}</text>
+  <text x={X0 - 4} y={Y0 + 3 * H + 9} class="famille" transform={`rotate(-90 ${X0 - 4} ${Y0 + 3 * H + 9})`} text-anchor="middle" fill="#56d98a">{t.leptons}</text>
+  <text x={X0 + 3 * (W + 6) + W / 2} y="28" text-anchor="middle" class="petit">{t.jauge}</text>
+</FigureSchema>
+
+<style>
+  .petit { fill: #b4b9c4; font-size: 11px; }
+  .symbole { font-size: 20px; font-weight: 700; }
+  .nom { fill: #ebe7df; font-size: 11px; }
+  .masse { fill: #b4b9c4; font-size: 10px; }
+  .famille { font-size: 11px; font-weight: 700; }
+  .case { animation: famille 12s ease-in-out infinite; opacity: .55; }
+  .f-l { animation-delay: 3s; }
+  .f-j { animation-delay: 6s; }
+  .f-h { animation-delay: 9s; }
+  @keyframes famille { 0%, 100% { opacity: .55; } 6%, 22% { opacity: 1; } 28% { opacity: .55; } }
+  @media (prefers-reduced-motion: reduce) {
+    .case { animation: none; opacity: 1; }
+  }
+</style>

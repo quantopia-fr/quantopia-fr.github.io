@@ -1,0 +1,74 @@
+---
+/** Schéma animé : confinement des quarks (image de la « corde » de gluons).
+ *  Un quark et un antiquark (méson) sont écartés ; le tube de champ de couleur s'étire (énergie ≈ σ·r, σ ≈ 0,9 GeV/fm)
+ *  puis casse en créant une nouvelle paire quark-antiquark : on obtient deux mésons, jamais un quark isolé.
+ *  Dessin schématique. */
+import FigureSchema from './FigureSchema.astro';
+import { estLangue } from '../../i18n/ui';
+const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
+const t = {
+  fr: {
+    titre: 'Impossible d’isoler un quark',
+    legende:
+      'Un quark (doré) et un antiquark (bleu) sont reliés par un « tube » de gluons. Quand on les écarte, le tube s’étire et stocke de plus en plus d’énergie. Au lieu de libérer un quark seul, il casse : son énergie fabrique une nouvelle paire quark-antiquark, et l’on obtient deux particules complètes. Dessin schématique.',
+    etape1: 'proches : liés',
+    etape2: 'on les écarte : le tube s’étire',
+    etape3: 'le tube casse : deux nouvelles particules',
+  },
+  en: {
+    titre: 'A quark cannot be isolated',
+    legende:
+      'A quark (gold) and an antiquark (blue) are linked by a “tube” of gluons. When they are pulled apart, the tube stretches and stores more and more energy. Instead of freeing a lone quark, it snaps: its energy makes a new quark–antiquark pair, and you get two complete particles. Schematic drawing.',
+    etape1: 'close: bound',
+    etape2: 'pulled apart: the tube stretches',
+    etape3: 'the tube snaps: two new particles',
+  },
+}[lang];
+---
+
+<FigureSchema id="confinement" titre={t.titre} legende={t.legende} viewBox="0 0 540 170" largeur="xl">
+  <g transform="translate(270,70)">
+    <rect x="-40" y="-7" width="80" height="14" rx="7" class="tube tube-entier"></rect>
+    <rect x="-200" y="-7" width="80" height="14" rx="7" class="tube moitie-g"></rect>
+    <rect x="120" y="-7" width="80" height="14" rx="7" class="tube moitie-d"></rect>
+    <g class="gauche"><circle r="13" class="quark"></circle><text y="5" text-anchor="middle" class="lettre">q</text></g>
+    <g class="droite"><circle r="13" class="antiquark"></circle><text y="5" text-anchor="middle" class="lettre">q̄</text></g>
+    <g class="nouveaux">
+      <g transform="translate(-120,0)"><circle r="13" class="antiquark"></circle><text y="5" text-anchor="middle" class="lettre">q̄</text></g>
+      <g transform="translate(120,0)"><circle r="13" class="quark"></circle><text y="5" text-anchor="middle" class="lettre">q</text></g>
+    </g>
+  </g>
+  <text x="270" y="140" text-anchor="middle" class="etape e1">{t.etape1}</text>
+  <text x="270" y="140" text-anchor="middle" class="etape e2">{t.etape2}</text>
+  <text x="270" y="140" text-anchor="middle" class="etape e3">{t.etape3}</text>
+</FigureSchema>
+
+<style>
+  .quark { fill: #f2b84b; }
+  .antiquark { fill: #7fa6ff; }
+  .lettre { fill: #070b18; font-size: 14px; font-weight: 700; }
+  .tube { fill: var(--accent); fill-opacity: .55; }
+  .etape { fill: #ebe7df; font-size: 14px; }
+  /* Cycle de 9 s : 0-20 % proches ; 20-55 % étirement ; 55-60 % cassure ; 60-90 % deux mésons ; retour. */
+  .gauche { animation: gauche 9s ease-in-out infinite; }
+  .droite { animation: droite 9s ease-in-out infinite; }
+  .tube-entier { transform-box: fill-box; transform-origin: center; animation: etire 9s ease-in-out infinite; }
+  .moitie-g { animation: moitieG 9s ease-in-out infinite; opacity: 0; }
+  .moitie-d { animation: moitieD 9s ease-in-out infinite; opacity: 0; }
+  .nouveaux { animation: nouveaux 9s ease-in-out infinite; opacity: 0; }
+  @keyframes gauche { 0%, 20% { transform: translateX(-40px); } 55%, 90% { transform: translateX(-200px); } 100% { transform: translateX(-40px); } }
+  @keyframes droite { 0%, 20% { transform: translateX(40px); } 55%, 90% { transform: translateX(200px); } 100% { transform: translateX(40px); } }
+  @keyframes etire { 0%, 20% { transform: scaleX(1); opacity: 1; } 55% { transform: scaleX(5); opacity: 1; } 57%, 98% { transform: scaleX(5); opacity: 0; } 100% { transform: scaleX(1); opacity: 1; } }
+  @keyframes moitieG { 0%, 56% { opacity: 0; } 60%, 90% { opacity: 1; } 95%, 100% { opacity: 0; } }
+  @keyframes moitieD { 0%, 56% { opacity: 0; } 60%, 90% { opacity: 1; } 95%, 100% { opacity: 0; } }
+  @keyframes nouveaux { 0%, 56% { opacity: 0; } 60%, 90% { opacity: 1; } 95%, 100% { opacity: 0; } }
+  .e1 { animation: e1 9s infinite; }
+  .e2 { animation: e2 9s infinite; opacity: 0; }
+  .e3 { animation: e3 9s infinite; opacity: 0; }
+  @keyframes e1 { 0%, 18% { opacity: 1; } 22%, 98% { opacity: 0; } 100% { opacity: 1; } }
+  @keyframes e2 { 0%, 20% { opacity: 0; } 24%, 54% { opacity: 1; } 57%, 100% { opacity: 0; } }
+  @keyframes e3 { 0%, 57% { opacity: 0; } 60%, 90% { opacity: 1; } 94%, 100% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .gauche, .droite, .tube-entier, .moitie-g, .moitie-d, .nouveaux, .e1, .e2, .e3 { animation: none; }
+  }
+</style>

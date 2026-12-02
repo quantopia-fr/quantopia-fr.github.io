@@ -1,0 +1,122 @@
+---
+id: qed
+lang: fr
+slug: electrodynamique-quantique
+section: champs-particules
+ordre: 2
+titre: "L’électrodynamique quantique (QED)"
+enUnePhrase: "La théorie quantique de la lumière et des électrons : elle explique presque tout ce qui nous entoure, et c’est la théorie la plus précisément vérifiée de toute la science."
+statut: demontre
+schema: chiffres-qed
+voisines: [theorie-quantique-champs, diagrammes-feynman, lumiere-photons, spin, effet-casimir, qcd]
+sources:
+  - titre: "Fine Structure of the Hydrogen Atom by a Microwave Method"
+    auteur: "W. E. Lamb, R. C. Retherford"
+    annee: 1947
+    detail: "Physical Review 72, 241"
+  - titre: "Prix Nobel de physique 1965 (S. Tomonaga, J. Schwinger, R. P. Feynman)"
+    auteur: "Fondation Nobel"
+    url: "https://www.nobelprize.org/prizes/physics/1965/summary/"
+  - titre: "Measurement of the Electron Magnetic Moment"
+    auteur: "X. Fan, T. G. Myers, B. A. D. Sukra, G. Gabrielse"
+    annee: 2023
+    detail: "Physical Review Letters 130, 071801"
+  - titre: "Tenth-Order QED Contribution to the Electron g−2 and an Improved Value of the Fine Structure Constant"
+    auteur: "T. Aoyama, M. Hayakawa, T. Kinoshita, M. Nio"
+    annee: 2012
+    detail: "Physical Review Letters 109, 111807"
+  - titre: "QED: The Strange Theory of Light and Matter"
+    auteur: "R. P. Feynman"
+    annee: 1985
+    detail: "Princeton University Press"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+Presque tout ce que tu vois et touches dépend de deux choses : la **lumière** et les **électrons**. La couleur des objets, la solidité d’une table, l’électricité, la chimie de ton corps : tout cela vient de la façon dont la lumière et les électrons agissent ensemble.
+
+L’**électrodynamique quantique**, souvent abrégée **QED** (de l’anglais *quantum electrodynamics*), est la théorie qui décrit cette danse, avec les règles de la physique quantique.
+
+Elle est célèbre pour une raison : c’est la théorie **la plus précise** jamais construite. Pour certaines mesures, ses prédictions et les résultats d’expérience sont d’accord sur plus de dix chiffres après la virgule. C’est comme mesurer la distance entre Paris et Marseille à l’épaisseur d’un cheveu près.
+
+</Simple>
+
+<Vraiment>
+
+**Ce que décrit la QED.** Les particules chargées (électrons, positrons…) et le champ électromagnétique, dont les quanta sont les <Lien id="lumiere-photons">photons</Lien>. Dans la QED, deux électrons se repoussent parce qu’ils interagissent avec le champ électromagnétique ; on représente cette interaction par l’échange de photons (voir <Lien id="diagrammes-feynman">les diagrammes de Feynman</Lien>).
+
+**Un petit nombre qui règle tout.** L’intensité de l’interaction entre la lumière et les charges est fixée par la <Terme def="Un nombre sans unité, environ 1/137, qui mesure l’intensité de l’interaction entre la lumière et les particules chargées.">constante de structure fine</Terme>, $\alpha \approx 1/137$. Comme ce nombre est petit, on peut calculer les prédictions par étapes : un premier résultat, puis de petites corrections, puis des corrections encore plus petites… Chaque étape améliore la précision.
+
+**Le problème des infinis, et sa solution.** Dans les années 1930, les calculs de corrections donnaient des résultats infinis. À la fin des années 1940, Sin-Itiro Tomonaga, Julian Schwinger et Richard Feynman (puis Freeman Dyson, qui a montré que leurs méthodes étaient équivalentes) trouvent comment s’en débarrasser de façon cohérente : c’est la <Terme def="Une méthode qui permet d’éliminer les infinis des calculs en les absorbant dans les valeurs mesurées de la masse et de la charge.">renormalisation</Terme>. Les prédictions deviennent finies et extrêmement précises.
+
+**Ce que la QED explique.** Toute la chimie, la lumière émise et absorbée par les atomes, les lasers, l’électronique… En pratique, toute la physique de tous les jours, sauf la gravité et ce qui se passe dans les noyaux.
+
+**Le test le plus précis.** Le petit aimant de l’électron (son <Lien id="spin">spin</Lien>) a une intensité mesurée en 2023 avec une précision de 0,13 partie pour mille milliards. La QED, avec des calculs qui comptent plus de 12 000 <Lien id="diagrammes-feynman">diagrammes de Feynman</Lien>, prédit cette valeur. L’accord est remarquable ; la comparaison est aujourd’hui limitée surtout par la précision avec laquelle on connaît $\alpha$ (deux mesures récentes de $\alpha$ ne sont pas parfaitement d’accord entre elles).
+
+</Vraiment>
+
+<Experience>
+
+**1947 : le décalage de Lamb.** À l’université Columbia, Willis Lamb et Robert Retherford découvrent que deux niveaux d’énergie de l’hydrogène, qui devraient être identiques selon la théorie de Dirac, sont séparés d’une toute petite quantité (environ quatre millionièmes d’électronvolt). Hans Bethe calcule l’effet presque aussitôt, en tenant compte de l’interaction de l’électron avec le champ électromagnétique du vide. C’est le début de la QED moderne. Lamb reçoit le prix Nobel 1955.
+
+**1947 : le magnétisme de l’électron.** La même année, Polykarp Kusch mesure que le petit aimant de l’électron est un peu plus fort que prévu par Dirac (d’environ 0,1 %). Schwinger calcule la correction en 1948 : $\alpha/2\pi$. Kusch reçoit le prix Nobel 1955.
+
+**2023 : une précision record.** À l’université Northwestern, l’équipe de Gerald Gabrielse mesure le magnétisme d’un seul électron piégé avec une précision record, en accord avec la QED.
+
+Tomonaga, Schwinger et Feynman ont reçu le prix Nobel de physique 1965.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="Les électrons se repoussent en se lançant de vrais photons, comme des ballons.">
+
+C’est une image tirée des diagrammes de Feynman. Les « photons échangés » sont des termes de calcul (photons virtuels) ; on ne les observe pas en vol.
+
+</Mythe>
+
+<Mythe idee="Une théorie aussi précise doit être la théorie finale.">
+
+La QED n’inclut ni la gravitation, ni l’interaction forte, ni l’interaction faible. Elle fait partie du Modèle standard, lui-même incomplet.
+
+</Mythe>
+
+<Mythe idee="La renormalisation, c’est tricher pour cacher les infinis.">
+
+C’est une méthode mathématique cohérente, aujourd’hui bien comprise, qui donne des prédictions vérifiées avec une précision extrême. Elle montre que la théorie décrit bien la physique aux énergies accessibles.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Constante de structure fine** :
+
+$$
+\alpha = \frac{e^2}{4\pi\varepsilon_0\hbar c} \approx \frac{1}{137{,}036}
+$$
+
+**Anomalie magnétique de l’électron.** On écrit $g = 2(1 + a_e)$. La QED donne une série en puissances de $\alpha/\pi$ :
+
+$$
+a_e = \frac12\left(\frac{\alpha}{\pi}\right) - 0{,}328\,478\ldots\left(\frac{\alpha}{\pi}\right)^2 + 1{,}181\,241\ldots\left(\frac{\alpha}{\pi}\right)^3 + \ldots
+$$
+
+Le premier terme (Schwinger, 1948) vaut $\alpha/2\pi \approx 0{,}001\,161$. Le terme en $(\alpha/\pi)^5$ demande 12 672 diagrammes.
+
+**Mesure (2023)** :
+
+$$
+\frac{g}{2} = 1{,}001\,159\,652\,180\,59\,(13)
+$$
+
+**Lagrangien de la QED** (unités naturelles) :
+
+$$
+\mathcal L = \bar\psi\,(i\gamma^\mu D_\mu - m)\,\psi - \frac14 F_{\mu\nu}F^{\mu\nu}, \qquad D_\mu = \partial_\mu + ieA_\mu
+$$
+
+</PlusLoin>

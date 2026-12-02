@@ -1,0 +1,117 @@
+---
+id: diagrammes-feynman
+lang: fr
+slug: diagrammes-feynman
+section: champs-particules
+ordre: 10
+titre: "Les diagrammes de Feynman"
+enUnePhrase: "De petits dessins inventés par Richard Feynman pour faire des calculs de physique des particules : chaque trait et chaque point correspondent à un morceau de formule."
+statut: demontre
+schema: diagramme-feynman
+voisines: [qed, theorie-quantique-champs, antimatiere, bosons, qcd, modele-standard]
+sources:
+  - titre: "Space-Time Approach to Quantum Electrodynamics"
+    auteur: "R. P. Feynman"
+    annee: 1949
+    detail: "Physical Review 76, 769"
+  - titre: "The Radiation Theories of Tomonaga, Schwinger, and Feynman"
+    auteur: "F. J. Dyson"
+    annee: 1949
+    detail: "Physical Review 75, 486"
+  - titre: "Tenth-Order QED Contribution to the Electron g−2 and an Improved Value of the Fine Structure Constant"
+    auteur: "T. Aoyama, M. Hayakawa, T. Kinoshita, M. Nio"
+    annee: 2012
+    detail: "Physical Review Letters 109, 111807"
+  - titre: "QED: The Strange Theory of Light and Matter"
+    auteur: "R. P. Feynman"
+    annee: 1985
+    detail: "Princeton University Press"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+Les calculs de la physique des particules sont très longs et très compliqués. Vers 1948, le physicien américain **Richard Feynman** invente une astuce : au lieu d’écrire des pages d’équations, il dessine de **petits schémas**.
+
+- Un **trait droit** avec une flèche représente une particule de matière, comme un électron.
+- Un **trait ondulé** représente un photon.
+- Un **point** où les traits se rejoignent représente une interaction.
+
+Par exemple, deux électrons qui se repoussent se dessinent comme deux traits qui s’approchent, « échangent » un trait ondulé, puis s’éloignent.
+
+Chaque dessin correspond exactement à une formule. Les physiciens les dessinent, puis les traduisent en calculs. Ces dessins sont devenus si célèbres que Feynman en avait peint sur sa camionnette !
+
+</Simple>
+
+<Vraiment>
+
+**Un dessin = une formule.** Un diagramme de Feynman représente une contribution au calcul de la probabilité d’un processus (une collision, une désintégration). Chaque élément a sa règle de traduction :
+
+- chaque **ligne externe** est une particule qui entre ou qui sort, réellement observée ;
+- chaque **ligne interne** (entre deux points) est une particule « virtuelle », un terme du calcul qui ne correspond pas à une particule observable en vol ;
+- chaque **point** (vertex) apporte un facteur lié à l’intensité de l’interaction. En <Lien id="qed">électrodynamique quantique</Lien>, ce facteur fait intervenir la constante de structure fine, $\alpha \approx 1/137$.
+
+**On additionne beaucoup de dessins.** Pour obtenir la prédiction complète, il faut additionner **tous** les diagrammes possibles. Heureusement, en QED, chaque boucle supplémentaire (deux points de plus) rend la contribution plusieurs centaines de fois plus petite (à cause du petit $\alpha$). Les diagrammes simples donnent l’essentiel ; les diagrammes avec des « boucles » apportent des corrections de plus en plus fines. Le schéma en haut de la page montre le diagramme le plus simple de la répulsion entre deux électrons.
+
+**Un record.** Pour prédire le magnétisme de l’électron avec la précision des mesures actuelles, une équipe japonaise a dû calculer, entre autres, les 12 672 diagrammes à dix vertex (cinq boucles). Ces calculs, très difficiles, font encore l’objet de vérifications croisées par d’autres équipes.
+
+**Antiparticules.** Dans les diagrammes, une antiparticule est représentée comme une particule dont la flèche remonte le temps. C’est une convention de calcul, qui ne signifie pas que quelque chose voyage réellement vers le passé.
+
+**Où ça marche moins bien.** Pour la <Lien id="qcd">force forte</Lien> à basse énergie, l’intensité de l’interaction est trop grande : les diagrammes compliqués ne sont plus plus petits que les simples. On utilise alors d’autres méthodes, comme les calculs sur réseau par ordinateur.
+
+</Vraiment>
+
+<Experience>
+
+**1948-1949 : la naissance.** Feynman présente ses diagrammes à une conférence en 1948, où ils sont d’abord mal compris. En 1949, Freeman Dyson démontre qu’ils donnent exactement les mêmes résultats que les méthodes de Schwinger et Tomonaga, beaucoup plus lourdes. Ils deviennent l’outil standard de toute la physique des particules.
+
+**Des prédictions vérifiées.** Les calculs faits avec les diagrammes de Feynman prédisent :
+
+- le **décalage de Lamb** de l’hydrogène et le **magnétisme de l’électron**, en accord avec les mesures avec une précision extrême (voir <Lien id="qed">la QED</Lien>) ;
+- les **taux de production** de particules dans les collisionneurs, comme le LHC, qui servent à reconnaître le boson de Higgs ou le quark top au milieu du « bruit » des autres collisions.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="Les diagrammes de Feynman montrent le chemin réel des particules.">
+
+Ce sont des représentations de termes dans un calcul, pas des photos de trajectoires. Les angles et les longueurs des traits ne veulent rien dire.
+
+</Mythe>
+
+<Mythe idee="Les particules virtuelles sont de vraies particules qu’on pourrait détecter.">
+
+Les lignes internes sont des étapes de calcul. Seules les lignes externes correspondent à des particules qu’on observe.
+
+</Mythe>
+
+<Mythe idee="Les positrons remontent vraiment le temps.">
+
+C’est une convention commode pour dessiner les antiparticules. Rien n’est envoyé vers le passé dans les expériences.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Développement en perturbation.** L’amplitude $\mathcal M$ d’un processus en QED est une somme sur les diagrammes, organisée selon le nombre de boucles $n$ :
+
+$$
+\mathcal M = \mathcal M^{(0)} + \mathcal M^{(1)} + \mathcal M^{(2)} + \dots, \qquad \frac{|\mathcal M^{(n+1)}|}{|\mathcal M^{(n)}|} \sim \frac{\alpha}{\pi} \approx 0{,}002
+$$
+
+**Règles de Feynman (QED, schématiquement)** :
+
+- vertex : facteur $-ie\gamma^\mu$ ;
+- photon interne de quadri-impulsion $q$ : propagateur $\dfrac{-i g_{\mu\nu}}{q^2}$ ;
+- électron interne : propagateur $\dfrac{i(\gamma^\mu p_\mu + m)}{p^2 - m^2}$ ;
+- on intègre sur les impulsions des boucles.
+
+**Diffusion électron-électron (Møller)** : à l’ordre le plus bas, deux diagrammes (échange d’un photon, avec et sans échange des électrons sortants, car ils sont identiques). Dans la limite non relativiste, ils redonnent la loi de Coulomb.
+
+**Nombre de diagrammes pour le moment magnétique de l’électron** (QED pure) : 1 (une boucle), 7 (deux boucles), 72 (trois), 891 (quatre), 12 672 (cinq).
+
+</PlusLoin>

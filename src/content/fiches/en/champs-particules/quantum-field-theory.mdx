@@ -1,0 +1,117 @@
+---
+id: theorie-quantique-champs
+lang: en
+slug: quantum-field-theory
+section: champs-particules
+ordre: 1
+titre: "Quantum field theory"
+enUnePhrase: "The whole Universe is filled with “fields”, and every particle is a small ripple in one of them: an electron is a wave in the electron field."
+statut: demontre
+schema: champ-vibration
+voisines: [qed, qcd, modele-standard, champ-higgs, antimatiere, diagrammes-feynman]
+sources:
+  - titre: "The Quantum Theory of the Emission and Absorption of Radiation"
+    auteur: "P. A. M. Dirac"
+    annee: 1927
+    detail: "Proceedings of the Royal Society A 114, 243"
+  - titre: "The Quantum Theory of the Electron"
+    auteur: "P. A. M. Dirac"
+    annee: 1928
+    detail: "Proceedings of the Royal Society A 117, 610"
+  - titre: "Nobel Prize in Physics 1965 (S. Tomonaga, J. Schwinger, R. P. Feynman)"
+    auteur: "Nobel Foundation"
+    url: "https://www.nobelprize.org/prizes/physics/1965/summary/"
+  - titre: "Review of Particle Physics"
+    auteur: "Particle Data Group (S. Navas et al.)"
+    annee: 2024
+    detail: "Physical Review D 110, 030001"
+    url: "https://pdg.lbl.gov/"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+Imagine a huge trampoline stretched everywhere in the Universe. If you tap it in one spot, a little bump appears and travels along.
+
+Physicists think the whole Universe is filled with invisible “trampolines” called **fields**. There is one for each kind of particle: an electron field, a photon field (light), a quark field…
+
+And a **particle** is a small wave, the smallest possible, on one of these fields. An electron is a ripple in the electron field; a photon, a ripple in the electromagnetic field.
+
+This way of seeing things is called **quantum field theory**. It explains strange things: why all electrons are perfectly identical, or how particles can appear and disappear.
+
+</Simple>
+
+<Vraiment>
+
+**Why fields?** “Ordinary” quantum physics (the <Lien id="schrodinger">Schrödinger equation</Lien>) describes a fixed number of particles. But in nature, particles appear and disappear: an excited atom **creates** a photon when it gives off light; an electron and a positron can **annihilate** into two photons (see <Lien id="antimatiere">antimatter</Lien>). We need a theory in which the number of particles can change, and which respects Einstein’s relativity. That is quantum field theory.
+
+**The idea.** A <Terme def="A quantity that has a value at every point in space and at every instant, like the temperature in a room or the electric field.">field</Terme> is something that has a value at every point in space, like the temperature in a room. In quantum physics, the energy of a vibration of the field can only change in packets (see <Lien id="quantification">quantisation</Lien>). Each packet is a **particle**: the particle is said to be a “quantum” of the field. The diagram at the top of the page shows a ripple travelling along a field.
+
+**What it explains.**
+
+- **All electrons are identical**, down to the smallest detail: they are vibrations of the same field.
+- **Particles can be created or destroyed**, as long as energy (with $E = mc^2$) and charge are conserved.
+- **Every particle has an antiparticle**: a consequence of the theory once relativity is included.
+- **The <Lien id="pauli">Pauli principle</Lien> and the fermion/boson distinction** follow from how fields behave.
+- **Forces** come from the interaction between fields: an electron interacts with the electromagnetic field, whose quanta are photons.
+
+**The vacuum is not empty.** The state with no particles at all, the “vacuum”, is the lowest-energy state of all the fields. It keeps minimal fluctuations, which have measurable effects, for example on the energy levels of hydrogen.
+
+**The great quantum field theories** are <Lien id="qed">quantum electrodynamics</Lien> (light and electrons), <Lien id="qcd">quantum chromodynamics</Lien> (quarks and gluons) and electroweak theory, brought together in the <Lien id="modele-standard">Standard Model</Lien>. Gravity does not yet have a confirmed quantum field theory (see <Lien id="gravite-quantique">quantum gravity</Lien>).
+
+</Vraiment>
+
+<Experience>
+
+**1932–1933: creating matter.** After Carl Anderson discovered the positron (1932), it was observed that high-energy photons can turn into an electron–positron pair. Energy becomes matter: impossible with a fixed number of particles, natural with fields.
+
+**1947: the vacuum leaves a trace.** Willis Lamb and Robert Retherford measured that two energy levels of hydrogen, supposed to be identical according to Dirac’s theory, are slightly shifted. This “Lamb shift” is explained by the interaction of the electron with fluctuations of the electromagnetic field. Lamb received the 1955 Nobel Prize, and Tomonaga, Schwinger and Feynman the 1965 prize for the theory (see <Lien id="qed">quantum electrodynamics</Lien>).
+
+**Today: the LHC.** At CERN, proton collisions create, every second, huge numbers of new particles, which decay into others. All these processes are calculated with quantum field theory and match the measurements.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="Particles are little marbles, and fields are just a way of talking.">
+
+In current theory, it is the fields that are fundamental; particles are their elementary vibrations. When a particle is detected, it is found at a point, but it is not a permanent marble.
+
+</Mythe>
+
+<Mythe idee="The quantum vacuum is full of particles that really pop in and out of existence.">
+
+This is a popular picture. What the theory says is that fields keep fluctuations in their lowest-energy state. “Virtual particles” are terms in a calculation, not objects that can be observed one by one.
+
+</Mythe>
+
+<Mythe idee="“Quantum fields” are a mysterious energy that can be used for healing.">
+
+Quantum fields are precise mathematical objects, tested with extreme precision. They have nothing to do with the “energy fields” of pseudo-medicine.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Free field.** A scalar field $\phi(x, t)$ of mass $m$ obeys the Klein–Gordon equation (units $\hbar = c = 1$):
+
+$$
+\left(\frac{\partial^2}{\partial t^2} - \nabla^2 + m^2\right)\phi = 0
+$$
+
+Each mode with wave vector $\vec k$ behaves like a harmonic oscillator of angular frequency $\omega_k = \sqrt{k^2 + m^2}$.
+
+**Quantisation.** Each oscillator has levels $E = (n + \tfrac12)\hbar\omega_k$. The number $n_{\vec k}$ is the **number of particles** with momentum $\hbar\vec k$. We write
+
+$$
+\hat\phi(\vec x) = \int \frac{d^3k}{(2\pi)^3}\,\frac{1}{\sqrt{2\omega_k}}\left(\hat a_{\vec k}\, e^{i\vec k\cdot\vec x} + \hat a_{\vec k}^\dagger\, e^{-i\vec k\cdot\vec x}\right)
+$$
+
+where $\hat a^\dagger$ creates a particle and $\hat a$ destroys one.
+
+**Particle energy.** The quantum of a mode has energy $E = \sqrt{p^2c^2 + m^2c^4}$: Einstein’s relation, which reduces to $E = mc^2$ at rest.
+
+</PlusLoin>
