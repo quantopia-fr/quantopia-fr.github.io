@@ -1,0 +1,77 @@
+---
+/** Schéma animé : atome d'hydrogène (état fondamental 1s).
+ *  Chaque point qui s'allume = un endroit où l'on pourrait trouver l'électron si on le mesurait.
+ *  Les points sont tirés selon la vraie densité de probabilité radiale du 1s : P(r) ∝ r² e^(−2r/a₀). */
+import { estLangue } from '../../i18n/ui';
+const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
+
+const legende = {
+  fr: 'Un atome d’hydrogène. Au centre, le noyau (ici énormément grossi). Autour, chaque point qui s’allume montre un endroit où l’on pourrait trouver l’électron : il n’a pas de trajet fixe, seulement des endroits plus ou moins probables.',
+  en: 'A hydrogen atom. In the middle, the nucleus (hugely enlarged here). Around it, each point that lights up shows a place where the electron could be found: it has no fixed path, only more or less likely places.',
+}[lang];
+const titre = { fr: 'Nuage de probabilité d’un électron', en: 'Probability cloud of an electron' }[lang];
+
+// Générateur pseudo-aléatoire déterministe (même image à chaque build).
+let graine = 42;
+const alea = () => ((graine = (graine * 16807) % 2147483647) - 1) / 2147483646;
+
+// Tirage de r selon r² e^(−2r) (loi Gamma(3, 1/2)) : somme de 3 exponentielles de moyenne 1/2.
+const tirerR = () => -0.5 * (Math.log(alea()) + Math.log(alea()) + Math.log(alea()));
+const echelle = 38; // pixels par a₀
+const points = Array.from({ length: 220 }, () => {
+  const r = Math.min(tirerR(), 5.2) * echelle;
+  // Projection 2D d'une distribution sphérique : direction 3D aléatoire, on garde x et y.
+  const cosT = 2 * alea() - 1;
+  const sinT = Math.sqrt(1 - cosT * cosT);
+  const phi = 2 * Math.PI * alea();
+  return {
+    x: 200 + r * sinT * Math.cos(phi),
+    y: 200 + r * sinT * Math.sin(phi),
+    delai: (alea() * 6).toFixed(2),
+    duree: (2.5 + alea() * 3).toFixed(2),
+  };
+});
+---
+
+<figure class="schema mx-auto my-0 w-full max-w-md">
+  <svg viewBox="0 0 400 400" role="img" aria-labelledby="schema-titre schema-desc" class="h-auto w-full">
+    <title id="schema-titre">{titre}</title>
+    <desc id="schema-desc">{legende}</desc>
+    <defs>
+      <radialGradient id="halo">
+        <stop offset="0" stop-color="var(--accent)" stop-opacity=".28"></stop>
+        <stop offset=".45" stop-color="var(--accent)" stop-opacity=".08"></stop>
+        <stop offset="1" stop-color="var(--accent)" stop-opacity="0"></stop>
+      </radialGradient>
+    </defs>
+    <circle cx="200" cy="200" r="190" fill="url(#halo)"></circle>
+    {points.map((p) => (
+      <circle
+        class="point"
+        cx={p.x.toFixed(1)}
+        cy={p.y.toFixed(1)}
+        r="1.8"
+        style={`animation-delay:-${p.delai}s;animation-duration:${p.duree}s`}
+      />
+    ))}
+    <circle cx="200" cy="200" r="5" fill="#ffd9a0"></circle>
+  </svg>
+  <figcaption class="mt-3 text-center text-sm leading-relaxed text-doux">{legende}</figcaption>
+</figure>
+
+<style>
+  .point {
+    fill: #e6f0ff;
+    opacity: 0.15;
+    animation-name: scintille;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+  @keyframes scintille {
+    0%, 100% { opacity: 0.08; }
+    50% { opacity: 0.9; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .point { animation: none; opacity: 0.55; }
+  }
+</style>

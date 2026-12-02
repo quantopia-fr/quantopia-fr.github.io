@@ -1,0 +1,125 @@
+---
+id: fonction-onde
+lang: en
+slug: wave-function
+section: formalisme
+ordre: 1
+titre: "The wave function ψ"
+enUnePhrase: "The wave function is the map of all probabilities: for each place, it tells you the chance of finding a particle there."
+statut: demontre
+schema: carte-probabilites
+voisines: [superposition, schrodinger, dualite-onde-corpuscule, effondrement, heisenberg, atome]
+sources:
+  - titre: "Zur Quantenmechanik der Stoßvorgänge (Born rule)"
+    auteur: "M. Born"
+    annee: 1926
+    detail: "Zeitschrift für Physik 37, 863"
+  - titre: "Quantisierung als Eigenwertproblem"
+    auteur: "E. Schrödinger"
+    annee: 1926
+    detail: "Annalen der Physik 79, 361"
+  - titre: "Demonstration of single-electron buildup of an interference pattern"
+    auteur: "A. Tonomura et al."
+    annee: 1989
+    detail: "American Journal of Physics 57, 117"
+  - titre: "The Feynman Lectures on Physics, vol. III"
+    auteur: "R. P. Feynman, R. B. Leighton, M. Sands"
+    url: "https://www.feynmanlectures.caltech.edu/III_toc.html"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+Think of a rain forecast map. It doesn’t say “it will rain here”. It says: “here, 70% chance of rain; over there, 10%”. Then the day comes, and only one thing happens: it rains, or it doesn’t.
+
+In quantum physics, you cannot say exactly where an electron is before you look for it. But you can draw a map that gives, **for each place, the chance of finding it there**. This map is called the **wave function**, written with the Greek letter **ψ** (say “psi”).
+
+When you look for the electron, you find it in just one place. Repeat thousands of times with electrons prepared the same way, and the places you find them end up drawing the map.
+
+</Simple>
+
+<Vraiment>
+
+The forecast map has a limit: it only describes what we don’t know. The wave function is stranger than that.
+
+At each place, ψ is not just a percentage. It is more like a **little arrow**, like the hand of a clock, with a length and a direction. You get the chance of finding the particle by taking **the length of the arrow, squared**. This is the <Terme def="The rule linking ψ to measurement results: the probability of finding the particle at a place equals the square of the “length” of ψ there, written |ψ|².">Born rule</Terme>, proposed by Max Born in 1926.
+
+Why arrows? Because when a particle has two possible paths, you add the arrows of both paths:
+
+- if they point the same way, they add up: a big chance;
+- if they point in opposite directions, they **cancel**: no chance at all, even though each path on its own was possible.
+
+This is what creates the stripes of the <Lien id="fentes-young">double slit</Lien>. A simple map of “what we don’t know” could never do that: ordinary chances never cancel each other out.
+
+What ψ does:
+
+- **it changes in a perfectly predictable way**, following an equation found by Erwin Schrödinger in 1926. The arrows turn and the map changes shape, with no randomness at all;
+- **randomness only appears at measurement**: ψ gives the chances, but not the result of any particular measurement;
+- **it contains everything that can be predicted** about the particle: where it can be found, but also how fast it can move and what energy it can have.
+
+In the simulation at the top of the page, the particle is trapped in a box. The white curve shows ψ, which keeps rippling. The coloured area shows the map of chances, |ψ|².
+
+<Statut type="interprete">
+
+**But what is ψ, really?** A real wave that exists in nature? Just information in the physicist’s head? A wave that guides real particles (David Bohm’s idea)? Physicists disagree. The calculation rules themselves are not debated, and their predictions are confirmed by experiment.
+
+</Statut>
+
+</Vraiment>
+
+<Experience>
+
+**Dots that draw the map.** In 1989, Akira Tonomura’s team (Hitachi, Japan) sent electrons one at a time through a two-path device. Each electron left **a single dot** on the screen: an electron is never seen “spread out”. But after thousands of dots, the pattern is exactly the one given by calculating |ψ|².
+
+**The colours of atoms.** In 1926, Schrödinger applied his equation to the hydrogen atom. The allowed energies he derived match the colours of light that hydrogen gives off, measured for decades (tiny corrections were explained later by relativity). Since then, the wave function has been used in every calculation in atomic physics and chemistry, with constant success.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="ψ is the particle smeared out like jelly.">
+
+When you look for the particle, you always find it whole, in a single place. ψ does not say “a bit of particle here, a bit there”: it gives the chances of each result.
+
+</Mythe>
+
+<Mythe idee="ψ just says we don’t know where the particle is.">
+
+If it were only our ignorance, two possible paths could never cancel each other out. But they do: that is what interference shows. ψ describes something more than our lack of information.
+
+</Mythe>
+
+<Mythe idee="You can measure a particle’s wave function in one go.">
+
+A measurement gives a single result, not the whole map. To know ψ, you have to prepare many identical particles and measure each one: the map is rebuilt bit by bit.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Born rule.** The probability of finding the particle between $x$ and $x + \mathrm{d}x$ is:
+
+$$
+\mathrm{d}P = |\psi(x, t)|^2 \,\mathrm{d}x, \qquad \int_{-\infty}^{+\infty} |\psi(x, t)|^2 \,\mathrm{d}x = 1
+$$
+
+ψ takes complex values: the “arrow” on this page is the complex number $\psi(x) = |\psi(x)|\, e^{i\varphi(x)}$, with length $|\psi|$ and angle $\varphi$.
+
+**Schrödinger equation** (evolution in time, with no randomness), with $\hat H$ the energy operator:
+
+$$
+i\hbar \frac{\partial \psi}{\partial t} = \hat H \psi
+$$
+
+**Particle in a box** (the simulation). For a particle of mass $m$ between two impassable walls a distance $L$ apart:
+
+$$
+\psi_n(x) = \sqrt{\frac{2}{L}} \sin\!\left(\frac{n \pi x}{L}\right), \qquad E_n = \frac{n^2 \pi^2 \hbar^2}{2 m L^2}, \qquad n = 1, 2, 3, \dots
+$$
+
+Each state evolves as $\psi_n(x)\, e^{-i E_n t / \hbar}$: the arrow turns but $|\psi_n|^2$ stays still. A mix of two levels, however, has a map that oscillates, at frequency $(E_2 - E_1)/h$.
+
+</PlusLoin>

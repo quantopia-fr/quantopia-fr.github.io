@@ -1,0 +1,17 @@
+---
+/** Lien interne vers une fiche, par son id commun FR/EN.
+ *  Si la fiche n'est pas encore écrite, le lien mène à sa section. */
+import { estLangue } from '../../i18n/ui';
+import { sectionsTriees, fichesParId, urlFiche, urlSection, sectionDe } from '../../lib/contenu';
+
+interface Props { id: string }
+const { id } = Astro.props;
+const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
+const sections = await sectionsTriees();
+const fiche = (await fichesParId(lang)).get(id);
+const section = sectionDe(id, sections);
+if (!section) throw new Error(`<Lien> : id « ${id} » absent du plan`);
+const href = fiche ? urlFiche(lang, fiche, sections) : urlSection(lang, section);
+---
+
+<a href={href}><slot /></a>

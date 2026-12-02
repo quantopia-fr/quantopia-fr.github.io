@@ -1,0 +1,46 @@
+---
+/** Bouton « texte plus grand » : fait tourner 3 paliers de taille, mémorisés. */
+interface Props { libelle: string }
+const { libelle } = Astro.props;
+---
+
+<button
+  type="button"
+  data-bouton-texte
+  aria-label={libelle}
+  title={libelle}
+  class="flex items-center gap-1 rounded-md border border-ligne px-3 py-1.5 text-doux hover:border-doux hover:text-texte"
+>
+  <span aria-hidden="true" class="text-sm">A</span><span aria-hidden="true" class="text-lg font-bold">A</span>
+  <span data-palier class="ml-1 flex gap-0.5" aria-hidden="true">
+    <i class="block h-1.5 w-1.5 rounded-full bg-current"></i>
+    <i class="block h-1.5 w-1.5 rounded-full bg-current opacity-30"></i>
+    <i class="block h-1.5 w-1.5 rounded-full bg-current opacity-30"></i>
+  </span>
+</button>
+
+<script>
+  const racine = document.documentElement;
+  const lire = () => Number(racine.dataset.taille ?? 0);
+  function afficher() {
+    const n = lire();
+    document.querySelectorAll('[data-bouton-texte]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(n > 0));
+      b.querySelectorAll('[data-palier] i').forEach((p, i) => {
+        (p as HTMLElement).style.opacity = i <= n ? '1' : '0.3';
+      });
+    });
+  }
+  document.querySelectorAll('[data-bouton-texte]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const n = (lire() + 1) % 3;
+      if (n === 0) delete racine.dataset.taille;
+      else racine.dataset.taille = String(n);
+      try {
+        localStorage.setItem('taille-texte', String(n));
+      } catch {}
+      afficher();
+    }),
+  );
+  afficher();
+</script>

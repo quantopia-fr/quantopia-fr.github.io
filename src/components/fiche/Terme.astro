@@ -1,0 +1,52 @@
+---
+/** Terme technique expliqué à sa première apparition.
+ *  Étape 5 : la définition viendra automatiquement du glossaire (infobulle).
+ *  En attendant, `def` donne une définition courte. */
+interface Props { def?: string }
+const { def } = Astro.props;
+const idBulle = `terme-${Math.random().toString(36).slice(2, 9)}`;
+---
+
+{
+  def ? (
+    <span class="terme relative inline">
+      <button
+        type="button"
+        class="cursor-help border-b border-dotted text-inherit"
+        style="border-color: var(--accent)"
+        aria-describedby={idBulle}
+      >
+        <slot />
+      </button>
+      <span role="tooltip" id={idBulle} class="terme-bulle">{def}</span>
+    </span>
+  ) : (
+    <slot />
+  )
+}
+
+<style>
+  .terme-bulle {
+    position: absolute;
+    left: 0;
+    bottom: calc(100% + 8px);
+    z-index: 20;
+    width: max-content;
+    max-width: min(22rem, 80vw);
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--color-ligne);
+    border-radius: 0.5rem;
+    background: #0d1220;
+    color: var(--color-texte);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.15s;
+  }
+  .terme:hover .terme-bulle,
+  .terme:focus-within .terme-bulle {
+    opacity: 1;
+    visibility: visible;
+  }
+</style>

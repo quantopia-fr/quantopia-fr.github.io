@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Simulation from '../../../components/simulations/Simulation.astro';
+import { autreLangue, langues, ui, type Langue } from '../../../i18n/ui';
+import { simulations } from '../../../simulations/registre';
+import { sectionsTriees, fichesParId, urlAccueil, urlFiche, sectionDe } from '../../../lib/contenu';
+
+export function getStaticPaths() {
+  return langues.flatMap((lang) => simulations.map((info) => ({ params: { lang, sim: info.slug[lang] }, props: { info } })));
+}
+
+const { info } = Astro.props;
+const lang = Astro.params.lang as Langue;
+const t = ui[lang];
+const sections = await sectionsTriees();
+const fiche = (await fichesParId(lang)).get(info.fiche);
+const accent = sectionDe(info.fiche, sections)?.data.accent;
+const libelles = {
+  fr: { toutes: 'Toutes les simulations', lire: 'Comprendre ce que montre la simulation :' },
+  en: { toutes: 'All simulations', lire: 'Understand what the simulation shows:' },
+}[lang];
+---
+
+<BaseLayout
+  lang={lang}
+  titre={info.titre[lang]}
+  description={info.description[lang]}
+  urlAutreLangue={`/${autreLangue(lang)}/simulations/${info.slug[autreLangue(lang)]}/`}
+  ambiance="nuit"
+  accent={accent}
+>
+  <div class="mx-auto max-w-4xl px-5 pt-8 pb-20">
+    <nav aria-label="Fil d’Ariane" class="mb-6 text-sm text-doux">
+      <a href={urlAccueil(lang)} class="hover:text-texte">{t.accueil}</a>
+      <span aria-hidden="true"> / </span>
+      <a href={`/${lang}/simulations/`} class="hover:text-texte">{libelles.toutes}</a>
+    </nav>
+    <h1 class="text-4xl font-bold text-white">{info.titre[lang]}</h1>
+    <p class="mt-4 mb-8 max-w-3xl text-lg text-doux">{info.description[lang]}</p>
+    <div class="rounded-2xl border border-ligne bg-nuit-2/80 p-5"><Simulation id={info.id} /></div>
+    {fiche && (
+      <p class="mt-8 text-lg">
+        {libelles.lire}{' '}
+        <a href={urlFiche(lang, fiche, sections)} class="font-bold underline" style="color: var(--accent)">{fiche.data.titre}</a>
+      </p>
+    )}
+  </div>
+</BaseLayout>

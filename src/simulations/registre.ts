@@ -1,0 +1,56 @@
+import type { Langue } from '../i18n/ui';
+
+export interface InfoSimulation {
+  id: string;
+  slug: Record<Langue, string>;
+  titre: Record<Langue, string>;
+  /** Description textuelle complète (accessibilité : ce que montre la simulation). */
+  description: Record<Langue, string>;
+  /** Fiche qui l'explique. */
+  fiche: string;
+}
+
+export const simulations: InfoSimulation[] = [
+  {
+    id: 'fentes-young',
+    slug: { fr: 'fentes-de-young', en: 'double-slit' },
+    titre: { fr: 'Les fentes de Young, avec ou sans détecteur', en: 'The double slit, with or without a detector' },
+    description: {
+      fr: 'Des électrons sont envoyés un par un vers une plaque percée de deux fentes. Chacun arrive en un seul point de l’écran, mais au fil des arrivées, des bandes claires et sombres apparaissent : une figure d’interférence. Si l’on active un détecteur qui révèle par quelle fente passe chaque électron, les bandes disparaissent.',
+      en: 'Electrons are sent one at a time towards a plate with two slits. Each one lands at a single point on the screen, but as they pile up, light and dark bands appear: an interference pattern. If you switch on a detector that reveals which slit each electron goes through, the bands disappear.',
+    },
+    fiche: 'dualite-onde-corpuscule',
+  },
+  {
+    id: 'carte-probabilites',
+    slug: { fr: 'carte-des-probabilites', en: 'probability-map' },
+    titre: { fr: 'La carte des probabilités ψ', en: 'The probability map ψ' },
+    description: {
+      fr: 'Une particule enfermée dans une boîte. La courbe montre sa fonction d’onde, et la zone colorée la carte des probabilités : là où elle est haute, on a plus de chances de trouver la particule. Chaque mesure donne une seule position ; avec beaucoup de mesures, l’histogramme reproduit la carte.',
+      en: 'A particle trapped in a box. The curve shows its wave function, and the coloured area the probability map: where it is high, the particle is more likely to be found. Each measurement gives a single position; with many measurements, the histogram reproduces the map.',
+    },
+    fiche: 'fonction-onde',
+  },
+  {
+    id: 'superposition-mesure',
+    slug: { fr: 'superposition-et-mesure', en: 'superposition-and-measurement' },
+    titre: { fr: 'Superposition et mesure d’un photon', en: 'Superposition and measurement of a photon' },
+    description: {
+      fr: 'Des photons, un par un, arrivent sur un séparateur qui les envoie soit vers le détecteur « vertical », soit vers le détecteur « horizontal ». En tournant la polarisation des photons, on change les chances de chaque résultat. Chaque photon ne donne qu’un seul clic, au hasard, mais les proportions suivent exactement la prédiction quantique.',
+      en: 'Photons arrive one at a time at a splitter that sends each one either to the “vertical” detector or the “horizontal” detector. Turning the photons’ polarisation changes the odds of each result. Each photon gives just one click, at random, but the proportions follow the quantum prediction exactly.',
+    },
+    fiche: 'superposition',
+  },
+  {
+    id: 'intrication',
+    slug: { fr: 'intrication', en: 'entanglement' },
+    titre: { fr: 'Deux photons intriqués', en: 'Two entangled photons' },
+    description: {
+      fr: 'Une source envoie des paires de photons intriqués, l’un vers Alice, l’autre vers Bob. Chacun choisit l’angle de son analyseur. De chaque côté, les résultats semblent tirés à pile ou face. Mais en comparant les deux listes, on découvre qu’ils sont liés : avec des angles égaux, ils sont toujours identiques.',
+      en: 'A source sends pairs of entangled photons, one to Alice, the other to Bob. Each chooses the angle of their analyser. On each side, the results look like coin tosses. But comparing the two lists shows they are linked: with equal angles, they always match.',
+    },
+    fiche: 'intrication',
+  },
+];
+
+export const simulationParId = (id: string) => simulations.find((s) => s.id === id);

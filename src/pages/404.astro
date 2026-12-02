@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ui } from '../i18n/ui';
+const t = ui.fr;
+---
+
+<BaseLayout lang="fr" titre="404" urlAutreLangue="/en/" ambiance="nuit">
+  <div class="mx-auto max-w-2xl px-5 py-24 text-center">
+    <p class="text-6xl font-bold text-etoile">404</p>
+    <p class="mt-4 text-xl">{t.pagePerdue}</p>
+    <p class="mt-1 text-doux" lang="en">{ui.en.pagePerdue}</p>
+    <p class="mt-8">
+      <a href="/fr/" class="text-etoile underline">{t.retourAccueil}</a> ·
+      <a href="/en/" lang="en" class="text-etoile underline">{ui.en.retourAccueil}</a>
+    </p>
+  </div>
+</BaseLayout>

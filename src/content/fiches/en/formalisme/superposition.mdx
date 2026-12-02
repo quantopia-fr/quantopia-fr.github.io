@@ -1,0 +1,124 @@
+---
+id: superposition
+lang: en
+slug: superposition
+section: formalisme
+ordre: 3
+titre: "Superposition"
+enUnePhrase: "A particle can be in a state that combines several possibilities; when you measure it, only one shows up, at random."
+statut: demontre
+schema: superposition-mesure
+voisines: [fonction-onde, effondrement, chat-schrodinger, decoherence, intrication, ordinateur-quantique]
+sources:
+  - titre: "Experimental Evidence for a Photon Anticorrelation Effect on a Beam Splitter: A New Light on Single-Photon Interferences"
+    auteur: "P. Grangier, G. Roger, A. Aspect"
+    annee: 1986
+    detail: "Europhysics Letters 1, 173"
+  - titre: "Quantum superposition of molecules beyond 25 kDa"
+    auteur: "Y. Y. Fein et al."
+    annee: 2019
+    detail: "Nature Physics 15, 1242"
+  - titre: "Nobel Prize in Physics 2012 (S. Haroche, D. Wineland)"
+    auteur: "Nobel Foundation"
+    url: "https://www.nobelprize.org/prizes/physics/2012/summary/"
+  - titre: "The Feynman Lectures on Physics, vol. III"
+    auteur: "R. P. Feynman, R. B. Leighton, M. Sands"
+    url: "https://www.feynmanlectures.caltech.edu/III_toc.html"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+On a piano, if you press two keys at the same time, you hear a **chord**: a new sound, made of both notes together.
+
+In quantum physics, a particle’s state can also be a “chord” of several possibilities: for example “here” and “over there”, or “vertical” and “horizontal”. This is called a **superposition**.
+
+But here is the strange part: when you measure the particle, you never hear the chord. You hear **only one note**. Sometimes one, sometimes the other, at random. The louder a note was in the chord, the more likely it is to come out.
+
+</Simple>
+
+<Vraiment>
+
+Take light. A <Terme def="The smallest “grain” of light. A photon cannot be cut into pieces.">photon</Terme> has a <Terme def="The direction in which light vibrates: for example vertical, horizontal, or slanted.">polarisation</Terme>. You can test it with a splitter that sends “vertical” photons one way and “horizontal” ones the other way.
+
+- A **vertically** polarised photon always goes the vertical way.
+- A photon polarised **at a slant**, at 45°, is an equal superposition of “vertical” and “horizontal”. It goes one way or the other at random, with a one-in-two chance.
+- At another angle, the chances change according to a precise rule. You can try it in the simulation at the top of the page.
+
+After the measurement, the photon is no longer in a superposition: it has become “vertical” or “horizontal”, depending on what was found. Measure it again the same way, and you are certain to get the same result.
+
+**Was the photon secretly already “vertical” or “horizontal” before the measurement?** No. We know this because the two possibilities of a superposition can recombine and **interfere**: they can add up or cancel out, as in the <Lien id="fentes-young">double slit</Lien>. A photon that had secretly chosen a single path could not do that.
+
+**Why do we never see a chair in a superposition?** A big object is constantly hit by air, light and heat. These collisions keep a trace of its state, and the possibilities can no longer interfere: this is <Terme def="The rapid loss of superposition effects when an object interacts with its surroundings (air, light, heat…).">decoherence</Terme>. To see a superposition, what you study must be very carefully isolated.
+
+<Statut type="interprete">
+
+**What exactly happens during a measurement?** Nobody knows for sure. In the Copenhagen interpretation, the superposition “collapses” onto a single result. In the many-worlds interpretation, nothing collapses: every result happens, each in a different branch. In Bohmian mechanics, the particle had a precise position all along, guided by the wave. All these interpretations give the same predictions for the experiments done so far.
+
+</Statut>
+
+</Vraiment>
+
+<Experience>
+
+In 1986, at the Institut d’Optique in Orsay (France), Philippe Grangier, Gérard Roger and Alain Aspect sent **photons one at a time** onto a plate that splits light into two paths.
+
+1. With a detector on each path, **both never click for the same photon**: the photon is not cut in two, it is found whole on one side only.
+2. With the same photons, they then recombined the two paths. They observed **interference**: depending on the lengths of the paths, almost all the photons come out one side, or almost all come out the other.
+
+This second result is only possible if each photon was in a superposition of both paths.
+
+Since then, superpositions have been observed with bigger and bigger objects, up to molecules of nearly 2,000 atoms (Vienna, 2019). In 2012, the Nobel Prize in Physics went to Serge Haroche and David Wineland for methods to measure and manipulate individual quantum systems.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="A particle in a superposition exists as two copies, in two places.">
+
+There are no two copies: when you look, you always find a single, whole particle. What is “double” are the possibilities, which can interfere with each other.
+
+</Mythe>
+
+<Mythe idee="It’s like a coin spinning in the air: heads and tails at the same time.">
+
+A spinning coin has a precise position at every moment: we just don’t know it. A quantum superposition is not simply a lack of information, since it can produce interference.
+
+</Mythe>
+
+<Mythe idee="Superposition only exists for tiny things.">
+
+No size limit is known. Big objects lose their superpositions very quickly because of decoherence, which makes them very hard to observe. Some unconfirmed theories predict a limit: experiments on ever larger objects are looking for it.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**A state with two possibilities** is written, in <Terme def="A way of writing quantum states, invented by Paul Dirac: |…⟩ stands for a state.">Dirac notation</Terme>:
+
+$$
+|\psi\rangle = \alpha\,|V\rangle + \beta\,|H\rangle, \qquad |\alpha|^2 + |\beta|^2 = 1
+$$
+
+where $\alpha$ and $\beta$ are complex numbers. **Born rule**: $P(V) = |\alpha|^2$ and $P(H) = |\beta|^2$.
+
+**Photon polarised at angle $\theta$** from vertical (the simulation):
+
+$$
+|\theta\rangle = \cos\theta\,|V\rangle + \sin\theta\,|H\rangle \quad\Rightarrow\quad P(V) = \cos^2\theta
+$$
+
+This is Malus’s law, checked here photon by photon.
+
+**After the measurement**, if the result is $V$, the state becomes $|V\rangle$: a second identical measurement gives $V$ with probability 1.
+
+**Mach–Zehnder interferometer.** A photon split between two paths with a phase difference $\varphi$ leaves through one of the two outputs with probability:
+
+$$
+P_1 = \cos^2\!\left(\frac{\varphi}{2}\right), \qquad P_2 = \sin^2\!\left(\frac{\varphi}{2}\right)
+$$
+
+</PlusLoin>

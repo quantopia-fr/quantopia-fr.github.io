@@ -1,0 +1,43 @@
+---
+import { render } from 'astro:content';
+import FicheLayout from '../../../layouts/FicheLayout.astro';
+import Simple from '../../../components/fiche/Simple.astro';
+import Vraiment from '../../../components/fiche/Vraiment.astro';
+import Experience from '../../../components/fiche/Experience.astro';
+import IdeesRecues from '../../../components/fiche/IdeesRecues.astro';
+import Mythe from '../../../components/fiche/Mythe.astro';
+import PlusLoin from '../../../components/fiche/PlusLoin.astro';
+import Statut from '../../../components/fiche/Statut.astro';
+import AVerifier from '../../../components/fiche/AVerifier.astro';
+import Terme from '../../../components/fiche/Terme.astro';
+import Lien from '../../../components/fiche/Lien.astro';
+import { autreLangue, langues, type Langue } from '../../../i18n/ui';
+import { sectionsTriees, fichesDe, fichesParId, urlFiche, urlSection } from '../../../lib/contenu';
+
+export async function getStaticPaths() {
+  const sections = await sectionsTriees();
+  const chemins = [];
+  for (const lang of langues) {
+    for (const fiche of await fichesDe(lang)) {
+      const section = sections.find((s) => s.id === fiche.data.section)!;
+      chemins.push({
+        params: { lang, section: section.data.slug[lang], fiche: fiche.data.slug },
+        props: { fiche, section, sections },
+      });
+    }
+  }
+  return chemins;
+}
+
+const { fiche, section, sections } = Astro.props;
+const lang = fiche.data.lang as Langue;
+const autre = autreLangue(lang);
+const fichesLangue = await fichesParId(lang);
+const jumelle = (await fichesParId(autre)).get(fiche.data.id);
+const urlAutreLangue = jumelle ? urlFiche(autre, jumelle, sections) : urlSection(autre, section);
+const { Content } = await render(fiche);
+---
+
+<FicheLayout fiche={fiche} section={section} sections={sections} fichesLangue={fichesLangue} urlAutreLangue={urlAutreLangue}>
+  <Content components={{ Simple, Vraiment, Experience, IdeesRecues, Mythe, PlusLoin, Statut, AVerifier, Terme, Lien }} />
+</FicheLayout>

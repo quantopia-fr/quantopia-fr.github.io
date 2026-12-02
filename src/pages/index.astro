@@ -1,0 +1,24 @@
+---
+/** Racine du site : redirige vers /en/ si le navigateur est en anglais, sinon /fr/. */
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Quantique pour tous · Quantum for Everyone</title>
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content="0; url=/fr/" />
+    <link rel="alternate" hreflang="fr" href="/fr/" />
+    <link rel="alternate" hreflang="en" href="/en/" />
+    <link rel="alternate" hreflang="x-default" href="/fr/" />
+    <script is:inline>
+      const l = (navigator.languages || [navigator.language || 'fr'])[0].toLowerCase();
+      location.replace(l.startsWith('fr') ? '/fr/' : '/en/');
+    </script>
+    <style>body { background: #070b18; color: #ebe7df; font-family: system-ui; }</style>
+  </head>
+  <body>
+    <p><a href="/fr/" style="color:#cfe0ff">Français</a> · <a href="/en/" style="color:#cfe0ff">English</a></p>
+  </body>
+</html>

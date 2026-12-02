@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Parcours from '../../components/ui/Parcours.astro';
+import { autreLangue, langues, nomSite, accroche, ui, parcoursDebutant, type Langue } from '../../i18n/ui';
+import { sectionsTriees, fichesParId, urlAccueil, urlSection, urlFiche, urlParcours } from '../../lib/contenu';
+
+export function getStaticPaths() {
+  return langues.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Langue;
+const t = ui[lang];
+const sections = await sectionsTriees();
+const fiches = await fichesParId(lang);
+const premiere = fiches.get(parcoursDebutant[0]);
+const urlDepart = premiere ? urlFiche(lang, premiere, sections) : urlParcours(lang);
+const intro = {
+  fr: 'Une encyclopédie pour comprendre la physique quantique pas à pas. Chaque notion commence par une phrase qu’un enfant de 8 ans peut comprendre, puis va jusqu’aux vraies équations. Et chaque fiche dit clairement ce qui est prouvé, ce qui est interprété et ce qui reste une hypothèse.',
+  en: 'An encyclopedia to understand quantum physics step by step. Every idea starts with a sentence an 8-year-old can understand, then goes all the way to the real equations. And every page says clearly what is proven, what is interpreted, and what is still a hypothesis.',
+}[lang];
+---
+
+<BaseLayout lang={lang} urlAutreLangue={urlAccueil(autreLangue(lang))} ambiance="nuit">
+  <section class="mx-auto max-w-5xl px-5 pt-16 pb-12 sm:pt-24">
+    <h1 class="text-5xl leading-tight font-bold text-white sm:text-6xl">{nomSite[lang]}</h1>
+    <p class="mt-3 text-2xl text-etoile">{accroche[lang]}</p>
+    <p class="mt-6 max-w-2xl text-lg text-doux">{intro}</p>
+
+    <form role="search" class="mt-8 max-w-xl" onsubmit="return false">
+      <label for="recherche" class="sr-only">{t.rechercher}</label>
+      <input
+        id="recherche"
+        type="search"
+        placeholder={t.rechercher}
+        disabled
+        aria-describedby="recherche-aide"
+        class="w-full rounded-xl border border-ligne bg-nuit-2/80 px-5 py-3 text-lg text-texte placeholder:text-doux disabled:opacity-70"
+      />
+      <p id="recherche-aide" class="mt-2 text-sm text-doux">{t.rechercheBientot}</p>
+    </form>
+  </section>
+
+  <section aria-labelledby="titre-parcours" class="mx-auto grid max-w-5xl gap-10 px-5 py-12 md:grid-cols-[1fr_1.2fr]">
+    <div>
+      <h2 id="titre-parcours" class="text-3xl font-bold text-white">{t.parcours}</h2>
+      <p class="mt-3 text-lg text-doux">{t.parcoursIntro}</p>
+      <a href={urlDepart} class="mt-6 inline-block rounded-xl bg-etoile px-6 py-3 font-bold text-nuit no-underline hover:bg-white">
+        {t.commencer} →
+      </a>
+    </div>
+    <div class="pl-4"><Parcours lang={lang} /></div>
+  </section>
+
+  <section id="carte" aria-labelledby="titre-carte" class="mx-auto max-w-5xl scroll-mt-20 px-5 py-12">
+    <h2 id="titre-carte" class="mb-6 text-3xl font-bold text-white">{t.carte}</h2>
+    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {sections.map((s) => {
+        const nb = s.data.prevues.filter((p) => fiches.has(p.id)).length;
+        return (
+          <li>
+            <a href={urlSection(lang, s)} class="group block h-full rounded-2xl border border-ligne bg-nuit-2/80 p-5 no-underline hover:border-doux" style={`border-top:4px solid ${s.data.accent}`}>
+              <span class="text-sm font-bold" style={`color:${s.data.accent}`}>{s.data.numero}</span>
+              <span class="block text-xl font-bold text-texte group-hover:text-white">{s.data.titre[lang]}</span>
+              <span class="mt-2 block text-doux">{s.data.description[lang]}</span>
+              <span class="mt-3 block text-xs text-doux">{nb} / {s.data.prevues.length}</span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+</BaseLayout>

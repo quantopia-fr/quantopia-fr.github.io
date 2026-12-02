@@ -1,0 +1,60 @@
+@import "tailwindcss";
+@import "@fontsource/atkinson-hyperlegible/400.css";
+@import "@fontsource/atkinson-hyperlegible/700.css";
+@import "@fontsource/atkinson-hyperlegible/400-italic.css";
+
+@theme {
+  --font-sans: "Atkinson Hyperlegible", system-ui, sans-serif;
+  --color-nuit: #070b18;
+  --color-nuit-2: #0d1428;
+  --color-ardoise: #141922;
+  --color-ardoise-2: #1c2230;
+  --color-ligne: #2a3242;
+  --color-texte: #ebe7df;
+  --color-doux: #b4b9c4;
+  --color-etoile: #cfe0ff;
+}
+
+/* Taille du texte : 3 paliers, choisis avec le bouton « texte plus grand ». */
+html { font-size: 112.5%; color-scheme: dark; }
+html[data-taille="1"] { font-size: 125%; }
+html[data-taille="2"] { font-size: 140%; }
+
+body {
+  background: var(--color-ardoise);
+  color: var(--color-texte);
+  font-family: var(--font-sans);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+body.ambiance-nuit {
+  background: radial-gradient(ellipse at 50% -10%, #142046 0%, var(--color-nuit) 60%) fixed;
+  background-color: var(--color-nuit);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent, #9fc3ff);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+a { text-underline-offset: 0.2em; }
+
+/* Texte de fiche : lisible, aéré. */
+.prose-fiche { max-width: 68ch; font-size: 1.12rem; line-height: 1.8; }
+.prose-fiche p { margin-block: 1em; }
+.prose-fiche ul { list-style: disc; padding-left: 1.4em; margin-block: 1em; }
+.prose-fiche ol { list-style: decimal; padding-left: 1.4em; margin-block: 1em; }
+.prose-fiche li { margin-block: 0.4em; }
+.prose-fiche strong { color: #fff; }
+.prose-fiche a { color: var(--accent); text-decoration: underline; }
+.prose-fiche .katex-display { overflow-x: auto; overflow-y: hidden; padding-block: 0.5em; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

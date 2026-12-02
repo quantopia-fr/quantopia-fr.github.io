@@ -1,0 +1,19 @@
+---
+/** Une idée reçue : `idee` = la croyance, le contenu = ce qui est vrai. */
+import { ui, estLangue } from '../../i18n/ui';
+interface Props { idee: string }
+const { idee } = Astro.props;
+const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
+const t = ui[lang];
+---
+
+<div class="rounded-lg border border-ligne bg-ardoise-2 p-5">
+  <p class="m-0 flex gap-3 text-doux">
+    <span aria-hidden="true" class="font-bold text-[#ff9b8a]">✕</span>
+    <span><span class="sr-only">{t.mythe} : </span><s class="decoration-[#ff9b8a]/60">{idee}</s></span>
+  </p>
+  <div class="mt-2 flex gap-3">
+    <span aria-hidden="true" class="font-bold" style="color: var(--accent)">✓</span>
+    <div class="[&>p]:m-0"><span class="sr-only">{t.realite} : </span><slot /></div>
+  </div>
+</div>

@@ -1,0 +1,23 @@
+---
+/** Marque un passage dont l'exactitude n'est pas encore confirmée.
+ *  Visible en développement. Le script de vérification refuse de publier une fiche « relu » qui en contient. */
+import { ui, estLangue } from '../../i18n/ui';
+interface Props { note?: string }
+const { note } = Astro.props;
+const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
+const dev = import.meta.env.DEV;
+---
+
+{
+  dev ? (
+    <span class="rounded bg-[#f5c76b]/10 outline-2 outline-dashed outline-[#f5c76b]/70" title={note}>
+      <slot />
+      <span class="ml-1 rounded bg-[#f5c76b] px-1.5 text-xs font-bold text-black">
+        {ui[lang].aVerifier}
+        {note && ` : ${note}`}
+      </span>
+    </span>
+  ) : (
+    <slot />
+  )
+}

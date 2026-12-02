@@ -1,0 +1,124 @@
+---
+id: superposition
+lang: fr
+slug: superposition
+section: formalisme
+ordre: 3
+titre: "La superposition"
+enUnePhrase: "Une particule peut être dans un état qui combine plusieurs possibilités ; quand on la mesure, une seule apparaît, au hasard."
+statut: demontre
+schema: superposition-mesure
+voisines: [fonction-onde, effondrement, chat-schrodinger, decoherence, intrication, ordinateur-quantique]
+sources:
+  - titre: "Experimental Evidence for a Photon Anticorrelation Effect on a Beam Splitter: A New Light on Single-Photon Interferences"
+    auteur: "P. Grangier, G. Roger, A. Aspect"
+    annee: 1986
+    detail: "Europhysics Letters 1, 173"
+  - titre: "Quantum superposition of molecules beyond 25 kDa"
+    auteur: "Y. Y. Fein et al."
+    annee: 2019
+    detail: "Nature Physics 15, 1242"
+  - titre: "Prix Nobel de physique 2012 (S. Haroche, D. Wineland)"
+    auteur: "Fondation Nobel"
+    url: "https://www.nobelprize.org/prizes/physics/2012/summary/"
+  - titre: "The Feynman Lectures on Physics, vol. III"
+    auteur: "R. P. Feynman, R. B. Leighton, M. Sands"
+    url: "https://www.feynmanlectures.caltech.edu/III_toc.html"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+Au piano, si tu appuies sur deux touches en même temps, tu entends un **accord** : un son nouveau, fait des deux notes ensemble.
+
+En physique quantique, l’état d’une particule peut, lui aussi, être un « accord » de plusieurs possibilités : par exemple « ici » et « là-bas », ou « vertical » et « horizontal ». C’est ce qu’on appelle une **superposition**.
+
+Mais voici la partie étrange : quand on mesure la particule, on n’entend jamais l’accord. On n’entend **qu’une seule note**. Parfois l’une, parfois l’autre, au hasard. Plus une note était forte dans l’accord, plus elle a de chances de sortir.
+
+</Simple>
+
+<Vraiment>
+
+Prenons la lumière. Un <Terme def="Le plus petit « grain » de lumière. Un photon ne se coupe pas en morceaux.">photon</Terme> a une <Terme def="La direction dans laquelle vibre la lumière : par exemple verticale, horizontale, ou en biais.">polarisation</Terme>. On peut la tester avec un séparateur qui envoie les photons « verticaux » d’un côté et les « horizontaux » de l’autre.
+
+- Un photon polarisé **verticalement** va toujours du côté vertical.
+- Un photon polarisé **en biais**, à 45°, est une superposition à parts égales de « vertical » et « horizontal ». Il va d’un côté ou de l’autre au hasard, avec une chance sur deux.
+- À un autre angle, les chances changent selon une règle précise. Tu peux l’essayer dans la simulation en haut de la page.
+
+Après la mesure, le photon n’est plus en superposition : il est devenu « vertical » ou « horizontal », selon ce qu’on a trouvé. Si on le mesure à nouveau de la même façon, on retrouve le même résultat à coup sûr.
+
+**Est-ce que le photon était déjà « vertical » ou « horizontal » en secret, avant la mesure ?** Non. On le sait parce que les deux possibilités d’une superposition peuvent se recombiner et **interférer** : elles peuvent s’ajouter ou s’annuler, comme dans les <Lien id="fentes-young">fentes de Young</Lien>. Un photon qui aurait secrètement choisi un seul chemin ne pourrait pas faire ça.
+
+**Pourquoi ne voit-on jamais une chaise en superposition ?** Un gros objet heurte sans cesse de l’air, de la lumière, de la chaleur. Ces chocs gardent la trace de son état, et les possibilités ne peuvent plus interférer : c’est la <Terme def="La perte rapide des effets de superposition quand un objet interagit avec son environnement (air, lumière, chaleur…).">décohérence</Terme>. Pour voir une superposition, il faut isoler très soigneusement ce qu’on étudie.
+
+<Statut type="interprete">
+
+**Que se passe-t-il exactement pendant la mesure ?** Personne ne le sait avec certitude. Pour l’interprétation de Copenhague, la superposition « s’effondre » sur un seul résultat. Pour l’interprétation des mondes multiples, rien ne s’effondre : tous les résultats se réalisent, chacun dans une branche différente. Pour la mécanique de Bohm, la particule avait une position précise, guidée par l’onde. Toutes ces interprétations donnent les mêmes prédictions pour les expériences réalisées jusqu’ici.
+
+</Statut>
+
+</Vraiment>
+
+<Experience>
+
+En 1986, à l’Institut d’optique d’Orsay, Philippe Grangier, Gérard Roger et Alain Aspect envoient des **photons un par un** sur une lame qui partage la lumière en deux chemins.
+
+1. Avec un détecteur sur chaque chemin, **jamais les deux ne cliquent pour le même photon** : le photon n’est pas coupé en deux, il est trouvé entier d’un seul côté.
+2. Avec les mêmes photons, ils recombinent ensuite les deux chemins. Ils observent des **interférences** : selon la longueur des chemins, les photons sortent presque tous d’un côté, ou presque tous de l’autre.
+
+Ce second résultat n’est possible que si chaque photon était dans une superposition des deux chemins.
+
+Depuis, les superpositions ont été observées avec des objets de plus en plus gros, jusqu’à des molécules de près de 2 000 atomes (Vienne, 2019). En 2012, le prix Nobel de physique a récompensé Serge Haroche et David Wineland pour des méthodes permettant de mesurer et de manipuler des systèmes quantiques individuels.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="Une particule en superposition existe en deux exemplaires, à deux endroits.">
+
+Il n’y a pas deux copies : quand on regarde, on trouve toujours une seule particule, entière. Ce qui est « double », ce sont les possibilités, qui peuvent interférer entre elles.
+
+</Mythe>
+
+<Mythe idee="C’est comme une pièce qui tourne en l’air : à la fois pile et face.">
+
+Une pièce qui tourne a, à chaque instant, une position précise : on ne la connaît simplement pas. Une superposition quantique n’est pas un simple manque d’information, puisqu’elle peut produire des interférences.
+
+</Mythe>
+
+<Mythe idee="La superposition n’existe que pour les choses minuscules.">
+
+Aucune limite de taille n’est connue. Les gros objets perdent leurs superpositions très vite à cause de la décohérence, ce qui les rend très difficiles à observer. Certaines théories, non confirmées, prévoient une limite : les expériences sur des objets toujours plus gros la cherchent.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Un état à deux possibilités** s’écrit, en <Terme def="Une façon d’écrire les états quantiques, inventée par Paul Dirac : |…⟩ désigne un état.">notation de Dirac</Terme> :
+
+$$
+|\psi\rangle = \alpha\,|V\rangle + \beta\,|H\rangle, \qquad |\alpha|^2 + |\beta|^2 = 1
+$$
+
+où $\alpha$ et $\beta$ sont des nombres complexes. **Règle de Born** : $P(V) = |\alpha|^2$ et $P(H) = |\beta|^2$.
+
+**Photon polarisé à l’angle $\theta$** par rapport à la verticale (la simulation) :
+
+$$
+|\theta\rangle = \cos\theta\,|V\rangle + \sin\theta\,|H\rangle \quad\Rightarrow\quad P(V) = \cos^2\theta
+$$
+
+C’est la loi de Malus, vérifiée ici photon par photon.
+
+**Après la mesure**, si le résultat est $V$, l’état devient $|V\rangle$ : une seconde mesure identique donne $V$ avec probabilité 1.
+
+**Interféromètre de Mach-Zehnder.** Un photon partagé entre deux chemins avec une différence de phase $\varphi$ sort par l’une des deux sorties avec la probabilité :
+
+$$
+P_1 = \cos^2\!\left(\frac{\varphi}{2}\right), \qquad P_2 = \sin^2\!\left(\frac{\varphi}{2}\right)
+$$
+
+</PlusLoin>

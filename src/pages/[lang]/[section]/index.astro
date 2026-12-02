@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { autreLangue, langues, ui, type Langue } from '../../../i18n/ui';
+import { sectionsTriees, fichesParId, urlAccueil, urlFiche, urlSection } from '../../../lib/contenu';
+
+export async function getStaticPaths() {
+  const sections = await sectionsTriees();
+  return langues.flatMap((lang) =>
+    sections.map((section) => ({ params: { lang, section: section.data.slug[lang] }, props: { section, sections } })),
+  );
+}
+
+const { section, sections } = Astro.props;
+const lang = Astro.params.lang as Langue;
+const t = ui[lang];
+const d = section.data;
+const fiches = await fichesParId(lang);
+---
+
+<BaseLayout lang={lang} titre={d.titre[lang]} description={d.description[lang]} urlAutreLangue={urlSection(autreLangue(lang), section)} accent={d.accent}>
+  <div class="mx-auto max-w-4xl px-5 pt-8 pb-20">
+    <nav aria-label="Fil d’Ariane" class="mb-6 text-sm text-doux">
+      <a href={urlAccueil(lang)} class="hover:text-texte">{t.accueil}</a>
+    </nav>
+    <p class="text-sm font-bold tracking-widest uppercase" style={`color:${d.accent}`}>{t.section} {d.numero}</p>
+    <h1 class="mt-1 text-4xl font-bold text-white sm:text-5xl">{d.titre[lang]}</h1>
+    <p class="mt-4 max-w-2xl text-xl text-doux">{d.description[lang]}</p>
+
+    <h2 class="mt-12 mb-4 text-xl font-bold text-white">{t.fichesPrevues}</h2>
+    <ol class="grid gap-3 sm:grid-cols-2">
+      {d.prevues.map((p, i) => {
+        const f = fiches.get(p.id);
+        return (
+          <li>
+            {f ? (
+              <a href={urlFiche(lang, f, sections)} class="group block h-full rounded-xl border border-ligne bg-ardoise-2 p-4 no-underline hover:border-doux" style={`border-left:4px solid ${d.accent}`}>
+                <span class="text-sm text-doux">{d.numero}.{i + 1}</span>
+                <span class="block text-lg font-bold text-texte group-hover:text-white">{f.data.titre}</span>
+                <span class="mt-1 block text-doux">{f.data.enUnePhrase}</span>
+              </a>
+            ) : (
+              <div class="h-full rounded-xl border border-dashed border-ligne p-4 text-doux">
+                <span class="text-sm">{d.numero}.{i + 1}</span>
+                <span class="block text-lg">{p.titre[lang]}</span>
+                <span class="text-xs">{t.bientot}</span>
+              </div>
+            )}
+          </li>
+        );
+      })}
+    </ol>
+  </div>
+</BaseLayout>

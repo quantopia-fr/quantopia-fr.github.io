@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Parcours from './Parcours.astro';
+import { ui, autreLangue, type Langue } from '../../i18n/ui';
+import { urlParcours } from '../../lib/contenu';
+
+interface Props { lang: Langue }
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+
+<BaseLayout lang={lang} titre={t.parcours} description={t.parcoursIntro} urlAutreLangue={urlParcours(autreLangue(lang))} ambiance="nuit">
+  <div class="mx-auto max-w-2xl px-5 pt-12 pb-20">
+    <h1 class="text-4xl font-bold text-white">{t.parcours}</h1>
+    <p class="mt-4 mb-10 text-xl text-doux">{t.parcoursIntro}</p>
+    <div class="pl-4"><Parcours lang={lang} detaille /></div>
+  </div>
+</BaseLayout>

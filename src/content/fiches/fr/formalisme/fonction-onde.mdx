@@ -1,0 +1,125 @@
+---
+id: fonction-onde
+lang: fr
+slug: fonction-onde
+section: formalisme
+ordre: 1
+titre: "La fonction d’onde ψ"
+enUnePhrase: "La fonction d’onde est la carte de toutes les probabilités : elle dit, pour chaque endroit, quelle chance on a d’y trouver une particule."
+statut: demontre
+schema: carte-probabilites
+voisines: [superposition, schrodinger, dualite-onde-corpuscule, effondrement, heisenberg, atome]
+sources:
+  - titre: "Zur Quantenmechanik der Stoßvorgänge (règle de Born)"
+    auteur: "M. Born"
+    annee: 1926
+    detail: "Zeitschrift für Physik 37, 863"
+  - titre: "Quantisierung als Eigenwertproblem"
+    auteur: "E. Schrödinger"
+    annee: 1926
+    detail: "Annalen der Physik 79, 361"
+  - titre: "Demonstration of single-electron buildup of an interference pattern"
+    auteur: "A. Tonomura et al."
+    annee: 1989
+    detail: "American Journal of Physics 57, 117"
+  - titre: "The Feynman Lectures on Physics, vol. III"
+    auteur: "R. P. Feynman, R. B. Leighton, M. Sands"
+    url: "https://www.feynmanlectures.caltech.edu/III_toc.html"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+Pense à une carte météo de la pluie. Elle ne dit pas « il pleuvra ici ». Elle dit : « ici, 70 % de chances de pluie ; là-bas, 10 % ». Puis la journée arrive, et il ne se passe qu’une seule chose : il pleut, ou pas.
+
+En physique quantique, on ne peut pas dire où est exactement un électron avant de le chercher. Mais on peut dessiner une carte qui donne, **pour chaque endroit, la chance de l’y trouver**. Cette carte s’appelle la **fonction d’onde**, et on la note avec la lettre grecque **ψ** (on dit « psi »).
+
+Quand on cherche l’électron, on le trouve à un seul endroit. Si on recommence des milliers de fois avec des électrons préparés pareil, les endroits trouvés finissent par dessiner la carte.
+
+</Simple>
+
+<Vraiment>
+
+La carte météo a une limite : elle décrit seulement ce qu’on ignore. La fonction d’onde est plus étrange que ça.
+
+En chaque endroit, ψ n’est pas un simple pourcentage. C’est plutôt une **petite flèche**, comme l’aiguille d’une horloge, qui a une longueur et une direction. On obtient la chance de trouver la particule en prenant **la longueur de la flèche, au carré**. C’est la <Terme def="La règle qui relie ψ aux résultats de mesure : la probabilité de trouver la particule à un endroit est égale au carré de la « longueur » de ψ à cet endroit, qu’on écrit |ψ|².">règle de Born</Terme>, proposée par Max Born en 1926.
+
+Pourquoi des flèches ? Parce que, quand une particule a deux chemins possibles, on additionne les flèches des deux chemins :
+
+- si elles pointent dans le même sens, elles s’ajoutent : beaucoup de chances ;
+- si elles pointent en sens opposés, elles **s’annulent** : aucune chance, alors que chaque chemin seul était possible.
+
+C’est cela qui crée les bandes des <Lien id="fentes-young">fentes de Young</Lien>. Une simple carte de « ce qu’on ignore » ne pourrait jamais faire ça : des chances ordinaires ne s’annulent pas entre elles.
+
+Ce que fait ψ :
+
+- **elle évolue de façon parfaitement prévisible**, selon une équation trouvée par Erwin Schrödinger en 1926. Les flèches tournent et la carte se déforme, sans aucun hasard ;
+- **le hasard n’apparaît qu’au moment de la mesure** : ψ donne les chances, mais pas le résultat d’une mesure particulière ;
+- **elle contient tout ce qu’on peut prévoir** sur la particule : où on peut la trouver, mais aussi à quelle vitesse elle peut aller, quelle énergie elle peut avoir.
+
+Dans la simulation en haut de la page, la particule est enfermée dans une boîte. La courbe blanche montre ψ, qui ondule sans cesse. La zone colorée montre la carte des chances, |ψ|².
+
+<Statut type="interprete">
+
+**Mais qu’est-ce que ψ, au fond ?** Une vraie onde qui existe dans la nature ? Une simple information dans la tête du physicien ? Une onde qui guide de vraies particules (l’idée de David Bohm) ? Les physiciens ne sont pas d’accord. Les règles de calcul, elles, ne sont pas débattues, et leurs prédictions sont confirmées par l’expérience.
+
+</Statut>
+
+</Vraiment>
+
+<Experience>
+
+**Les points qui dessinent la carte.** En 1989, l’équipe d’Akira Tonomura (Hitachi, Japon) envoie des électrons un par un à travers un dispositif à deux chemins. Chaque électron laisse **un seul point** sur l’écran : on ne voit jamais un électron « étalé ». Mais après des milliers de points, la figure obtenue est exactement celle que donne le calcul de |ψ|².
+
+**Les couleurs des atomes.** En 1926, Schrödinger applique son équation à l’atome d’hydrogène. Les énergies permises qu’il en tire correspondent aux couleurs de lumière que l’hydrogène émet, mesurées depuis des décennies (de toutes petites corrections seront expliquées plus tard par la relativité). Depuis, la fonction d’onde est utilisée dans tous les calculs de physique atomique et de chimie, avec un succès constant.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="ψ, c’est la particule étalée comme de la gelée.">
+
+Quand on cherche la particule, on la trouve toujours entière, en un seul endroit. ψ ne dit pas « un peu de particule ici, un peu là » : elle donne les chances de chaque résultat.
+
+</Mythe>
+
+<Mythe idee="ψ dit seulement qu’on ne sait pas où est la particule.">
+
+Si c’était seulement notre ignorance, deux chemins possibles ne pourraient jamais s’annuler. Or ils s’annulent : c’est ce que montrent les interférences. ψ décrit quelque chose de plus que notre manque d’information.
+
+</Mythe>
+
+<Mythe idee="On peut mesurer la fonction d’onde d’une particule en une seule fois.">
+
+Une mesure donne un seul résultat, pas la carte entière. Pour connaître ψ, il faut préparer beaucoup de particules identiques et mesurer chacune : la carte se reconstruit petit à petit.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Règle de Born.** La probabilité de trouver la particule entre $x$ et $x + \mathrm{d}x$ vaut :
+
+$$
+\mathrm{d}P = |\psi(x, t)|^2 \,\mathrm{d}x, \qquad \int_{-\infty}^{+\infty} |\psi(x, t)|^2 \,\mathrm{d}x = 1
+$$
+
+ψ prend des valeurs complexes : la « flèche » de la fiche est le nombre complexe $\psi(x) = |\psi(x)|\, e^{i\varphi(x)}$, de longueur $|\psi|$ et d’angle $\varphi$.
+
+**Équation de Schrödinger** (évolution dans le temps, sans hasard), avec $\hat H$ l’opérateur énergie :
+
+$$
+i\hbar \frac{\partial \psi}{\partial t} = \hat H \psi
+$$
+
+**La particule dans une boîte** (la simulation). Pour une particule de masse $m$ entre deux murs infranchissables séparés de $L$ :
+
+$$
+\psi_n(x) = \sqrt{\frac{2}{L}} \sin\!\left(\frac{n \pi x}{L}\right), \qquad E_n = \frac{n^2 \pi^2 \hbar^2}{2 m L^2}, \qquad n = 1, 2, 3, \dots
+$$
+
+Chaque état évolue en $\psi_n(x)\, e^{-i E_n t / \hbar}$ : la flèche tourne mais $|\psi_n|^2$ reste immobile. Un mélange de deux niveaux, lui, a une carte qui oscille, à la fréquence $(E_2 - E_1)/h$.
+
+</PlusLoin>

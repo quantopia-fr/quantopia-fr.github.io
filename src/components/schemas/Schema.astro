@@ -1,0 +1,18 @@
+---
+/** Choisit ce qui s'affiche en haut d'une fiche, d'après le champ `schema` du frontmatter :
+ *  un schéma SVG animé, ou une simulation interactive (chargée à la demande). */
+import NuageElectronique from './NuageElectronique.astro';
+import Simulation from '../simulations/Simulation.astro';
+import { simulationParId } from '../../simulations/registre';
+
+interface Props { nom: string }
+const { nom } = Astro.props;
+const schemas: Record<string, any> = {
+  'nuage-electronique': NuageElectronique,
+};
+const Composant = schemas[nom];
+const estSimulation = !!simulationParId(nom);
+if (!Composant && !estSimulation) throw new Error(`Schéma inconnu : « ${nom} »`);
+---
+
+{estSimulation ? <Simulation id={nom} titreVisible /> : <Composant />}

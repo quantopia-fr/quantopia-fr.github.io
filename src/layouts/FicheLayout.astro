@@ -1,0 +1,117 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Schema from '../components/schemas/Schema.astro';
+import Statut from '../components/fiche/Statut.astro';
+import { ui, type Langue } from '../i18n/ui';
+import {
+  urlAccueil, urlSection, urlFiche, titrePrevu, sectionDe,
+  type Fiche, type Section,
+} from '../lib/contenu';
+
+interface Props {
+  fiche: Fiche;
+  section: Section;
+  sections: Section[];
+  fichesLangue: Map<string, Fiche>;
+  urlAutreLangue: string;
+}
+const { fiche, section, sections, fichesLangue, urlAutreLangue } = Astro.props;
+const d = fiche.data;
+const lang = d.lang as Langue;
+const t = ui[lang];
+const accent = section.data.accent;
+const dateVerif = d.derniereVerification.toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB', {
+  year: 'numeric', month: 'long', day: 'numeric',
+});
+
+const voisines = d.voisines.map((id) => {
+  const f = fichesLangue.get(id);
+  const s = sectionDe(id, sections);
+  return {
+    id,
+    titre: f?.data.titre ?? titrePrevu(id, lang, sections) ?? id,
+    url: f ? urlFiche(lang, f, sections) : undefined,
+    accent: s?.data.accent ?? accent,
+  };
+});
+---
+
+<BaseLayout lang={lang} titre={d.titre} description={d.enUnePhrase} urlAutreLangue={urlAutreLangue} accent={accent}>
+  <article class="mx-auto max-w-3xl px-5 pt-8 pb-20">
+    <nav aria-label="Fil d’Ariane" class="mb-6 text-sm text-doux">
+      <a href={urlAccueil(lang)} class="hover:text-texte">{t.accueil}</a>
+      <span aria-hidden="true"> / </span>
+      <a href={urlSection(lang, section)} class="hover:text-texte" style={`color:${accent}`}>
+        {section.data.numero} · {section.data.titre[lang]}
+      </a>
+    </nav>
+
+    {d.relecture === 'brouillon' && (
+      <p class="mb-6 rounded-lg border border-[#f5c76b]/40 bg-[#f5c76b]/5 px-4 py-2 text-sm text-[#f5c76b]">
+        {t.brouillon}
+      </p>
+    )}
+
+    <header>
+      <h1 class="text-4xl leading-tight font-bold text-white sm:text-5xl">{d.titre}</h1>
+      <div class="mt-4"><Statut type={d.statut} badge /></div>
+    </header>
+
+    <!-- Schéma animé en haut de chaque fiche -->
+    <div class="my-10 rounded-2xl border border-ligne bg-nuit p-6">
+      <Schema nom={d.schema} />
+    </div>
+
+    <!-- Couche 1 -->
+    <section aria-labelledby="couche-phrase" class="mb-14 rounded-2xl border-l-4 bg-ardoise-2 p-6" style={`border-color:${accent}`}>
+      <h2 id="couche-phrase" class="mb-2 flex items-center gap-3 text-sm font-bold tracking-wide uppercase" style={`color:${accent}`}>
+        <span aria-hidden="true" class="inline-flex h-7 w-7 items-center justify-center rounded-full border" style={`border-color:${accent}`}>1</span>
+        {t.enUnePhrase}
+      </h2>
+      <p class="text-2xl leading-snug text-white">{d.enUnePhrase}</p>
+    </section>
+
+    <!-- Couches 2 à 6 : corps MDX -->
+    <slot />
+
+    <!-- Couche 7 -->
+    {voisines.length > 0 && (
+      <section aria-labelledby="couche-voisines" class="mt-14">
+        <h2 id="couche-voisines" class="mb-4 flex items-baseline gap-3 text-2xl font-bold text-white">
+          <span aria-hidden="true" class="inline-flex h-8 w-8 items-center justify-center rounded-full border text-base" style={`border-color:${accent};color:${accent}`}>7</span>
+          {t.voisines}
+        </h2>
+        <ul class="grid gap-3 sm:grid-cols-2">
+          {voisines.map((v) => (
+            <li>
+              {v.url ? (
+                <a href={v.url} class="block rounded-lg border border-ligne bg-ardoise-2 px-4 py-3 text-texte no-underline hover:border-doux" style={`border-left:4px solid ${v.accent}`}>
+                  {v.titre}
+                </a>
+              ) : (
+                <span class="block rounded-lg border border-dashed border-ligne px-4 py-3 text-doux" style={`border-left:4px solid ${v.accent}66`}>
+                  {v.titre} <span class="text-xs">({t.bientot})</span>
+                </span>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <footer class="mt-14 border-t border-ligne pt-6 text-sm text-doux">
+      <h2 class="mb-2 font-bold text-texte">{t.sources}</h2>
+      <ul class="space-y-1">
+        {d.sources.map((s) => (
+          <li>
+            {s.auteur && <>{s.auteur}, </>}
+            {s.url ? <a href={s.url} class="underline hover:text-texte">{s.titre}</a> : <cite>{s.titre}</cite>}
+            {s.detail && <>, {s.detail}</>}
+            {s.annee && <> ({s.annee})</>}
+          </li>
+        ))}
+      </ul>
+      <p class="mt-4">{t.verifieLe} <time datetime={d.derniereVerification.toISOString().slice(0, 10)}>{dateVerif}</time></p>
+    </footer>
+  </article>
+</BaseLayout>

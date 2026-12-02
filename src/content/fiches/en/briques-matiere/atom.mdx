@@ -1,0 +1,124 @@
+---
+id: atome
+lang: en
+slug: atom
+section: briques-matiere
+ordre: 1
+titre: "The atom"
+enUnePhrase: "Everything around you is made of tiny building blocks called atoms, each with a very small nucleus in the middle and electrons around it."
+statut: demontre
+schema: nuage-electronique
+voisines: [particules-de-base, echelles, modeles-atome, niveaux-energie, fonction-onde, origine-masse]
+sources:
+  - titre: "The Scattering of α and β Particles by Matter and the Structure of the Atom"
+    auteur: "E. Rutherford"
+    annee: 1911
+    detail: "Philosophical Magazine, series 6, vol. 21, pp. 669-688"
+  - titre: "On a Diffuse Reflection of the α-Particles"
+    auteur: "H. Geiger and E. Marsden"
+    annee: 1909
+    detail: "Proceedings of the Royal Society of London A, vol. 82, pp. 495-500"
+  - titre: "CODATA: Bohr radius"
+    auteur: "NIST"
+    url: "https://physics.nist.gov/cgi-bin/cuu/Value?bohrrada0"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+Imagine a huge castle made of LEGO bricks. From far away, you see walls, towers and windows. But look very closely, and it is all made of the same small bricks.
+
+The whole world is built like that. Your table, the air you breathe, water, your cat and you yourself: everything is made of tiny bricks called **atoms**.
+
+They are so small that you would need **several hundred thousand** of them, lined up side by side, to match the width of a single hair.
+
+Every atom has two parts:
+
+- in the middle, a **nucleus**, very small and heavy;
+- around it, **electrons**, very light, which take up all the rest of the space.
+
+</Simple>
+
+<Vraiment>
+
+The <Terme def="The central part of the atom: tiny, but it holds almost all of the atom’s mass.">nucleus</Terme> is made of two kinds of particles: <Terme def="A particle in the nucleus that carries a positive electric charge.">protons</Terme> and <Terme def="A particle in the nucleus that has no electric charge (it is “neutral”).">neutrons</Terme>. Around the nucleus are the <Terme def="A very light particle with a negative electric charge, found around the nucleus.">electrons</Terme>.
+
+Protons have a positive electric charge and electrons a negative one. Opposite charges attract, so the electrons stay bound to the nucleus.
+
+**The number of protons decides which atom it is.** One proton: hydrogen. Six protons: carbon. Eight: oxygen. Each kind of atom is called a <Terme def="A kind of atom, defined by its number of protons. Examples: hydrogen, carbon, gold.">chemical element</Terme>.
+
+Two numbers to get a feel for the sizes:
+
+- An atom is about **one ten-billionth of a metre** across (0.000 000 000 1 m).
+- Its nucleus is another **10,000 to 100,000 times smaller**. If an atom were the size of a football stadium, its nucleus would be roughly like a small pea in the middle of the pitch.
+
+Yet this tiny nucleus holds **more than 99.9% of the atom’s mass**. Electrons weigh almost nothing.
+
+And this is where quantum physics begins: **an electron does not circle the nucleus like a planet around the Sun**. It has no precise path. Quantum physics only describes *where you are likely to find it* if you look for it. So we draw the electron as a **cloud**: the denser the cloud in a place, the more likely you are to find it there. That is what the diagram at the top of the page shows.
+
+</Vraiment>
+
+<Experience>
+
+In 1909, Hans Geiger and Ernest Marsden, working with Ernest Rutherford, fired alpha particles (tiny projectiles given off by some radioactive atoms) at an extremely thin sheet of gold.
+
+Almost all the particles went straight through. But a very small fraction bounced back hard, sometimes almost straight backwards.
+
+In 1911, Rutherford worked out what this meant: the positive charge and almost all the mass of the atom are packed into a **tiny nucleus**. Most projectiles pass far from it and keep going. The rare ones that pass very close are pushed back violently.
+
+Today, very special microscopes can even produce images in which individual atoms can be seen one by one.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="Electrons orbit the nucleus like planets.">
+
+This was a useful picture in the early 20th century (the Bohr model), but it is wrong. An electron has no precise orbit: it is described by a probability cloud.
+
+</Mythe>
+
+<Mythe idee="An atom is mostly empty space.">
+
+Only half true. The nucleus is tiny, but the space around it is not “nothing”: it is filled by the electron cloud. The repulsion between the electron clouds of two objects (plus a quantum rule, the Pauli principle) is what stops your hand from going through a table.
+
+</Mythe>
+
+<Mythe idee="An atom cannot be split.">
+
+The word comes from the Greek *atomos*, “uncuttable”. But we now know that atoms are made of smaller particles: electrons, protons and neutrons. And protons and neutrons are themselves made of quarks.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+The simplest atom is hydrogen: one proton and one electron. Its electron, in the lowest-energy state (called “1s”), is described by a wave function that gives the probability density:
+
+$$
+|\psi_{1s}(r)|^2 = \frac{1}{\pi a_0^3}\, e^{-2r/a_0}
+$$
+
+where $r$ is the distance from the nucleus and $a_0$ is the **Bohr radius**:
+
+$$
+a_0 = \frac{4\pi\varepsilon_0 \hbar^2}{m_e e^2} \approx 5.29 \times 10^{-11}\ \text{m}
+$$
+
+The probability of finding the electron at a distance $r$ (over a whole spherical shell) is:
+
+$$
+P(r) = \frac{4 r^2}{a_0^3}\, e^{-2r/a_0}
+$$
+
+It peaks at $r = a_0$. This is exactly the law used to place the dots in the diagram.
+
+The energy levels of hydrogen are:
+
+$$
+E_n = -\frac{13.6\ \text{eV}}{n^2}, \qquad n = 1, 2, 3, \dots
+$$
+
+</PlusLoin>

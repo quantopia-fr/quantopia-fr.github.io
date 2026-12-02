@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { autreLangue, langues, ui, type Langue } from '../../../i18n/ui';
+import { simulations } from '../../../simulations/registre';
+import { sectionsTriees, urlAccueil, sectionDe } from '../../../lib/contenu';
+
+export function getStaticPaths() {
+  return langues.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Langue;
+const t = ui[lang];
+const sections = await sectionsTriees();
+const titre = { fr: 'Simulations', en: 'Simulations' }[lang];
+const intro = {
+  fr: 'Des expériences de physique quantique à faire toi-même, directement dans ton navigateur. Elles suivent les vraies lois de la physique quantique.',
+  en: 'Quantum physics experiments to try yourself, right in your browser. They follow the real laws of quantum physics.',
+}[lang];
+---
+
+<BaseLayout lang={lang} titre={titre} description={intro} urlAutreLangue={`/${autreLangue(lang)}/simulations/`} ambiance="nuit">
+  <div class="mx-auto max-w-5xl px-5 pt-8 pb-20">
+    <nav aria-label="Fil d’Ariane" class="mb-6 text-sm text-doux">
+      <a href={urlAccueil(lang)} class="hover:text-texte">{t.accueil}</a>
+    </nav>
+    <h1 class="text-4xl font-bold text-white">{titre}</h1>
+    <p class="mt-4 mb-10 max-w-3xl text-lg text-doux">{intro}</p>
+    <ul class="grid gap-4 sm:grid-cols-2">
+      {simulations.map((s) => (
+        <li>
+          <a
+            href={`/${lang}/simulations/${s.slug[lang]}/`}
+            class="group block h-full rounded-2xl border border-ligne bg-nuit-2/80 p-5 no-underline hover:border-doux"
+            style={`border-top:4px solid ${sectionDe(s.fiche, sections)?.data.accent ?? '#9fc3ff'}`}
+          >
+            <span class="block text-xl font-bold text-texte group-hover:text-white">{s.titre[lang]}</span>
+            <span class="mt-2 block text-doux">{s.description[lang]}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</BaseLayout>

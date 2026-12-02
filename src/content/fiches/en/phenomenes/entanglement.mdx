@@ -1,0 +1,144 @@
+---
+id: intrication
+lang: en
+slug: entanglement
+section: phenomenes
+ordre: 2
+titre: "Entanglement"
+enUnePhrase: "Two entangled particles form a single whole: even very far apart, their measurement results stay linked."
+statut: demontre
+schema: intrication
+voisines: [epr, inegalites-bell, variables-cachees, superposition, cryptographie-quantique, ordinateur-quantique]
+sources:
+  - titre: "Can Quantum-Mechanical Description of Physical Reality Be Considered Complete?"
+    auteur: "A. Einstein, B. Podolsky, N. Rosen"
+    annee: 1935
+    detail: "Physical Review 47, 777"
+  - titre: "On the Einstein Podolsky Rosen paradox"
+    auteur: "J. S. Bell"
+    annee: 1964
+    detail: "Physics 1, 195"
+  - titre: "Experimental Test of Bell’s Inequalities Using Time-Varying Analyzers"
+    auteur: "A. Aspect, J. Dalibard, G. Roger"
+    annee: 1982
+    detail: "Physical Review Letters 49, 1804"
+  - titre: "Loophole-free Bell inequality violation using electron spins separated by 1.3 kilometres"
+    auteur: "B. Hensen et al."
+    annee: 2015
+    detail: "Nature 526, 682"
+  - titre: "Satellite-based entanglement distribution over 1200 kilometers"
+    auteur: "J. Yin et al."
+    annee: 2017
+    detail: "Science 356, 1140"
+  - titre: "Nobel Prize in Physics 2022 (A. Aspect, J. F. Clauser, A. Zeilinger)"
+    auteur: "Nobel Foundation"
+    url: "https://www.nobelprize.org/prizes/physics/2022/press-release/"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+Imagine two slightly magic coins. You keep one, and a friend takes the other to the far side of the world. Each of you tosses your coin. On your side, it’s heads or tails, at random. On their side too.
+
+But when you compare over the phone, surprise: **your two coins always landed the same way**. Heads with heads, tails with tails. Every single time.
+
+You might think the coins were rigged from the start, like a pair of socks: if you pull out the red one, you know the other is the blue one. But physicists have managed to prove that **this is not it**. No “trick” prepared in advance can reproduce all the results.
+
+Such magic coins don’t exist in everyday life. But particles that behave like this do: they are called **entangled**.
+
+</Simple>
+
+<Vraiment>
+
+Two particles are entangled when each can no longer be described on its own: only the pair has a well-defined state. For example, two <Terme def="The smallest “grain” of light.">photons</Terme> can be produced together with linked <Terme def="The direction in which light vibrates: vertical, horizontal, or slanted.">polarisations</Terme>.
+
+Alice and Bob each receive one photon of the pair and send it through a filter that they can turn:
+
+- **each on their own side** sees a random result: the photon passes one time in two, whatever angle is chosen;
+- **if their filters have the same angle**, their results are always identical;
+- **if the angles differ**, the results match more or less often, depending on the difference between the angles. The simulation at the top of the page follows exactly this rule.
+
+In 1935, Albert Einstein, Boris Podolsky and Nathan Rosen pointed out these surprising links. For them, it proved that quantum physics is incomplete: each particle must carry “hidden instructions” that decide the results in advance (see <Lien id="variables-cachees">hidden variables</Lien>). That same year, Erwin Schrödinger gave the phenomenon its name (*Verschränkung*, “entanglement”).
+
+In 1964, John Bell found a way to settle the question. He showed that **if** the results are decided in advance by instructions carried by each particle, then the links between results cannot exceed a certain limit: this is <Terme def="A mathematical limit that must be obeyed by every model in which each particle carries “instructions” fixed in advance.">Bell’s inequality</Terme>. Quantum physics predicts that this limit can be exceeded. Experiments have settled it: **the limit is exceeded**. Explanations based on local hidden instructions are therefore ruled out, under very reasonable assumptions (in particular, that Alice’s and Bob’s settings are chosen freely).
+
+**Entanglement cannot be used to send a message.** Bob, on his own, always sees a random result (one chance in two), whatever Alice does. The link only shows up when they compare their lists, and to do that they must communicate in the normal way, no faster than light.
+
+<Statut type="interprete">
+
+**How should we picture this link?** Physicists agree on the results, but not on how to explain them. For some, Alice’s measurement instantly changes the state of the whole pair. For others (many worlds), there is no action at a distance at all. In Bohmian mechanics, there is an instantaneous influence, but it cannot be used to communicate.
+
+</Statut>
+
+Entanglement is very fragile: the slightest disturbance destroys it. But we now know how to produce and control it. It is already used in <Lien id="cryptographie-quantique">quantum cryptography</Lien> and is at the heart of <Lien id="ordinateur-quantique">quantum computers</Lien>.
+
+</Vraiment>
+
+<Experience>
+
+**The first tests.** In 1972, Stuart Freedman and John Clauser measured pairs of entangled photons and found links that exceed Bell’s limit, as quantum physics predicts.
+
+**Settings changed in flight.** In 1982, in Orsay (France), Alain Aspect, Jean Dalibard and Gérard Roger changed the filter settings **while the photons were on their way**. That way, no information about the setting on one side had time to reach the other side at the speed of light. Bell’s limit was still exceeded.
+
+**No loopholes.** In 2015, three teams (in Delft, Vienna and Boulder) carried out tests that closed, at the same time, the main loopholes that critics had raised about earlier experiments. In Delft, the two particles were 1.3 kilometres apart.
+
+**From space.** In 2017, the Chinese satellite Micius distributed pairs of entangled photons to two ground stations 1,203 kilometres apart. The link was still there.
+
+In 2022, Alain Aspect, John Clauser and Anton Zeilinger received the Nobel Prize in Physics for their experiments with entangled photons.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="Entanglement lets you send messages faster than light.">
+
+No. Each side, taken alone, sees only randomness. The link only appears when results are compared, which requires ordinary communication.
+
+</Mythe>
+
+<Mythe idee="It’s like a pair of socks split up: everything was decided at the start.">
+
+That is exactly Einstein’s idea of hidden instructions. Experiments on Bell’s inequalities have ruled it out: the observed links are stronger than any pair of “socks” allows.
+
+</Mythe>
+
+<Mythe idee="Measuring one particle physically moves the other.">
+
+No experiment can detect any change in the second particle by looking at it alone. Whether “something” happens at a distance depends on the interpretation you choose. It is an open question, not an established fact.
+
+</Mythe>
+
+<Mythe idee="Entanglement connects everything in the universe, even our minds.">
+
+Entanglement requires very careful preparation and disappears at the slightest disturbance. Nothing shows that it links everyday objects, let alone thoughts. This is a common pseudoscience claim.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Entangled state** used in the simulation (two photons, polarisations V or H):
+
+$$
+|\Phi^+\rangle = \frac{1}{\sqrt 2}\big(|V\rangle_A |V\rangle_B + |H\rangle_A |H\rangle_B\big)
+$$
+
+It cannot be written as a product (state of A) × (state of B): that is the mathematical definition of entanglement.
+
+**Predictions** for filters at angles $a$ (Alice) and $b$ (Bob):
+
+$$
+P_A(\text{passes}) = P_B(\text{passes}) = \frac{1}{2}, \qquad P(\text{match}) = \cos^2(a - b)
+$$
+
+**CHSH inequality** (the form of Bell’s inequality tested in practice). With $E(a, b) = P(\text{match}) - P(\text{differ}) = \cos 2(a - b)$:
+
+$$
+S = E(a, b) - E(a, b') + E(a', b) + E(a', b')
+$$
+
+Every local hidden-variable model satisfies $|S| \le 2$. Quantum physics reaches $S = 2\sqrt 2 \approx 2.83$, for example with $a = 0°$, $a' = 45°$, $b = 22.5°$, $b' = 67.5°$.
+
+</PlusLoin>

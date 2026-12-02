@@ -1,0 +1,97 @@
+---
+import '../styles/global.css';
+import { nomSite, accroche, ui, autreLangue, type Langue } from '../i18n/ui';
+import { urlAccueil, urlParcours } from '../lib/contenu';
+import FondParticules from '../components/decor/FondParticules.astro';
+import BoutonTexte from '../components/ui/BoutonTexte.astro';
+
+interface Props {
+  lang: Langue;
+  titre?: string;
+  description?: string;
+  /** URL de la même page dans l'autre langue. */
+  urlAutreLangue: string;
+  /** « nuit » : fond étoilé avec particules (accueil, simulations). « ardoise » : fiches. */
+  ambiance?: 'nuit' | 'ardoise';
+  accent?: string;
+}
+
+const { lang, titre, description, urlAutreLangue, ambiance = 'ardoise', accent = '#9fc3ff' } =
+  Astro.props;
+const t = ui[lang];
+const autre = autreLangue(lang);
+const titreComplet = titre ? `${titre} · ${nomSite[lang]}` : `${nomSite[lang]} : ${accroche[lang]}`;
+const desc = description ?? accroche[lang];
+const canonique = new URL(Astro.url.pathname, Astro.site);
+const alternative = new URL(urlAutreLangue, Astro.site);
+---
+
+<!doctype html>
+<html lang={lang} style={`--accent:${accent}`}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titreComplet}</title>
+    <meta name="description" content={desc} />
+    <meta name="theme-color" content="#070b18" />
+    <link rel="canonical" href={canonique} />
+    <link rel="alternate" hreflang={lang} href={canonique} />
+    <link rel="alternate" hreflang={autre} href={alternative} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>
+      // Applique la taille de texte mémorisée avant l'affichage (évite un saut visuel).
+      try {
+        const n = localStorage.getItem('taille-texte');
+        if (n) document.documentElement.dataset.taille = n;
+      } catch (e) {}
+    </script>
+  </head>
+  <body class:list={['min-h-screen flex flex-col', ambiance === 'nuit' && 'ambiance-nuit']}>
+    {ambiance === 'nuit' && <FondParticules />}
+
+    <a
+      href="#contenu"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-ardoise-2 focus:px-4 focus:py-2 focus:rounded"
+    >
+      {t.allerAuContenu}
+    </a>
+
+    <header class="relative z-10 border-b border-ligne/70 bg-nuit/80 backdrop-blur">
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-3 px-5 py-3">
+        <a href={urlAccueil(lang)} class="flex items-center gap-3 font-bold text-texte no-underline">
+          <svg aria-hidden="true" width="28" height="28" viewBox="0 0 32 32">
+            <circle cx="16" cy="16" r="3" fill="#cfe0ff"></circle>
+            <circle cx="16" cy="16" r="11" fill="none" stroke="#cfe0ff" stroke-opacity=".35" stroke-dasharray="2 3"></circle>
+            <circle cx="16" cy="16" r="7" fill="none" stroke="#cfe0ff" stroke-opacity=".2"></circle>
+          </svg>
+          <span>{nomSite[lang]}</span>
+        </a>
+        <nav aria-label={t.sections} class="order-3 flex w-full items-center gap-x-5 whitespace-nowrap text-doux sm:order-2 sm:w-auto sm:flex-1">
+          <a href={urlParcours(lang)} class="hover:text-texte">{t.parcours}</a>
+          <a href={`${urlAccueil(lang)}#carte`} class="hover:text-texte">{t.sections}</a>
+          <a href={`/${lang}/simulations/`} class="hover:text-texte">{t.simulations}</a>
+        </nav>
+        <div class="order-2 ml-auto flex items-center gap-3 sm:order-3">
+          <BoutonTexte libelle={t.texteTaille} />
+          <a
+            href={urlAutreLangue}
+            hreflang={autre}
+            lang={autre}
+            aria-label={t.changerLangueAria}
+            class="rounded-md border border-ligne px-3 py-1.5 text-sm text-doux hover:border-doux hover:text-texte"
+          >
+            {t.changerLangue}
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="contenu" class="relative z-10 flex-1">
+      <slot />
+    </main>
+
+    <footer class="relative z-10 border-t border-ligne/70 py-8 text-center text-sm text-doux">
+      <p class="mx-auto max-w-3xl px-5">{nomSite[lang]} · {t.piedDePage}</p>
+    </footer>
+  </body>
+</html>

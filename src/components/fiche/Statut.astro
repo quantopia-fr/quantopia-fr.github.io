@@ -1,0 +1,40 @@
+---
+/** Encadre un passage selon son statut scientifique, ou affiche un badge si `badge` est vrai. */
+import { ui, estLangue } from '../../i18n/ui';
+interface Props {
+  type: 'demontre' | 'interprete' | 'speculatif';
+  badge?: boolean;
+}
+const { type, badge = false } = Astro.props;
+const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
+const t = ui[lang];
+const couleurs = {
+  demontre: '#7ee0a1',
+  interprete: '#f5c76b',
+  speculatif: '#c7a4ff',
+} as const;
+const icones = { demontre: '●', interprete: '◐', speculatif: '○' } as const;
+---
+
+{
+  badge ? (
+    <span
+      class="inline-flex items-center gap-2 rounded-full border px-3 py-1 text-sm"
+      style={`border-color:${couleurs[type]}66;color:${couleurs[type]}`}
+      title={t.statutAide[type]}
+    >
+      <span aria-hidden="true">{icones[type]}</span>
+      {t.statut[type]}
+    </span>
+  ) : (
+    <aside class="my-6 rounded-r-lg border-l-4 bg-ardoise-2 py-3 pr-4 pl-5" style={`border-color:${couleurs[type]}`}>
+      <p class="m-0 text-sm font-bold" style={`color:${couleurs[type]}`}>
+        <span aria-hidden="true">{icones[type]} </span>
+        {t.statut[type]}
+      </p>
+      <div class="[&>p:last-child]:mb-0 [&>p:first-child]:mt-1">
+        <slot />
+      </div>
+    </aside>
+  )
+}

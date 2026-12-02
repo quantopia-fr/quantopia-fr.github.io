@@ -1,0 +1,54 @@
+---
+/** Emplacement d'une simulation : le code n'est téléchargé que lorsqu'elle devient visible. */
+import { estLangue } from '../../i18n/ui';
+import { simulationParId } from '../../simulations/registre';
+
+interface Props { id: string; titreVisible?: boolean }
+const { id, titreVisible = false } = Astro.props;
+const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
+const info = simulationParId(id);
+if (!info) throw new Error(`Simulation inconnue : « ${id} »`);
+const chargement = { fr: 'Chargement de la simulation…', en: 'Loading the simulation…' }[lang];
+const sansJs = {
+  fr: 'Cette simulation a besoin de JavaScript. Voici ce qu’elle montre :',
+  en: 'This simulation needs JavaScript. Here is what it shows:',
+}[lang];
+---
+
+<figure class="simulation m-0" aria-labelledby={`sim-titre-${id}`}>
+  <figcaption class:list={['mb-3 text-lg font-bold text-white', !titreVisible && 'sr-only']} id={`sim-titre-${id}`}>
+    {info.titre[lang]}
+  </figcaption>
+  <p class="sr-only">{info.description[lang]}</p>
+  <div data-simulation={id} data-lang={lang} class="min-h-[12rem]">
+    <p class="py-16 text-center text-doux" data-attente>{chargement}</p>
+  </div>
+  <noscript><p class="text-doux">{sansJs} {info.description[lang]}</p></noscript>
+</figure>
+
+<script>
+  // Chaque simulation est un module séparé : rien n'est chargé avant d'en avoir besoin.
+  const chargeurs: Record<string, () => Promise<{ monter: (el: HTMLElement, lang: 'fr' | 'en') => void }>> = {
+    'fentes-young': () => import('../../simulations/fentes-young/index'),
+    'carte-probabilites': () => import('../../simulations/carte-probabilites/index'),
+    'superposition-mesure': () => import('../../simulations/superposition-mesure/index'),
+    intrication: () => import('../../simulations/intrication/index'),
+  };
+
+  const observateur = new IntersectionObserver(
+    (entrees) => {
+      for (const e of entrees) {
+        if (!e.isIntersecting) continue;
+        observateur.unobserve(e.target);
+        const el = e.target as HTMLElement;
+        const charger = chargeurs[el.dataset.simulation!];
+        charger?.().then((m) => {
+          el.querySelector('[data-attente]')?.remove();
+          m.monter(el, el.dataset.lang === 'en' ? 'en' : 'fr');
+        });
+      }
+    },
+    { rootMargin: '200px' },
+  );
+  document.querySelectorAll<HTMLElement>('[data-simulation]').forEach((el) => observateur.observe(el));
+</script>

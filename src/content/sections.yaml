@@ -1,0 +1,162 @@
+# Les 9 sections du site et le plan éditorial (fiches prévues).
+# `prevues` donne l'ordre d'affichage ; une fiche n'a un lien que lorsque son MDX existe.
+- id: briques-matiere
+  numero: 0
+  accent: "#f2b84b"
+  slug: { fr: briques-matiere, en: building-blocks }
+  titre: { fr: "Briques de la matière", en: "Building blocks of matter" }
+  description:
+    fr: "De quoi tout est fait : atomes, particules, lumière et forces."
+    en: "What everything is made of: atoms, particles, light and forces."
+  prevues:
+    - { id: atome, titre: { fr: "L’atome", en: "The atom" } }
+    - { id: particules-de-base, titre: { fr: "Les particules de base", en: "The basic particles" } }
+    - { id: tableau-periodique, titre: { fr: "Le tableau périodique", en: "The periodic table" } }
+    - { id: echelles, titre: { fr: "Les échelles, du mètre au noyau", en: "Scales, from metres to the nucleus" } }
+    - { id: modeles-atome, titre: { fr: "Les modèles de l’atome", en: "Models of the atom" } }
+    - { id: niveaux-energie, titre: { fr: "Les niveaux d’énergie", en: "Energy levels" } }
+    - { id: liaisons, titre: { fr: "Les liaisons chimiques", en: "Chemical bonds" } }
+    - { id: lumiere-photons, titre: { fr: "La lumière et les photons", en: "Light and photons" } }
+    - { id: forces-fondamentales, titre: { fr: "Les forces fondamentales", en: "The fundamental forces" } }
+    - { id: radioactivite, titre: { fr: "La radioactivité", en: "Radioactivity" } }
+    - { id: origine-masse, titre: { fr: "D’où vient la masse ?", en: "Where does mass come from?" } }
+
+- id: origines
+  numero: 1
+  accent: "#ff8f66"
+  slug: { fr: origines, en: origins }
+  titre: { fr: "Origines", en: "Origins" }
+  description:
+    fr: "Les énigmes qui ont fait naître la physique quantique."
+    en: "The puzzles that gave birth to quantum physics."
+  prevues:
+    - { id: corps-noir, titre: { fr: "Le corps noir", en: "Black-body radiation" } }
+    - { id: effet-photoelectrique, titre: { fr: "L’effet photoélectrique", en: "The photoelectric effect" } }
+    - { id: dualite-onde-corpuscule, titre: { fr: "La dualité onde-corpuscule", en: "Wave–particle duality" } }
+    - { id: complementarite, titre: { fr: "La complémentarité de Bohr", en: "Bohr’s complementarity" } }
+    - { id: fentes-young, titre: { fr: "Les fentes de Young", en: "The double-slit experiment" } }
+    - { id: quantification, titre: { fr: "La quantification", en: "Quantisation" } }
+
+- id: formalisme
+  numero: 2
+  accent: "#a993fa"
+  slug: { fr: formalisme, en: formalism }
+  titre: { fr: "Formalisme", en: "Formalism" }
+  description:
+    fr: "Les outils qui décrivent le monde quantique, expliqués sans peur."
+    en: "The tools that describe the quantum world, explained without fear."
+  prevues:
+    - { id: fonction-onde, titre: { fr: "La fonction d’onde ψ", en: "The wave function ψ" } }
+    - { id: schrodinger, titre: { fr: "L’équation de Schrödinger", en: "The Schrödinger equation" } }
+    - { id: superposition, titre: { fr: "La superposition", en: "Superposition" } }
+    - { id: heisenberg, titre: { fr: "Le principe d’incertitude de Heisenberg", en: "Heisenberg’s uncertainty principle" } }
+    - { id: spin, titre: { fr: "Le spin", en: "Spin" } }
+    - { id: pauli, titre: { fr: "Le principe d’exclusion de Pauli", en: "The Pauli exclusion principle" } }
+    - { id: bra-ket, titre: { fr: "La notation bra-ket", en: "Bra–ket notation" } }
+
+- id: phenomenes
+  numero: 3
+  accent: "#3fd0dc"
+  slug: { fr: phenomenes, en: phenomena }
+  titre: { fr: "Phénomènes", en: "Phenomena" }
+  description:
+    fr: "Les comportements étonnants que la quantique rend possibles."
+    en: "The surprising behaviours that quantum physics makes possible."
+  prevues:
+    - { id: effet-tunnel, titre: { fr: "L’effet tunnel", en: "Quantum tunnelling" } }
+    - { id: intrication, titre: { fr: "L’intrication", en: "Entanglement" } }
+    - { id: decoherence, titre: { fr: "La décohérence", en: "Decoherence" } }
+    - { id: effet-zenon, titre: { fr: "L’effet Zénon quantique", en: "The quantum Zeno effect" } }
+    - { id: effet-casimir, titre: { fr: "L’effet Casimir", en: "The Casimir effect" } }
+    - { id: supraconductivite, titre: { fr: "La supraconductivité", en: "Superconductivity" } }
+    - { id: superfluidite, titre: { fr: "La superfluidité", en: "Superfluidity" } }
+    - { id: condensat-bose-einstein, titre: { fr: "Le condensat de Bose-Einstein", en: "Bose–Einstein condensate" } }
+    - { id: effet-hall-quantique, titre: { fr: "L’effet Hall quantique", en: "The quantum Hall effect" } }
+    - { id: aharonov-bohm, titre: { fr: "L’effet Aharonov-Bohm", en: "The Aharonov–Bohm effect" } }
+
+- id: mesure-interpretations
+  numero: 4
+  accent: "#f27bbd"
+  slug: { fr: mesure-interpretations, en: measurement-interpretations }
+  titre: { fr: "Mesure et interprétations", en: "Measurement and interpretations" }
+  description:
+    fr: "Que se passe-t-il quand on mesure ? Ce qui est prouvé, et ce qui est débattu."
+    en: "What happens when we measure? What is proven, and what is debated."
+  prevues:
+    - { id: effet-observateur, titre: { fr: "L’« effet observateur »", en: "The “observer effect”" } }
+    - { id: effondrement, titre: { fr: "La mesure et l’effondrement", en: "Measurement and collapse" } }
+    - { id: chat-schrodinger, titre: { fr: "Le chat de Schrödinger", en: "Schrödinger’s cat" } }
+    - { id: epr, titre: { fr: "Le paradoxe EPR", en: "The EPR paradox" } }
+    - { id: variables-cachees, titre: { fr: "Les variables cachées", en: "Hidden variables" } }
+    - { id: inegalites-bell, titre: { fr: "Les inégalités de Bell", en: "Bell’s inequalities" } }
+    - { id: copenhague, titre: { fr: "L’interprétation de Copenhague", en: "The Copenhagen interpretation" } }
+    - { id: mondes-multiples, titre: { fr: "Les mondes multiples", en: "Many worlds" } }
+    - { id: bohm, titre: { fr: "La mécanique de Bohm", en: "Bohmian mechanics" } }
+
+- id: champs-particules
+  numero: 5
+  accent: "#56d98a"
+  slug: { fr: champs-particules, en: fields-particles }
+  titre: { fr: "Champs et particules", en: "Fields and particles" }
+  description:
+    fr: "Les particules vues comme des vibrations de champs, et le Modèle standard."
+    en: "Particles seen as ripples in fields, and the Standard Model."
+  prevues:
+    - { id: theorie-quantique-champs, titre: { fr: "La théorie quantique des champs", en: "Quantum field theory" } }
+    - { id: qed, titre: { fr: "L’électrodynamique quantique (QED)", en: "Quantum electrodynamics (QED)" } }
+    - { id: qcd, titre: { fr: "La chromodynamique quantique (QCD)", en: "Quantum chromodynamics (QCD)" } }
+    - { id: modele-standard, titre: { fr: "Le Modèle standard", en: "The Standard Model" } }
+    - { id: champ-higgs, titre: { fr: "Le champ de Higgs", en: "The Higgs field" } }
+    - { id: quarks, titre: { fr: "Les quarks", en: "Quarks" } }
+    - { id: leptons, titre: { fr: "Les leptons", en: "Leptons" } }
+    - { id: bosons, titre: { fr: "Les bosons", en: "Bosons" } }
+    - { id: antimatiere, titre: { fr: "L’antimatière", en: "Antimatter" } }
+    - { id: diagrammes-feynman, titre: { fr: "Les diagrammes de Feynman", en: "Feynman diagrams" } }
+
+- id: frontieres
+  numero: 6
+  accent: "#7fa6ff"
+  slug: { fr: frontieres, en: frontiers }
+  titre: { fr: "Frontières", en: "Frontiers" }
+  description:
+    fr: "Les questions ouvertes : ici, beaucoup d’idées restent spéculatives."
+    en: "Open questions: here, many ideas are still speculative."
+  prevues:
+    - { id: gravite-quantique, titre: { fr: "La gravité quantique", en: "Quantum gravity" } }
+    - { id: theorie-cordes, titre: { fr: "La théorie des cordes", en: "String theory" } }
+    - { id: gravite-boucles, titre: { fr: "La gravité quantique à boucles", en: "Loop quantum gravity" } }
+    - { id: rayonnement-hawking, titre: { fr: "Le rayonnement de Hawking", en: "Hawking radiation" } }
+    - { id: energie-vide, titre: { fr: "L’énergie du vide", en: "Vacuum energy" } }
+    - { id: cosmologie-quantique, titre: { fr: "La cosmologie quantique", en: "Quantum cosmology" } }
+
+- id: applications
+  numero: 7
+  accent: "#d2df5c"
+  slug: { fr: applications, en: applications }
+  titre: { fr: "Applications", en: "Applications" }
+  description:
+    fr: "La quantique au quotidien : dans ta poche, à l’hôpital, dans les labos."
+    en: "Quantum physics in everyday life: in your pocket, in hospitals, in labs."
+  prevues:
+    - { id: laser, titre: { fr: "Le laser", en: "The laser" } }
+    - { id: transistor, titre: { fr: "Le transistor", en: "The transistor" } }
+    - { id: irm, titre: { fr: "L’IRM", en: "MRI" } }
+    - { id: tep, titre: { fr: "La TEP", en: "PET scans" } }
+    - { id: horloges-atomiques, titre: { fr: "Les horloges atomiques", en: "Atomic clocks" } }
+    - { id: ordinateur-quantique, titre: { fr: "L’ordinateur quantique", en: "Quantum computers" } }
+    - { id: cryptographie-quantique, titre: { fr: "La cryptographie quantique", en: "Quantum cryptography" } }
+
+- id: ressources
+  numero: 8
+  accent: "#9cc7c1"
+  slug: { fr: ressources, en: resources }
+  titre: { fr: "Ressources", en: "Resources" }
+  description:
+    fr: "Expériences clés, histoire, physiciens, glossaire, et comment repérer la pseudo-science."
+    en: "Key experiments, history, physicists, glossary, and how to spot pseudoscience."
+  prevues:
+    - { id: experiences-cles, titre: { fr: "Les expériences clés", en: "Key experiments" } }
+    - { id: frise, titre: { fr: "La frise historique", en: "Timeline" } }
+    - { id: physiciens, titre: { fr: "Les physiciens", en: "The physicists" } }
+    - { id: glossaire, titre: { fr: "Le glossaire", en: "Glossary" } }
+    - { id: idees-recues-pseudo-science, titre: { fr: "Idées reçues et pseudo-science", en: "Myths and pseudoscience" } }
