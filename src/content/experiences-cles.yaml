@@ -1,0 +1,133 @@
+# Les expériences clés de la physique quantique.
+# Chaque expérience renvoie aux fiches qui la racontent en détail et en donnent les sources.
+# statut : demontre (résultat établi) — toutes les expériences listées ici ont été reproduites ou confirmées.
+- id: fentes-young-lumiere
+  annee: 1801
+  date: { fr: "vers 1801-1803", en: "around 1801–1803" }
+  nom: { fr: "Les fentes de Young", en: "Young’s double slit" }
+  qui: "Thomas Young"
+  question: { fr: "La lumière est-elle une onde ?", en: "Is light a wave?" }
+  resultat:
+    fr: "La lumière qui passe par deux fentes dessine des bandes claires et sombres : des interférences, la signature d’une onde."
+    en: "Light passing through two slits draws bright and dark bands: interference, the signature of a wave."
+  fiches: [fentes-young, dualite-onde-corpuscule]
+- id: geiger-marsden
+  annee: 1909
+  date: { fr: "1909", en: "1909" }
+  nom: { fr: "La feuille d’or", en: "The gold foil" }
+  qui: "Hans Geiger, Ernest Marsden, Ernest Rutherford"
+  question: { fr: "Comment la matière est-elle rangée dans l’atome ?", en: "How is matter arranged inside the atom?" }
+  resultat:
+    fr: "Quelques particules alpha rebondissent presque en arrière : la charge positive et presque toute la masse sont concentrées dans un minuscule noyau (interprétation de Rutherford, 1911)."
+    en: "A few alpha particles bounce almost straight back: the positive charge and nearly all the mass are packed into a tiny nucleus (Rutherford’s interpretation, 1911)."
+  fiches: [modeles-atome, atome]
+- id: millikan-photoelectrique
+  annee: 1916
+  date: { fr: "1916", en: "1916" }
+  nom: { fr: "La vérification de l’effet photoélectrique", en: "Testing the photoelectric effect" }
+  qui: "Robert Millikan"
+  question: { fr: "La lumière arrive-t-elle par paquets d’énergie ?", en: "Does light arrive in packets of energy?" }
+  resultat:
+    fr: "L’énergie des électrons arrachés dépend de la couleur de la lumière, pas de sa puissance, exactement comme Einstein l’avait prédit en 1905."
+    en: "The energy of the knocked-out electrons depends on the colour of the light, not its power, exactly as Einstein predicted in 1905."
+  fiches: [effet-photoelectrique, lumiere-photons]
+- id: stern-gerlach
+  annee: 1922
+  date: { fr: "1922", en: "1922" }
+  nom: { fr: "L’expérience de Stern et Gerlach", en: "The Stern–Gerlach experiment" }
+  qui: "Otto Stern, Walther Gerlach"
+  question: { fr: "Une propriété des atomes peut-elle ne prendre que quelques valeurs ?", en: "Can a property of atoms take only a few values?" }
+  resultat:
+    fr: "Des atomes d’argent traversant un aimant se séparent en deux taches seulement, au lieu d’une traînée continue : c’est la quantification, et ce qu’on comprendra être le spin."
+    en: "Silver atoms passing through a magnet split into just two spots instead of a continuous smear: this is quantisation, later understood to be spin."
+  fiches: [spin, quantification]
+- id: compton
+  annee: 1923
+  date: { fr: "1923", en: "1923" }
+  nom: { fr: "L’effet Compton", en: "The Compton effect" }
+  qui: "Arthur Compton"
+  question: { fr: "Les grains de lumière se comportent-ils comme des particules ?", en: "Do grains of light behave like particles?" }
+  resultat:
+    fr: "Des rayons X qui rebondissent sur des électrons changent de longueur d’onde comme des billes qui se cognent : le photon porte de l’énergie et de l’élan."
+    en: "X-rays bouncing off electrons change wavelength like colliding marbles: the photon carries energy and momentum."
+  fiches: [lumiere-photons]
+- id: davisson-germer
+  annee: 1927
+  date: { fr: "1927", en: "1927" }
+  nom: { fr: "Des électrons qui font des interférences", en: "Electrons that interfere" }
+  qui: "Clinton Davisson, Lester Germer"
+  question: { fr: "La matière est-elle aussi une onde ?", en: "Is matter a wave too?" }
+  resultat:
+    fr: "Des électrons renvoyés par un cristal de nickel forment une figure d’interférence : ils se comportent comme des ondes, comme l’avait proposé de Broglie."
+    en: "Electrons bounced off a nickel crystal form an interference pattern: they behave like waves, as de Broglie had proposed."
+  fiches: [dualite-onde-corpuscule]
+- id: lamb
+  annee: 1947
+  date: { fr: "1947", en: "1947" }
+  nom: { fr: "Le décalage de Lamb", en: "The Lamb shift" }
+  qui: "Willis Lamb, Robert Retherford"
+  question: { fr: "Le vide quantique a-t-il des effets mesurables ?", en: "Does the quantum vacuum have measurable effects?" }
+  resultat:
+    fr: "Deux niveaux d’énergie de l’hydrogène qui devaient être identiques sont légèrement décalés : un effet des fluctuations du vide, expliqué par l’électrodynamique quantique."
+    en: "Two energy levels of hydrogen that should have been identical are slightly shifted: an effect of vacuum fluctuations, explained by quantum electrodynamics."
+  fiches: [qed, theorie-quantique-champs]
+- id: aspect
+  annee: 1982
+  date: { fr: "1982", en: "1982" }
+  nom: { fr: "Les tests d’Aspect", en: "Aspect’s tests" }
+  qui: "Alain Aspect, Jean Dalibard, Gérard Roger"
+  question: { fr: "L’intrication peut-elle s’expliquer par des « instructions » cachées ?", en: "Can entanglement be explained by hidden “instructions”?" }
+  resultat:
+    fr: "En changeant les réglages pendant le vol des photons, l’équipe dépasse la limite de Bell : aucune explication locale à variables cachées ne convient. Les tests de 1972 et de 2015 vont dans le même sens."
+    en: "By switching the settings while the photons are in flight, the team exceeds Bell’s limit: no local hidden-variable explanation fits. The 1972 and 2015 tests point the same way."
+  fiches: [inegalites-bell, intrication, variables-cachees]
+- id: tonomura
+  annee: 1989
+  date: { fr: "1989", en: "1989" }
+  nom: { fr: "Un électron à la fois", en: "One electron at a time" }
+  qui: { fr: "L’équipe d’Akira Tonomura (Hitachi)", en: "Akira Tonomura’s team (Hitachi)" }
+  question: { fr: "Un électron seul interfère-t-il avec lui-même ?", en: "Does a single electron interfere with itself?" }
+  resultat:
+    fr: "Envoyés un par un, les électrons arrivent chacun en un point précis, mais les points finissent par dessiner des bandes d’interférence."
+    en: "Sent one by one, each electron lands at a single point, but the points end up drawing interference bands."
+  fiches: [fentes-young, superposition]
+- id: condensat
+  annee: 1995
+  date: { fr: "1995", en: "1995" }
+  nom: { fr: "Le premier condensat de Bose-Einstein", en: "The first Bose–Einstein condensate" }
+  qui: "Eric Cornell, Carl Wieman; Wolfgang Ketterle"
+  question: { fr: "Des milliers d’atomes peuvent-ils partager le même état quantique ?", en: "Can thousands of atoms share the same quantum state?" }
+  resultat:
+    fr: "Refroidis presque au zéro absolu, des atomes se rassemblent dans le même état : un objet quantique géant, prédit en 1924-1925."
+    en: "Cooled almost to absolute zero, atoms gather in the same state: a giant quantum object, predicted in 1924–1925."
+  fiches: [condensat-bose-einstein, bosons]
+- id: haroche-decoherence
+  annee: 1996
+  date: { fr: "1996", en: "1996" }
+  nom: { fr: "Regarder la décohérence se produire", en: "Watching decoherence happen" }
+  qui: { fr: "L’équipe de Serge Haroche et Jean-Michel Raimond (ENS, Paris)", en: "Serge Haroche and Jean-Michel Raimond’s team (ENS, Paris)" }
+  question: { fr: "Pourquoi ne voit-on pas de superpositions dans la vie courante ?", en: "Why don’t we see superpositions in everyday life?" }
+  resultat:
+    fr: "Une superposition préparée dans une cavité se défait peu à peu au contact de son environnement, au rythme prévu par la théorie."
+    en: "A superposition prepared in a cavity gradually falls apart through contact with its environment, at the rate theory predicts."
+  fiches: [decoherence, chat-schrodinger]
+- id: higgs
+  annee: 2012
+  date: { fr: "2012", en: "2012" }
+  nom: { fr: "Le boson de Higgs", en: "The Higgs boson" }
+  qui: { fr: "Expériences ATLAS et CMS, CERN", en: "ATLAS and CMS experiments, CERN" }
+  question: { fr: "Le champ qui donne leur masse aux particules élémentaires existe-t-il ?", en: "Does the field that gives elementary particles their mass exist?" }
+  resultat:
+    fr: "Une nouvelle particule d’environ 125 GeV est découverte au LHC : le boson de Higgs. (L’essentiel de la masse du proton vient pourtant de l’interaction forte.)"
+    en: "A new particle of about 125 GeV is discovered at the LHC: the Higgs boson. (Most of the proton’s mass still comes from the strong interaction.)"
+  fiches: [champ-higgs, origine-masse]
+- id: bell-2015
+  annee: 2015
+  date: { fr: "2015", en: "2015" }
+  nom: { fr: "Les tests de Bell sans échappatoire", en: "Loophole-free Bell tests" }
+  qui: { fr: "Équipes de Delft, Vienne et Boulder", en: "Teams in Delft, Vienna and Boulder" }
+  question: { fr: "Les anciens tests de Bell avaient-ils des failles ?", en: "Did the earlier Bell tests have loopholes?" }
+  resultat:
+    fr: "En fermant en même temps les principales échappatoires, trois expériences confirment que la nature viole les inégalités de Bell."
+    en: "By closing the main loopholes at the same time, three experiments confirm that nature violates Bell’s inequalities."
+  fiches: [inegalites-bell]

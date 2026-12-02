@@ -1,0 +1,25 @@
+---
+/** Cadre commun des pages de la section 8 : fil d'Ariane, titre, introduction, zone indexée par la recherche. */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ui, autreLangue, type Langue } from '../../i18n/ui';
+import { sectionsTriees, urlAccueil, urlSection, urlPageRessource } from '../../lib/contenu';
+
+interface Props { lang: Langue; id: string; titre: string; intro: string }
+const { lang, id, titre, intro } = Astro.props;
+const t = ui[lang];
+const sections = await sectionsTriees();
+const ressources = sections.find((s) => s.id === 'ressources')!;
+const urlAutre = urlPageRessource(autreLangue(lang), id, sections)!;
+---
+
+<BaseLayout lang={lang} titre={titre} description={intro} urlAutreLangue={urlAutre} accent={ressources.data.accent}>
+  <div class="mx-auto max-w-3xl px-5 pt-8 pb-20" data-pagefind-body data-pagefind-meta={`section:${ressources.data.titre[lang]}`}>
+    <nav aria-label={t.filAriane} class="mb-6 text-sm text-doux" data-pagefind-ignore>
+      <a href={urlAccueil(lang)} class="hover:text-texte">{t.accueil}</a> /
+      <a href={urlSection(lang, ressources)} class="hover:text-texte">{ressources.data.numero} · {ressources.data.titre[lang]}</a>
+    </nav>
+    <h1 class="text-4xl font-bold text-white sm:text-5xl">{titre}</h1>
+    <p class="mt-4 text-xl text-doux">{intro}</p>
+    <slot />
+  </div>
+</BaseLayout>

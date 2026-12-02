@@ -1,0 +1,270 @@
+# Les physiciens et physiciennes de la quantique : dates, apport principal, fiches liées.
+# deces absent = personne vivante à notre connaissance, ou date non renseignée : la page affiche « né(e) en ».
+# nobel : année(s) et discipline du prix Nobel, s'il y en a un.
+- id: young
+  nom: "Thomas Young"
+  naissance: 1773
+  deces: 1829
+  apport:
+    fr: "Montre avec deux fentes que la lumière fait des interférences, comme une onde."
+    en: "Shows with two slits that light makes interference patterns, like a wave."
+  fiches: [fentes-young]
+- id: planck
+  nom: "Max Planck"
+  naissance: 1858
+  deces: 1947
+  nobel: { annee: 1918, discipline: physique }
+  apport:
+    fr: "Explique la lumière des corps chauds en supposant que l’énergie s’échange par paquets : les quanta (1900)."
+    en: "Explains the light of hot bodies by assuming energy is exchanged in packets: quanta (1900)."
+  fiches: [corps-noir, quantification]
+- id: curie
+  nom: "Marie Curie"
+  naissance: 1867
+  deces: 1934
+  nobel: { annee: 1903, discipline: physique, autre: { annee: 1911, discipline: chimie } }
+  apport:
+    fr: "Étudie la radioactivité, découvre le polonium et le radium avec Pierre Curie (1898)."
+    en: "Studies radioactivity and discovers polonium and radium with Pierre Curie (1898)."
+  fiches: [radioactivite]
+- id: rutherford
+  nom: "Ernest Rutherford"
+  naissance: 1871
+  deces: 1937
+  nobel: { annee: 1908, discipline: chimie }
+  apport:
+    fr: "Découvre le noyau de l’atome (1911) à partir de l’expérience de la feuille d’or."
+    en: "Discovers the atomic nucleus (1911) from the gold foil experiment."
+  fiches: [modeles-atome, atome]
+- id: einstein
+  nom: "Albert Einstein"
+  naissance: 1879
+  deces: 1955
+  nobel: { annee: 1921, discipline: physique }
+  apport:
+    fr: "Explique l’effet photoélectrique par les grains de lumière (1905), prédit l’émission stimulée (1917) et soulève le paradoxe EPR (1935)."
+    en: "Explains the photoelectric effect with grains of light (1905), predicts stimulated emission (1917) and raises the EPR paradox (1935)."
+  fiches: [effet-photoelectrique, laser, epr]
+- id: bohr
+  nom: "Niels Bohr"
+  naissance: 1885
+  deces: 1962
+  nobel: { annee: 1922, discipline: physique }
+  apport:
+    fr: "Propose un atome à niveaux d’énergie (1913) et l’idée de complémentarité ; figure centrale de l’interprétation de Copenhague."
+    en: "Proposes an atom with energy levels (1913) and the idea of complementarity; a central figure of the Copenhagen interpretation."
+  fiches: [modeles-atome, complementarite, copenhague]
+- id: schrodinger
+  nom: "Erwin Schrödinger"
+  naissance: 1887
+  deces: 1961
+  nobel: { annee: 1933, discipline: physique }
+  apport:
+    fr: "Écrit l’équation qui décrit l’évolution de la fonction d’onde (1926) et imagine le célèbre chat (1935)."
+    en: "Writes the equation describing how the wave function evolves (1926) and imagines the famous cat (1935)."
+  fiches: [schrodinger, chat-schrodinger]
+- id: born
+  nom: "Max Born"
+  naissance: 1882
+  deces: 1970
+  nobel: { annee: 1954, discipline: physique }
+  apport:
+    fr: "Comprend que la fonction d’onde donne des probabilités : c’est la règle de Born (1926)."
+    en: "Understands that the wave function gives probabilities: the Born rule (1926)."
+  fiches: [fonction-onde]
+- id: de-broglie
+  nom: "Louis de Broglie"
+  naissance: 1892
+  deces: 1987
+  nobel: { annee: 1929, discipline: physique }
+  apport:
+    fr: "Propose que la matière, comme la lumière, se comporte aussi comme une onde (1924)."
+    en: "Proposes that matter, like light, also behaves like a wave (1924)."
+  fiches: [dualite-onde-corpuscule]
+- id: compton
+  nom: "Arthur Compton"
+  naissance: 1892
+  deces: 1962
+  nobel: { annee: 1927, discipline: physique }
+  apport:
+    fr: "Montre que les photons rebondissent sur les électrons comme des particules (1923)."
+    en: "Shows that photons bounce off electrons like particles (1923)."
+  fiches: [lumiere-photons]
+- id: bose
+  nom: "Satyendra Nath Bose"
+  naissance: 1894
+  deces: 1974
+  apport:
+    fr: "Trouve une nouvelle façon de compter les photons (1924), à l’origine du nom des bosons."
+    en: "Finds a new way of counting photons (1924), which gave bosons their name."
+  fiches: [bosons, condensat-bose-einstein]
+- id: pauli
+  nom: "Wolfgang Pauli"
+  naissance: 1900
+  deces: 1958
+  nobel: { annee: 1945, discipline: physique }
+  apport:
+    fr: "Énonce le principe d’exclusion (1925) et propose l’existence du neutrino (1930)."
+    en: "States the exclusion principle (1925) and proposes the existence of the neutrino (1930)."
+  fiches: [pauli, leptons]
+- id: heisenberg
+  nom: "Werner Heisenberg"
+  naissance: 1901
+  deces: 1976
+  nobel: { annee: 1932, discipline: physique }
+  apport:
+    fr: "Fonde la mécanique quantique (1925) et énonce le principe d’incertitude (1927)."
+    en: "Founds quantum mechanics (1925) and states the uncertainty principle (1927)."
+  fiches: [heisenberg]
+- id: fermi
+  nom: "Enrico Fermi"
+  naissance: 1901
+  deces: 1954
+  nobel: { annee: 1938, discipline: physique }
+  apport:
+    fr: "Décrit le comportement statistique des particules comme l’électron, qu’on appelle depuis fermions."
+    en: "Describes the statistical behaviour of particles such as the electron, since called fermions."
+  fiches: [pauli, bosons]
+- id: dirac
+  nom: "Paul Dirac"
+  naissance: 1902
+  deces: 1984
+  nobel: { annee: 1933, discipline: physique }
+  apport:
+    fr: "Réunit mécanique quantique et relativité (1928), ce qui prédit l’antimatière ; invente la notation bra-ket."
+    en: "Combines quantum mechanics and relativity (1928), which predicts antimatter; invents bra–ket notation."
+  fiches: [antimatiere, bra-ket]
+- id: gamow
+  nom: "George Gamow"
+  naissance: 1904
+  deces: 1968
+  apport:
+    fr: "Explique la radioactivité alpha par l’effet tunnel (1928)."
+    en: "Explains alpha radioactivity by tunnelling (1928)."
+  fiches: [effet-tunnel, radioactivite]
+- id: bardeen
+  nom: "John Bardeen"
+  naissance: 1908
+  deces: 1991
+  nobel: { annee: 1956, discipline: physique, autre: { annee: 1972, discipline: physique } }
+  apport:
+    fr: "Co-invente le transistor (1947), puis explique la supraconductivité (1957) : deux prix Nobel de physique."
+    en: "Co-invents the transistor (1947), then explains superconductivity (1957): two Nobel Prizes in Physics."
+  fiches: [transistor, supraconductivite]
+- id: landau
+  nom: "Lev Landau"
+  naissance: 1908
+  deces: 1968
+  nobel: { annee: 1962, discipline: physique }
+  apport:
+    fr: "Explique la superfluidité de l’hélium et décrit les niveaux d’énergie d’un électron dans un champ magnétique."
+    en: "Explains the superfluidity of helium and describes the energy levels of an electron in a magnetic field."
+  fiches: [superfluidite, effet-hall-quantique]
+- id: townes
+  nom: "Charles Townes"
+  naissance: 1915
+  deces: 2015
+  nobel: { annee: 1964, discipline: physique }
+  apport:
+    fr: "Construit le maser (1954), l’ancêtre du laser."
+    en: "Builds the maser (1954), the ancestor of the laser."
+  fiches: [laser]
+- id: bohm
+  nom: "David Bohm"
+  naissance: 1917
+  deces: 1992
+  apport:
+    fr: "Propose une interprétation où les particules ont toujours une position, guidées par une onde (1952)."
+    en: "Proposes an interpretation in which particles always have a position, guided by a wave (1952)."
+  fiches: [bohm, epr]
+- id: feynman
+  nom: "Richard Feynman"
+  naissance: 1918
+  deces: 1988
+  nobel: { annee: 1965, discipline: physique }
+  apport:
+    fr: "Invente ses diagrammes et contribue à l’électrodynamique quantique ; propose l’idée d’ordinateur quantique (1982)."
+    en: "Invents his diagrams and contributes to quantum electrodynamics; proposes the idea of a quantum computer (1982)."
+  fiches: [diagrammes-feynman, qed, ordinateur-quantique]
+- id: bell
+  nom: "John Stewart Bell"
+  naissance: 1928
+  deces: 1990
+  apport:
+    fr: "Trouve comment tester par l’expérience les théories à variables cachées locales (1964)."
+    en: "Finds how to test local hidden-variable theories by experiment (1964)."
+  fiches: [inegalites-bell, variables-cachees]
+- id: higgs
+  nom: "Peter Higgs"
+  naissance: 1929
+  deces: 2024
+  nobel: { annee: 2013, discipline: physique }
+  apport:
+    fr: "Fait partie des physiciens qui proposent en 1964 le mécanisme donnant leur masse aux particules élémentaires."
+    en: "One of the physicists who in 1964 proposed the mechanism giving elementary particles their mass."
+  fiches: [champ-higgs]
+- id: gell-mann
+  nom: "Murray Gell-Mann"
+  naissance: 1929
+  deces: 2019
+  nobel: { annee: 1969, discipline: physique }
+  apport:
+    fr: "Propose l’existence des quarks (1964, en même temps que George Zweig)."
+    en: "Proposes the existence of quarks (1964, at the same time as George Zweig)."
+  fiches: [quarks]
+- id: everett
+  nom: "Hugh Everett"
+  naissance: 1930
+  deces: 1982
+  apport:
+    fr: "Propose l’interprétation des mondes multiples (1957)."
+    en: "Proposes the many-worlds interpretation (1957)."
+  fiches: [mondes-multiples]
+- id: hawking
+  nom: "Stephen Hawking"
+  naissance: 1942
+  deces: 2018
+  apport:
+    fr: "Calcule qu’un trou noir devrait émettre un faible rayonnement d’origine quantique (1974), jamais observé à ce jour."
+    en: "Calculates that a black hole should give off faint radiation of quantum origin (1974), never observed so far."
+  fiches: [rayonnement-hawking]
+- id: clauser
+  nom: "John Clauser"
+  naissance: 1942
+  nobel: { annee: 2022, discipline: physique }
+  apport:
+    fr: "Réalise avec Stuart Freedman le premier test des inégalités de Bell (1972)."
+    en: "Carries out the first test of Bell’s inequalities with Stuart Freedman (1972)."
+  fiches: [inegalites-bell]
+- id: haroche
+  nom: "Serge Haroche"
+  naissance: 1944
+  nobel: { annee: 2012, discipline: physique }
+  apport:
+    fr: "Observe la décohérence en direct et manipule des photons sans les détruire."
+    en: "Watches decoherence as it happens and manipulates photons without destroying them."
+  fiches: [decoherence]
+- id: zeilinger
+  nom: "Anton Zeilinger"
+  naissance: 1945
+  nobel: { annee: 2022, discipline: physique }
+  apport:
+    fr: "Pionnier des expériences d’intrication et de téléportation quantique."
+    en: "A pioneer of entanglement and quantum teleportation experiments."
+  fiches: [intrication, inegalites-bell]
+- id: aspect
+  nom: "Alain Aspect"
+  naissance: 1947
+  nobel: { annee: 2022, discipline: physique }
+  apport:
+    fr: "Teste les inégalités de Bell en changeant les réglages pendant le vol des photons (1982)."
+    en: "Tests Bell’s inequalities by switching the settings while the photons are in flight (1982)."
+  fiches: [inegalites-bell, intrication]
+- id: strickland
+  nom: "Donna Strickland"
+  naissance: 1959
+  nobel: { annee: 2018, discipline: physique }
+  apport:
+    fr: "Met au point avec Gérard Mourou une méthode pour produire des impulsions laser ultra-courtes et ultra-intenses."
+    en: "Develops with Gérard Mourou a method for producing ultra-short, ultra-intense laser pulses."
+  fiches: [laser]

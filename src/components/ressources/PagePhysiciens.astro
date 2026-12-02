@@ -1,0 +1,50 @@
+---
+/** Page « Les physiciens » : src/content/physiciens.yaml, par date de naissance. */
+import { getCollection } from 'astro:content';
+import CadreRessource from './CadreRessource.astro';
+import { type Langue } from '../../i18n/ui';
+import { sectionsTriees, liensVers } from '../../lib/contenu';
+
+interface Props { lang: Langue }
+const { lang } = Astro.props;
+const t = {
+  fr: {
+    titre: 'Les physiciens',
+    intro: 'Quelques-unes des personnes qui ont bâti la physique quantique, de Thomas Young à aujourd’hui. La quantique est une œuvre collective : chaque idée a demandé le travail de beaucoup d’autres chercheurs et chercheuses.',
+    ne: 'naissance en',
+    nobel: { physique: 'Prix Nobel de physique', chimie: 'Prix Nobel de chimie' },
+    lire: 'Fiches :',
+  },
+  en: {
+    titre: 'The physicists',
+    intro: 'Some of the people who built quantum physics, from Thomas Young to today. Quantum physics is a collective achievement: every idea took the work of many other researchers.',
+    ne: 'born',
+    nobel: { physique: 'Nobel Prize in Physics', chimie: 'Nobel Prize in Chemistry' },
+    lire: 'Pages:',
+  },
+}[lang];
+const sections = await sectionsTriees();
+const personnes = (await getCollection('physiciens'))
+  .map((e) => ({ id: e.id, ...e.data }))
+  .sort((a, b) => a.naissance - b.naissance || a.nom.localeCompare(b.nom));
+const liens = await Promise.all(personnes.map((p) => liensVers(lang, p.fiches, sections)));
+---
+
+<CadreRessource lang={lang} id="physiciens" titre={t.titre} intro={t.intro}>
+  <ul class="mt-10 grid gap-5 sm:grid-cols-2">
+    {personnes.map((p, i) => (
+      <li id={p.id} class="rounded-2xl border border-ligne bg-ardoise-2 p-5">
+        <h2 class="text-xl font-bold text-white">{p.nom}</h2>
+        <p class="text-sm text-doux">{p.deces ? `${p.naissance} – ${p.deces}` : `${t.ne} ${p.naissance}`}</p>
+        {p.nobel && (
+          <p class="mt-1 text-sm" style="color:var(--accent)">
+            {t.nobel[p.nobel.discipline]} {p.nobel.annee}
+            {p.nobel.autre && <> · {t.nobel[p.nobel.autre.discipline]} {p.nobel.autre.annee}</>}
+          </p>
+        )}
+        <p class="mt-3">{p.apport[lang]}</p>
+        <p class="mt-2 text-base">{t.lire} {liens[i].map((l, j) => (<>{j > 0 && ' · '}<a href={l.href}>{l.titre}</a></>))}</p>
+      </li>
+    ))}
+  </ul>
+</CadreRessource>

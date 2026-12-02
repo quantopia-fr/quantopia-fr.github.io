@@ -1,0 +1,74 @@
+---
+/** Page « Idées reçues et pseudo-science » : src/content/pseudo-science.yaml + signes d'alerte. */
+import { getCollection } from 'astro:content';
+import CadreRessource from './CadreRessource.astro';
+import { ui, type Langue } from '../../i18n/ui';
+import { sectionsTriees, liensVers } from '../../lib/contenu';
+
+interface Props { lang: Langue }
+const { lang } = Astro.props;
+const u = ui[lang];
+const t = {
+  fr: {
+    titre: 'Idées reçues et pseudo-science',
+    intro: 'Le mot « quantique » est souvent utilisé pour vendre ou impressionner. Voici ce que la physique quantique ne dit pas, et comment repérer un discours qui l’utilise à tort.',
+    alerte: 'Les signes qui doivent alerter',
+    signes: [
+      'Le mot « quantique » sert à vendre un produit de santé, de bien-être ou de développement personnel.',
+      'On promet de guérir, de « rééquilibrer l’énergie » ou d’attirer la chance.',
+      'On parle de « vibrations », de « fréquences » ou d’« énergie » sans unité ni mesure.',
+      'L’esprit ou la pensée agiraient directement sur la matière.',
+      'Aucune publication dans une revue scientifique évaluée par des pairs n’est citée, ou la référence ne dit pas ce qu’on lui fait dire.',
+      'On invoque de grands noms (Einstein, Bohr…) au lieu de montrer des expériences.',
+    ],
+    idees: 'Ce que la quantique ne dit pas',
+    lire: 'Pour comprendre :',
+  },
+  en: {
+    titre: 'Myths and pseudoscience',
+    intro: 'The word “quantum” is often used to sell things or to impress. Here is what quantum physics does not say, and how to spot claims that misuse it.',
+    alerte: 'Warning signs',
+    signes: [
+      'The word “quantum” is used to sell a health, wellness or self-help product.',
+      'It promises to heal, to “rebalance energy” or to attract good luck.',
+      'It talks about “vibrations”, “frequencies” or “energy” with no units or measurements.',
+      'The mind or thoughts supposedly act directly on matter.',
+      'No publication in a peer-reviewed scientific journal is cited, or the reference does not say what it is claimed to say.',
+      'Famous names (Einstein, Bohr…) are invoked instead of showing experiments.',
+    ],
+    idees: 'What quantum physics does not say',
+    lire: 'To understand:',
+  },
+}[lang];
+const sections = await sectionsTriees();
+const idees = (await getCollection('pseudoScience')).map((e) => e.data).sort((a, b) => a.ordre - b.ordre);
+const liens = await Promise.all(idees.map((e) => liensVers(lang, e.fiches, sections)));
+---
+
+<CadreRessource lang={lang} id="idees-recues-pseudo-science" titre={t.titre} intro={t.intro}>
+  <section aria-labelledby="signes-alerte" class="mt-10 rounded-2xl border border-[#f5c76b]/40 bg-[#f5c76b]/5 p-6">
+    <h2 id="signes-alerte" class="text-2xl font-bold text-[#f5c76b]">{t.alerte}</h2>
+    <ul class="mt-4 list-disc space-y-2 pl-6">
+      {t.signes.map((s) => <li>{s}</li>)}
+    </ul>
+  </section>
+
+  <h2 class="mt-12 text-2xl font-bold text-white">{t.idees}</h2>
+  <ul class="mt-6 space-y-5">
+    {idees.map((e, i) => (
+      <li class="rounded-lg border border-ligne bg-ardoise-2 p-5">
+        <p class="m-0 flex gap-3 text-doux">
+          <span aria-hidden="true" class="font-bold text-[#ff9b8a]">✕</span>
+          <span><span class="sr-only" data-pagefind-ignore>{u.mythe} : </span><s class="decoration-[#ff9b8a]/60">{e.idee[lang]}</s></span>
+        </p>
+        <div class="mt-2 flex gap-3">
+          <span aria-hidden="true" class="font-bold" style="color: var(--accent)">✓</span>
+          <div>
+            <p class="m-0"><span class="sr-only" data-pagefind-ignore>{u.realite} : </span>{e.realite[lang]}</p>
+            <p class="mt-2 text-base">{t.lire} {liens[i].map((l, j) => (<>{j > 0 && ' · '}<a href={l.href}>{l.titre}</a></>))}</p>
+          </div>
+        </div>
+      </li>
+    ))}
+  </ul>
+</CadreRessource>

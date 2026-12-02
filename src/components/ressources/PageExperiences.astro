@@ -1,0 +1,48 @@
+---
+/** Page « Les expériences clés » : src/content/experiences-cles.yaml, par ordre chronologique. */
+import { getCollection } from 'astro:content';
+import CadreRessource from './CadreRessource.astro';
+import { type Langue } from '../../i18n/ui';
+import { sectionsTriees, liensVers } from '../../lib/contenu';
+
+interface Props { lang: Langue }
+const { lang } = Astro.props;
+const t = {
+  fr: {
+    titre: 'Les expériences clés',
+    intro: 'Les expériences qui ont construit la physique quantique. Pour chacune : la question posée, ce qu’on a observé, et les fiches qui la racontent en détail avec leurs sources.',
+    question: 'La question',
+    resultat: 'Ce qu’on a vu',
+    lire: 'Pour en savoir plus :',
+  },
+  en: {
+    titre: 'Key experiments',
+    intro: 'The experiments that built quantum physics. For each one: the question asked, what was observed, and the pages that tell the story in detail with their sources.',
+    question: 'The question',
+    resultat: 'What was seen',
+    lire: 'Find out more:',
+  },
+}[lang];
+const sections = await sectionsTriees();
+const experiences = (await getCollection('experiencesCles')).map((e) => e.data).sort((a, b) => a.annee - b.annee);
+const liens = await Promise.all(experiences.map((e) => liensVers(lang, e.fiches, sections)));
+---
+
+<CadreRessource lang={lang} id="experiences-cles" titre={t.titre} intro={t.intro}>
+  <ol class="mt-10 space-y-8">
+    {experiences.map((e, i) => (
+      <li class="rounded-2xl border border-ligne bg-ardoise-2 p-6" style="border-left:4px solid var(--accent)">
+        <p class="text-sm font-bold tracking-wide uppercase" style="color:var(--accent)">{e.date[lang]}</p>
+        <h2 class="mt-1 text-2xl font-bold text-white">{e.nom[lang]}</h2>
+        <p class="text-base text-doux">{typeof e.qui === 'string' ? e.qui : e.qui[lang]}</p>
+        <dl class="mt-4 space-y-3">
+          <div><dt class="text-sm font-bold text-doux">{t.question}</dt><dd class="mt-0.5">{e.question[lang]}</dd></div>
+          <div><dt class="text-sm font-bold text-doux">{t.resultat}</dt><dd class="mt-0.5">{e.resultat[lang]}</dd></div>
+        </dl>
+        <p class="mt-4 text-base">
+          {t.lire} {liens[i].map((l, j) => (<>{j > 0 && ' · '}<a href={l.href}>{l.titre}</a></>))}
+        </p>
+      </li>
+    ))}
+  </ol>
+</CadreRessource>

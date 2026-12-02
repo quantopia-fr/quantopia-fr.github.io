@@ -91,4 +91,37 @@ const nouveautes = defineCollection({
   }),
 });
 
-export const collections = { sections, fiches, glossaire, frise, nouveautes };
+/** Section 8 : expériences clés, physiciens, idées reçues et pseudo-science (pages à gabarit propre). */
+const texteOuFrEn = z.union([z.string(), texteFrEn]);
+const experiencesCles = defineCollection({
+  loader: file('src/content/experiences-cles.yaml'),
+  schema: z.object({
+    annee: z.number().int(),
+    date: texteFrEn,
+    nom: texteFrEn,
+    qui: texteOuFrEn,
+    question: texteFrEn,
+    resultat: texteFrEn,
+    fiches: z.array(z.string()).min(1),
+  }),
+});
+const nobel = z.object({ annee: z.number().int(), discipline: z.enum(['physique', 'chimie']) });
+const physiciens = defineCollection({
+  loader: file('src/content/physiciens.yaml'),
+  schema: z.object({
+    nom: z.string(),
+    naissance: z.number().int(),
+    deces: z.number().int().optional(),
+    nobel: nobel.extend({ autre: nobel.optional() }).optional(),
+    apport: texteFrEn,
+    fiches: z.array(z.string()).min(1),
+  }),
+});
+const pseudoScience = defineCollection({
+  loader: file('src/content/pseudo-science.yaml', {
+    parser: (texte) => (parse(texte) as any[]).map((e, i) => ({ ...e, ordre: i })),
+  }),
+  schema: z.object({ ordre: z.number().int(), idee: texteFrEn, realite: texteFrEn, fiches: z.array(z.string()).min(1) }),
+});
+
+export const collections = { sections, fiches, glossaire, frise, nouveautes, experiencesCles, physiciens, pseudoScience };

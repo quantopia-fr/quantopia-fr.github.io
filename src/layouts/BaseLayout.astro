@@ -57,7 +57,11 @@ const alternative = new URL(urlAutreLangue, Astro.site);
     <meta property="og:url" content={canonique} />
     <meta property="og:locale" content={lang === 'fr' ? 'fr_FR' : 'en_GB'} />
     <meta property="og:locale:alternate" content={lang === 'fr' ? 'en_GB' : 'fr_FR'} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={new URL(`/partage-${lang}.png`, Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${nomSite[lang]} : ${accroche[lang]}`} />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />

@@ -61,6 +61,8 @@ src/content/fiches/{fr,en}/<id-section>/<slug>.mdx
 src/content/glossaire.yaml       glossaire FR/EN (ids utilisés par <Terme id>)
 src/content/frise.yaml           frise historique (chaque date renvoie à des fiches qui la sourcent)
 src/content/nouveautes.yaml      mises à jour datées (page Nouveautés, alimentée par la veille)
+src/content/{experiences-cles,physiciens,pseudo-science}.yaml  pages de la section 8 (chaque entrée renvoie à des fiches)
+scripts/image-partage.mjs        génère public/partage-{fr,en}.png (image Open Graph)
 src/components/ressources/       pages à gabarit propre de la section 8 (Glossaire, Frise) ; slugs dans `pagesRessources` (contenu.ts)
 src/components/ui/Recherche.astro  recherche Pagefind (index construit après le build)
 docs/veille-scientifique.md      cahier des charges de la tâche de veille

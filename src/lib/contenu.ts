@@ -45,6 +45,9 @@ export function sectionDe(id: string, sections: Section[]): Section | undefined 
 export const pagesRessources: Record<string, Record<Langue, string>> = {
   glossaire: { fr: 'glossaire', en: 'glossary' },
   frise: { fr: 'frise', en: 'timeline' },
+  'experiences-cles': { fr: 'experiences-cles', en: 'key-experiments' },
+  physiciens: { fr: 'physiciens', en: 'physicists' },
+  'idees-recues-pseudo-science': { fr: 'idees-recues-pseudo-science', en: 'myths-and-pseudoscience' },
 };
 
 export function urlPageRessource(lang: Langue, id: string, sections: Section[]): string | undefined {
@@ -75,3 +78,11 @@ export function cleTri(texte: string): string {
 
 export const urlRecherche = (lang: Langue) => `/${lang}/${lang === 'fr' ? 'recherche' : 'search'}/`;
 export const urlNouveautes = (lang: Langue) => `/${lang}/${lang === 'fr' ? 'nouveautes' : 'whats-new'}/`;
+
+/** Liens (url + titre) vers une liste d'ids du plan, pour les pages Ressources. */
+export async function liensVers(lang: Langue, ids: string[], sections: Section[]) {
+  const fiches = await fichesParId(lang);
+  return Promise.all(
+    ids.map(async (id) => ({ href: (await urlId(lang, id, sections))!, titre: fiches.get(id)?.data.titre ?? titrePrevu(id, lang, sections) ?? id })),
+  );
+}

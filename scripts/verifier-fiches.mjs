@@ -96,6 +96,22 @@ for (const n of nouveautes) {
   for (const f of n.fiches ?? []) if (!plan.has(f)) erreurs.push(`nouveautes.yaml : « ${n.id} » renvoie à une fiche inconnue « ${f} »`);
 }
 
+for (const [fichier, champs] of [
+  ['experiences-cles.yaml', ['nom', 'question', 'resultat', 'date']],
+  ['physiciens.yaml', ['apport']],
+  ['pseudo-science.yaml', ['idee', 'realite']],
+]) {
+  const liste = parse(readFileSync(join(racine, 'src/content', fichier), 'utf8')) ?? [];
+  const ids = new Set();
+  for (const e of liste) {
+    if (ids.has(e.id)) erreurs.push(`${fichier} : id « ${e.id} » en double`);
+    ids.add(e.id);
+    for (const c of champs) if (!e[c]?.fr || !e[c]?.en) erreurs.push(`${fichier} : « ${e.id} » — ${c} FR + EN requis`);
+    if (!e.fiches?.length) erreurs.push(`${fichier} : « ${e.id} » sans fiche liée`);
+    for (const f of e.fiches ?? []) if (!plan.has(f)) erreurs.push(`${fichier} : « ${e.id} » renvoie à une fiche inconnue « ${f} »`);
+  }
+}
+
 const total = parLangue.fr.size + parLangue.en.size;
 for (const a of avertissements) console.warn(`  ⚠ ${a}`);
 for (const e of erreurs) console.error(`  ✗ ${e}`);

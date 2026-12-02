@@ -1,0 +1,83 @@
+# Idées reçues et pseudo-science : ce que la physique quantique ne dit PAS.
+# Chaque entrée renvoie aux fiches qui expliquent ce qui est vrai (et qui citent leurs sources).
+# Ne viser aucune personne, marque ou entreprise : on corrige des idées, pas des gens.
+- id: conscience
+  idee:
+    fr: "La physique quantique prouve que notre conscience crée la réalité."
+    en: "Quantum physics proves that our consciousness creates reality."
+  realite:
+    fr: "En physique quantique, « observer » veut dire interagir : un détecteur, une molécule d’air ou un grain de lumière suffisent. Aucune expérience n’a montré qu’un esprit humain joue un rôle particulier."
+    en: "In quantum physics, “observing” means interacting: a detector, an air molecule or a grain of light is enough. No experiment has shown that a human mind plays any special role."
+  fiches: [effet-observateur, decoherence, effondrement]
+- id: guerison
+  idee:
+    fr: "Les soins « quantiques » guérissent en rééquilibrant les vibrations ou l’énergie du corps."
+    en: "“Quantum” therapies heal by rebalancing the body’s vibrations or energy."
+  realite:
+    fr: "Aucune étude sérieuse n’a montré d’effet de ces soins au-delà de l’effet placebo. Les vrais usages médicaux de la physique quantique existent, mais ce sont l’IRM, la TEP et les lasers."
+    en: "No serious study has shown any effect of these therapies beyond the placebo effect. Real medical uses of quantum physics do exist: MRI, PET scans and lasers."
+  fiches: [irm, tep, laser]
+- id: objets
+  idee:
+    fr: "Un bracelet, une eau ou un pendentif « quantique » protège ou donne de l’énergie."
+    en: "A “quantum” bracelet, water or pendant protects you or gives you energy."
+  realite:
+    fr: "Ajouter le mot « quantique » à un objet ne lui donne aucune propriété. Les effets quantiques utiles (dans un laser, une puce ou une horloge atomique) demandent des dispositifs précis, souvent très froids ou très isolés."
+    en: "Adding the word “quantum” to an object gives it no properties. Useful quantum effects (in a laser, a chip or an atomic clock) require precise devices, often very cold or very isolated."
+  fiches: [decoherence, horloges-atomiques, transistor]
+- id: telepathie
+  idee:
+    fr: "L’intrication permet la télépathie ou d’envoyer des messages plus vite que la lumière."
+    en: "Entanglement allows telepathy or sending messages faster than light."
+  realite:
+    fr: "Les résultats de deux particules intriquées sont liés, mais chacun pris seul est du pur hasard. On ne peut s’en servir pour envoyer aucun message : il faut toujours un échange ordinaire, pas plus rapide que la lumière."
+    en: "The results of two entangled particles are linked, but each one on its own is pure chance. It cannot be used to send any message: an ordinary exchange, no faster than light, is always needed."
+  fiches: [intrication, epr, cryptographie-quantique]
+- id: tout-possible
+  idee:
+    fr: "En quantique, tout est possible : il suffit d’y croire pour attirer ce qu’on veut."
+    en: "In quantum physics anything is possible: believing is enough to attract what you want."
+  realite:
+    fr: "La physique quantique est l’une des théories les plus précises jamais testées. Ses probabilités suivent des règles mathématiques strictes, et nos pensées n’y figurent nulle part."
+    en: "Quantum physics is one of the most precisely tested theories ever. Its probabilities follow strict mathematical rules, and our thoughts appear nowhere in them."
+  fiches: [superposition, fonction-onde, qed]
+- id: incertitude
+  idee:
+    fr: "Le principe d’incertitude montre qu’on ne peut rien savoir avec certitude, donc que toutes les opinions se valent."
+    en: "The uncertainty principle shows that nothing can be known for sure, so all opinions are equally valid."
+  realite:
+    fr: "Il dit seulement que certaines paires de grandeurs (comme la position et la vitesse d’une particule) ne peuvent pas être toutes les deux parfaitement précises en même temps. Il permet des calculs d’une précision remarquable."
+    en: "It only says that certain pairs of quantities (like a particle’s position and speed) cannot both be perfectly precise at the same time. It allows remarkably precise calculations."
+  fiches: [heisenberg]
+- id: saut
+  idee:
+    fr: "Un « saut quantique » est un énorme bond en avant."
+    en: "A “quantum leap” is a huge leap forward."
+  realite:
+    fr: "C’est l’inverse : un saut quantique est le plus petit changement d’énergie possible, par exemple un électron qui passe d’un niveau à un autre dans un atome."
+    en: "It is the opposite: a quantum leap is the smallest possible change of energy, for example an electron moving from one level to another in an atom."
+  fiches: [niveaux-energie, quantification]
+- id: chat
+  idee:
+    fr: "Le chat de Schrödinger montre qu’un vrai chat peut être à la fois mort et vivant."
+    en: "Schrödinger’s cat shows that a real cat can be both dead and alive."
+  realite:
+    fr: "C’est une expérience imaginaire, inventée pour montrer qu’on ne peut pas appliquer naïvement la superposition à un gros objet. Un chat interagit sans cesse avec son environnement : la décohérence fait disparaître la superposition presque instantanément."
+    en: "It is a thought experiment, invented to show that superposition cannot be naively applied to a large object. A cat constantly interacts with its surroundings: decoherence makes the superposition vanish almost instantly."
+  fiches: [chat-schrodinger, decoherence]
+- id: energie-libre
+  idee:
+    fr: "On peut tirer une énergie gratuite et infinie du vide quantique."
+    en: "Free, unlimited energy can be drawn from the quantum vacuum."
+  realite:
+    fr: "Le vide quantique a des effets mesurables, comme l’effet Casimir, mais aucune machine ne peut en extraire de l’énergie en continu : la conservation de l’énergie s’applique toujours."
+    en: "The quantum vacuum has measurable effects, like the Casimir effect, but no machine can draw energy from it continuously: conservation of energy always applies."
+  fiches: [effet-casimir, energie-vide]
+- id: ordinateur
+  idee:
+    fr: "Les ordinateurs quantiques peuvent déjà tout calculer et casser tous les codes secrets."
+    en: "Quantum computers can already calculate anything and break every secret code."
+  realite:
+    fr: "Ils n’accélèrent que certains problèmes, et les machines actuelles sont encore trop petites et trop imparfaites pour casser les codes utilisés aujourd’hui."
+    en: "They only speed up certain problems, and today’s machines are still too small and too imperfect to break the codes used today."
+  fiches: [ordinateur-quantique, cryptographie-quantique]
