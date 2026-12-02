@@ -1,0 +1,112 @@
+---
+id: tableau-periodique
+lang: en
+slug: periodic-table
+section: briques-matiere
+ordre: 3
+titre: "The periodic table"
+enUnePhrase: "The periodic table arranges the 118 known kinds of atoms; its shape comes from the way electrons settle around the nucleus."
+statut: demontre
+schema: tableau-periodique
+voisines: [atome, pauli, niveaux-energie, liaisons, spin, particules-de-base]
+sources:
+  - titre: "The High-Frequency Spectra of the Elements"
+    auteur: "H. G. J. Moseley"
+    annee: 1913
+    detail: "Philosophical Magazine, series 6, vol. 26, p. 1024"
+  - titre: "Names and symbols of the elements with atomic numbers 113, 115, 117 and 118 (IUPAC Recommendations 2016)"
+    auteur: "IUPAC"
+    annee: 2016
+    detail: "Pure and Applied Chemistry 88, 1225"
+    url: "https://iupac.org/iupac-announces-the-names-of-the-elements-113-115-117-and-118/"
+  - titre: "The Periodic Table: Its Story and Its Significance"
+    auteur: "E. R. Scerri"
+    detail: "Oxford University Press"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+In a library, books are arranged so they are easy to find: comics together, dictionaries together.
+
+Chemists did the same with the kinds of atoms, the **elements**. We know **118** of them. The periodic table arranges them in a big grid:
+
+- each box holds one element, numbered by its number of protons: 1 for hydrogen, 2 for helium, 6 for carbon… up to 118;
+- the grid is filled row by row, from left to right, the way you write;
+- and here is the surprise: **elements in the same column are alike**. They react in the same way, like members of one family.
+
+This arrangement works so well that it made it possible to predict elements nobody had found yet.
+
+</Simple>
+
+<Vraiment>
+
+**An element’s number is its number of protons**, called its <Terme def="The number of protons in an atom’s nucleus. It decides which element the atom is.">atomic number</Terme>. A neutral atom has as many electrons as protons. It is the electrons, especially the ones furthest from the nucleus, that decide how an atom behaves with its neighbours.
+
+**Why families?** This is quantum physics. Around the nucleus, electrons cannot sit just anywhere: they occupy well-defined “places”, grouped into <Terme def="A group of possible places for electrons, at roughly the same distance from the nucleus and with roughly the same energy.">shells</Terme>. And a quantum rule, the <Lien id="pauli">Pauli exclusion principle</Lien>, forbids two electrons from occupying exactly the same place. So the electrons fill the shells one by one, like the seats in a cinema.
+
+Moving on to the next row of the table means starting a new shell. Elements in the same column therefore have **the same number of electrons in their outer shell**. And that shell is what drives chemistry:
+
+- **the first column** (lithium, sodium, potassium…): a single electron in the outer shell, which they give away very easily. These metals react violently with water;
+- **the last column** (helium, neon, argon…): the outer shell is full. These gases react with almost nothing: they are called the noble gases.
+
+**Why rows of different lengths?** The rows hold 2, 8, 8, 18, 18, 32 and then 32 elements. These numbers come straight from the quantum calculation of the places available to electrons. The “step” at the top of the table and the two separate rows at the bottom (placed there so the table fits on a page) reflect the different kinds of places.
+
+Some elements exist in nature. The heaviest ones were made in the laboratory, often just a few atoms, which vanish in a fraction of a second. The last ones were named in 2016: nihonium (113), moscovium (115), tennessine (117) and oganesson (118).
+
+</Vraiment>
+
+<Experience>
+
+**Elements predicted before being discovered.** In 1869, the Russian chemist Dmitri Mendeleev arranged the elements known at the time by mass and by resemblance. He left some boxes **empty**, claiming they belonged to elements not yet discovered. He even described their properties in advance.
+
+Later discoveries proved him right: gallium in 1875 (by Paul-Émile Lecoq de Boisbaudran, in France), scandium in 1879, then germanium in 1886. Their properties closely matched his predictions.
+
+**The real ordering rule.** In 1913, the British physicist Henry Moseley measured the X-rays given off by different elements. He showed that what really matters is not mass but the charge of the nucleus, that is, the number of protons. This corrected a few inversions in Mendeleev’s table.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="Elements are arranged by mass.">
+
+They are arranged by number of protons. Most of the time it comes to the same thing, but not always: argon (18 protons) is heavier than potassium (19 protons), yet it comes before it.
+
+</Mythe>
+
+<Mythe idee="The table is finished: there will never be an element 119.">
+
+The seventh row has been complete since 2016, but nothing forbids heavier elements. Laboratories are trying to make elements 119 and 120. Neither has been observed so far.
+
+</Mythe>
+
+<Mythe idee="Electrons run around shells as if on rails.">
+
+The word “shell” is an image. Electrons have no path: each “place” is a probability cloud, with a precise shape and energy.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+Electron places are labelled by quantum numbers: $n$ (the shell, $1, 2, 3\ldots$), $\ell$ (the shape, from $0$ to $n-1$), $m_\ell$ (the orientation, from $-\ell$ to $+\ell$) and spin ($\pm\tfrac12$).
+
+A subshell of type $\ell$ holds at most
+
+$$
+2\,(2\ell + 1) \text{ electrons:} \quad s\,(\ell = 0): 2, \quad p\,(\ell=1): 6, \quad d\,(\ell=2): 10, \quad f\,(\ell=3): 14
+$$
+
+and a complete shell $n$ holds at most $2n^2$.
+
+Subshells fill, approximately, in increasing order of $n + \ell$ (the Madelung rule):
+
+$$
+1s,\ 2s,\ 2p,\ 3s,\ 3p,\ 4s,\ 3d,\ 4p,\ 5s,\ 4d,\ 5p,\ 6s,\ 4f,\ 5d,\ 6p,\ 7s,\ 5f,\ 6d,\ 7p
+$$
+
+Hence the row lengths: $2 = 2$, $8 = 2 + 6$, $18 = 2 + 10 + 6$, $32 = 2 + 14 + 10 + 6$. The $s$, $p$, $d$ and $f$ blocks of the table (the colours in the diagram) match the subshell being filled. The rule has a few exceptions (chromium and copper, for example).
+
+</PlusLoin>

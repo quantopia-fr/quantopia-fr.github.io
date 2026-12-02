@@ -2,6 +2,15 @@
 /** Choisit ce qui s'affiche en haut d'une fiche, d'après le champ `schema` du frontmatter :
  *  un schéma SVG animé, ou une simulation interactive (chargée à la demande). */
 import NuageElectronique from './NuageElectronique.astro';
+import ProtonQuarks from './ProtonQuarks.astro';
+import TableauPeriodique from './TableauPeriodique.astro';
+import ModelesAtome from './ModelesAtome.astro';
+import EchelleNiveaux from './EchelleNiveaux.astro';
+import LiaisonH2 from './LiaisonH2.astro';
+import SpectreLumiere from './SpectreLumiere.astro';
+import QuatreForces from './QuatreForces.astro';
+import DemiVie from './DemiVie.astro';
+import MasseProton from './MasseProton.astro';
 import Simulation from '../simulations/Simulation.astro';
 import { simulationParId } from '../../simulations/registre';
 
@@ -9,6 +18,15 @@ interface Props { nom: string }
 const { nom } = Astro.props;
 const schemas: Record<string, any> = {
   'nuage-electronique': NuageElectronique,
+  'proton-quarks': ProtonQuarks,
+  'tableau-periodique': TableauPeriodique,
+  'modeles-atome': ModelesAtome,
+  'echelle-niveaux': EchelleNiveaux,
+  'liaison-h2': LiaisonH2,
+  'spectre-lumiere': SpectreLumiere,
+  'quatre-forces': QuatreForces,
+  'demi-vie': DemiVie,
+  'masse-proton': MasseProton,
 };
 const Composant = schemas[nom];
 const estSimulation = !!simulationParId(nom);

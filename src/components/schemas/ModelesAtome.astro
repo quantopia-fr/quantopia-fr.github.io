@@ -1,0 +1,116 @@
+---
+/** Schéma animé : les quatre grands modèles de l'atome, dans l'ordre historique.
+ *  Dalton (bille), Thomson (« gâteau aux raisins »), Rutherford-Bohr (orbites), modèle quantique (nuage).
+ *  Le nuage reprend la densité 1s de l'hydrogène : r tiré selon r² e^(−2r/a₀). */
+import FigureSchema from './FigureSchema.astro';
+import { estLangue } from '../../i18n/ui';
+const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
+const t = {
+  fr: {
+    titre: 'Quatre modèles de l’atome',
+    legende:
+      'De gauche à droite : la bille pleine de Dalton (1808) ; le « gâteau aux raisins » de Thomson (1904), des électrons dans une pâte positive ; le modèle planétaire de Rutherford et Bohr (1911-1913), des électrons sur des orbites ; le modèle quantique (1926), un noyau entouré d’un nuage de probabilité. Seul le dernier est utilisé aujourd’hui.',
+    noms: ['Bille', 'Gâteau aux raisins', 'Orbites', 'Nuage'],
+    annees: ['Dalton · 1808', 'Thomson · 1904', 'Rutherford, Bohr · 1913', 'Schrödinger · 1926'],
+  },
+  en: {
+    titre: 'Four models of the atom',
+    legende:
+      'From left to right: Dalton’s solid ball (1808); Thomson’s “plum pudding” (1904), electrons in a positive dough; Rutherford and Bohr’s planetary model (1911–1913), electrons on orbits; the quantum model (1926), a nucleus surrounded by a probability cloud. Only the last one is used today.',
+    noms: ['Ball', 'Plum pudding', 'Orbits', 'Cloud'],
+    annees: ['Dalton · 1808', 'Thomson · 1904', 'Rutherford, Bohr · 1913', 'Schrödinger · 1926'],
+  },
+}[lang];
+
+let graine = 7;
+const alea = () => ((graine = (graine * 16807) % 2147483647) - 1) / 2147483646;
+const raisins = Array.from({ length: 9 }, (_, i) => {
+  const a = (i / 9) * 2 * Math.PI + alea();
+  const r = 18 + alea() * 38;
+  return { x: r * Math.cos(a), y: r * Math.sin(a), d: (alea() * 2).toFixed(2) };
+});
+const nuage = Array.from({ length: 140 }, () => {
+  const r = Math.min(-0.5 * (Math.log(alea()) + Math.log(alea()) + Math.log(alea())), 4.5) * 16;
+  const cosT = 2 * alea() - 1;
+  const sinT = Math.sqrt(1 - cosT * cosT);
+  const phi = 2 * Math.PI * alea();
+  return { x: r * sinT * Math.cos(phi), y: r * sinT * Math.sin(phi), d: (alea() * 5).toFixed(2), du: (2.5 + alea() * 3).toFixed(2) };
+});
+---
+
+<FigureSchema id="modeles-atome" titre={t.titre} legende={t.legende} viewBox="0 0 800 240" largeur="2xl">
+  <defs>
+    <radialGradient id="ma-bille" cx=".35" cy=".35">
+      <stop offset="0" stop-color="#fff2d6"></stop>
+      <stop offset=".5" stop-color="var(--accent)"></stop>
+      <stop offset="1" stop-color="#6b4a14"></stop>
+    </radialGradient>
+    <radialGradient id="ma-pate">
+      <stop offset="0" stop-color="#ff8f66" stop-opacity=".55"></stop>
+      <stop offset="1" stop-color="#ff8f66" stop-opacity=".2"></stop>
+    </radialGradient>
+  </defs>
+
+  <!-- 1. Dalton -->
+  <g transform="translate(100,100)">
+    <circle r="55" fill="url(#ma-bille)"></circle>
+  </g>
+
+  <!-- 2. Thomson -->
+  <g transform="translate(300,100)">
+    <circle r="68" fill="url(#ma-pate)" stroke="#ff8f66" stroke-opacity=".6"></circle>
+    <text x="-50" y="-36" class="plus">+</text><text x="40" y="44" class="plus">+</text><text x="-44" y="50" class="plus">+</text><text x="34" y="-40" class="plus">+</text>
+    {raisins.map((r) => (
+      <circle cx={r.x.toFixed(1)} cy={r.y.toFixed(1)} r="6" class="electron raisin" style={`animation-delay:-${r.d}s`}></circle>
+    ))}
+  </g>
+
+  <!-- 3. Rutherford-Bohr -->
+  <g transform="translate(500,100)">
+    <circle r="32" class="orbite"></circle>
+    <circle r="62" class="orbite"></circle>
+    <circle r="5" fill="#ffd9a0"></circle>
+    <g class="tourne lent"><circle cx="62" cy="0" r="6" class="electron"></circle></g>
+    <g class="tourne"><circle cx="0" cy="-32" r="6" class="electron"></circle></g>
+  </g>
+
+  <!-- 4. Nuage quantique -->
+  <g transform="translate(700,100)">
+    {nuage.map((p) => (
+      <circle cx={p.x.toFixed(1)} cy={p.y.toFixed(1)} r="1.6" class="point" style={`animation-delay:-${p.d}s;animation-duration:${p.du}s`}></circle>
+    ))}
+    <circle r="4" fill="#ffd9a0"></circle>
+  </g>
+
+  {t.noms.map((n, i) => (
+    <g transform={`translate(${100 + i * 200},200)`}>
+      <text text-anchor="middle" class="nom">{n}</text>
+      <text y="22" text-anchor="middle" class="annee">{t.annees[i]}</text>
+    </g>
+  ))}
+  <g class="fleches">
+    <path d="M182,100 h20 m-6,-5 l6,5 l-6,5"></path>
+    <path d="M382,100 h20 m-6,-5 l6,5 l-6,5"></path>
+    <path d="M582,100 h20 m-6,-5 l6,5 l-6,5"></path>
+  </g>
+</FigureSchema>
+
+<style>
+  .electron { fill: #cfe0ff; }
+  .plus { fill: #ffd9a0; font-size: 16px; font-weight: 700; }
+  .orbite { fill: none; stroke: #cfe0ff; stroke-opacity: .35; stroke-dasharray: 4 4; }
+  .nom { fill: #ebe7df; font-size: 17px; font-weight: 700; }
+  .annee { fill: #b4b9c4; font-size: 13px; }
+  .fleches path { fill: none; stroke: #b4b9c4; stroke-width: 2; }
+  .tourne { animation: tourne 3s linear infinite; }
+  .tourne.lent { animation-duration: 7s; }
+  .raisin { animation: tremble 1.8s ease-in-out infinite alternate; }
+  .point { fill: #e6f0ff; opacity: .15; animation: scintille 4s ease-in-out infinite; }
+  @keyframes tourne { to { transform: rotate(360deg); } }
+  @keyframes tremble { to { transform: translate(2px, -2px); } }
+  @keyframes scintille { 0%, 100% { opacity: .08; } 50% { opacity: .9; } }
+  @media (prefers-reduced-motion: reduce) {
+    .tourne, .raisin, .point { animation: none; }
+    .point { opacity: .55; }
+  }
+</style>

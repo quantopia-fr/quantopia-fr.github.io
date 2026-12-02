@@ -1,0 +1,124 @@
+---
+id: radioactivite
+lang: fr
+slug: radioactivite
+section: briques-matiere
+ordre: 10
+titre: "La radioactivité"
+enUnePhrase: "Certains noyaux d’atomes sont instables : un jour, au hasard, ils se transforment en lançant un rayonnement."
+statut: demontre
+schema: demi-vie
+voisines: [effet-tunnel, forces-fondamentales, particules-de-base, atome, tep, antimatiere]
+sources:
+  - titre: "Prix Nobel de physique 1903 (H. Becquerel ; P. Curie et M. Curie)"
+    auteur: "Fondation Nobel"
+    url: "https://www.nobelprize.org/prizes/physics/1903/summary/"
+  - titre: "The Cause and Nature of Radioactivity"
+    auteur: "E. Rutherford, F. Soddy"
+    annee: 1902
+    detail: "Philosophical Magazine, série 6, vol. 4, p. 370 et 569"
+  - titre: "The Quantum Theory of Nuclear Disintegration"
+    auteur: "G. Gamow"
+    annee: 1928
+    detail: "Nature 122, 805"
+  - titre: "Quantum Mechanics and Radioactive Disintegration"
+    auteur: "R. W. Gurney, E. U. Condon"
+    annee: 1928
+    detail: "Nature 122, 439"
+  - titre: "NuDat (demi-vies des noyaux)"
+    auteur: "National Nuclear Data Center, Brookhaven"
+    url: "https://www.nndc.bnl.gov/nudat3/"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+Imagine un grand sac de pop-corn dans le micro-ondes. Les grains éclatent un par un, au hasard. Impossible de deviner lequel va sauter le prochain. Pourtant, on peut dire combien de temps il faut pour que la moitié du sac ait éclaté.
+
+Certains atomes font un peu pareil. Leur noyau est **instable** : un jour, sans prévenir, il se transforme et lance un rayonnement. C’est la **radioactivité**.
+
+Pour chaque sorte de noyau, on connaît la **demi-vie** : le temps au bout duquel la moitié des noyaux d’un échantillon se sont transformés. Pour certains, c’est une fraction de seconde. Pour d’autres, des milliards d’années.
+
+La radioactivité est naturelle : il y en a un tout petit peu dans les roches, dans l’air, et même dans les bananes et dans ton corps.
+
+</Simple>
+
+<Vraiment>
+
+Un noyau est un équilibre entre deux forces : la <Lien id="forces-fondamentales">force forte</Lien>, qui colle protons et neutrons, et la répulsion électrique entre les protons. Quand le mélange de protons et de neutrons n’est pas le bon, ou quand le noyau est trop gros, cet équilibre est fragile : le noyau finit par se transformer en un noyau plus stable. Il y a trois façons principales :
+
+- **alpha (α)** : le noyau éjecte un petit paquet de 2 protons et 2 neutrons (un noyau d’hélium). C’est fréquent pour les noyaux lourds, comme l’uranium ;
+- **bêta (β)** : un neutron se change en proton (ou l’inverse) et le noyau éjecte un électron (ou son <Lien id="antimatiere">antiparticule</Lien>, le positron), avec un neutrino. C’est la force faible qui agit ;
+- **gamma (γ)** : le noyau, resté « excité », se calme en émettant un photon de très haute énergie. Comme pour les électrons d’un atome, le noyau a des <Lien id="niveaux-energie">niveaux d’énergie</Lien>.
+
+**Un hasard d’une nature particulière.** Personne ne peut prédire quand un noyau donné va se transformer : la physique quantique donne seulement une probabilité. Et cette probabilité ne change pas avec le temps : un noyau « vieux » n’est pas plus près de se transformer qu’un noyau « jeune ». Il n’a pas de mémoire. C’est pour ça que la demi-vie est la même quel que soit le moment où l’on commence à compter. Le schéma en haut de la page le montre : chaque atome s’éteint au hasard, mais la moitié a disparu au bout d’une demi-vie, puis la moitié de ce qui reste, et ainsi de suite.
+
+<Statut type="interprete">
+
+**Ce hasard est-il fondamental ?** La physique quantique ne donne que des probabilités, et aucune expérience n’a jamais permis de prédire l’instant d’une désintégration. Pour la plupart des interprétations, ce hasard est réellement fondamental. Dans la mécanique de Bohm, l’instant serait fixé par des variables cachées, mais impossibles à connaître : les prédictions sont les mêmes.
+
+</Statut>
+
+**L’effet tunnel.** La radioactivité alpha est une énigme pour la physique classique. Le paquet alpha est retenu dans le noyau par une sorte de « mur » d’énergie, et il n’a pas assez d’énergie pour passer par-dessus. Pourtant, il finit par sortir. La physique quantique explique pourquoi : comme c’est une onde, il a une petite probabilité de **traverser** le mur. C’est l’<Lien id="effet-tunnel">effet tunnel</Lien>.
+
+</Vraiment>
+
+<Experience>
+
+**1896 : un rayonnement invisible.** Henri Becquerel range des sels d’uranium dans un tiroir avec une plaque photographique enveloppée de papier noir. En la développant, il découvre qu’elle a été impressionnée : l’uranium émet tout seul un rayonnement, sans avoir besoin de lumière.
+
+**1898 : deux nouveaux éléments.** Marie et Pierre Curie découvrent le polonium puis le radium, bien plus actifs que l’uranium. Marie Curie invente le mot « radioactivité ». Becquerel et les Curie partagent le prix Nobel de physique 1903.
+
+**1902 : les éléments se transforment.** Ernest Rutherford et Frederick Soddy montrent que la radioactivité change un élément en un autre. Le vieux rêve des alchimistes existe donc, mais dans le noyau, sans qu’on puisse le contrôler à la main.
+
+**1928 : l’explication quantique.** George Gamow, et indépendamment Ronald Gurney et Edward Condon, expliquent la radioactivité alpha par l’effet tunnel. Le calcul retrouve une règle observée depuis 1911 : plus la particule alpha sort avec d’énergie, plus la demi-vie est courte, et de façon spectaculaire.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="Un objet exposé à un rayonnement devient radioactif à son tour.">
+
+En général, non. Un aliment ou un objet traversé par des rayons gamma ou X ne devient pas radioactif. Ce qui est dangereux, c’est d’avoir sur soi ou en soi des **atomes** radioactifs (une contamination). Seuls certains rayonnements très particuliers, comme les flux de neutrons d’un réacteur, peuvent rendre la matière radioactive.
+
+</Mythe>
+
+<Mythe idee="Toute radioactivité est artificielle et dangereuse.">
+
+Elle est surtout naturelle : roches, radon de l’air, potassium de notre corps. Ce qui compte pour la santé, c’est la **dose** reçue. Les fortes doses sont dangereuses. La radioactivité naturelle habituelle en est très loin.
+
+</Mythe>
+
+<Mythe idee="Un noyau qui existe depuis longtemps va bientôt se désintégrer.">
+
+Non : un noyau ne vieillit pas. Sa probabilité de se transformer dans la prochaine seconde reste exactement la même, quel que soit son âge.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Loi de décroissance.** Chaque noyau a, à chaque instant, la même probabilité par unité de temps $\lambda$ de se désintégrer. Le nombre moyen de noyaux restants est donc :
+
+$$
+N(t) = N_0\, e^{-\lambda t} = N_0 \left(\tfrac{1}{2}\right)^{t / T_{1/2}}, \qquad T_{1/2} = \frac{\ln 2}{\lambda}
+$$
+
+Absence de mémoire : $P(\text{survivre jusqu’à } t + s \mid \text{vivant à } t) = e^{-\lambda s}$, indépendant de $t$.
+
+**Quelques demi-vies** (arrondies) :
+
+| Noyau | Désintégration | Demi-vie |
+|---|---|---|
+| radon 222 | α | 3,8 jours |
+| carbone 14 | β⁻ | environ 5 700 ans |
+| potassium 40 | β⁻ (surtout) | 1,25 milliard d’années |
+| uranium 238 | α | 4,47 milliards d’années |
+
+**Désintégration β⁻** au niveau des quarks : $d \to u + e^- + \bar\nu_e$, soit pour le neutron $n \to p + e^- + \bar\nu_e$.
+
+**Effet tunnel (Gamow).** La probabilité de traverser la barrière est d’environ $e^{-2G}$, où le facteur de Gamow $G$ est proportionnel à $Z / \sqrt{E_\alpha}$ (approximativement). Une petite variation de l’énergie $E_\alpha$ change donc la demi-vie de plusieurs ordres de grandeur : c’est la loi de Geiger–Nuttall.
+
+</PlusLoin>

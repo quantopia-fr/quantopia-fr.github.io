@@ -1,0 +1,162 @@
+---
+/** Schéma animé : désintégration radioactive de 100 noyaux.
+ *  Chaque noyau reçoit un instant de désintégration tiré au hasard selon la loi exponentielle
+ *    P(t) = λ e^(−λt), avec λ = ln 2 / T½  (tirage : t = −ln(U) / λ, U uniforme sur ]0, 1]).
+ *  Une demi-vie dure 3 s à l'écran. La courbe pointillée est la moyenne prévue N(t) = 100 · 2^(−t/T½) ;
+ *  la courbe pleine montre ce qui s'est réellement passé dans ce tirage. Nouveau tirage à chaque cycle. */
+import FigureSchema from './FigureSchema.astro';
+import { estLangue } from '../../i18n/ui';
+const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
+const t = {
+  fr: {
+    titre: 'Des noyaux qui se désintègrent au hasard',
+    legende:
+      '100 noyaux radioactifs. Chacun se désintègre à un instant tiré au hasard : impossible de savoir lequel sera le prochain. Mais au bout d’une demi-vie, il en reste environ 50 ; après deux demi-vies, environ 25 ; puis environ 12… La courbe pointillée montre cette prévision moyenne, la courbe pleine ce qui se passe vraiment dans ce tirage.',
+    restants: 'Noyaux restants',
+    demiVies: 'demi-vies',
+    pause: 'Pause',
+    lecture: 'Lecture',
+    recommencer: 'Nouveau tirage',
+  },
+  en: {
+    titre: 'Nuclei decaying at random',
+    legende:
+      '100 radioactive nuclei. Each one decays at a random moment: there is no way to know which will be next. But after one half-life, about 50 are left; after two half-lives, about 25; then about 12… The dotted curve shows this average prediction, the solid curve what really happens in this draw.',
+    restants: 'Nuclei left',
+    demiVies: 'half-lives',
+    pause: 'Pause',
+    lecture: 'Play',
+    recommencer: 'New draw',
+  },
+}[lang];
+
+const atomes = Array.from({ length: 100 }, (_, i) => ({ x: 30 + (i % 10) * 26, y: 30 + Math.floor(i / 10) * 26 }));
+// Graphique : t de 0 à 5 demi-vies sur x ∈ [320, 580] ; N de 0 à 100 sur y ∈ [270, 30].
+const gx = (demi: number) => 320 + demi * 52;
+const gy = (n: number) => 270 - n * 2.4;
+const prevue = Array.from({ length: 101 }, (_, i) => {
+  const d = (i / 100) * 5;
+  return `${gx(d).toFixed(1)},${gy(100 * Math.pow(2, -d)).toFixed(1)}`;
+}).join(' ');
+---
+
+<div class="demi-vie" data-demi-vie data-pause={t.pause} data-lecture={t.lecture} data-sep={lang === 'fr' ? ' :' : ':'}>
+  <FigureSchema id="demi-vie" titre={t.titre} legende={t.legende} viewBox="0 0 600 320" largeur="2xl">
+    {atomes.map((a) => (
+      <circle cx={a.x} cy={a.y} r="9" class="noyau"></circle>
+    ))}
+    <line x1="320" x2="320" y1="30" y2="270" class="axe"></line>
+    <line x1="320" x2="585" y1="270" y2="270" class="axe"></line>
+    {[0, 1, 2, 3, 4, 5].map((d) => (
+      <g>
+        <line x1={gx(d)} x2={gx(d)} y1="270" y2="276" class="axe"></line>
+        <text x={gx(d)} y="292" text-anchor="middle" class="petit">{d}</text>
+      </g>
+    ))}
+    <text x="585" y="312" text-anchor="end" class="petit">{t.demiVies}</text>
+    {[100, 50, 25].map((n) => (
+      <text x="312" y={gy(n) + 4} text-anchor="end" class="petit">{n}</text>
+    ))}
+    <polyline points={prevue} class="prevue"></polyline>
+    <polyline points="" class="reelle" data-reelle></polyline>
+    <line x1="320" x2="320" y1="30" y2="270" class="curseur" data-curseur></line>
+    <text x="30" y="312" class="compteur" data-compteur>{t.restants}{lang === 'fr' ? ' :' : ':'} 100</text>
+  </FigureSchema>
+  <div class="mt-3 flex justify-center gap-3">
+    <button type="button" class="rounded-lg border border-ligne px-4 py-2 text-texte hover:border-doux" data-bouton-pause>{t.pause}</button>
+    <button type="button" class="rounded-lg border border-ligne px-4 py-2 text-texte hover:border-doux" data-bouton-nouveau>{t.recommencer}</button>
+  </div>
+</div>
+
+<style>
+  .noyau { fill: var(--accent); transition: fill .3s, opacity .3s; }
+  .noyau.desintegre { fill: #2a3242; opacity: .7; }
+  .axe { stroke: #b4b9c4; }
+  .petit { fill: #b4b9c4; font-size: 12px; }
+  .compteur { fill: #ebe7df; font-size: 15px; font-weight: 700; }
+  .prevue { fill: none; stroke: #cfe0ff; stroke-dasharray: 4 4; stroke-width: 1.5; }
+  .reelle { fill: none; stroke: var(--accent); stroke-width: 2.5; }
+  .curseur { stroke: #ebe7df; stroke-opacity: .4; }
+</style>
+
+<script>
+  const DEMI_VIE_MS = 3000;
+  const DUREE = 5 * DEMI_VIE_MS + 1500; // 5 demi-vies, puis une courte pause avant un nouveau tirage
+  const lambda = Math.LN2 / DEMI_VIE_MS;
+
+  document.querySelectorAll<HTMLElement>('[data-demi-vie]').forEach((bloc) => {
+    const noyaux = [...bloc.querySelectorAll<SVGCircleElement>('.noyau')];
+    const reelle = bloc.querySelector<SVGPolylineElement>('[data-reelle]')!;
+    const curseur = bloc.querySelector<SVGLineElement>('[data-curseur]')!;
+    const compteur = bloc.querySelector<SVGTextElement>('[data-compteur]')!;
+    const boutonPause = bloc.querySelector<HTMLButtonElement>('[data-bouton-pause]')!;
+    const boutonNouveau = bloc.querySelector<HTMLButtonElement>('[data-bouton-nouveau]')!;
+    const libelle = compteur.textContent!.split(':')[0].trim();
+    const sep = bloc.dataset.sep ?? ':';
+    const gx = (ms: number) => 320 + (ms / DEMI_VIE_MS) * 52;
+    const gy = (n: number) => 270 - n * 2.4;
+
+    let instants: number[] = [];
+    let ecoule = 0;
+    let enMarche = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let precedent: number | null = null;
+
+    function tirer() {
+      // t = −ln(U) / λ, avec U ∈ ]0, 1] : loi exponentielle de demi-vie DEMI_VIE_MS.
+      instants = noyaux.map(() => -Math.log(1 - Math.random()) / lambda);
+      ecoule = 0;
+    }
+    function dessiner() {
+      const t = Math.min(ecoule, 5 * DEMI_VIE_MS);
+      let restants = 0;
+      noyaux.forEach((n, i) => {
+        const vivant = instants[i] > t;
+        if (vivant) restants++;
+        n.classList.toggle('desintegre', !vivant);
+      });
+      // Courbe réelle : nombre de survivants à chaque instant déjà écoulé.
+      const tries = [...instants].sort((a, b) => a - b);
+      const pts = [`${gx(0)},${gy(100)}`];
+      let n = 100;
+      for (const ti of tries) {
+        if (ti > t) break;
+        pts.push(`${gx(ti).toFixed(1)},${gy(n).toFixed(1)}`, `${gx(ti).toFixed(1)},${gy(n - 1).toFixed(1)}`);
+        n--;
+      }
+      pts.push(`${gx(t).toFixed(1)},${gy(n).toFixed(1)}`);
+      reelle.setAttribute('points', pts.join(' '));
+      curseur.setAttribute('x1', gx(t).toFixed(1));
+      curseur.setAttribute('x2', gx(t).toFixed(1));
+      compteur.textContent = `${libelle}${sep} ${restants}`;
+    }
+    function boucle(maintenant: number) {
+      if (!enMarche) { precedent = null; return; }
+      if (precedent !== null) ecoule += maintenant - precedent;
+      precedent = maintenant;
+      if (ecoule > DUREE) tirer();
+      dessiner();
+      requestAnimationFrame(boucle);
+    }
+    function majBouton() {
+      boutonPause.textContent = enMarche ? bloc.dataset.pause! : bloc.dataset.lecture!;
+    }
+
+    boutonPause.addEventListener('click', () => {
+      enMarche = !enMarche;
+      majBouton();
+      if (enMarche) requestAnimationFrame(boucle);
+    });
+    boutonNouveau.addEventListener('click', () => {
+      tirer();
+      // Sans animation : montrer directement l'état après une demi-vie.
+      if (!enMarche) ecoule = DEMI_VIE_MS;
+      dessiner();
+    });
+
+    tirer();
+    if (!enMarche) ecoule = DEMI_VIE_MS;
+    majBouton();
+    dessiner();
+    if (enMarche) requestAnimationFrame(boucle);
+  });
+</script>

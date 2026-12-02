@@ -1,0 +1,112 @@
+---
+id: tableau-periodique
+lang: fr
+slug: tableau-periodique
+section: briques-matiere
+ordre: 3
+titre: "Le tableau périodique"
+enUnePhrase: "Le tableau périodique range les 118 sortes d’atomes connues ; sa forme vient de la façon dont les électrons se placent autour du noyau."
+statut: demontre
+schema: tableau-periodique
+voisines: [atome, pauli, niveaux-energie, liaisons, spin, particules-de-base]
+sources:
+  - titre: "The High-Frequency Spectra of the Elements"
+    auteur: "H. G. J. Moseley"
+    annee: 1913
+    detail: "Philosophical Magazine, série 6, vol. 26, p. 1024"
+  - titre: "Names and symbols of the elements with atomic numbers 113, 115, 117 and 118 (IUPAC Recommendations 2016)"
+    auteur: "IUPAC"
+    annee: 2016
+    detail: "Pure and Applied Chemistry 88, 1225"
+    url: "https://iupac.org/iupac-announces-the-names-of-the-elements-113-115-117-and-118/"
+  - titre: "The Periodic Table: Its Story and Its Significance"
+    auteur: "E. R. Scerri"
+    detail: "Oxford University Press"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+Dans une bibliothèque, on range les livres pour les retrouver facilement : les BD ensemble, les dictionnaires ensemble.
+
+Les chimistes ont fait pareil avec les sortes d’atomes, les **éléments**. On en connaît **118**. Le tableau périodique les range dans une grande grille :
+
+- chaque case contient un élément, numéroté selon son nombre de protons : 1 pour l’hydrogène, 2 pour l’hélium, 6 pour le carbone… jusqu’à 118 ;
+- on remplit la grille ligne par ligne, de gauche à droite, comme on écrit ;
+- et surprise : **les éléments d’une même colonne se ressemblent**. Ils réagissent de la même manière, comme des membres d’une même famille.
+
+Ce rangement marche si bien qu’il a permis de prédire des éléments que personne n’avait encore trouvés.
+
+</Simple>
+
+<Vraiment>
+
+**Le numéro d’un élément, c’est son nombre de protons**, appelé <Terme def="Le nombre de protons dans le noyau d’un atome. Il décide de quel élément il s’agit.">numéro atomique</Terme>. Un atome neutre a autant d’électrons que de protons. Ce sont les électrons, surtout les plus éloignés du noyau, qui décident comment un atome se comporte avec ses voisins.
+
+**Pourquoi les familles ?** C’est de la physique quantique. Autour du noyau, les électrons ne peuvent pas se mettre n’importe où : ils occupent des « places » bien définies, regroupées en <Terme def="Groupe de places possibles pour les électrons, à peu près à la même distance du noyau et avec à peu près la même énergie.">couches</Terme>. Et une règle quantique, le <Lien id="pauli">principe d’exclusion de Pauli</Lien>, interdit à deux électrons d’occuper exactement la même place. Les électrons remplissent donc les couches une à une, comme les places d’un cinéma.
+
+Quand on passe à la ligne suivante du tableau, on commence une nouvelle couche. Les éléments d’une même colonne ont donc **le même nombre d’électrons dans leur couche extérieure**. Et c’est cette couche qui fait la chimie :
+
+- **la première colonne** (lithium, sodium, potassium…) : un seul électron sur la couche extérieure, qu’ils cèdent très facilement. Ces métaux réagissent violemment avec l’eau ;
+- **la dernière colonne** (hélium, néon, argon…) : la couche extérieure est pleine. Ces gaz ne réagissent presque avec rien : on les appelle les gaz nobles.
+
+**Pourquoi des lignes de longueurs différentes ?** Les lignes contiennent 2, 8, 8, 18, 18, 32 puis 32 éléments. Ces nombres viennent directement du calcul quantique des places disponibles pour les électrons. Le « décrochage » en haut du tableau et les deux lignes séparées en bas (pour que le tableau tienne sur une page) reflètent les différents types de places.
+
+Une partie des éléments existe dans la nature. Les plus lourds ont été fabriqués en laboratoire, souvent quelques atomes seulement, qui disparaissent en une fraction de seconde. Les derniers ont reçu leur nom en 2016 : nihonium (113), moscovium (115), tennesse (117) et oganesson (118).
+
+</Vraiment>
+
+<Experience>
+
+**Des éléments prédits avant d’être découverts.** En 1869, le chimiste russe Dmitri Mendeleïev range les éléments connus à l’époque par masse et par ressemblance. Il laisse des cases **vides**, en affirmant qu’elles correspondent à des éléments pas encore découverts. Il va même jusqu’à décrire leurs propriétés à l’avance.
+
+Les découvertes lui ont donné raison : le gallium en 1875 (par Paul-Émile Lecoq de Boisbaudran, en France), le scandium en 1879, puis le germanium en 1886. Leurs propriétés correspondaient de près à ses prédictions.
+
+**Le vrai critère de rangement.** En 1913, le physicien britannique Henry Moseley mesure les rayons X émis par différents éléments. Il montre que ce qui compte vraiment n’est pas la masse, mais la charge du noyau, c’est-à-dire le nombre de protons. Cela corrige quelques inversions du tableau de Mendeleïev.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="Les éléments sont rangés par masse.">
+
+Ils sont rangés par nombre de protons. Le plus souvent, cela revient au même, mais pas toujours : l’argon (18 protons) est plus lourd que le potassium (19 protons), et il est pourtant placé avant lui.
+
+</Mythe>
+
+<Mythe idee="Le tableau est terminé : il n’y aura jamais d’élément 119.">
+
+La septième ligne est complète depuis 2016, mais rien n’interdit des éléments plus lourds. Des laboratoires essaient de fabriquer les éléments 119 et 120. Aucun n’a été observé à ce jour.
+
+</Mythe>
+
+<Mythe idee="Les électrons tournent sur des couches comme sur des rails.">
+
+Le mot « couche » est une image. Les électrons n’ont pas de trajet : chaque « place » est un nuage de probabilité, avec une forme et une énergie précises.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+Les places des électrons sont repérées par des nombres quantiques : $n$ (la couche, $1, 2, 3\ldots$), $\ell$ (la forme, de $0$ à $n-1$), $m_\ell$ (l’orientation, de $-\ell$ à $+\ell$) et le spin ($\pm\tfrac12$).
+
+Une sous-couche de type $\ell$ contient au plus
+
+$$
+2\,(2\ell + 1) \text{ électrons :} \quad s\,(\ell = 0) : 2, \quad p\,(\ell=1) : 6, \quad d\,(\ell=2) : 10, \quad f\,(\ell=3) : 14
+$$
+
+et une couche $n$ complète en contient au plus $2n^2$.
+
+Les sous-couches se remplissent, approximativement, par ordre croissant de $n + \ell$ (règle de Madelung, ou de Klechkowski) :
+
+$$
+1s,\ 2s,\ 2p,\ 3s,\ 3p,\ 4s,\ 3d,\ 4p,\ 5s,\ 4d,\ 5p,\ 6s,\ 4f,\ 5d,\ 6p,\ 7s,\ 5f,\ 6d,\ 7p
+$$
+
+D’où la longueur des lignes : $2 = 2$, $8 = 2 + 6$, $18 = 2 + 10 + 6$, $32 = 2 + 14 + 10 + 6$. Les blocs $s$, $p$, $d$ et $f$ du tableau (couleurs du schéma) correspondent à la sous-couche en cours de remplissage. La règle a quelques exceptions (le chrome et le cuivre, par exemple).
+
+</PlusLoin>

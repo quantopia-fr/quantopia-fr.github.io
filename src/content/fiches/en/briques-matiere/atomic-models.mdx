@@ -1,0 +1,120 @@
+---
+id: modeles-atome
+lang: en
+slug: atomic-models
+section: briques-matiere
+ordre: 5
+titre: "Models of the atom"
+enUnePhrase: "In a century, our picture of the atom went from a little ball to a probability cloud, each time because an experiment forced a change."
+statut: demontre
+schema: modeles-atome
+voisines: [atome, niveaux-energie, fonction-onde, schrodinger, quantification, particules-de-base]
+sources:
+  - titre: "A New System of Chemical Philosophy"
+    auteur: "J. Dalton"
+    annee: 1808
+  - titre: "Cathode Rays"
+    auteur: "J. J. Thomson"
+    annee: 1897
+    detail: "Philosophical Magazine, series 5, vol. 44, p. 293"
+  - titre: "The Scattering of α and β Particles by Matter and the Structure of the Atom"
+    auteur: "E. Rutherford"
+    annee: 1911
+    detail: "Philosophical Magazine, series 6, vol. 21, p. 669"
+  - titre: "On the Constitution of Atoms and Molecules"
+    auteur: "N. Bohr"
+    annee: 1913
+    detail: "Philosophical Magazine, series 6, vol. 26"
+  - titre: "Quantisierung als Eigenwertproblem"
+    auteur: "E. Schrödinger"
+    annee: 1926
+    detail: "Annalen der Physik 79, 361"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+Imagine a closed box you are not allowed to open. To guess what is inside, you shake it, weigh it, listen to it. You draw what you imagine. Then a new test surprises you, and you have to change your drawing.
+
+Physicists did exactly that with the atom, which is too small to be seen. Their drawing changed four times:
+
+1. **a little solid ball**;
+2. **a plum pudding**: a positive dough with electrons stuck in it;
+3. **a mini solar system**: a nucleus in the middle, with electrons orbiting around it;
+4. **a cloud**: a nucleus in the middle, surrounded by a cloud showing where the electrons are likely to be found.
+
+The fourth drawing is the one used today.
+
+</Simple>
+
+<Vraiment>
+
+Each model was dropped because an experiment contradicted it. That is how science moves forward.
+
+**1. The ball (John Dalton, 1808).** To explain chemical reactions, Dalton proposed that each element is made of identical, indestructible atoms that combine in simple proportions. This model explains basic chemistry very well, but says nothing about what is inside the atom.
+
+**2. The plum pudding (J. J. Thomson, around 1904).** In 1897, Thomson discovered the electron, a negative particle much lighter than an atom. So the atom is not indivisible. Since it is neutral, Thomson pictured a “dough” of positive charge with the electrons stuck in it like raisins.
+
+**3. The solar system (Ernest Rutherford, 1911, then Niels Bohr, 1913).** The gold-foil experiment (see <Lien id="atome">The atom</Lien>) showed that the positive charge is concentrated in a tiny nucleus. So Rutherford put the electrons in orbit around it.
+
+But this model has a big flaw: according to the laws of electricity known at the time, an orbiting electron should lose its energy by giving off light, and fall onto the nucleus in a fraction of a second. Atoms should not exist!
+
+Bohr then proposed a new rule: the electron can only move on certain orbits, each with a <Lien id="niveaux-energie">precise energy</Lien>. On these orbits, it loses no energy. It only gives off light when it jumps from one orbit to another. This model explains very well the colours of light given off by hydrogen. But it is a rule added “by hand”, and it fails for more complicated atoms.
+
+**4. The cloud (Erwin Schrödinger, Werner Heisenberg and others, 1925–1926).** <Lien id="schrodinger">Quantum mechanics</Lien> replaces orbits with <Terme def="The “place” of an electron in an atom, described by a probability cloud with a precise shape and energy.">orbitals</Terme>: clouds that give, at each point, the probability of finding the electron. Bohr’s precise energies then come out of the calculation, with no added rule. And this model works for all atoms and all molecules.
+
+</Vraiment>
+
+<Experience>
+
+Each change of model matches an experiment:
+
+- **1897: the electron.** Thomson deflected “cathode rays” with electric and magnetic fields and showed they are made of very light negative particles. **End of the indivisible ball.**
+- **1909–1911: the gold foil.** Hans Geiger and Ernest Marsden saw that a few alpha particles bounced almost straight back from a gold foil. A spread-out positive dough could never throw them back like that. **End of the plum pudding.**
+- **The colours of hydrogen.** Heated hydrogen gas gives off only a few precise colours, not a continuous rainbow. Bohr’s model reproduces them, which a “classical” orbit could not do.
+- **1927: electrons are waves.** The Davisson–Germer experiment showed that electrons behave like waves (see <Lien id="dualite-onde-corpuscule">wave–particle duality</Lien>). A little planet on a neatly drawn orbit no longer holds up: make way for the cloud.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="Today’s model is the solar system with orbiting electrons.">
+
+That is Bohr’s model, abandoned almost a century ago. It survives in many logos and illustrations, but electrons have no orbit.
+
+</Mythe>
+
+<Mythe idee="The old models were bad ideas.">
+
+Each one explained what was known in its time, and guided the experiments that went beyond it. Bohr’s model is still used for simple calculations on hydrogen.
+
+</Mythe>
+
+<Mythe idee="The cloud is the electron spread out like mist.">
+
+When the position of an electron is measured, it is found at one point. The cloud maps the places where it is likely to be found.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Bohr model** (hydrogen). Requiring the electron’s angular momentum to be a multiple of $\hbar$:
+
+$$
+m_e v r = n\hbar, \qquad n = 1, 2, 3, \dots
+$$
+
+gives the allowed radii and energies:
+
+$$
+r_n = n^2 a_0, \qquad E_n = -\frac{m_e e^4}{2(4\pi\varepsilon_0)^2\hbar^2}\,\frac{1}{n^2} \approx -\frac{13.6\ \text{eV}}{n^2}
+$$
+
+**Quantum model.** The Schrödinger equation for hydrogen gives **the same energies** $E_n$, but with orbitals $\psi_{n\ell m}$ instead of orbits. For the ground state, the most likely distance between electron and nucleus is exactly $a_0$, the radius of Bohr’s first orbit. However, the angular momentum of this state is $0$, not $\hbar$ as in Bohr’s model: the resemblance ends there.
+
+**Why the classical orbit fails.** According to classical electromagnetism, an orbiting electron would radiate and fall onto the nucleus in about $10^{-11}$ seconds.
+
+</PlusLoin>

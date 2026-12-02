@@ -1,0 +1,100 @@
+---
+/** Schéma animé : le tableau périodique des 118 éléments, coloré par bloc (s, p, d, f).
+ *  Position de chaque élément calculée à partir de son numéro atomique Z (disposition à 18 colonnes,
+ *  lanthanides 57–70 et actinides 89–102 dans deux lignes séparées ; Lu et Lr dans la colonne 3).
+ *  Animation : les cases s'allument dans l'ordre de Z, comme le remplissage des couches électroniques. */
+import FigureSchema from './FigureSchema.astro';
+import { estLangue } from '../../i18n/ui';
+const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
+const t = {
+  fr: {
+    titre: 'Le tableau périodique des éléments',
+    legende:
+      'Les 118 éléments, rangés par nombre de protons. Les cases s’allument dans l’ordre, de l’hydrogène (1) à l’oganesson (118). Les couleurs montrent les blocs s, p, d et f : le type de « place » que les électrons sont en train de remplir. Les éléments d’une même colonne forment une famille.',
+    blocs: ['bloc s', 'bloc p', 'bloc d', 'bloc f'],
+  },
+  en: {
+    titre: 'The periodic table of the elements',
+    legende:
+      'The 118 elements, arranged by number of protons. The boxes light up in order, from hydrogen (1) to oganesson (118). The colours show the s, p, d and f blocks: the type of “place” the electrons are filling. Elements in the same column form a family.',
+    blocs: ['s block', 'p block', 'd block', 'f block'],
+  },
+}[lang];
+
+const symboles = (
+  'H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr ' +
+  'Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu ' +
+  'Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr ' +
+  'Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og'
+).split(' ');
+if (symboles.length !== 118) throw new Error(`Tableau périodique : ${symboles.length} symboles au lieu de 118`);
+
+type Bloc = 's' | 'p' | 'd' | 'f';
+/** Ligne (1–7 ; 8.6 et 9.6 pour les lignes f) et colonne (1–18) de l'élément Z. */
+function position(z: number): { ligne: number; col: number; bloc: Bloc } {
+  if (z === 1) return { ligne: 1, col: 1, bloc: 's' };
+  if (z === 2) return { ligne: 1, col: 18, bloc: 's' };
+  const petites = [[3, 2], [11, 3]] as const; // périodes 2 et 3 : 2 éléments s puis 6 éléments p
+  for (const [debut, ligne] of petites) {
+    if (z >= debut && z < debut + 8) {
+      const i = z - debut;
+      return i < 2 ? { ligne, col: i + 1, bloc: 's' } : { ligne, col: i + 11, bloc: 'p' };
+    }
+  }
+  for (const [debut, ligne] of [[19, 4], [37, 5]] as const) {
+    if (z >= debut && z < debut + 18) {
+      const col = z - debut + 1;
+      return { ligne, col, bloc: col <= 2 ? 's' : col <= 12 ? 'd' : 'p' };
+    }
+  }
+  for (const [debut, ligne, lf] of [[55, 6, 8.6], [87, 7, 9.6]] as const) {
+    const i = z - debut; // 0..31
+    if (i < 0 || i > 31) continue;
+    if (i < 2) return { ligne, col: i + 1, bloc: 's' };
+    if (i < 16) return { ligne: lf, col: i + 2, bloc: 'f' }; // 57–70, 89–102
+    const col = i - 13; // 71 → 3, 72 → 4, …, 86 → 18
+    return { ligne, col, bloc: col <= 12 ? 'd' : 'p' };
+  }
+  throw new Error(`Z inattendu : ${z}`);
+}
+
+const c = 24; // pas de la grille
+const cases = symboles.map((s, i) => {
+  const z = i + 1;
+  const p = position(z);
+  return { z, s, bloc: p.bloc, x: 8 + (p.col - 1) * c, y: 8 + (p.ligne - 1) * c };
+});
+const couleursBlocs: Record<Bloc, string> = { s: '#f2b84b', p: '#7fa6ff', d: '#56d98a', f: '#f27bbd' };
+---
+
+<FigureSchema id="tableau-periodique" titre={t.titre} legende={t.legende} viewBox="0 0 448 246" largeur="2xl">
+  {cases.map((k) => (
+    <g class="case" style={`animation-delay:${(k.z * 0.06).toFixed(2)}s`} transform={`translate(${k.x},${k.y})`}>
+      <rect width="22" height="22" rx="3" fill={couleursBlocs[k.bloc]} fill-opacity=".22" stroke={couleursBlocs[k.bloc]} stroke-opacity=".8"></rect>
+      <text x="11" y="9" text-anchor="middle" class="num">{k.z}</text>
+      <text x="11" y="18.5" text-anchor="middle" class="sym">{k.s}</text>
+    </g>
+  ))}
+  {(['s', 'p', 'd', 'f'] as Bloc[]).map((b, i) => (
+    <g transform={`translate(${70 + i * 80},8)`}>
+      <rect width="12" height="12" rx="2" fill={couleursBlocs[b]} fill-opacity=".5" stroke={couleursBlocs[b]}></rect>
+      <text x="18" y="10.5" class="legende-bloc">{t.blocs[i]}</text>
+    </g>
+  ))}
+</FigureSchema>
+
+<style>
+  .num { fill: #b4b9c4; font-size: 6px; }
+  .sym { fill: #ebe7df; font-size: 9px; font-weight: 700; }
+  .legende-bloc { fill: #ebe7df; font-size: 11px; }
+  .case { animation: allume 12s ease-in-out infinite; opacity: .3; }
+  @keyframes allume {
+    0% { opacity: .3; }
+    4% { opacity: 1; }
+    75% { opacity: 1; }
+    100% { opacity: .3; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .case { animation: none; opacity: 1; }
+  }
+</style>

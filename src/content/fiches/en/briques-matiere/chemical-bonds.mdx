@@ -1,0 +1,114 @@
+---
+id: liaisons
+lang: en
+slug: chemical-bonds
+section: briques-matiere
+ordre: 7
+titre: "Chemical bonds"
+enUnePhrase: "Atoms hold on to each other by sharing or swapping electrons, and quantum physics explains why this makes them more stable."
+statut: demontre
+schema: liaison-h2
+voisines: [atome, tableau-periodique, pauli, niveaux-energie, spin, fonction-onde]
+sources:
+  - titre: "Wechselwirkung neutraler Atome und homöopolare Bindung nach der Quantenmechanik"
+    auteur: "W. Heitler, F. London"
+    annee: 1927
+    detail: "Zeitschrift für Physik 44, 455"
+  - titre: "The Chemical Structure of a Molecule Resolved by Atomic Force Microscopy"
+    auteur: "L. Gross, F. Mohn, N. Moll, P. Liljeroth, G. Meyer"
+    annee: 2009
+    detail: "Science 325, 1110"
+  - titre: "Nobel Prize in Chemistry 1954 (L. Pauling)"
+    auteur: "Nobel Foundation"
+    url: "https://www.nobelprize.org/prizes/chemistry/1954/summary/"
+  - titre: "NIST Chemistry WebBook: H₂ molecule"
+    auteur: "NIST"
+    url: "https://webbook.nist.gov/cgi/cbook.cgi?ID=C1333740&Mask=1000"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+On their own, most atoms don’t stay alone for long. They hold on to other atoms to form **molecules**. Two hydrogen atoms and one oxygen atom, for example, make a water molecule.
+
+How do they hold on? With their **electrons**, in three main ways:
+
+- **by sharing** electrons, like two children holding the same ball together: this is a **covalent** bond (water, sugar, DNA);
+- **by giving away** an electron: one atom loses it, the other gains it, and they attract like two magnets: this is an **ionic** bond (table salt);
+- **by pooling all their electrons** into a big bath where they move around freely: this is a **metallic** bond (iron, copper). That is why metals conduct electricity.
+
+</Simple>
+
+<Vraiment>
+
+Two atoms hold together when, together, they have **less energy** than apart. Like a marble rolling to the bottom of a dip, they then stay in that position: you have to supply energy to pull them apart.
+
+**The covalent bond, a purely quantum effect.** Take two hydrogen atoms, each with one electron. As they come close, each electron, which is a wave, can spread out around **both nuclei** at once. This has two effects:
+
+- the electrons spend time **between** the two nuclei, where they are pulled by both at once. They act as “glue” between two positive nuclei that would otherwise push each other away;
+- a wave with more room has less energy (the same effect sets the size of atoms, see <Lien id="echelles">scales</Lien>).
+
+But two electrons can only share the same place if they have opposite <Lien id="spin">spins</Lien>: this is the <Lien id="pauli">Pauli exclusion principle</Lien>. That is why a covalent bond is made of **a pair** of electrons, and why hydrogen forms H₂ but not a stable H₃: there is no room left in the bond for a third electron.
+
+**The number of bonds an atom makes** depends on the free places in its outer shell (see <Lien id="tableau-periodique">the periodic table</Lien>). Carbon can make four, oxygen two, hydrogen one. The noble gases, whose shell is full, almost never make any.
+
+**Ionic and metallic bonds** also depend on how electrons occupy their energy levels. In reality, many bonds are a mixture of these types.
+
+The shape of molecules follows from this. In water, the two hydrogens are not in line with the oxygen: they form an angle of about 104.5°. This V shape gives water many of its surprising properties.
+
+</Vraiment>
+
+<Experience>
+
+**The calculation that explained it all.** In 1927, the German physicists Walter Heitler and Fritz London applied the brand-new quantum mechanics to the hydrogen molecule. For the first time, they explained why two neutral atoms attract each other and form a bond. Their calculation gave a stable molecule, with a distance between the nuclei close to the measured one. The chemist Linus Pauling then extended these ideas to all of chemistry (1954 Nobel Prize in Chemistry).
+
+**Seeing bonds.** In 2009, a team at IBM in Zurich (Leo Gross and colleagues, with Peter Liljeroth of Utrecht University) obtained an image of the structure of a molecule, pentacene, with an atomic force microscope. Their tip ended in a single carbon monoxide molecule. The image shows the five rings of carbon atoms and their bonds, exactly as chemists had been drawing them for decades.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="Atoms are joined by little sticks, like in plastic models.">
+
+The sticks stand for bonds, but a bond is not an object: it is a shared cloud of electrons, denser between the two nuclei.
+
+</Mythe>
+
+<Mythe idee="Breaking a bond releases energy.">
+
+It is the opposite: breaking a bond always takes energy. When a chemical reaction releases energy (a wood fire, for example), it is because the new bonds formed are stronger than the ones that were broken.
+
+</Mythe>
+
+<Mythe idee="Chemistry and quantum physics are two separate subjects.">
+
+All of chemistry rests on quantum physics: the shape of molecules, the strength of bonds and the colour of substances are calculated with the Schrödinger equation.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**H₂ molecule** (experimental values, rounded):
+- distance between the nuclei: $\approx 74\ \text{pm}$ ($0.74 \times 10^{-10}$ m);
+- energy to separate the two atoms: $\approx 4.5\ \text{eV}$ ($\approx 436\ \text{kJ/mol}$).
+
+**Molecular orbitals.** Combining the $1s$ orbitals of the two atoms $A$ and $B$ gives two states:
+
+$$
+\psi_\pm = \frac{1}{\sqrt{2(1 \pm S)}}\big(\phi_{1s}^A \pm \phi_{1s}^B\big)
+$$
+
+where $S$ is the overlap of the two orbitals. The state $\psi_+$ (**bonding**) concentrates the electron between the nuclei and lowers the energy; $\psi_-$ (**antibonding**) has a node in the middle and raises it.
+
+According to the Pauli principle, the bonding orbital takes two electrons with opposite spins. The spin state of the pair is then:
+
+$$
+\frac{1}{\sqrt 2}\big(|\uparrow\downarrow\rangle - |\downarrow\uparrow\rangle\big)
+$$
+
+This is an entangled state: every covalent bond holds a pair of <Lien id="intrication">entangled</Lien> electrons.
+
+</PlusLoin>

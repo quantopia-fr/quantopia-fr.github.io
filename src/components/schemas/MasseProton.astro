@@ -1,0 +1,84 @@
+---
+/** Schéma animé : d'où vient la masse du proton.
+ *  Masses (PDG 2024) : m_p c² ≈ 938,3 MeV ; m_u ≈ 2,16 MeV, m_d ≈ 4,70 MeV (schéma MS-bar à 2 GeV).
+ *  2 m_u + m_d ≈ 9,0 MeV ≈ 1 % de m_p. La barre est à l'échelle. */
+import FigureSchema from './FigureSchema.astro';
+import { estLangue } from '../../i18n/ui';
+const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
+const t = {
+  fr: {
+    titre: 'D’où vient la masse d’un proton',
+    legende:
+      'Un proton, avec ses trois quarks qui s’agitent et les gluons qui les relient. En dessous, sa masse, dessinée à l’échelle : la petite part de gauche (environ 1 %) est la masse des trois quarks, donnée par le champ de Higgs. Tout le reste, environ 99 %, vient de l’énergie de l’interaction forte : le mouvement des quarks et l’énergie des gluons.',
+    quarks: 'masse des 3 quarks (Higgs) : ≈ 1 %',
+    energie: 'énergie de l’interaction forte : ≈ 99 %',
+    total: 'masse du proton : 938,3 MeV/c²',
+  },
+  en: {
+    titre: 'Where a proton’s mass comes from',
+    legende:
+      'A proton, with its three jiggling quarks and the gluons linking them. Below, its mass, drawn to scale: the small part on the left (about 1%) is the mass of the three quarks, given by the Higgs field. All the rest, about 99%, comes from the energy of the strong interaction: the motion of the quarks and the energy of the gluons.',
+    quarks: 'mass of the 3 quarks (Higgs): ≈ 1%',
+    energie: 'energy of the strong interaction: ≈ 99%',
+    total: 'mass of the proton: 938.3 MeV/c²',
+  },
+}[lang];
+
+const mp = 938.3, mq = 2 * 2.16 + 4.7;
+const L = 440;
+const lq = (L * mq) / mp; // ≈ 4,2 px
+let graine = 11;
+const alea = () => ((graine = (graine * 16807) % 2147483647) - 1) / 2147483646;
+const bulles = Array.from({ length: 26 }, () => {
+  const a = alea() * 2 * Math.PI, r = Math.sqrt(alea()) * 74;
+  return { x: r * Math.cos(a), y: r * Math.sin(a), r: 2 + alea() * 4, d: (alea() * 3).toFixed(2), du: (1.5 + alea() * 2).toFixed(2) };
+});
+---
+
+<FigureSchema id="masse-proton" titre={t.titre} legende={t.legende} viewBox="0 0 480 330" largeur="xl">
+  <defs>
+    <radialGradient id="mp-halo">
+      <stop offset="0" stop-color="var(--accent)" stop-opacity=".3"></stop>
+      <stop offset="1" stop-color="var(--accent)" stop-opacity=".05"></stop>
+    </radialGradient>
+  </defs>
+  <g transform="translate(240,110)">
+    <circle r="92" fill="url(#mp-halo)" stroke="var(--accent)" stroke-opacity=".5" stroke-dasharray="3 5"></circle>
+    {bulles.map((b) => (
+      <circle cx={b.x.toFixed(1)} cy={b.y.toFixed(1)} r={b.r.toFixed(1)} class="bulle" style={`animation-delay:-${b.d}s;animation-duration:${b.du}s`}></circle>
+    ))}
+    <path d="M0,-40 L-36,22 L36,22 Z" class="gluon"></path>
+    <g class="agite"><circle cx="0" cy="-40" r="13" class="up"></circle><text x="0" y="-35" text-anchor="middle" class="lettre">u</text></g>
+    <g class="agite a2"><circle cx="-36" cy="22" r="13" class="up"></circle><text x="-36" y="27" text-anchor="middle" class="lettre">u</text></g>
+    <g class="agite a3"><circle cx="36" cy="22" r="13" class="down"></circle><text x="36" y="27" text-anchor="middle" class="lettre">d</text></g>
+  </g>
+
+  <text x="20" y="232" class="etiquette">{t.total}</text>
+  <rect x="20" y="244" width={L} height="30" rx="4" class="energie"></rect>
+  <rect x="20" y="244" width={lq.toFixed(2)} height="30" class="quarks"></rect>
+  <path d={`M${(20 + lq / 2).toFixed(1)},278 L${(20 + lq / 2).toFixed(1)},296`} class="repere"></path>
+  <text x="20" y="310" class="petit">↑ {t.quarks}</text>
+  <text x={20 + L} y="326" text-anchor="end" class="petit">{t.energie}</text>
+</FigureSchema>
+
+<style>
+  .up { fill: var(--accent); }
+  .down { fill: #7fa6ff; }
+  .lettre { fill: #070b18; font-size: 15px; font-weight: 700; }
+  .gluon { fill: none; stroke: #cfe0ff; stroke-opacity: .6; stroke-width: 2; stroke-dasharray: 4 3; }
+  .bulle { fill: #cfe0ff; opacity: .1; animation: bulle 2s ease-in-out infinite; }
+  @keyframes bulle { 0%, 100% { opacity: .05; } 50% { opacity: .45; } }
+  .agite { animation: agite .8s ease-in-out infinite alternate; }
+  .a2 { animation-delay: -.3s; animation-duration: 1s; }
+  .a3 { animation-delay: -.6s; animation-duration: .7s; }
+  @keyframes agite { from { transform: translate(-3px, 2px); } to { transform: translate(3px, -2px); } }
+  .energie { fill: #cfe0ff; fill-opacity: .25; stroke: #cfe0ff; stroke-opacity: .6; }
+  .quarks { fill: var(--accent); }
+  .repere { stroke: var(--accent); stroke-width: 1.5; }
+  .etiquette { fill: #ebe7df; font-size: 14px; font-weight: 700; }
+  .petit { fill: #b4b9c4; font-size: 12.5px; }
+  @media (prefers-reduced-motion: reduce) {
+    .agite, .bulle { animation: none; }
+    .bulle { opacity: .25; }
+  }
+</style>

@@ -1,0 +1,117 @@
+---
+id: echelles
+lang: en
+slug: scales
+section: briques-matiere
+ordre: 4
+titre: "Scales, from metres to the nucleus"
+enUnePhrase: "To go from an apple to the nucleus of an atom, you have to zoom in about ten trillion times."
+statut: demontre
+schema: zoom-matiere
+voisines: [atome, particules-de-base, modeles-atome, heisenberg, dualite-onde-corpuscule, decoherence]
+sources:
+  - titre: "Nobel Prize in Physics 1986 (E. Ruska; G. Binnig and H. Rohrer, scanning tunnelling microscope)"
+    auteur: "Nobel Foundation"
+    url: "https://www.nobelprize.org/prizes/physics/1986/summary/"
+  - titre: "Positioning single atoms with a scanning tunnelling microscope"
+    auteur: "D. M. Eigler, E. K. Schweizer"
+    annee: 1990
+    detail: "Nature 344, 524"
+  - titre: "CODATA 2022: Bohr radius and proton charge radius"
+    auteur: "NIST"
+    url: "https://physics.nist.gov/cuu/Constants/"
+  - titre: "The Feynman Lectures on Physics, vol. I, ch. 1"
+    auteur: "R. P. Feynman, R. B. Leighton, M. Sands"
+    url: "https://www.feynmanlectures.caltech.edu/I_01.html"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+Take an apple and a magic magnifying glass that keeps zooming in.
+
+- **Zoom × 1,000**: you see the apple’s **cells**, like little bags stuck together.
+- **Zoom × 1,000,000**: you see **molecules**, small groups of atoms.
+- **Zoom × 1,000,000,000**: now you are facing the **atoms** themselves, with their electron clouds.
+- **Zoom another × 10,000**: in the middle of the atom, you finally find the **nucleus**, tiny.
+
+The physicist Richard Feynman offered an image: if you blew an apple up to the size of the Earth, its atoms would be roughly as big as the original apple.
+
+You can take the trip yourself with the zoom at the top of the page.
+
+</Simple>
+
+<Vraiment>
+
+To talk about such different sizes, physicists count in **powers of ten**. Each step “divides by ten”. Here are the orders of magnitude, rounded:
+
+| Object | Size | In metres |
+|---|---|---|
+| an apple | 8 cm | $10^{-1}$ |
+| a hair (thickness) | 0.07 mm | $10^{-4}$ |
+| a cell | 0.01 mm | $10^{-5}$ |
+| a small molecule | 1 nanometre | $10^{-9}$ |
+| an atom | 0.1 nanometre | $10^{-10}$ |
+| a nucleus | a few femtometres | $10^{-14}$ to $10^{-15}$ |
+| a proton | 0.84 femtometre | $10^{-15}$ |
+
+A <Terme def="A billionth of a metre (0.000 000 001 m).">nanometre</Terme> is a billionth of a metre. A <Terme def="A millionth of a billionth of a metre (0.000 000 000 000 001 m).">femtometre</Terme> is another million times smaller.
+
+**What about quarks and the electron?** No experiment has found a size for them. If they have one, it is much smaller than the proton’s. For today’s physics, they are particles with no structure.
+
+**Why is the world of the atom quantum?** The smaller and lighter an object, the more its “wave” side shows. For an apple, the associated wave (its <Terme def="The wavelength associated with a moving object, according to de Broglie. The heavier and faster the object, the smaller it is.">de Broglie wavelength</Terme>) is billions of billions of times smaller than an atom: impossible to notice. For an electron in an atom, it is the same size as the atom itself. Impossible to ignore.
+
+**Quantum physics even sets the size of atoms.** If the electron were a little marble, nothing would stop it from falling onto the nucleus, and the atom would collapse. But the <Lien id="heisenberg">uncertainty principle</Lien> forbids squeezing an electron into too small a space without giving it a lot of energy. The atom finds a balance between the pull of the nucleus and this “need for room”: that is what gives it its size of about a tenth of a nanometre.
+
+</Vraiment>
+
+<Experience>
+
+**Seeing atoms one by one.** Visible light cannot show an atom: its waves are thousands of times too big. In 1981, Gerd Binnig and Heinrich Rohrer, at IBM in Zurich, invented the **scanning tunnelling microscope**. A very sharp tip passes just above a surface, and a tiny electric current flows between it and the surface thanks to <Lien id="effet-tunnel">tunnelling</Lien>, a quantum phenomenon. This current changes enormously with distance, which makes it possible to “feel” each atom. They received the 1986 Nobel Prize in Physics.
+
+In 1989, at IBM in California, Donald Eigler and Erhard Schweizer even moved atoms one by one with this kind of microscope, and wrote “IBM” with 35 xenon atoms.
+
+**Measuring the nucleus.** To probe even smaller, physicists fire very fast electrons at nuclei and watch how they bounce. That is how the sizes of nuclei and of the proton are measured.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="With a powerful enough microscope, you could see an atom like a marble.">
+
+An atom has no sharp edge: it is a cloud of electrons. “Pictures of atoms” are maps built from a current or a force measured point by point. They are not photos taken with light.
+
+</Mythe>
+
+<Mythe idee="Quantum physics only concerns tiny things.">
+
+It applies to everything. But its strangest effects vanish for big objects, because their wave is minuscule and they are constantly disturbed by their surroundings (<Lien id="decoherence">decoherence</Lien>). And it is quantum physics that explains why everyday objects are solid, coloured or conduct electricity.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Size of the hydrogen atom.** The Bohr radius depends only on fundamental constants:
+
+$$
+a_0 = \frac{4\pi\varepsilon_0 \hbar^2}{m_e e^2} \approx 5.29 \times 10^{-11}\ \text{m}
+$$
+
+It can be recovered from Heisenberg’s uncertainty: an electron confined to a region of size $r$ has momentum $p \sim \hbar / r$, hence an energy
+
+$$
+E(r) \approx \frac{\hbar^2}{2 m_e r^2} - \frac{e^2}{4\pi\varepsilon_0\, r}
+$$
+
+which is smallest for $r = a_0$.
+
+**De Broglie wavelength** $\lambda = h / (mv)$:
+- electron in the hydrogen atom ($v \approx 2.2 \times 10^6$ m/s): $\lambda \approx 3.3 \times 10^{-10}$ m, i.e. $2\pi a_0$;
+- a 0.2 kg apple at 1 m/s: $\lambda \approx 3 \times 10^{-33}$ m.
+
+**Atom / nucleus ratio**: from $10^{-10}$ m to $10^{-14}$–$10^{-15}$ m, a factor of $10^4$ to $10^5$.
+
+</PlusLoin>

@@ -1,0 +1,23 @@
+---
+/** Cadre commun des schémas SVG animés : titre et description accessibles, légende visible.
+ *  Chaque schéma met son dessin dans le slot ; ses animations doivent s'arrêter
+ *  sous prefers-reduced-motion. */
+interface Props {
+  id: string;
+  titre: string;
+  legende: string;
+  viewBox: string;
+  largeur?: 'md' | 'xl' | '2xl';
+}
+const { id, titre, legende, viewBox, largeur = 'md' } = Astro.props;
+const max = { md: 'max-w-md', xl: 'max-w-xl', '2xl': 'max-w-2xl' }[largeur];
+---
+
+<figure class:list={['schema mx-auto my-0 w-full', max]}>
+  <svg viewBox={viewBox} role="img" aria-labelledby={`${id}-titre ${id}-desc`} class="h-auto w-full overflow-visible">
+    <title id={`${id}-titre`}>{titre}</title>
+    <desc id={`${id}-desc`}>{legende}</desc>
+    <slot />
+  </svg>
+  <figcaption class="mt-3 text-center text-sm leading-relaxed text-doux">{legende}</figcaption>
+</figure>

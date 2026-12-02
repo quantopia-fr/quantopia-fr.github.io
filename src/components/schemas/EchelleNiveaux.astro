@@ -1,0 +1,109 @@
+---
+/** Schéma animé : niveaux d'énergie de l'hydrogène, à l'échelle exacte E_n = −13,6 eV / n².
+ *  Les sauts vers n = 2 (série de Balmer) s'allument tour à tour, avec la raie correspondante du spectre.
+ *  Longueurs d'onde (dans l'air, arrondies) : 3→2 656 nm, 4→2 486 nm, 5→2 434 nm, 6→2 410 nm ;
+ *  2→1 : 121,6 nm (ultraviolet, invisible). Couleurs approximatives de ces longueurs d'onde. */
+import FigureSchema from './FigureSchema.astro';
+import { estLangue } from '../../i18n/ui';
+const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
+const t = {
+  fr: {
+    titre: 'Les niveaux d’énergie de l’atome d’hydrogène',
+    legende:
+      'L’« escalier » des énergies de l’électron dans l’atome d’hydrogène, dessiné à l’échelle. Chaque flèche est un saut vers le bas : l’atome émet alors un photon de couleur précise. Les sauts qui finissent sur le niveau 2 donnent les quatre raies visibles du spectre de l’hydrogène, en bas : rouge, bleu-vert et deux violets. Le saut du niveau 2 au niveau 1 donne de l’ultraviolet, invisible.',
+    libre: '0 eV : électron libre',
+    niveau: 'niveau',
+    spectre: 'Spectre visible de l’hydrogène',
+    uv: 'UV :',
+    sep: ',',
+  },
+  en: {
+    titre: 'The energy levels of the hydrogen atom',
+    legende:
+      'The “staircase” of energies of the electron in a hydrogen atom, drawn to scale. Each arrow is a jump down: the atom then gives off a photon of a precise colour. Jumps ending on level 2 give the four visible lines of the hydrogen spectrum, at the bottom: red, blue-green and two violets. The jump from level 2 to level 1 gives ultraviolet, which is invisible.',
+    libre: '0 eV: free electron',
+    niveau: 'level',
+    spectre: 'Visible spectrum of hydrogen',
+    uv: 'UV:',
+    sep: '.',
+  },
+}[lang];
+
+const H = 300, haut = 40;
+// Position verticale exacte : E = 0 en haut (y = haut), E = −13,6 eV en bas (y = haut + H).
+const yE = (n: number) => haut + H / (n * n);
+const niveaux = [1, 2, 3, 4, 5, 6].map((n) => ({ n, y: yE(n), e: (-13.6 / (n * n)).toFixed(2).replace('.', t.sep) }));
+const sauts = [
+  { de: 2, x: 120, couleur: '#b9a7ff', nm: 121.6, visible: false },
+  { de: 3, x: 190, couleur: '#ff3b2f', nm: 656, visible: true },
+  { de: 4, x: 230, couleur: '#38d6ff', nm: 486, visible: true },
+  { de: 5, x: 270, couleur: '#5a5cff', nm: 434, visible: true },
+  { de: 6, x: 310, couleur: '#8a3dff', nm: 410, visible: true },
+];
+const vers = (de: number) => (de === 2 ? 1 : 2);
+// Spectre visible 380–700 nm sur x ∈ [60, 460].
+const xNm = (nm: number) => 60 + ((nm - 380) / (700 - 380)) * 400;
+const duree = 10;
+---
+
+<FigureSchema id="echelle-niveaux" titre={t.titre} legende={t.legende} viewBox="0 0 520 440" largeur="xl">
+  <defs>
+    <linearGradient id="en-arc">
+      <stop offset="0" stop-color="#7a2bff"></stop>
+      <stop offset=".2" stop-color="#3b5bff"></stop>
+      <stop offset=".38" stop-color="#20d0ff"></stop>
+      <stop offset=".55" stop-color="#3cff6a"></stop>
+      <stop offset=".7" stop-color="#ffe23c"></stop>
+      <stop offset=".85" stop-color="#ff8a1f"></stop>
+      <stop offset="1" stop-color="#ff2a1f"></stop>
+    </linearGradient>
+  </defs>
+  <line x1="60" x2="470" y1={haut} y2={haut} class="libre"></line>
+  <text x="470" y={haut - 8} text-anchor="end" class="petit">{t.libre}</text>
+  {niveaux.map((v) => (
+    <g>
+      <line x1="60" x2="380" y1={v.y} y2={v.y} class="niveau"></line>
+      {v.n <= 3 && (
+        <text x="390" y={v.y + 5} class="etiquette">{t.niveau} {v.n} · {v.e} eV</text>
+      )}
+    </g>
+  ))}
+  <text x="390" y={yE(5) + 4} class="petit">4, 5, 6…</text>
+  {sauts.map((s, i) => (
+    <g class="saut" style={`animation-delay:${(i * duree) / sauts.length}s;animation-duration:${duree}s`}>
+      <line x1={s.x} x2={s.x} y1={yE(s.de)} y2={yE(vers(s.de)) - 8} stroke={s.couleur} class="fleche"></line>
+      <path d={`M${s.x - 6},${yE(vers(s.de)) - 12} L${s.x},${yE(vers(s.de)) - 2} L${s.x + 6},${yE(vers(s.de)) - 12} Z`} fill={s.couleur}></path>
+      <circle cx={s.x} cy={yE(s.de)} r="5" class="electron"></circle>
+    </g>
+  ))}
+  <text x="130" y={yE(2) + 28} class="petit">{t.uv} 121{t.sep}6 nm</text>
+
+  <text x="60" y="392" class="etiquette">{t.spectre}</text>
+  <rect x="60" y="400" width="400" height="18" fill="url(#en-arc)" opacity=".18"></rect>
+  {sauts.filter((s) => s.visible).map((s, i) => (
+    <g class="saut" style={`animation-delay:${((i + 1) * duree) / sauts.length}s;animation-duration:${duree}s`}>
+      <rect x={xNm(s.nm) - 2} y="400" width="4" height="18" fill={s.couleur}></rect>
+      <text x={xNm(s.nm)} y="430" text-anchor="middle" class="petit">{s.nm}</text>
+    </g>
+  ))}
+</FigureSchema>
+
+<style>
+  .niveau { stroke: #ebe7df; stroke-width: 2; }
+  .libre { stroke: #b4b9c4; stroke-dasharray: 4 4; }
+  .etiquette { fill: #ebe7df; font-size: 14px; }
+  .petit { fill: #b4b9c4; font-size: 12px; }
+  .fleche { stroke-width: 4; }
+  .electron { fill: #cfe0ff; }
+  .saut { opacity: .25; animation-name: saut; animation-timing-function: ease-out; animation-iteration-count: infinite; }
+  @keyframes saut {
+    0% { opacity: .25; }
+    3% { opacity: 1; }
+    18% { opacity: 1; }
+    26% { opacity: .25; }
+    100% { opacity: .25; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .saut { animation: none; opacity: 1; }
+  }
+</style>

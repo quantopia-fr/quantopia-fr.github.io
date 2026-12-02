@@ -1,0 +1,127 @@
+---
+/** Schéma animé : les quatre interactions fondamentales, avec leur messager et leur portée.
+ *  Gravitation : portée infinie, graviton hypothétique (jamais observé).
+ *  Électromagnétisme : portée infinie, photon.
+ *  Forte : ~10⁻¹⁵ m (confinement), gluons.
+ *  Faible : ~10⁻¹⁸ m (≈ ħ/(M_W c)), bosons W et Z. */
+import FigureSchema from './FigureSchema.astro';
+import { estLangue } from '../../i18n/ui';
+const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
+const t = {
+  fr: {
+    titre: 'Les quatre forces fondamentales',
+    legende:
+      'La gravitation fait tourner une lune autour d’une planète ; portée infinie ; son messager supposé, le graviton, n’a jamais été observé. La force électromagnétique attire deux charges opposées ; portée infinie ; messager : le photon. La force forte colle les quarks ; portée d’environ un femtomètre ; messagers : les gluons. La force faible change un quark down en quark up ; portée d’environ un milliardième de milliardième de mètre ; messagers : les bosons W et Z.',
+    forces: [
+      { nom: 'Gravitation', messager: 'graviton ? (hypothétique)', portee: 'portée : infinie' },
+      { nom: 'Électromagnétique', messager: 'photon', portee: 'portée : infinie' },
+      { nom: 'Forte', messager: 'gluons', portee: 'portée : ≈ 10⁻¹⁵ m' },
+      { nom: 'Faible', messager: 'bosons W et Z', portee: 'portée : ≈ 10⁻¹⁸ m' },
+    ],
+    messager: 'messager',
+  },
+  en: {
+    titre: 'The four fundamental forces',
+    legende:
+      'Gravity makes a moon go around a planet; infinite range; its supposed messenger, the graviton, has never been observed. The electromagnetic force pulls two opposite charges together; infinite range; messenger: the photon. The strong force glues quarks together; range about one femtometre; messengers: gluons. The weak force changes a down quark into an up quark; range about a billionth of a billionth of a metre; messengers: the W and Z bosons.',
+    forces: [
+      { nom: 'Gravity', messager: 'graviton? (hypothetical)', portee: 'range: infinite' },
+      { nom: 'Electromagnetic', messager: 'photon', portee: 'range: infinite' },
+      { nom: 'Strong', messager: 'gluons', portee: 'range: ≈ 10⁻¹⁵ m' },
+      { nom: 'Weak', messager: 'W and Z bosons', portee: 'range: ≈ 10⁻¹⁸ m' },
+    ],
+    messager: 'messenger',
+  },
+}[lang];
+const cases = [
+  { x: 0, y: 0 },
+  { x: 250, y: 0 },
+  { x: 0, y: 210 },
+  { x: 250, y: 210 },
+];
+---
+
+<FigureSchema id="quatre-forces" titre={t.titre} legende={t.legende} viewBox="0 0 490 410" largeur="xl">
+  {cases.map((c, i) => (
+    <g transform={`translate(${c.x},${c.y})`}>
+      <rect width="240" height="200" rx="14" class="carte"></rect>
+      <text x="16" y="28" class="nom">{t.forces[i].nom}</text>
+      <text x="16" y="168" class="petit">{t.messager} : {t.forces[i].messager}</text>
+      <text x="16" y="187" class="petit">{t.forces[i].portee}</text>
+    </g>
+  ))}
+
+  <!-- Gravitation : une lune en orbite -->
+  <g transform="translate(120,92)">
+    <circle r="22" fill="#7fa6ff"></circle>
+    <ellipse rx="56" ry="22" class="orbite"></ellipse>
+    <g class="lune-x"><g class="lune-y"><circle r="7" fill="#ebe7df"></circle></g></g>
+  </g>
+
+  <!-- Électromagnétisme : deux charges qui s'attirent -->
+  <g transform="translate(370,92)">
+    <g class="charge-g"><circle r="16" fill="#ff8f66"></circle><text y="6" text-anchor="middle" class="signe">+</text></g>
+    <g class="charge-d"><circle r="16" fill="#7fa6ff"></circle><text y="6" text-anchor="middle" class="signe">−</text></g>
+    <path d="M-30,-14 Q0,-34 30,-14 M-30,14 Q0,34 30,14 M-30,0 L30,0" class="lignes"></path>
+  </g>
+
+  <!-- Forte : trois quarks reliés par des gluons -->
+  <g transform="translate(120,300)">
+    <path d="M0,-30 L-28,18 L28,18 Z" class="gluon"></path>
+    <g class="agite"><circle cx="0" cy="-30" r="11" fill="var(--accent)"></circle></g>
+    <g class="agite a2"><circle cx="-28" cy="18" r="11" fill="var(--accent)"></circle></g>
+    <g class="agite a3"><circle cx="28" cy="18" r="11" fill="#7fa6ff"></circle></g>
+  </g>
+
+  <!-- Faible : d → u + électron + antineutrino -->
+  <g transform="translate(370,300)">
+    <circle r="15" class="quark-d"></circle>
+    <text y="6" text-anchor="middle" class="lettre d">d</text>
+    <text y="6" text-anchor="middle" class="lettre u">u</text>
+    <g class="emis"><circle cx="0" cy="0" r="5" fill="#cfe0ff"></circle><text x="9" y="-6" class="mini">e⁻</text></g>
+    <g class="emis2"><circle cx="0" cy="0" r="3" fill="#b4b9c4"></circle><text x="7" y="12" class="mini">ν̄</text></g>
+  </g>
+</FigureSchema>
+
+<style>
+  .carte { fill: #1c2230; stroke: #2a3242; }
+  .nom { fill: #ebe7df; font-size: 17px; font-weight: 700; }
+  .petit { fill: #b4b9c4; font-size: 12.5px; }
+  .signe { fill: #070b18; font-size: 20px; font-weight: 700; }
+  .lettre { fill: #070b18; font-size: 16px; font-weight: 700; }
+  .mini { fill: #ebe7df; font-size: 11px; }
+  .orbite { fill: none; stroke: #cfe0ff; stroke-opacity: .3; stroke-dasharray: 3 4; }
+  .lignes { fill: none; stroke: #cfe0ff; stroke-opacity: .35; }
+  .gluon { fill: none; stroke: #cfe0ff; stroke-opacity: .6; stroke-width: 2; stroke-dasharray: 4 3; }
+  /* Orbite elliptique : x et y oscillent en quadrature (ease-in-out ≈ sinusoïde). */
+  .lune-x { animation: luneX 2.5s ease-in-out infinite alternate; }
+  .lune-y { animation: luneY 2.5s ease-in-out infinite alternate; animation-delay: -1.25s; }
+  @keyframes luneX { from { transform: translateX(-56px); } to { transform: translateX(56px); } }
+  @keyframes luneY { from { transform: translateY(-22px); } to { transform: translateY(22px); } }
+  .charge-g { animation: approcheG 3s ease-in-out infinite alternate; }
+  .charge-d { animation: approcheD 3s ease-in-out infinite alternate; }
+  @keyframes approcheG { from { transform: translateX(-62px); } to { transform: translateX(-30px); } }
+  @keyframes approcheD { from { transform: translateX(62px); } to { transform: translateX(30px); } }
+  .agite { animation: agite .8s ease-in-out infinite alternate; }
+  .a2 { animation-delay: -.3s; animation-duration: 1s; }
+  .a3 { animation-delay: -.6s; animation-duration: .7s; }
+  @keyframes agite { from { transform: translate(-2px, 2px); } to { transform: translate(2px, -2px); } }
+  .quark-d { animation: couleurQuark 6s ease-in-out infinite; }
+  @keyframes couleurQuark { 0%, 40% { fill: #7fa6ff; } 50%, 90% { fill: #f2b84b; } 100% { fill: #7fa6ff; } }
+  .lettre.d { animation: montreD 6s ease-in-out infinite; }
+  .lettre.u { animation: montreU 6s ease-in-out infinite; }
+  @keyframes montreD { 0%, 40% { opacity: 1; } 50%, 90% { opacity: 0; } 100% { opacity: 1; } }
+  @keyframes montreU { 0%, 40% { opacity: 0; } 50%, 90% { opacity: 1; } 100% { opacity: 0; } }
+  .emis { animation: emis 6s ease-out infinite; opacity: 0; }
+  .emis2 { animation: emis2 6s ease-out infinite; opacity: 0; }
+  @keyframes emis { 0%, 45% { opacity: 0; transform: translate(0, 0); } 50% { opacity: 1; } 85% { opacity: 1; transform: translate(70px, -40px); } 90%, 100% { opacity: 0; transform: translate(70px, -40px); } }
+  @keyframes emis2 { 0%, 45% { opacity: 0; transform: translate(0, 0); } 50% { opacity: 1; } 85% { opacity: 1; transform: translate(70px, 36px); } 90%, 100% { opacity: 0; transform: translate(70px, 36px); } }
+  @media (prefers-reduced-motion: reduce) {
+    .lune-x { animation: none; transform: translateX(56px); }
+    .lune-y { animation: none; }
+    .charge-g { animation: none; transform: translateX(-40px); }
+    .charge-d { animation: none; transform: translateX(40px); }
+    .agite, .quark-d, .lettre.d, .lettre.u, .emis, .emis2 { animation: none; }
+    .lettre.u { opacity: 0; }
+  }
+</style>

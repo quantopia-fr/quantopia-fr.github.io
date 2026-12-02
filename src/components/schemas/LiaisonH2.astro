@@ -1,0 +1,114 @@
+---
+/** Schéma animé : deux atomes d'hydrogène qui se rapprochent et forment la molécule H₂.
+ *  En haut : les nuages électroniques (échelle : 1 Å = 100 px ; distance d'équilibre 0,74 Å).
+ *  En bas : énergie de la paire selon la distance, courbe de Morse approchée
+ *    V(r) = Dₑ[(1 − e^(−a(r − rₑ)))² − 1], Dₑ ≈ 4,75 eV, rₑ ≈ 0,741 Å, a ≈ 1,94 Å⁻¹.
+ *  (L'énergie pour séparer les atomes depuis l'état fondamental vaut ≈ 4,5 eV, un peu moins que Dₑ,
+ *  à cause de l'énergie de vibration minimale de la molécule.) */
+import FigureSchema from './FigureSchema.astro';
+import { estLangue } from '../../i18n/ui';
+const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
+const t = {
+  fr: {
+    titre: 'Deux atomes d’hydrogène forment une molécule',
+    legende:
+      'En haut, deux atomes d’hydrogène se rapprochent. Leurs nuages d’électrons se mettent en commun et deviennent plus denses entre les deux noyaux : c’est la liaison. En bas, l’énergie de la paire selon la distance entre les noyaux (courbe approchée). Elle est la plus basse à 74 picomètres : c’est la distance de la liaison. Plus près, les noyaux se repoussent ; plus loin, l’attraction disparaît.',
+    loin: 'loin : deux atomes séparés',
+    pres: 'proches : la molécule H₂',
+    axeX: 'distance entre les noyaux',
+    axeY: 'énergie',
+    creux: 'liaison : 74 pm',
+    repousse: 'trop près : répulsion',
+    zero: 'atomes séparés',
+  },
+  en: {
+    titre: 'Two hydrogen atoms form a molecule',
+    legende:
+      'At the top, two hydrogen atoms come together. Their electron clouds are pooled and become denser between the two nuclei: that is the bond. At the bottom, the energy of the pair as a function of the distance between the nuclei (approximate curve). It is lowest at 74 picometres: that is the bond length. Closer, the nuclei repel each other; further away, the attraction fades.',
+    loin: 'far apart: two separate atoms',
+    pres: 'close: the H₂ molecule',
+    axeX: 'distance between the nuclei',
+    axeY: 'energy',
+    creux: 'bond: 74 pm',
+    repousse: 'too close: repulsion',
+    zero: 'separate atoms',
+  },
+}[lang];
+
+// Courbe d'énergie : r en Å de 0,3 à 3,2 ; V en eV, affiché de −5 à +2.
+const De = 4.75, re = 0.741, a = 1.94;
+const V = (r: number) => De * ((1 - Math.exp(-a * (r - re))) ** 2 - 1);
+const gx = (r: number) => 70 + (r - 0.3) * 130;   // 0,3 Å → 70 px ; 3,2 Å → 447 px
+const gy = (v: number) => 300 + (2 - v) * 30; // +2 eV → 300 px ; −5 eV → 510 px
+const points: string[] = [];
+for (let r = 0.3; r <= 3.2; r += 0.02) {
+  const v = Math.min(V(r), 2);
+  points.push(`${gx(r).toFixed(1)},${gy(v).toFixed(1)}`);
+}
+const courbe = `M${points.join(' L')}`;
+---
+
+<FigureSchema id="liaison-h2" titre={t.titre} legende={t.legende} viewBox="0 0 480 560" largeur="md">
+  <defs>
+    <radialGradient id="lh-nuage">
+      <stop offset="0" stop-color="#cfe0ff" stop-opacity=".55"></stop>
+      <stop offset=".5" stop-color="#cfe0ff" stop-opacity=".18"></stop>
+      <stop offset="1" stop-color="#cfe0ff" stop-opacity="0"></stop>
+    </radialGradient>
+    <radialGradient id="lh-lien">
+      <stop offset="0" stop-color="var(--accent)" stop-opacity=".55"></stop>
+      <stop offset="1" stop-color="var(--accent)" stop-opacity="0"></stop>
+    </radialGradient>
+  </defs>
+
+  <g transform="translate(240,120)">
+    <ellipse rx="70" ry="45" fill="url(#lh-lien)" class="lien"></ellipse>
+    <g class="atome gauche">
+      <circle r="80" fill="url(#lh-nuage)"></circle>
+      <circle r="5" fill="#ffd9a0"></circle>
+    </g>
+    <g class="atome droite">
+      <circle r="80" fill="url(#lh-nuage)"></circle>
+      <circle r="5" fill="#ffd9a0"></circle>
+    </g>
+  </g>
+  <text x="240" y="236" text-anchor="middle" class="etat loin">{t.loin}</text>
+  <text x="240" y="236" text-anchor="middle" class="etat pres">{t.pres}</text>
+
+  <!-- Courbe d'énergie -->
+  <line x1="70" x2="450" y1={gy(0)} y2={gy(0)} class="axe-zero"></line>
+  <line x1="70" x2="70" y1="290" y2="515" class="axe"></line>
+  <line x1="70" x2="455" y1="515" y2="515" class="axe"></line>
+  <text x="455" y="535" text-anchor="end" class="petit">{t.axeX} →</text>
+  <text x="62" y="300" text-anchor="end" class="petit" transform="rotate(-90 62 300)">{t.axeY} →</text>
+  <text x="450" y={gy(0) - 8} text-anchor="end" class="petit">{t.zero}</text>
+  <path d={courbe} class="courbe"></path>
+  <circle cx={gx(re)} cy={gy(-De)} r="6" fill="var(--accent)"></circle>
+  <text x={gx(re) + 14} y={gy(-De) + 5} class="etiquette">{t.creux}</text>
+  <text x={gx(0.38) + 8} y="312" class="petit">← {t.repousse}</text>
+</FigureSchema>
+
+<style>
+  .atome.gauche { animation: gauche 8s ease-in-out infinite; }
+  .atome.droite { animation: droite 8s ease-in-out infinite; }
+  .lien { animation: lien 8s ease-in-out infinite; }
+  .etat { font-size: 15px; fill: #ebe7df; }
+  .loin { animation: texteLoin 8s ease-in-out infinite; }
+  .pres { animation: textePres 8s ease-in-out infinite; }
+  @keyframes gauche { 0%, 15%, 95%, 100% { transform: translateX(-130px); } 45%, 75% { transform: translateX(-37px); } }
+  @keyframes droite { 0%, 15%, 95%, 100% { transform: translateX(130px); } 45%, 75% { transform: translateX(37px); } }
+  @keyframes lien { 0%, 25%, 90%, 100% { opacity: 0; } 45%, 75% { opacity: 1; } }
+  @keyframes texteLoin { 0%, 20%, 92%, 100% { opacity: 1; } 32%, 82% { opacity: 0; } }
+  @keyframes textePres { 0%, 30%, 85%, 100% { opacity: 0; } 45%, 75% { opacity: 1; } }
+  .axe { stroke: #b4b9c4; stroke-width: 1.5; }
+  .axe-zero { stroke: #b4b9c4; stroke-dasharray: 4 4; stroke-opacity: .6; }
+  .courbe { fill: none; stroke: var(--accent); stroke-width: 3; }
+  .etiquette { fill: #ebe7df; font-size: 14px; font-weight: 700; }
+  .petit { fill: #b4b9c4; font-size: 12px; }
+  @media (prefers-reduced-motion: reduce) {
+    .atome.gauche { animation: none; transform: translateX(-37px); }
+    .atome.droite { animation: none; transform: translateX(37px); }
+    .lien, .pres { animation: none; opacity: 1; }
+    .loin { animation: none; opacity: 0; }
+  }
+</style>

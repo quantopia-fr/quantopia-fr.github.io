@@ -1,0 +1,100 @@
+---
+/** Schéma animé : un proton (uud) et un neutron (udd), avec leurs quarks agités et les gluons qui les relient.
+ *  Charges : u = +2/3, d = −1/3 → proton +1, neutron 0. Dessin schématique : les quarks ne sont pas des billes. */
+import FigureSchema from './FigureSchema.astro';
+import { estLangue } from '../../i18n/ui';
+const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
+const t = {
+  fr: {
+    titre: 'Un proton et un neutron, faits de quarks',
+    legende:
+      'À gauche, un proton : deux quarks up (u) et un quark down (d). À droite, un neutron : un quark up et deux quarks down. Les quarks s’agitent sans cesse, reliés par des gluons (les traits ondulés). Dessin schématique : les quarks ne sont pas de petites billes.',
+    proton: 'proton', neutron: 'neutron', charge: 'charge',
+  },
+  en: {
+    titre: 'A proton and a neutron, made of quarks',
+    legende:
+      'On the left, a proton: two up quarks (u) and one down quark (d). On the right, a neutron: one up quark and two down quarks. The quarks keep jiggling, linked by gluons (the wavy lines). Schematic drawing: quarks are not little marbles.',
+    proton: 'proton', neutron: 'neutron', charge: 'charge',
+  },
+}[lang];
+
+// Positions des trois quarks dans chaque nucléon (triangle).
+const coins = [
+  { x: 0, y: -42 },
+  { x: -38, y: 24 },
+  { x: 38, y: 24 },
+];
+/** Trait ondulé (gluon) entre deux points. */
+function gluon(a: { x: number; y: number }, b: { x: number; y: number }) {
+  const n = 7;
+  const dx = b.x - a.x, dy = b.y - a.y;
+  const l = Math.hypot(dx, dy);
+  const nx = -dy / l, ny = dx / l;
+  let d = `M${a.x.toFixed(1)},${a.y.toFixed(1)}`;
+  for (let i = 1; i <= n; i++) {
+    const t0 = (i - 0.5) / n, t1 = i / n;
+    const s = i % 2 ? 6 : -6;
+    d += ` Q${(a.x + dx * t0 + nx * s).toFixed(1)},${(a.y + dy * t0 + ny * s).toFixed(1)} ${(a.x + dx * t1).toFixed(1)},${(a.y + dy * t1).toFixed(1)}`;
+  }
+  return d;
+}
+const nucleons = [
+  { cx: 120, nom: t.proton, quarks: ['u', 'u', 'd'], charge: '+2/3 + 2/3 − 1/3 = +1' },
+  { cx: 340, nom: t.neutron, quarks: ['u', 'd', 'd'], charge: '+2/3 − 1/3 − 1/3 = 0' },
+];
+---
+
+<FigureSchema id="proton-quarks" titre={t.titre} legende={t.legende} viewBox="0 0 460 250" largeur="xl">
+  <defs>
+    <radialGradient id="pq-halo">
+      <stop offset="0" stop-color="var(--accent)" stop-opacity=".22"></stop>
+      <stop offset="1" stop-color="var(--accent)" stop-opacity=".03"></stop>
+    </radialGradient>
+  </defs>
+  {nucleons.map((n, k) => (
+    <g transform={`translate(${n.cx},110)`}>
+      <circle r="82" fill="url(#pq-halo)" stroke="var(--accent)" stroke-opacity=".5" stroke-dasharray="3 5"></circle>
+      <g class="gluons">
+        <path d={gluon(coins[0], coins[1])}></path>
+        <path d={gluon(coins[1], coins[2])}></path>
+        <path d={gluon(coins[2], coins[0])}></path>
+      </g>
+      {n.quarks.map((q, i) => (
+        <g class={`quark q${(i + k) % 3}`} transform={`translate(${coins[i].x},${coins[i].y})`}>
+          <g class="agite">
+            <circle r="15" class={q === 'u' ? 'up' : 'down'}></circle>
+            <text y="6" text-anchor="middle" class="lettre">{q}</text>
+          </g>
+        </g>
+      ))}
+      <text y="118" text-anchor="middle" class="nom">{n.nom}</text>
+      <text y="140" text-anchor="middle" class="charge">{t.charge} : {n.charge}</text>
+    </g>
+  ))}
+</FigureSchema>
+
+<style>
+  .gluons path { fill: none; stroke: #cfe0ff; stroke-opacity: .55; stroke-width: 2; }
+  .gluons { animation: vibre 1.4s ease-in-out infinite; }
+  .up { fill: var(--accent); }
+  .down { fill: #7fa6ff; }
+  .lettre { fill: #070b18; font-size: 18px; font-weight: 700; }
+  .nom { fill: #ebe7df; font-size: 17px; font-weight: 700; }
+  .charge { fill: #b4b9c4; font-size: 13px; }
+  .agite { animation: agite 0.9s ease-in-out infinite alternate; }
+  .q1 .agite { animation-duration: 1.1s; animation-delay: -0.4s; }
+  .q2 .agite { animation-duration: 0.8s; animation-delay: -0.7s; }
+  @keyframes agite {
+    0% { transform: translate(-3px, 2px); }
+    50% { transform: translate(2px, -3px); }
+    100% { transform: translate(3px, 3px); }
+  }
+  @keyframes vibre {
+    0%, 100% { opacity: .55; }
+    50% { opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .agite, .gluons { animation: none; }
+  }
+</style>

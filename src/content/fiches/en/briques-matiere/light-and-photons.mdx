@@ -1,0 +1,133 @@
+---
+id: lumiere-photons
+lang: en
+slug: light-and-photons
+section: briques-matiere
+ordre: 8
+titre: "Light and photons"
+enUnePhrase: "Light is a wave, but it carries its energy in tiny grains called photons; the colour decides the energy of each grain."
+statut: demontre
+schema: spectre-lumiere
+voisines: [effet-photoelectrique, dualite-onde-corpuscule, niveaux-energie, corps-noir, qed, laser]
+sources:
+  - titre: "A Dynamical Theory of the Electromagnetic Field"
+    auteur: "J. C. Maxwell"
+    annee: 1865
+    detail: "Philosophical Transactions of the Royal Society 155, 459"
+  - titre: "Über einen die Erzeugung und Verwandlung des Lichtes betreffenden heuristischen Gesichtspunkt"
+    auteur: "A. Einstein"
+    annee: 1905
+    detail: "Annalen der Physik 17, 132"
+  - titre: "A Quantum Theory of the Scattering of X-rays by Light Elements"
+    auteur: "A. H. Compton"
+    annee: 1923
+    detail: "Physical Review 21, 483"
+  - titre: "Experimental Evidence for a Photon Anticorrelation Effect on a Beam Splitter"
+    auteur: "P. Grangier, G. Roger, A. Aspect"
+    annee: 1986
+    detail: "Europhysics Letters 1, 173"
+  - titre: "The International System of Units (exact values of c and h)"
+    auteur: "BIPM"
+    annee: 2019
+    detail: "SI Brochure, 9th edition"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+Throw a pebble into a pond: waves spread out in circles. Light is also a kind of wave, and it travels at a crazy speed: about **300,000 kilometres per second**. In one second, it could go around the Earth more than seven times.
+
+The **colour** of light depends on the size of its waves: red has big waves, violet small ones. There are also kinds of “light” our eyes cannot see: radio waves, infrared, ultraviolet, X-rays.
+
+But light hides a secret. It doesn’t hand over its energy by flowing like water: it delivers it in **tiny grains**, called **photons**. And the smaller the waves, the more energetic each grain. An ultraviolet photon has more energy than a red one. That is why ultraviolet light can give you sunburn, and red light can’t.
+
+</Simple>
+
+<Vraiment>
+
+**Light, an electromagnetic wave.** In the 1860s, James Clerk Maxwell showed that electricity and magnetism can form a wave that travels on its own through empty space, at a speed that exactly matches the speed of light. So light is an <Terme def="A wave made of an electric field and a magnetic field oscillating together and travelling, even through empty space.">electromagnetic wave</Terme>.
+
+What sets the kinds of light apart is their <Terme def="The distance between two crests of a wave.">wavelength</Terme>:
+
+- our eyes see from about **400 to 700 nanometres**, from violet to red;
+- longer: infrared (heat), microwaves, radio waves;
+- shorter: ultraviolet, X-rays, gamma rays.
+
+All of this is **the same thing**, light, with different wavelengths. The diagram at the top of the page shows this big family.
+
+**Photons.** In 1905, Albert Einstein proposed that the energy of light is cut into packets, later called <Terme def="The smallest “grain” of light. A photon cannot be cut into pieces.">photons</Terme>. A photon’s energy is set by its colour: the shorter the wavelength, the more energetic it is. **Brighter** light does not have more energetic photons: it has **more** of them.
+
+This idea explains the <Lien id="effet-photoelectrique">photoelectric effect</Lien>: red light, even very bright, cannot knock electrons out of certain metals, while dim ultraviolet light can. Each electron is knocked out by **one** photon, and a red photon does not have enough energy to do it.
+
+**The photon is a strange particle:**
+
+- it has **no mass**;
+- in a vacuum, it always travels at exactly the speed of light, never slower;
+- it cannot be cut: you always detect a whole photon, or nothing;
+- and yet, between leaving and being detected, it behaves like a wave that can <Lien id="dualite-onde-corpuscule">interfere</Lien>.
+
+</Vraiment>
+
+<Experience>
+
+**X-rays that bounce like billiard balls.** In 1923, Arthur Compton fired X-rays at electrons. The X-rays that came out had a longer wavelength, and the change depended on the angle exactly as if a photon were hitting an electron like two billiard balls. So the photon also carries momentum, like a particle. Compton received the 1927 Nobel Prize in Physics.
+
+**One photon at a time.** In 1986, in Orsay (France), Philippe Grangier, Gérard Roger and Alain Aspect sent photons **one by one** onto a plate that splits light in two. With a detector on each side, they never saw two clicks for a single photon: a photon does not split in two. This is direct proof that light is made of indivisible grains (see also <Lien id="superposition">superposition</Lien>).
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="Very bright light has more energetic photons.">
+
+No. The energy of each photon depends only on its colour (its wavelength). Brighter light simply contains more photons.
+
+</Mythe>
+
+<Mythe idee="X-rays, radio waves and light are different things.">
+
+They are the same thing: electromagnetic waves, made of photons. Only their wavelength changes, and therefore the energy of their photons.
+
+</Mythe>
+
+<Mythe idee="A photon is a little ball of light following a path.">
+
+A photon is always detected at one point, like a ball. But between emission and detection, it has no precise path: it is described by a wave, which can interfere.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Wave.** Wavelength $\lambda$, frequency $f$ and speed $c$ are related by:
+
+$$
+c = \lambda f, \qquad c = 299\,792\,458\ \text{m/s (exact, by definition of the metre)}
+$$
+
+**Photon** (Planck, Einstein): energy and momentum
+
+$$
+E = h f = \frac{hc}{\lambda}, \qquad p = \frac{h}{\lambda} = \frac{E}{c}
+$$
+
+with $h = 6.626\,070\,15 \times 10^{-34}\ \text{J·s}$ (exact since 2019). Handy: $E\,(\text{eV}) \approx 1240 / \lambda\,(\text{nm})$.
+
+| Light | $\lambda$ | Energy of one photon |
+|---|---|---|
+| FM radio | $\approx 3$ m | $\approx 4 \times 10^{-7}$ eV |
+| infrared | $10\ \mu$m | $0.12$ eV |
+| red | 700 nm | $1.8$ eV |
+| violet | 400 nm | $3.1$ eV |
+| ultraviolet | 250 nm | $5$ eV |
+| X-rays | $0.1$ nm | $\approx 12{,}000$ eV |
+
+**Compton effect**: a photon scattered through an angle $\theta$ by an electron at rest has its wavelength increased by
+
+$$
+\Delta\lambda = \frac{h}{m_e c}\,(1 - \cos\theta), \qquad \frac{h}{m_e c} \approx 2.43 \times 10^{-12}\ \text{m}
+$$
+
+</PlusLoin>

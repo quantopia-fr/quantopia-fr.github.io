@@ -1,0 +1,124 @@
+---
+id: radioactivite
+lang: en
+slug: radioactivity
+section: briques-matiere
+ordre: 10
+titre: "Radioactivity"
+enUnePhrase: "Some atomic nuclei are unstable: one day, at random, they transform and give off radiation."
+statut: demontre
+schema: demi-vie
+voisines: [effet-tunnel, forces-fondamentales, particules-de-base, atome, tep, antimatiere]
+sources:
+  - titre: "Nobel Prize in Physics 1903 (H. Becquerel; P. Curie and M. Curie)"
+    auteur: "Nobel Foundation"
+    url: "https://www.nobelprize.org/prizes/physics/1903/summary/"
+  - titre: "The Cause and Nature of Radioactivity"
+    auteur: "E. Rutherford, F. Soddy"
+    annee: 1902
+    detail: "Philosophical Magazine, series 6, vol. 4, pp. 370 and 569"
+  - titre: "The Quantum Theory of Nuclear Disintegration"
+    auteur: "G. Gamow"
+    annee: 1928
+    detail: "Nature 122, 805"
+  - titre: "Quantum Mechanics and Radioactive Disintegration"
+    auteur: "R. W. Gurney, E. U. Condon"
+    annee: 1928
+    detail: "Nature 122, 439"
+  - titre: "NuDat (nuclear half-lives)"
+    auteur: "National Nuclear Data Center, Brookhaven"
+    url: "https://www.nndc.bnl.gov/nudat3/"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+Picture a big bag of popcorn in the microwave. The kernels pop one by one, at random. There is no way to guess which one will pop next. Yet you can say how long it takes for half the bag to pop.
+
+Some atoms behave a bit like that. Their nucleus is **unstable**: one day, without warning, it transforms and gives off radiation. That is **radioactivity**.
+
+For each kind of nucleus, we know its **half-life**: the time it takes for half the nuclei in a sample to transform. For some, it is a fraction of a second. For others, billions of years.
+
+Radioactivity is natural: there is a tiny bit of it in rocks, in the air, and even in bananas and in your body.
+
+</Simple>
+
+<Vraiment>
+
+A nucleus is a balance between two forces: the <Lien id="forces-fondamentales">strong force</Lien>, which glues protons and neutrons together, and the electric repulsion between protons. When the mix of protons and neutrons is not right, or when the nucleus is too big, this balance is fragile: the nucleus eventually transforms into a more stable one. There are three main ways:
+
+- **alpha (α)**: the nucleus throws out a small packet of 2 protons and 2 neutrons (a helium nucleus). This is common for heavy nuclei, such as uranium;
+- **beta (β)**: a neutron turns into a proton (or the reverse) and the nucleus throws out an electron (or its <Lien id="antimatiere">antiparticle</Lien>, the positron), together with a neutrino. This is the weak force at work;
+- **gamma (γ)**: the nucleus, left “excited”, calms down by giving off a very high-energy photon. Like the electrons of an atom, the nucleus has <Lien id="niveaux-energie">energy levels</Lien>.
+
+**A special kind of randomness.** Nobody can predict when a given nucleus will transform: quantum physics only gives a probability. And that probability does not change with time: an “old” nucleus is no closer to transforming than a “young” one. It has no memory. That is why the half-life is the same whenever you start counting. The diagram at the top of the page shows it: each atom goes out at random, but half are gone after one half-life, then half of what remains, and so on.
+
+<Statut type="interprete">
+
+**Is this randomness fundamental?** Quantum physics only gives probabilities, and no experiment has ever made it possible to predict the moment of a decay. For most interpretations, this randomness is truly fundamental. In Bohmian mechanics, the moment would be set by hidden variables, but ones impossible to know: the predictions are the same.
+
+</Statut>
+
+**Tunnelling.** Alpha radioactivity is a puzzle for classical physics. The alpha packet is held inside the nucleus by a kind of energy “wall”, and it does not have enough energy to get over it. Yet it eventually gets out. Quantum physics explains why: since it is a wave, it has a small probability of **passing through** the wall. This is <Lien id="effet-tunnel">tunnelling</Lien>.
+
+</Vraiment>
+
+<Experience>
+
+**1896: an invisible radiation.** Henri Becquerel put uranium salts in a drawer with a photographic plate wrapped in black paper. When he developed it, he found it had been exposed: uranium gives off radiation on its own, without needing light.
+
+**1898: two new elements.** Marie and Pierre Curie discovered polonium and then radium, far more active than uranium. Marie Curie coined the word “radioactivity”. Becquerel and the Curies shared the 1903 Nobel Prize in Physics.
+
+**1902: elements transform.** Ernest Rutherford and Frederick Soddy showed that radioactivity changes one element into another. So the alchemists’ old dream exists, but inside the nucleus, beyond anyone’s direct control.
+
+**1928: the quantum explanation.** George Gamow, and independently Ronald Gurney and Edward Condon, explained alpha radioactivity by tunnelling. The calculation reproduced a rule observed since 1911: the more energy the alpha particle leaves with, the shorter the half-life, and dramatically so.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="An object exposed to radiation becomes radioactive in turn.">
+
+In general, no. Food or an object that gamma rays or X-rays pass through does not become radioactive. What is dangerous is having radioactive **atoms** on you or inside you (contamination). Only certain very particular kinds of radiation, such as the neutron flux in a reactor, can make matter radioactive.
+
+</Mythe>
+
+<Mythe idee="All radioactivity is artificial and dangerous.">
+
+Most of it is natural: rocks, radon in the air, potassium in our bodies. What matters for health is the **dose** received. High doses are dangerous. Ordinary natural radioactivity is very far from that.
+
+</Mythe>
+
+<Mythe idee="A nucleus that has existed for a long time will soon decay.">
+
+No: a nucleus does not age. Its probability of transforming in the next second stays exactly the same, whatever its age.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Decay law.** Each nucleus has, at every instant, the same probability per unit time $\lambda$ of decaying. The average number of nuclei left is therefore:
+
+$$
+N(t) = N_0\, e^{-\lambda t} = N_0 \left(\tfrac{1}{2}\right)^{t / T_{1/2}}, \qquad T_{1/2} = \frac{\ln 2}{\lambda}
+$$
+
+No memory: $P(\text{survive until } t + s \mid \text{alive at } t) = e^{-\lambda s}$, independent of $t$.
+
+**Some half-lives** (rounded):
+
+| Nucleus | Decay | Half-life |
+|---|---|---|
+| radon-222 | α | 3.8 days |
+| carbon-14 | β⁻ | about 5,700 years |
+| potassium-40 | β⁻ (mostly) | 1.25 billion years |
+| uranium-238 | α | 4.47 billion years |
+
+**β⁻ decay** at the quark level: $d \to u + e^- + \bar\nu_e$, so for the neutron $n \to p + e^- + \bar\nu_e$.
+
+**Tunnelling (Gamow).** The probability of crossing the barrier is about $e^{-2G}$, where the Gamow factor $G$ is roughly proportional to $Z / \sqrt{E_\alpha}$. A small change in the energy $E_\alpha$ therefore changes the half-life by several orders of magnitude: this is the Geiger–Nuttall law.
+
+</PlusLoin>

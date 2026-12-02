@@ -1,0 +1,120 @@
+---
+/** Schéma animé : le spectre électromagnétique, des ondes radio aux rayons gamma.
+ *  Axe en longueur d'onde, échelle logarithmique de 10³ m à 10⁻¹² m (de gauche à droite).
+ *  Limites entre domaines : conventionnelles et approximatives.
+ *  Énergie d'un photon : E (eV) ≈ 1240 / λ (nm). L'onde dessinée raccourcit vers la droite. */
+import FigureSchema from './FigureSchema.astro';
+import { estLangue } from '../../i18n/ui';
+const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
+const t = {
+  fr: {
+    titre: 'La grande famille de la lumière',
+    legende:
+      'Toutes ces « lumières » sont des ondes électromagnétiques : seule leur longueur d’onde change. À gauche, les ondes radio, longues de plusieurs mètres ; à droite, les rayons gamma, plus petits qu’un atome. Nos yeux ne voient qu’une toute petite partie, de 400 à 700 nanomètres environ, agrandie en bas. Plus l’onde est courte, plus chaque photon transporte d’énergie.',
+    domaines: ['radio', 'micro-ondes', 'infrarouge', 'UV', 'X', 'gamma'],
+    visible: 'visible',
+    energie: 'énergie d’un photon',
+    longueur: 'longueur d’onde',
+    zoom: 'lumière visible',
+  },
+  en: {
+    titre: 'The big family of light',
+    legende:
+      'All these kinds of “light” are electromagnetic waves: only their wavelength changes. On the left, radio waves, several metres long; on the right, gamma rays, smaller than an atom. Our eyes only see a tiny part, from about 400 to 700 nanometres, enlarged at the bottom. The shorter the wave, the more energy each photon carries.',
+    domaines: ['radio', 'microwaves', 'infrared', 'UV', 'X-rays', 'gamma'],
+    visible: 'visible',
+    energie: 'energy of one photon',
+    longueur: 'wavelength',
+    zoom: 'visible light',
+  },
+}[lang];
+
+// x = 20 pour λ = 10³ m ; x = 620 pour λ = 10⁻¹² m (40 px par puissance de dix).
+const x = (log10m: number) => 20 + (3 - log10m) * 40;
+const bornes = [
+  { de: 3, a: -1 },            // radio : > ~ 10 cm (limite conventionnelle)
+  { de: -1, a: -3 },           // micro-ondes : ~ 1 mm à ~ 10 cm
+  { de: -3, a: Math.log10(7e-7) }, // infrarouge : 700 nm à 1 mm
+  { de: Math.log10(4e-7), a: -8 }, // ultraviolet : 10 nm à 400 nm
+  { de: -8, a: -11 },          // rayons X
+  { de: -11, a: -12 },         // gamma
+];
+const visibleDe = x(Math.log10(7e-7)), visibleA = x(Math.log10(4e-7));
+const graduations = [3, 0, -3, -6, -9, -12];
+const etiquettesGrad: Record<number, string> = { 3: '1 km', 0: '1 m', [-3]: '1 mm', [-6]: '1 µm', [-9]: '1 nm', [-12]: '1 pm' };
+
+// Onde dont la longueur d'onde (en px) diminue de gauche à droite : de 90 px à 4 px.
+let phase = 0;
+const pts: string[] = [];
+for (let px = 20; px <= 620; px += 1) {
+  const f = (px - 20) / 600;
+  const lam = 90 * Math.pow(4 / 90, f);
+  phase += (2 * Math.PI) / lam;
+  pts.push(`${px},${(70 + 18 * Math.sin(phase)).toFixed(1)}`);
+}
+const onde = `M${pts.join(' L')}`;
+---
+
+<FigureSchema id="spectre-lumiere" titre={t.titre} legende={t.legende} viewBox="0 0 640 330" largeur="2xl">
+  <defs>
+    <linearGradient id="sl-arc">
+      <stop offset="0" stop-color="#ff2a1f"></stop>
+      <stop offset=".15" stop-color="#ff8a1f"></stop>
+      <stop offset=".3" stop-color="#ffe23c"></stop>
+      <stop offset=".45" stop-color="#3cff6a"></stop>
+      <stop offset=".62" stop-color="#20d0ff"></stop>
+      <stop offset=".8" stop-color="#3b5bff"></stop>
+      <stop offset="1" stop-color="#7a2bff"></stop>
+    </linearGradient>
+    <linearGradient id="sl-energie">
+      <stop offset="0" stop-color="var(--accent)" stop-opacity=".1"></stop>
+      <stop offset="1" stop-color="var(--accent)" stop-opacity="1"></stop>
+    </linearGradient>
+  </defs>
+
+  <path d={onde} class="onde"></path>
+
+  {bornes.map((b, i) => (
+    <g>
+      <rect x={x(b.de)} y="110" width={x(b.a) - x(b.de)} height="34" class={`bande b${i}`}></rect>
+      <text x={(x(b.de) + x(b.a)) / 2} y="132" text-anchor="middle" class="nom-bande">{t.domaines[i]}</text>
+    </g>
+  ))}
+  <rect x={visibleDe} y="106" width={visibleA - visibleDe} height="42" fill="url(#sl-arc)" class="visible"></rect>
+
+  {graduations.map((g) => (
+    <g>
+      <line x1={x(g)} x2={x(g)} y1="148" y2="156" class="grad"></line>
+      <text x={x(g)} y="172" text-anchor="middle" class="petit">{etiquettesGrad[g]}</text>
+    </g>
+  ))}
+  <text x="20" y="194" class="petit">{t.longueur}</text>
+
+  <rect x="20" y="202" width="600" height="8" rx="4" fill="url(#sl-energie)"></rect>
+  <text x="620" y="226" text-anchor="end" class="petit">{t.energie} →</text>
+
+  <!-- Agrandissement du visible -->
+  <path d={`M${visibleDe},148 L120,262 M${visibleA},148 L520,262`} class="zoom"></path>
+  <rect x="120" y="262" width="400" height="26" rx="3" fill="url(#sl-arc)"></rect>
+  <text x="120" y="306" class="petit">700 nm</text>
+  <text x="520" y="306" text-anchor="end" class="petit">400 nm</text>
+  <text x="320" y="306" text-anchor="middle" class="etiquette">{t.zoom}</text>
+</FigureSchema>
+
+<style>
+  .onde { fill: none; stroke: #cfe0ff; stroke-width: 2; stroke-dasharray: 10 6; animation: defile 1.2s linear infinite; }
+  @keyframes defile { to { stroke-dashoffset: -16; } }
+  .bande { fill: #1c2230; stroke: #2a3242; }
+  .b0, .b2 { fill: #20283a; }
+  .b4 { fill: #20283a; }
+  .nom-bande { fill: #ebe7df; font-size: 12px; }
+  .visible { animation: brille 3s ease-in-out infinite; }
+  @keyframes brille { 0%, 100% { opacity: .75; } 50% { opacity: 1; } }
+  .grad { stroke: #b4b9c4; }
+  .petit { fill: #b4b9c4; font-size: 12px; }
+  .etiquette { fill: #ebe7df; font-size: 14px; font-weight: 700; }
+  .zoom { fill: none; stroke: #b4b9c4; stroke-dasharray: 3 4; }
+  @media (prefers-reduced-motion: reduce) {
+    .onde, .visible { animation: none; }
+  }
+</style>

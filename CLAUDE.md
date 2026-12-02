@@ -58,7 +58,7 @@ src/content/sections.yaml        9 sections : accent, slugs FR/EN, titres, plan 
 src/content/fiches/{fr,en}/<id-section>/<slug>.mdx
 src/content.config.ts            schémas
 src/components/fiche/            couches, Mythe, Statut, AVerifier, Terme
-src/components/schemas/          schémas animés (Schema.astro = aiguillage par nom)
+src/components/schemas/          schémas animés (Schema.astro = aiguillage par nom ; FigureSchema.astro = cadre commun SVG + légende accessible)
 src/components/{ui,decor}/       en-tête, parcours, bouton texte, fond de particules
 src/components/simulations/      Simulation.astro (chargement à la demande quand visible)
 src/simulations/registre.ts      liste des simulations : slugs, titres, description accessible, fiche liée

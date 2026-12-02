@@ -51,6 +51,16 @@ export const simulations: InfoSimulation[] = [
     },
     fiche: 'intrication',
   },
+  {
+    id: 'zoom-matiere',
+    slug: { fr: 'zoom-pomme-atome-noyau', en: 'zoom-apple-atom-nucleus' },
+    titre: { fr: 'Zoom : de la pomme au noyau', en: 'Zoom: from an apple to the nucleus' },
+    description: {
+      fr: 'Un zoom continu vers le centre d’une pomme. On traverse successivement les cellules de la chair, les molécules dissoutes dans l’eau, une molécule d’eau, un atome d’oxygène et son nuage d’électrons, un immense espace où le noyau n’est qu’un point, puis le noyau lui-même (8 protons et 8 neutrons) et enfin un proton, fait de trois quarks. Une barre d’échelle indique la taille réelle à chaque instant.',
+      en: 'A continuous zoom towards the centre of an apple. You pass through the cells of the flesh, the molecules dissolved in water, a water molecule, an oxygen atom and its electron cloud, a huge space where the nucleus is just a dot, then the nucleus itself (8 protons and 8 neutrons) and finally a proton, made of three quarks. A scale bar shows the real size at every moment.',
+    },
+    fiche: 'echelles',
+  },
 ];
 
 export const simulationParId = (id: string) => simulations.find((s) => s.id === id);
