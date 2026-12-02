@@ -19,6 +19,14 @@ import PaquetOnde from './PaquetOnde.astro';
 import SternGerlach from './SternGerlach.astro';
 import RemplissagePauli from './RemplissagePauli.astro';
 import VecteurEtat from './VecteurEtat.astro';
+import Decoherence from './Decoherence.astro';
+import Zenon from './Zenon.astro';
+import Casimir from './Casimir.astro';
+import Supraconductivite from './Supraconductivite.astro';
+import Superfluide from './Superfluide.astro';
+import Condensat from './Condensat.astro';
+import HallQuantique from './HallQuantique.astro';
+import AharonovBohm from './AharonovBohm.astro';
 import Simulation from '../simulations/Simulation.astro';
 import { simulationParId } from '../../simulations/registre';
 
@@ -43,6 +51,14 @@ const schemas: Record<string, any> = {
   'stern-gerlach': SternGerlach,
   'remplissage-pauli': RemplissagePauli,
   'vecteur-etat': VecteurEtat,
+  'decoherence': Decoherence,
+  'zenon': Zenon,
+  'casimir': Casimir,
+  'supraconductivite': Supraconductivite,
+  'superfluide': Superfluide,
+  'condensat': Condensat,
+  'hall-quantique': HallQuantique,
+  'aharonov-bohm': AharonovBohm,
 };
 const Composant = schemas[nom];
 const estSimulation = !!simulationParId(nom);

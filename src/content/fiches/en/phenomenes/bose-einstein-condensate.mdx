@@ -1,0 +1,122 @@
+---
+id: condensat-bose-einstein
+lang: en
+slug: bose-einstein-condensate
+section: phenomenes
+ordre: 8
+titre: "The Bose–Einstein condensate"
+enUnePhrase: "Cooled to a few billionths of a degree above absolute zero, thousands of atoms merge into a single quantum state and behave like one “super-atom”."
+statut: demontre
+schema: condensat
+voisines: [superfluidite, supraconductivite, pauli, fonction-onde, laser, bosons]
+sources:
+  - titre: "Quantentheorie des einatomigen idealen Gases"
+    auteur: "A. Einstein"
+    annee: 1925
+    detail: "Sitzungsberichte der Preussischen Akademie der Wissenschaften, p. 3"
+  - titre: "Observation of Bose-Einstein Condensation in a Dilute Atomic Vapor"
+    auteur: "M. H. Anderson, J. R. Ensher, M. R. Matthews, C. E. Wieman, E. A. Cornell"
+    annee: 1995
+    detail: "Science 269, 198"
+  - titre: "Bose-Einstein Condensation in a Gas of Sodium Atoms"
+    auteur: "K. B. Davis, M.-O. Mewes, M. R. Andrews, N. J. van Druten, D. S. Durfee, D. M. Kurn, W. Ketterle"
+    annee: 1995
+    detail: "Physical Review Letters 75, 3969"
+  - titre: "Observation of Interference Between Two Bose Condensates"
+    auteur: "M. R. Andrews, C. G. Townsend, H.-J. Miesner, D. S. Durfee, D. M. Kurn, W. Ketterle"
+    annee: 1997
+    detail: "Science 275, 637"
+  - titre: "Nobel Prize in Physics 2001 (E. A. Cornell, W. Ketterle, C. E. Wieman)"
+    auteur: "Nobel Foundation"
+    url: "https://www.nobelprize.org/prizes/physics/2001/summary/"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+In a stadium, at the end of a match, everyone heads off their own way, in all directions. Now imagine everyone suddenly starting to walk **in perfect step**, like one giant person.
+
+That is what certain atoms do when they are cooled enormously, to a few **billionths of a degree** above absolute zero (−273.15 °C), the lowest temperature possible. Thousands of atoms stop being separate individuals: they all settle into **the same quantum state** and form a single big quantum object, almost big enough to see.
+
+It is called a **Bose–Einstein condensate**, after the two physicists who predicted it in 1924–1925. It took 70 years to make one.
+
+</Simple>
+
+<Vraiment>
+
+**Two families of particles.** <Terme def="Particles with half-integer spin, such as the electron. Two identical fermions cannot be in the same state.">Fermions</Terme> refuse to share the same state (<Lien id="pauli">Pauli principle</Lien>). <Terme def="Particles with integer spin, such as the photon. Several identical bosons can occupy the same state.">Bosons</Terme>, on the contrary, can pile into it without limit. A whole atom can be a boson: this is the case for rubidium-87 or sodium-23.
+
+**The prediction.** In 1924, the Indian physicist Satyendra Nath Bose found a new way of counting photons. Albert Einstein extended it to atoms in 1924–1925 and predicted that below a critical temperature, a large share of the atoms must drop into the lowest-energy state.
+
+**Why extreme cold is needed.** Each atom is a small wave, whose size (its <Terme def="The length of the wave associated with a moving particle. The slower the particle, the bigger it is.">de Broglie wavelength</Terme>) grows as it slows down, and so as it cools. When these waves become bigger than the distance between atoms, they overlap and the atoms can no longer be treated separately: the condensate appears. In a very dilute gas, this requires temperatures of the order of a hundred nanokelvins.
+
+**How it is done.** First, lasers slow the atoms down (laser cooling, 1997 Nobel Prize). Then they are held in a magnetic trap and the fastest ones are allowed to escape, like steam escaping from a hot cup of tea: this is evaporative cooling.
+
+**What we see.** The trap is switched off and a “photo” is taken of the spreading cloud. Above the critical temperature, the atoms fly off in all directions: a wide, round cloud. Below it, a very narrow peak appears in the middle: these are the condensate atoms, almost motionless. The diagram at the top of the page reproduces this transition.
+
+**One giant wave.** The condensate is described by a single <Lien id="fonction-onde">wave function</Lien>. Two condensates that meet produce interference bands, like two waves on the surface of water. A condensate is also <Lien id="superfluidite">superfluid</Lien>.
+
+</Vraiment>
+
+<Experience>
+
+**1995: the first condensates.** On 5 June 1995, in Boulder (JILA, Colorado), Eric Cornell and Carl Wieman obtained a condensate of about 2,000 rubidium atoms, at a temperature below 200 nanokelvins. A few months later, at MIT, Wolfgang Ketterle’s team obtained a much larger sodium condensate. The three physicists received the 2001 Nobel Prize in Physics.
+
+**1997: two condensates interfere.** At MIT, Ketterle’s team split a condensate in two, then let the two halves meet. In the image, beautiful interference bands appeared, a few tens of micrometres apart: direct proof that a condensate is a single wave, on an almost visible scale.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="The Bose–Einstein condensate is the “fifth state of matter”, a special solid or liquid.">
+
+The phrase “fifth state” is often used, but it is mostly a picture. Atomic condensates are extremely dilute gases, more dilute than air, in a particular quantum state.
+
+</Mythe>
+
+<Mythe idee="At absolute zero, atoms stop completely.">
+
+Absolute zero cannot be reached. And even in a condensate, atoms keep a minimum jiggle imposed by the uncertainty principle.
+
+</Mythe>
+
+<Mythe idee="Any atom can form a condensate.">
+
+Only atoms that are bosons can do so directly. Fermionic atoms must first form pairs.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Thermal wavelength** of an atom of mass $m$ at temperature $T$:
+
+$$
+\lambda_T = \frac{h}{\sqrt{2\pi m k_B T}}
+$$
+
+**Condensation condition** (uniform ideal gas, density $n$):
+
+$$
+n\,\lambda_T^3 \ge \zeta(3/2) \approx 2.612
+$$
+
+that is, about one wave per volume occupied by one atom. Hence the critical temperature
+
+$$
+T_c = \frac{2\pi\hbar^2}{m k_B}\left(\frac{n}{2.612}\right)^{2/3}
+$$
+
+**Condensed fraction** (uniform ideal gas) below $T_c$:
+
+$$
+\frac{N_0}{N} = 1 - \left(\frac{T}{T_c}\right)^{3/2}
+$$
+
+(in a harmonic trap, the exponent becomes 3).
+
+**Order of magnitude.** For rubidium-87 at $n \approx 10^{20}$ atoms/m³: $T_c$ of the order of 100 to 200 nK.
+
+</PlusLoin>

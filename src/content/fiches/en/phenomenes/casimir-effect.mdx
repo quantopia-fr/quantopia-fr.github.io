@@ -1,0 +1,117 @@
+---
+id: effet-casimir
+lang: en
+slug: casimir-effect
+section: phenomenes
+ordre: 5
+titre: "The Casimir effect"
+enUnePhrase: "Two metal plates very close together in a vacuum attract each other ever so slightly: an effect predicted by quantum physics and measured in the lab."
+statut: demontre
+schema: casimir
+voisines: [energie-vide, qed, theorie-quantique-champs, heisenberg, lumiere-photons, forces-fondamentales]
+sources:
+  - titre: "On the attraction between two perfectly conducting plates"
+    auteur: "H. B. G. Casimir"
+    annee: 1948
+    detail: "Proceedings of the Koninklijke Nederlandse Akademie van Wetenschappen 51, 793"
+  - titre: "Demonstration of the Casimir Force in the 0.6 to 6 μm Range"
+    auteur: "S. K. Lamoreaux"
+    annee: 1997
+    detail: "Physical Review Letters 78, 5"
+  - titre: "Measurement of the Casimir Force between Parallel Metallic Surfaces"
+    auteur: "G. Bressi, G. Carugno, R. Onofrio, G. Ruoso"
+    annee: 2002
+    detail: "Physical Review Letters 88, 041804"
+  - titre: "Casimir effect and the quantum vacuum"
+    auteur: "R. L. Jaffe"
+    annee: 2005
+    detail: "Physical Review D 72, 021301"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+Take two very smooth metal plates, with no electric charge, and put them in a box with all the air removed. According to old-fashioned physics, nothing should happen: nothing pushes them, nothing pulls them.
+
+Yet if you bring them **closer than a thousandth of a millimetre**, they attract each other ever so slightly. This is the **Casimir effect**, predicted in 1948 by the Dutch physicist Hendrik Casimir.
+
+The force is tiny: for two plates the size of a fingernail, one micrometre apart, it is about the weight of a speck of dust. But it has been measured, and it becomes important in very small machines.
+
+</Simple>
+
+<Vraiment>
+
+**The quantum vacuum is not quite empty.** In quantum physics, even a space with no particles at all has a minimum energy. You can picture it as a permanent jiggling of the electromagnetic field, present at every wavelength (the “zero-point energy”, linked to the <Lien id="heisenberg">uncertainty principle</Lien>).
+
+**What the plates change.** Between two metal plates, only certain waves “fit”, like the notes of a guitar string (see <Lien id="quantification">quantisation</Lien>). Outside, every wave is allowed. The calculation shows that the vacuum energy is a little lower between the plates than outside, and that this difference grows as the plates get closer. The result: the plates are pushed towards each other. The diagram at the top of the page shows this picture.
+
+**A force that grows very fast.** Halve the distance and the force per unit area is multiplied by 16. At a micrometre, it is tiny; at a few tens of nanometres, it can stick together the moving parts of micro-devices (phone accelerometers, for example). Engineers have to take it into account.
+
+<Statut type="interprete">
+
+**Is it proof that the vacuum “bubbles”?** The Casimir effect is often presented as direct proof of vacuum fluctuations. But it can also be calculated as a force between the charges in the two plates (a form of van der Waals force), without mentioning vacuum energy: this is the argument made by the physicist Robert Jaffe in 2005. Both calculations give the same measurable result. Whether vacuum energy is “real” is a question that goes beyond this experiment.
+
+</Statut>
+
+**It is not a source of free energy.** The plates attract once, like two magnets: to do it again, you must spend at least as much energy pulling them apart.
+
+</Vraiment>
+
+<Experience>
+
+**1948: the prediction.** Hendrik Casimir, at the Philips laboratories in Eindhoven, calculated the force between two perfectly conducting plates.
+
+**1997: the first precise measurement.** Steve Lamoreaux measured the force between a plate and a spherical lens, both gold-coated, at distances from 0.6 to 6 micrometres, with a torsion pendulum. The results were close to theory (later analyses discussed and corrected some spurious effects).
+
+**2002: two parallel plates.** In Padua, Italy, Giacomo Bressi and colleagues measured the force between two flat, parallel metal surfaces, Casimir’s exact geometry, between 0.5 and 3 micrometres. They confirmed the $1/d^4$ law to about 15%. The two-plate geometry is very hard, because the plates must stay perfectly parallel.
+
+Since then, dozens of experiments have measured the Casimir effect, including versions where the force becomes repulsive with well-chosen materials.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="The Casimir effect proves we can draw infinite energy from the vacuum.">
+
+No. Only a fixed, tiny amount of energy can be recovered by bringing the plates together, and it must be paid back to pull them apart. “Vacuum energy” devices sold online are scams.
+
+</Mythe>
+
+<Mythe idee="The quantum vacuum is particles really popping in and out of existence.">
+
+It is a popular picture, but “virtual particles” are terms in a calculation, not objects that can be observed one by one. What is measured is the force between the plates.
+
+</Mythe>
+
+<Mythe idee="The plates attract because they are charged or magnetised.">
+
+In the experiment, the plates are neutral and not magnetised. Small stray charges are in fact carefully corrected for, as they are a major source of error in the measurements.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Casimir force** between two perfectly conducting parallel plates of area $A$, a distance $d$ apart:
+
+$$
+\frac{F}{A} = -\frac{\pi^2 \hbar c}{240\, d^4}
+$$
+
+(the minus sign indicates attraction).
+
+**Orders of magnitude.** At $d = 1\ \mu$m: $F/A \approx 1.3 \times 10^{-3}$ Pa, i.e. about $1.3 \times 10^{-7}$ N for 1 cm². At $d = 10$ nm: $F/A \approx 1.3 \times 10^{5}$ Pa, of the order of atmospheric pressure.
+
+**Where the calculation comes from.** Between the plates, the field modes have wave numbers $k_z = n\pi/d$. The zero-point energy is $\sum \tfrac12\hbar\omega$; the sum is infinite, but the **difference** in energy between the configurations with and without plates is finite and equals, per unit area,
+
+$$
+\frac{E}{A} = -\frac{\pi^2 \hbar c}{720\, d^3}
+$$
+
+hence the force $F = -\partial E / \partial d$.
+
+**Real materials.** For real metals at non-zero temperature, the formula is corrected (Lifshitz theory). It is these corrections that experiments compare with measurements.
+
+</PlusLoin>

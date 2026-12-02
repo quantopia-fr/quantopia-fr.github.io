@@ -1,0 +1,78 @@
+---
+/** Schéma animé : effet Aharonov-Bohm.
+ *  L'onde d'un électron contourne une petite bobine des deux côtés ; le champ magnétique est enfermé dans la bobine.
+ *  Quand le flux enfermé augmente, les franges glissent : déphasage Δφ = eΦ/ħ, une frange par quantum de flux h/e.
+ *  Animation : le flux augmente puis diminue ; les franges glissent d'une période dans un sens puis dans l'autre. */
+import FigureSchema from './FigureSchema.astro';
+import { estLangue } from '../../i18n/ui';
+const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
+const t = {
+  fr: {
+    titre: 'Les franges glissent sans qu’aucune force n’agisse',
+    legende:
+      'L’onde d’un électron passe des deux côtés d’une minuscule bobine, puis les deux parties se recombinent sur l’écran et forment des bandes d’interférence. Le champ magnétique est entièrement enfermé dans la bobine : là où passe l’électron, il est nul. Pourtant, quand on augmente le champ enfermé, les bandes glissent sur l’écran.',
+    bobine: 'champ enfermé',
+    source: 'électrons',
+    ecran: 'écran',
+  },
+  en: {
+    titre: 'The fringes slide although no force acts',
+    legende:
+      'An electron’s wave passes on both sides of a tiny coil, then the two parts recombine on the screen and form interference bands. The magnetic field is entirely enclosed in the coil: where the electron passes, it is zero. Yet when the enclosed field is increased, the bands slide across the screen.',
+    bobine: 'enclosed field',
+    source: 'electrons',
+    ecran: 'screen',
+  },
+}[lang];
+const P = 24; // période des franges (px)
+const bandes = Array.from({ length: 14 }, (_, i) => i * P);
+---
+
+<FigureSchema id="aharonov-bohm" titre={t.titre} legende={t.legende} viewBox="0 0 540 260" largeur="xl">
+  <defs>
+    <clipPath id="ab-ecran"><rect x="460" y="40" width="40" height="170"></rect></clipPath>
+    <linearGradient id="ab-frange" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="var(--accent)" stop-opacity="0"></stop>
+      <stop offset=".5" stop-color="var(--accent)" stop-opacity="1"></stop>
+      <stop offset="1" stop-color="var(--accent)" stop-opacity="0"></stop>
+    </linearGradient>
+  </defs>
+  <circle cx="40" cy="125" r="7" class="source"></circle>
+  <text x="40" y="150" text-anchor="middle" class="petit">{t.source}</text>
+  <path d="M48,125 C150,30 330,30 455,125" class="chemin"></path>
+  <path d="M48,125 C150,220 330,220 455,125" class="chemin"></path>
+
+  <circle cx="250" cy="125" r="34" class="bobine"></circle>
+  <circle cx="250" cy="125" r="34" class="flux"></circle>
+  <g class="symboles">
+    <circle cx="240" cy="115" r="2.5"></circle><circle cx="260" cy="115" r="2.5"></circle>
+    <circle cx="240" cy="135" r="2.5"></circle><circle cx="260" cy="135" r="2.5"></circle>
+    <circle cx="250" cy="125" r="2.5"></circle>
+  </g>
+  <text x="250" y="180" text-anchor="middle" class="petit">{t.bobine}</text>
+
+  <rect x="460" y="40" width="40" height="170" class="fond-ecran"></rect>
+  <g clip-path="url(#ab-ecran)">
+    <g class="glisse">
+      {bandes.map((y) => <rect x="460" y={y - 2 * P + 40} width="40" height={P * 0.8} fill="url(#ab-frange)"></rect>)}
+    </g>
+  </g>
+  <text x="480" y="228" text-anchor="middle" class="petit">{t.ecran}</text>
+</FigureSchema>
+
+<style>
+  .source { fill: #cfe0ff; }
+  .chemin { fill: none; stroke: #cfe0ff; stroke-opacity: .35; stroke-width: 2; stroke-dasharray: 6 5; animation: defile 1.2s linear infinite; }
+  .bobine { fill: #1c2230; stroke: #ff8f66; stroke-width: 3; }
+  .flux { fill: #ff8f66; animation: flux 6s ease-in-out infinite alternate; }
+  .symboles circle { fill: #ffd9a0; }
+  .fond-ecran { fill: #070b18; stroke: #b4b9c4; }
+  .petit { fill: #b4b9c4; font-size: 12px; }
+  .glisse { animation: glisse 6s ease-in-out infinite alternate; }
+  @keyframes defile { to { stroke-dashoffset: -22; } }
+  @keyframes flux { from { opacity: .05; } to { opacity: .55; } }
+  @keyframes glisse { from { transform: translateY(0); } to { transform: translateY(24px); } }
+  @media (prefers-reduced-motion: reduce) {
+    .chemin, .flux, .glisse { animation: none; }
+  }
+</style>

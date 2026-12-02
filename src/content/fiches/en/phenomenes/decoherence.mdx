@@ -1,0 +1,113 @@
+---
+id: decoherence
+lang: en
+slug: decoherence
+section: phenomenes
+ordre: 3
+titre: "Decoherence"
+enUnePhrase: "A quantum object very quickly loses its strange behaviour as soon as it interacts with its surroundings: that is why our everyday world looks “normal”."
+statut: demontre
+schema: decoherence
+voisines: [superposition, chat-schrodinger, effondrement, fentes-young, mondes-multiples, ordinateur-quantique]
+sources:
+  - titre: "On the interpretation of measurement in quantum theory"
+    auteur: "H. D. Zeh"
+    annee: 1970
+    detail: "Foundations of Physics 1, 69"
+  - titre: "Decoherence, einselection, and the quantum origins of the classical"
+    auteur: "W. H. Zurek"
+    annee: 2003
+    detail: "Reviews of Modern Physics 75, 715"
+  - titre: "Observing the Progressive Decoherence of the “Meter” in a Quantum Measurement"
+    auteur: "M. Brune, E. Hagley, J. Dreyer, X. Maître, A. Maali, C. Wunderlich, J.-M. Raimond, S. Haroche"
+    annee: 1996
+    detail: "Physical Review Letters 77, 4887"
+  - titre: "Collisional Decoherence Observed in Matter Wave Interferometry"
+    auteur: "K. Hornberger, S. Uttenthaler, B. Brezger, L. Hackermüller, M. Arndt, A. Zeilinger"
+    annee: 2003
+    detail: "Physical Review Letters 90, 160401"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+Imagine whispering a secret to a friend in a quiet room: they hear it perfectly. Now whisper the same secret in the middle of a noisy playground: it gets lost in the din.
+
+Quantum effects, like <Lien id="superposition">superposition</Lien> (being in two states at once), are very fragile “whispers”. As soon as an object is jostled by air, light or heat, these effects get scrambled and disappear. This is **decoherence**.
+
+A speck of dust, a chair or a cat is constantly bombarded by billions of air molecules and grains of light. Their quantum effects vanish in such a short time that we can never see them. That is why the world around us looks “normal”.
+
+</Simple>
+
+<Vraiment>
+
+An object in superposition, for example “here” **and** “there”, can produce <Terme def="What happens when two waves meet: they add up where they are in step, and cancel where one goes up while the other goes down.">interference</Terme>: the sign that it is not simply in one of the two places.
+
+**What the surroundings do.** When an air molecule or a photon bounces off the object, it does not leave the same way depending on whether the object was “here” or “there”. So the surroundings keep a trace, however tiny, of the object’s position. And, as with a path detector in the <Lien id="fentes-young">double slit</Lien>, this information is enough to erase the interference. Nobody needs to read it: it is enough that it is written down somewhere.
+
+The diagram at the top of the page shows interference bands fading as gas molecules hit the object.
+
+**Why it is so fast for big objects.** The bigger an object, the more often it is hit, and the better each hit tells “here” from “there”. For a speck of dust in air, decoherence of a superposition of two positions one micrometre apart takes an unbelievably short time, much shorter than a billionth of a second. For an electron isolated in a vacuum, it can take a very long time.
+
+**It is the enemy of quantum computers.** <Lien id="ordinateur-quantique">Quantum computers</Lien> use superpositions. They must be isolated extremely well (extreme cold, high vacuum) so that decoherence does not destroy the calculation.
+
+<Statut type="interprete">
+
+**Does decoherence solve the measurement problem?** It explains why we never see interference between “live cat” and “dead cat” (see <Lien id="chat-schrodinger">Schrödinger’s cat</Lien>). But for most physicists, it does not on its own explain why **a single** result is observed. For the <Lien id="mondes-multiples">many-worlds</Lien> interpretation, decoherence separates “branches” that all exist; for other interpretations, a <Lien id="effondrement">collapse</Lien> or extra variables are still needed. This point is still debated.
+
+</Statut>
+
+</Vraiment>
+
+<Experience>
+
+**1996: watching decoherence happen.** At the École normale supérieure in Paris, the team of Serge Haroche and Jean-Michel Raimond prepared a small “Schrödinger’s cat”: a light field trapped in a box of mirrors, in a superposition of two clearly distinct states. By probing this field with atoms, they saw the superposition turn into a simple either/or, faster the further apart the two states were, exactly as theory predicts. Serge Haroche received the 2012 Nobel Prize in Physics.
+
+**2003: molecules scrambled by a gas.** In Vienna, the team of Markus Arndt and Anton Zeilinger made large molecules (70 carbon atoms) interfere, then gradually added gas into the apparatus. The more collisions there were, the more the interference bands faded, in agreement with decoherence calculations.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="Quantum laws do not apply to big objects.">
+
+They do apply, but decoherence wipes out their visible effects almost instantly. With enough isolation, superpositions have been observed with molecules of nearly 2,000 atoms.
+
+</Mythe>
+
+<Mythe idee="Decoherence is when someone looks.">
+
+Nobody is needed: any interaction that leaves a trace in the surroundings (an air molecule, a photon) is enough.
+
+</Mythe>
+
+<Mythe idee="Decoherence has solved all the mysteries of measurement.">
+
+It explains the disappearance of interference, which is already a lot. But the question of why a single result appears still depends on the interpretation chosen.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Density matrix.** For a superposition $|\psi\rangle = \tfrac{1}{\sqrt2}(|\text{here}\rangle + |\text{there}\rangle)$, the state is written
+
+$$
+\rho = \frac12\begin{pmatrix} 1 & c \\ c^* & 1 \end{pmatrix}
+$$
+
+The off-diagonal terms $c$ (“coherences”) produce the interference.
+
+**Effect of the surroundings.** If the environment ends up in state $|E_\text{here}\rangle$ or $|E_\text{there}\rangle$, then $c = \langle E_\text{there} | E_\text{here} \rangle$. Each collision reduces this overlap; in general
+
+$$
+|c(t)| \approx e^{-t / \tau_D}
+$$
+
+with a decoherence time $\tau_D$ that drops very fast with the size of the object and the distance between the two positions.
+
+**Interference.** The visibility of the bands is $V = |c|$ (see the card on complementarity). When $c \to 0$, $\rho$ becomes diagonal: a mixture of “here” or “there”, with no interference.
+
+</PlusLoin>

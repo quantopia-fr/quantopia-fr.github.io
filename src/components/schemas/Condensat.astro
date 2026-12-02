@@ -1,0 +1,78 @@
+---
+/** Schéma animé : apparition d'un condensat de Bose-Einstein, vue de la distribution des vitesses après expansion.
+ *  Au-dessus de Tc : nuage thermique large (gaussienne). En dessous : un pic étroit (atomes condensés) apparaît au centre,
+ *  puis domine. Dessin schématique inspiré des images de 1995 ; largeurs et hauteurs non à l'échelle. */
+import FigureSchema from './FigureSchema.astro';
+import { estLangue } from '../../i18n/ui';
+const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
+const t = {
+  fr: {
+    titre: 'L’apparition d’un condensat',
+    legende:
+      'Trois « photos » d’un nuage d’atomes, prises après l’avoir laissé s’étaler, à trois températures. À gauche, au-dessus de la température critique : les atomes partent dans tous les sens, le nuage est large. Au milieu, juste en dessous : un pic étroit apparaît au centre, ce sont les atomes du condensat, presque immobiles. À droite, plus froid encore : presque tous les atomes sont dans le condensat.',
+    etats: ['au-dessus de Tc', 'juste en dessous', 'bien en dessous'],
+    fraction: ['0 % condensé', 'une partie condensée', 'presque tout condensé'],
+  },
+  en: {
+    titre: 'A condensate appears',
+    legende:
+      'Three “photos” of a cloud of atoms, taken after letting it spread out, at three temperatures. On the left, above the critical temperature: the atoms fly off in every direction, the cloud is wide. In the middle, just below: a narrow peak appears in the centre; these are the condensate atoms, almost motionless. On the right, colder still: almost all the atoms are in the condensate.',
+    etats: ['above Tc', 'just below', 'well below'],
+    fraction: ['0% condensed', 'some condensed', 'almost all condensed'],
+  },
+}[lang];
+// Profil 1D : thermique (gaussienne large, amplitude At) + condensat (gaussienne étroite, amplitude Ac).
+const profil = (At: number, Ac: number) => {
+  let d = 'M0,0';
+  for (let x = -70; x <= 70; x += 1) {
+    const y = At * Math.exp(-(x * x) / (2 * 30 * 30)) + Ac * Math.exp(-(x * x) / (2 * 7 * 7));
+    d += ` L${x},${(-y).toFixed(1)}`;
+  }
+  return d.replace('M0,0 L', 'M') + ' L70,0 L-70,0 Z';
+};
+const panneaux = [
+  { At: 40, Ac: 0 },
+  { At: 30, Ac: 70 },
+  { At: 8, Ac: 120 },
+];
+---
+
+<FigureSchema id="condensat" titre={t.titre} legende={t.legende} viewBox="0 0 540 250" largeur="xl">
+  <defs>
+    <radialGradient id="cd-thermique">
+      <stop offset="0" stop-color="#7fa6ff" stop-opacity=".55"></stop>
+      <stop offset="1" stop-color="#7fa6ff" stop-opacity="0"></stop>
+    </radialGradient>
+    <radialGradient id="cd-condensat">
+      <stop offset="0" stop-color="#fff2d6" stop-opacity="1"></stop>
+      <stop offset=".6" stop-color="var(--accent)" stop-opacity=".8"></stop>
+      <stop offset="1" stop-color="var(--accent)" stop-opacity="0"></stop>
+    </radialGradient>
+  </defs>
+  {panneaux.map((p, i) => (
+    <g transform={`translate(${90 + i * 180},0)`} class={`panneau p${i}`}>
+      <circle cx="0" cy="70" r={i === 2 ? 30 : 55} fill="url(#cd-thermique)" opacity={i === 2 ? 0.5 : 1}></circle>
+      {p.Ac > 0 && <circle cx="0" cy="70" r={i === 1 ? 14 : 20} fill="url(#cd-condensat)"></circle>}
+      <g transform="translate(0,200)">
+        <line x1="-75" x2="75" y1="0" y2="0" class="axe"></line>
+        <path d={profil(p.At * 0.5, p.Ac * 0.5)} class="profil"></path>
+      </g>
+      <text x="0" y="222" text-anchor="middle" class="etiquette">{t.etats[i]}</text>
+      <text x="0" y="240" text-anchor="middle" class="petit">{t.fraction[i]}</text>
+    </g>
+  ))}
+</FigureSchema>
+
+<style>
+  .axe { stroke: #b4b9c4; }
+  .profil { fill: var(--accent); fill-opacity: .3; stroke: var(--accent); stroke-width: 1.5; }
+  .etiquette { fill: #ebe7df; font-size: 13px; font-weight: 700; }
+  .petit { fill: #b4b9c4; font-size: 12px; }
+  .panneau { animation: tour 9s ease-in-out infinite; opacity: .45; }
+  .p1 { animation-delay: 3s; }
+  .p2 { animation-delay: 6s; }
+  @keyframes tour { 0%, 100% { opacity: .45; } 8%, 30% { opacity: 1; } 40% { opacity: .45; } }
+  @media (prefers-reduced-motion: reduce) {
+    .panneau { animation: none; opacity: 1; }
+  }
+</style>

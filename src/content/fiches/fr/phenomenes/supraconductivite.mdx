@@ -1,0 +1,129 @@
+---
+id: supraconductivite
+lang: fr
+slug: supraconductivite
+section: phenomenes
+ordre: 6
+titre: "La supraconductivité"
+enUnePhrase: "Refroidis assez, certains matériaux laissent passer l’électricité sans aucune perte et repoussent les aimants : un effet quantique visible à l’œil nu."
+statut: demontre
+schema: supraconductivite
+voisines: [superfluidite, condensat-bose-einstein, spin, pauli, irm, effet-tunnel]
+sources:
+  - titre: "Further experiments with liquid helium. The resistance of pure mercury at helium temperatures"
+    auteur: "H. Kamerlingh Onnes"
+    annee: 1911
+    detail: "Communications from the Physical Laboratory of the University of Leiden 120b"
+  - titre: "Ein neuer Effekt bei Eintritt der Supraleitfähigkeit"
+    auteur: "W. Meissner, R. Ochsenfeld"
+    annee: 1933
+    detail: "Die Naturwissenschaften 21, 787"
+  - titre: "Theory of Superconductivity"
+    auteur: "J. Bardeen, L. N. Cooper, J. R. Schrieffer"
+    annee: 1957
+    detail: "Physical Review 108, 1175"
+  - titre: "Prix Nobel de physique 1987 (J. G. Bednorz, K. A. Müller)"
+    auteur: "Fondation Nobel"
+    url: "https://www.nobelprize.org/prizes/physics/1987/summary/"
+  - titre: "University of Houston Physicists Break Superconductivity Temperature Record (communiqué, mars 2026)"
+    auteur: "University of Houston"
+    annee: 2026
+    url: "https://www.uh.edu/nsm/news-events/stories/2026/0310-superconductivity-record.php"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+Quand l’électricité passe dans un fil de cuivre, elle chauffe un peu le fil : une partie de l’énergie se perd. C’est ce qu’on appelle la **résistance électrique**.
+
+En 1911, un physicien néerlandais a refroidi du mercure à −269 °C, presque le froid le plus extrême possible. Soudain, la résistance a **complètement disparu**. Pas un peu moins : **zéro**. Un courant lancé dans un anneau de ce genre de matériau peut tourner pendant des années sans s’affaiblir.
+
+Ces matériaux s’appellent des **supraconducteurs**. Ils ont un autre pouvoir étonnant : ils **repoussent les aimants**. On peut faire léviter un aimant au-dessus d’un supraconducteur refroidi.
+
+On s’en sert déjà : les gros aimants des appareils d’IRM des hôpitaux sont faits de fils supraconducteurs.
+
+</Simple>
+
+<Vraiment>
+
+**Deux propriétés qui définissent un supraconducteur.**
+
+- **Résistance nulle.** En dessous d’une certaine température, appelée <Terme def="La température en dessous de laquelle un matériau devient supraconducteur.">température critique</Terme>, le courant circule sans aucune perte. Le schéma en haut de la page montre la chute brutale de la résistance.
+- **Expulsion du champ magnétique** (<Terme def="Le fait qu’un supraconducteur chasse le champ magnétique de son intérieur. C’est ce qui permet de faire léviter un aimant.">effet Meissner</Terme>). Un supraconducteur chasse le champ magnétique de l’intérieur. C’est ce qui fait léviter les aimants.
+
+**Pourquoi c’est quantique.** Dans un métal ordinaire, les électrons avancent chacun de leur côté et se cognent sans cesse aux imperfections du métal : c’est la résistance. Dans un supraconducteur classique, les électrons s’associent par **paires** (les paires de Cooper), grâce aux vibrations du réseau d’atomes. Ces paires se comportent comme des <Terme def="Les particules de spin entier, comme le photon. Plusieurs bosons identiques peuvent occuper le même état.">bosons</Terme> et peuvent toutes occuper **le même état quantique**, comme dans un <Lien id="condensat-bose-einstein">condensat de Bose-Einstein</Lien>. Elles forment alors une seule grande onde, qui s’étend sur tout le matériau. Pour créer de la résistance, il faudrait casser cette onde collective, ce qui coûte une énergie que les petites imperfections ne peuvent pas fournir.
+
+Un supraconducteur est ainsi un objet quantique **macroscopique** : on peut même y observer l’<Lien id="effet-tunnel">effet tunnel</Lien> de paires d’électrons, à la base de nombreux ordinateurs quantiques.
+
+**Des supraconducteurs « à haute température ».** En 1986, Georg Bednorz et Alex Müller découvrent des céramiques à base d’oxyde de cuivre qui deviennent supraconductrices à des températures bien plus hautes. Certaines le sont au-dessus de −196 °C, la température de l’azote liquide, bon marché. Le mécanisme qui forme les paires dans ces matériaux **n’est toujours pas compris** : c’est l’un des grands problèmes ouverts de la physique.
+
+**Les records.** À pression ordinaire, le record établi depuis 1993 est d’environ 133 K (−140 °C), pour un oxyde de cuivre contenant du mercure. Sous des pressions énormes, certains hydrures dépassent 200 K.
+
+<Statut type="speculatif">
+
+**Résultat récent, à confirmer.** En mars 2026, une équipe de l’université de Houston a annoncé 151 K (−122 °C) à pression ordinaire, dans ce même matériau traité sous pression puis ramené à pression normale. Il s’agit d’une prépublication, qui n’a pas encore montré la résistance strictement nulle. Par ailleurs, plusieurs annonces de supraconductivité à température ambiante faites entre 2020 et 2023 ont été retirées ou n’ont pas été confirmées. **À ce jour, aucun supraconducteur à température ambiante et pression ordinaire n’est confirmé.**
+
+</Statut>
+
+</Vraiment>
+
+<Experience>
+
+**1911 : le mercure.** À Leyde, aux Pays-Bas, Heike Kamerlingh Onnes, le premier à avoir liquéfié l’hélium, mesure la résistance du mercure refroidi. Vers 4,2 K (−269 °C), elle chute brusquement à une valeur trop petite pour être mesurée. Il reçoit le prix Nobel de physique 1913.
+
+**1933 : l’aimant chassé.** Walther Meissner et Robert Ochsenfeld découvrent qu’un supraconducteur expulse le champ magnétique. C’est ce qui distingue un supraconducteur d’un simple conducteur parfait.
+
+**1957 : l’explication.** John Bardeen, Leon Cooper et Robert Schrieffer expliquent la supraconductivité des métaux par les paires d’électrons (théorie BCS). Prix Nobel de physique 1972.
+
+**Le courant éternel.** Dans des anneaux supraconducteurs, on a lancé des courants et vérifié pendant des années qu’ils ne diminuaient pas de façon mesurable.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="Un supraconducteur, c’est juste un très bon conducteur.">
+
+C’est un état différent de la matière : la résistance n’est pas petite, elle est nulle, et le matériau expulse le champ magnétique, ce qu’aucun conducteur ordinaire ne fait.
+
+</Mythe>
+
+<Mythe idee="On a enfin trouvé un supraconducteur à température ambiante.">
+
+Plusieurs annonces ont fait la une, puis ont été retirées ou n’ont pas été confirmées. À ce jour, aucun n’est confirmé à pression ordinaire.
+
+</Mythe>
+
+<Mythe idee="La supraconductivité est entièrement comprise.">
+
+Elle l’est pour les supraconducteurs « classiques » (théorie BCS). Pour ceux à haute température, le mécanisme reste débattu.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Gap d’énergie (BCS).** Pour casser une paire de Cooper, il faut une énergie $2\Delta$. À température nulle, pour un supraconducteur classique :
+
+$$
+2\Delta(0) \approx 3{,}53\, k_B T_c
+$$
+
+**Quantum de flux.** Le champ magnétique qui traverse un anneau supraconducteur est quantifié :
+
+$$
+\Phi = n\,\Phi_0, \qquad \Phi_0 = \frac{h}{2e} \approx 2{,}07 \times 10^{-15}\ \text{Wb}
+$$
+
+Le facteur $2e$ (et non $e$) prouve que les porteurs du courant sont des **paires** d’électrons ; cela a été mesuré en 1961.
+
+**Effet Josephson.** Entre deux supraconducteurs séparés par une fine barrière, un courant de paires passe par effet tunnel sans tension. Sous une tension $V$, il oscille à la fréquence
+
+$$
+f = \frac{2eV}{h} \approx 483{,}6\ \text{GHz par mV}
+$$
+
+Cette relation sert aujourd’hui d’étalon pour le volt.
+
+</PlusLoin>

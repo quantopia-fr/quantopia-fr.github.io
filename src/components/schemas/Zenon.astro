@@ -1,0 +1,66 @@
+---
+/** Schéma animé : effet Zénon quantique, valeurs exactes de l'expérience de 1990 (Itano et al.).
+ *  Transition complète (rotation π) découpée par N mesures : probabilité de rester dans l'état de départ
+ *  P(N) = [cos²(π / 2N)]^N, pour N = 1, 2, 4, 8, 16, 32, 64. */
+import FigureSchema from './FigureSchema.astro';
+import { estLangue } from '../../i18n/ui';
+const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
+const t = {
+  fr: {
+    titre: 'Plus on mesure, moins l’atome change',
+    legende:
+      'Sans mesure, tous les atomes passent de l’état de départ à l’autre état. Les barres montrent la proportion d’atomes restés dans l’état de départ quand on les mesure 1, 2, 4, 8, 16, 32 ou 64 fois pendant ce changement. Plus on mesure souvent, plus ils restent bloqués : avec 64 mesures, 96 % n’ont pas bougé.',
+    axe: 'restés dans l’état de départ',
+    mesures: 'nombre de mesures',
+    pourcent: ' %',
+    decimal: ',',
+  },
+  en: {
+    titre: 'The more you measure, the less the atom changes',
+    legende:
+      'With no measurement, all atoms switch from the starting state to the other state. The bars show the fraction of atoms still in the starting state when they are measured 1, 2, 4, 8, 16, 32 or 64 times during the switch. The more often you measure, the more they stay stuck: with 64 measurements, 96% have not moved.',
+    axe: 'still in the starting state',
+    mesures: 'number of measurements',
+    pourcent: '%',
+    decimal: '.',
+  },
+}[lang];
+const valeurs = [1, 2, 4, 8, 16, 32, 64].map((N) => ({ N, p: Math.pow(Math.cos(Math.PI / (2 * N)) ** 2, N) }));
+const H = 180, base = 220;
+---
+
+<FigureSchema id="zenon" titre={t.titre} legende={t.legende} viewBox="0 0 520 270" largeur="xl">
+  <line x1="60" x2="500" y1={base} y2={base} class="axe"></line>
+  <line x1="60" x2="60" y1={base} y2={base - H - 10} class="axe"></line>
+  {[0, 50, 100].map((v) => (
+    <g>
+      <line x1="56" x2="500" y1={base - (H * v) / 100} y2={base - (H * v) / 100} class="grille"></line>
+      <text x="52" y={base - (H * v) / 100 + 4} text-anchor="end" class="petit">{v}{t.pourcent}</text>
+    </g>
+  ))}
+  {valeurs.map((v, i) => (
+    <g transform={`translate(${80 + i * 60},0)`}>
+      <rect x="0" y={base - H * v.p} width="40" height={H * v.p} rx="3" class="barre" style={`animation-delay:${(i * 0.6).toFixed(1)}s`}></rect>
+      <text x="20" y={base - H * v.p - 8} text-anchor="middle" class="valeur" style={`animation-delay:${(i * 0.6).toFixed(1)}s`}>
+        {Math.round(v.p * 100)}{t.pourcent}
+      </text>
+      <text x="20" y={base + 18} text-anchor="middle" class="etiquette">{v.N}</text>
+    </g>
+  ))}
+  <text x="280" y={base + 40} text-anchor="middle" class="petit">{t.mesures}</text>
+  <text x="70" y="22" class="petit">{t.axe}</text>
+</FigureSchema>
+
+<style>
+  .axe { stroke: #b4b9c4; stroke-width: 1.5; }
+  .grille { stroke: #2a3242; stroke-dasharray: 3 4; }
+  .petit { fill: #b4b9c4; font-size: 12px; }
+  .etiquette { fill: #ebe7df; font-size: 14px; font-weight: 700; }
+  .valeur { fill: #ebe7df; font-size: 12px; animation: apparait 9s ease-out infinite; }
+  .barre { fill: var(--accent); transform-box: fill-box; transform-origin: bottom; animation: monte 9s ease-out infinite; }
+  @keyframes monte { 0% { transform: scaleY(0); } 8%, 88% { transform: scaleY(1); } 96%, 100% { transform: scaleY(0); } }
+  @keyframes apparait { 0%, 6% { opacity: 0; } 10%, 88% { opacity: 1; } 96%, 100% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .barre, .valeur { animation: none; }
+  }
+</style>

@@ -1,0 +1,111 @@
+---
+id: aharonov-bohm
+lang: en
+slug: aharonov-bohm-effect
+section: phenomenes
+ordre: 10
+titre: "The Aharonov–Bohm effect"
+enUnePhrase: "An electron can be affected by a magnetic field locked inside a region it never passes through: its interference bands still shift."
+statut: demontre
+schema: aharonov-bohm
+voisines: [fentes-young, fonction-onde, superposition, supraconductivite, qed, effet-hall-quantique]
+sources:
+  - titre: "Significance of Electromagnetic Potentials in the Quantum Theory"
+    auteur: "Y. Aharonov, D. Bohm"
+    annee: 1959
+    detail: "Physical Review 115, 485"
+  - titre: "Shift of an Electron Interference Pattern by Enclosed Magnetic Flux"
+    auteur: "R. G. Chambers"
+    annee: 1960
+    detail: "Physical Review Letters 5, 3"
+  - titre: "Evidence for Aharonov-Bohm effect with magnetic field completely shielded from electron wave"
+    auteur: "A. Tonomura, N. Osakabe, T. Matsuda, T. Kawasaki, J. Endo, S. Yano, H. Yamada"
+    annee: 1986
+    detail: "Physical Review Letters 56, 792"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+Imagine two children walking around a post, one on the left and the other on the right, then meeting on the far side. Inside the post, tightly shut in, there is a magnet. The children never touch it, they don’t see it, and no force acts on them.
+
+In ordinary physics, this hidden magnet changes nothing for them.
+
+But for an **electron**, it does! When an electron goes round both sides at once (as a wave), and the two parts of the wave then recombine, the hidden magnet **shifts the interference bands**. The electron “feels” the magnet without ever going through the place where its field is.
+
+This is the **Aharonov–Bohm effect**, predicted in 1959 and observed since.
+
+</Simple>
+
+<Vraiment>
+
+**The experiment.** An electron’s wave is split into two parts that pass on either side of a tiny coil (or a small ring-shaped magnet). The magnetic field is entirely shut inside; outside, where the electron passes, it is zero. Then the two parts are made to interfere on a screen, as in the <Lien id="fentes-young">double slit</Lien>.
+
+**The result.** The interference bands **shift** when the enclosed magnetic field is changed. The shift depends only on the total amount of field enclosed (the <Terme def="The total amount of magnetic field passing through a surface.">magnetic flux</Terme>). When this flux increases by a certain value, called the flux quantum, the bands shift by exactly one band and the same pattern returns. The diagram at the top of the page shows this sliding.
+
+**Why it is surprising.** In classical physics, a charged particle is only affected by a magnetic field where it passes (the Lorentz force). Here, there is **no force** on the electron, and yet the result changes. What counts is not a force but a shift in the **phase** of the wave, that is, the rhythm of its oscillations, different for the two paths.
+
+In physics, the magnetic field is described with another mathematical tool, the <Terme def="A mathematical tool from which the magnetic field is derived. It can be non-zero where the magnetic field is zero.">vector potential</Terme>. The potential is not zero around the coil. It is what appears in the Schrödinger equation and shifts the phases.
+
+<Statut type="interprete">
+
+**What is “real”: the field or the potential?** For many physicists, the effect shows that potentials play a physical role in quantum physics. Others prefer to say that the effect depends on the enclosed magnetic field, but non-locally (at a distance, through the loop formed by the two paths). Both descriptions give exactly the same predictions; they differ in how they tell the story.
+
+</Statut>
+
+**A very useful effect.** The same principle explains the quantisation of magnetic flux in <Lien id="supraconductivite">superconducting</Lien> rings, and is used to build SQUIDs, among the most sensitive magnetic field sensors in the world (used to measure the magnetic fields produced by the brain).
+
+</Vraiment>
+
+<Experience>
+
+**1959: the prediction.** Yakir Aharonov and David Bohm, in Bristol, published their prediction. A similar idea had already been put forward in 1949 by Werner Ehrenberg and Raymond Siday, but went almost unnoticed.
+
+**1960: the first observation.** Robert Chambers, in Bristol, sent electrons on either side of a tiny magnetised iron whisker and saw the bands shift. But one could object that a little magnetic field leaked out of the whisker and touched the electrons.
+
+**1986: the definitive proof.** At Hitachi in Japan, Akira Tonomura’s team made a tiny ring-shaped magnet (a few micrometres) and enclosed it completely in a layer of superconducting niobium. The superconductor prevents any magnetic field from escaping. The electrons, passing through the hole of the ring and around it, meet no field. Yet the interference shift is there, as predicted.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="The magnetic field “leaks” a little and pushes the electron.">
+
+That was the objection to the first experiments. In the 1986 experiment, the field is completely enclosed by a superconductor, and the effect is still there.
+
+</Mythe>
+
+<Mythe idee="The Aharonov–Bohm effect lets you send signals at a distance instantly.">
+
+No. The shift is only seen by accumulating many electrons and comparing with a reference pattern; no information travels faster than light.
+
+</Mythe>
+
+<Mythe idee="It is a purely theoretical effect with no practical consequence.">
+
+It is the basis of SQUID sensors and of many phenomena in small electronic circuits and quantum materials.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Phase shift.** A particle of charge $q$ travelling along a path $\mathcal C$ picks up a phase $\frac{q}{\hbar}\int_{\mathcal C} \vec A \cdot d\vec\ell$, where $\vec A$ is the vector potential. The phase difference between the two paths, which encircle the coil, is:
+
+$$
+\Delta\varphi = \frac{q}{\hbar}\oint \vec A \cdot d\vec\ell = \frac{q\,\Phi}{\hbar}
+$$
+
+by Stokes’ theorem, where $\Phi$ is the enclosed magnetic flux.
+
+**Period.** For an electron ($q = -e$), the pattern repeats when $\Phi$ increases by
+
+$$
+\Phi_0 = \frac{h}{e} \approx 4.14 \times 10^{-15}\ \text{Wb}
+$$
+
+**Superconductors.** For electron pairs ($q = 2e$), the period becomes $h/2e$: this is the flux quantum of superconductors. In Tonomura’s experiment, the flux enclosed by the niobium is quantised in multiples of $h/2e$, giving a phase shift of $0$ or $\pi$: exactly what was observed.
+
+</PlusLoin>

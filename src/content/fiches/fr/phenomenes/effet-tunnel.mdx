@@ -1,0 +1,121 @@
+---
+id: effet-tunnel
+lang: fr
+slug: effet-tunnel
+section: phenomenes
+ordre: 1
+titre: "L’effet tunnel"
+enUnePhrase: "Une particule peut parfois traverser un mur qu’elle n’a pas assez d’énergie pour franchir, parce qu’elle se comporte comme une onde."
+statut: demontre
+schema: effet-tunnel
+voisines: [fonction-onde, schrodinger, radioactivite, heisenberg, echelles, supraconductivite]
+sources:
+  - titre: "The Quantum Theory of Nuclear Disintegration"
+    auteur: "G. Gamow"
+    annee: 1928
+    detail: "Nature 122, 805"
+  - titre: "Prix Nobel de physique 1973 (L. Esaki, I. Giaever, B. D. Josephson)"
+    auteur: "Fondation Nobel"
+    url: "https://www.nobelprize.org/prizes/physics/1973/summary/"
+  - titre: "Prix Nobel de physique 1986 (G. Binnig, H. Rohrer : microscope à effet tunnel)"
+    auteur: "Fondation Nobel"
+    url: "https://www.nobelprize.org/prizes/physics/1986/summary/"
+  - titre: "Prix Nobel de physique 2025 (J. Clarke, M. H. Devoret, J. M. Martinis)"
+    auteur: "Fondation Nobel"
+    url: "https://www.nobelprize.org/prizes/physics/2025/summary/"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+Lance une balle contre un mur : si elle n’a pas assez d’élan pour passer par-dessus, elle rebondit. À tous les coups.
+
+Pour un électron, ce n’est pas toujours vrai. Il arrive qu’il se retrouve **de l’autre côté du mur**, comme s’il était passé par un tunnel secret. Pourtant, il n’avait pas assez d’énergie pour sauter par-dessus !
+
+C’est l’**effet tunnel**. Il ne marche que si le mur est très mince (quelques milliardièmes de mètre) et seulement **de temps en temps** : la plupart des électrons rebondissent, mais quelques-uns passent.
+
+Cela paraît magique, mais tu en profites tous les jours : sans l’effet tunnel, le Soleil ne brillerait pas, et la mémoire de ton téléphone ne fonctionnerait pas.
+
+</Simple>
+
+<Vraiment>
+
+En physique classique, une particule qui n’a pas assez d’énergie pour franchir une <Terme def="Une zone que la particule n’a pas assez d’énergie pour traverser, comme une colline trop haute pour une bille. Ce n’est pas forcément un mur matériel : par exemple, une couche d’isolant ou une répulsion électrique.">barrière</Terme> est toujours renvoyée.
+
+En physique quantique, la particule est décrite par une <Lien id="fonction-onde">onde</Lien>. Quand l’onde arrive sur la barrière, elle ne s’arrête pas net : elle pénètre un peu dedans en s’affaiblissant très vite. Si la barrière est assez mince, il reste un petit bout d’onde de l’autre côté. Cela veut dire que la particule a une petite **probabilité** d’y être trouvée.
+
+La simulation en haut de la page le montre : on envoie des électrons un par un. Chacun est soit renvoyé, soit transmis, au hasard ; jamais coupé en deux. Et la proportion qui passe dépend énormément de la barrière :
+
+- **plus la barrière est épaisse**, moins de particules passent, et cela chute très vite : doubler l’épaisseur peut diviser le passage par cent ;
+- **plus la barrière est haute** par rapport à l’énergie de la particule, moins elle passe ;
+- **plus la particule est lourde**, moins elle passe. C’est pourquoi on ne voit jamais une balle traverser un mur.
+
+**L’effet tunnel est partout.**
+
+- **Le Soleil.** Les protons au cœur du Soleil n’ont pas assez d’énergie pour vaincre leur répulsion électrique et fusionner. Ils y parviennent par effet tunnel, rarement, mais il y en a tellement que le Soleil brille.
+- **La <Lien id="radioactivite">radioactivité</Lien> alpha** : la particule alpha s’échappe du noyau par effet tunnel.
+- **Les mémoires flash** (clés USB, téléphones) : les électrons sont stockés ou effacés en traversant une fine couche isolante par effet tunnel.
+- **Le microscope à effet tunnel**, qui permet de voir les atomes un par un (voir <Lien id="echelles">les échelles</Lien>).
+
+**Une question encore discutée :** combien de temps dure la traversée ? Les mesures récentes ne donnent pas toutes la même réponse, parce qu’il existe plusieurs façons de définir ce temps. Mais aucune ne permet de transmettre un message plus vite que la lumière.
+
+</Vraiment>
+
+<Experience>
+
+**1928 : la radioactivité expliquée.** George Gamow, et indépendamment Ronald Gurney et Edward Condon, expliquent la radioactivité alpha par l’effet tunnel. Leur calcul retrouve un fait mesuré mais incompris : une petite différence d’énergie change la demi-vie de façon énorme.
+
+**1957 : la diode tunnel.** Au Japon, Leo Esaki fabrique une diode dans laquelle les électrons traversent une barrière ultramince par effet tunnel. Puis Ivar Giaever observe l’effet tunnel d’électrons à travers des isolants entre métaux, y compris supraconducteurs, et Brian Josephson prédit l’effet tunnel de paires d’électrons. Ils partagent le prix Nobel de physique 1973.
+
+**1981 : voir les atomes.** Gerd Binnig et Heinrich Rohrer inventent le microscope à effet tunnel (prix Nobel 1986).
+
+**1984-1985 : un circuit électrique entier passe par effet tunnel.** John Clarke, Michel Devoret et John Martinis montrent qu’un circuit supraconducteur assez grand pour être tenu dans la main peut, dans son ensemble, sortir d’un état par effet tunnel et n’absorber l’énergie que par paquets. Ils reçoivent le prix Nobel de physique 2025. Ces circuits sont à la base de nombreux <Lien id="ordinateur-quantique">ordinateurs quantiques</Lien>.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="Avec l’effet tunnel, on pourrait un jour traverser les murs.">
+
+Pour un objet de notre taille, la probabilité est si petite qu’il faudrait attendre infiniment plus que l’âge de l’Univers. L’effet tunnel ne se voit que pour des particules très légères et des barrières très minces.
+
+</Mythe>
+
+<Mythe idee="La particule perd de l’énergie en creusant un tunnel.">
+
+Il n’y a pas de vrai tunnel, et la particule ressort avec la même énergie qu’en arrivant. Le mot est une image.
+
+</Mythe>
+
+<Mythe idee="L’effet tunnel permet d’aller plus vite que la lumière.">
+
+Certaines expériences mesurent des temps de traversée très courts, mais aucune ne permet d’envoyer une information plus vite que la lumière.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Barrière rectangulaire.** Pour une particule de masse $m$ et d’énergie $E$ qui arrive sur une barrière de hauteur $V_0 > E$ et d’épaisseur $a$, la probabilité de transmission (solution exacte de l’équation de Schrödinger) vaut :
+
+$$
+T = \left[1 + \frac{V_0^2\,\sinh^2(\kappa a)}{4E(V_0 - E)}\right]^{-1}, \qquad \kappa = \frac{\sqrt{2m(V_0 - E)}}{\hbar}
+$$
+
+C’est exactement la formule utilisée par la simulation.
+
+**Barrière épaisse** ($\kappa a \gg 1$) :
+
+$$
+T \approx \frac{16E(V_0 - E)}{V_0^2}\,e^{-2\kappa a}
+$$
+
+La décroissance est exponentielle en $a$ et en $\sqrt{m}$.
+
+**Ordres de grandeur.** Pour un électron avec $V_0 - E = 1$ eV : $\kappa \approx 5{,}1\ \text{nm}^{-1}$. Passer de 0,5 nm à 1 nm d’épaisseur divise $T$ par environ $e^{5} \approx 160$. Pour un proton, $\kappa$ est $\sqrt{1836} \approx 43$ fois plus grand.
+
+**Microscope à effet tunnel.** Le courant varie comme $e^{-2\kappa d}$ avec la distance $d$ pointe-surface. Pour une barrière de 4 à 5 eV (l’énergie qu’il faut pour sortir un électron d’un métal), $\kappa \approx 11\ \text{nm}^{-1}$ : un changement de 0,1 nm change le courant d’un facteur proche de 10.
+
+</PlusLoin>

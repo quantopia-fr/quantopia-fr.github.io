@@ -1,0 +1,119 @@
+---
+id: effet-hall-quantique
+lang: en
+slug: quantum-hall-effect
+section: phenomenes
+ordre: 9
+titre: "The quantum Hall effect"
+enUnePhrase: "In a very thin, very cold layer of electrons placed in a strong magnetic field, the electrical resistance only takes exact values, set by fundamental constants."
+statut: demontre
+schema: hall-quantique
+voisines: [quantification, niveaux-energie, spin, pauli, supraconductivite, horloges-atomiques]
+sources:
+  - titre: "New Method for High-Accuracy Determination of the Fine-Structure Constant Based on Quantized Hall Resistance"
+    auteur: "K. v. Klitzing, G. Dorda, M. Pepper"
+    annee: 1980
+    detail: "Physical Review Letters 45, 494"
+  - titre: "Two-Dimensional Magnetotransport in the Extreme Quantum Limit"
+    auteur: "D. C. Tsui, H. L. Störmer, A. C. Gossard"
+    annee: 1982
+    detail: "Physical Review Letters 48, 1559"
+  - titre: "Nobel Prizes in Physics 1985 (K. von Klitzing) and 1998 (R. B. Laughlin, H. L. Störmer, D. C. Tsui)"
+    auteur: "Nobel Foundation"
+    url: "https://www.nobelprize.org/prizes/physics/1998/press-release/"
+  - titre: "CODATA 2022: von Klitzing constant"
+    auteur: "NIST"
+    url: "https://physics.nist.gov/cgi-bin/cuu/Value?rk"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+When an electric current flows through a plate placed near a magnet, the electrons are pushed a little to the side. A small voltage then appears between the two edges of the plate: this is the **Hall effect**, known since 1879. The stronger the magnet, the more this voltage rises, gently, like a ramp.
+
+In 1980, the German physicist Klaus von Klitzing redid the experiment with an extremely thin layer of electrons, cooled almost to absolute zero, and a very powerful magnet. Surprise: the “ramp” turned into a **staircase**. The resistance stays stuck on perfectly flat steps, at **exact** values.
+
+And these values are the same whatever the material, its shape or its defects. They depend only on two fundamental numbers of nature. This is the **quantum Hall effect**.
+
+</Simple>
+
+<Vraiment>
+
+**The Hall resistance.** A current is passed through a conducting layer, and a perpendicular magnetic field deflects the electrons. The ratio between the voltage measured across the sides and the current is called the Hall resistance.
+
+**The quantum staircase.** In a <Terme def="Where electrons can only move within a plane, as if on an infinitely thin sheet.">two-dimensional</Terme> layer of electrons (for example at the interface between two semiconductors, or in graphene), very cold and in a strong magnetic field, the Hall resistance forms **plateaus**:
+
+$$
+R_H = \frac{h}{\nu\, e^2}, \qquad \nu = 1, 2, 3, \dots
+$$
+
+where $h$ is Planck’s constant and $e$ the electron’s charge. On these plateaus, the ordinary resistance (along the current) drops to **zero**. The diagram at the top of the page shows this staircase.
+
+**Why it is quantum.** In a magnetic field, electrons move in small circles. Quantum physics only allows certain energies for this motion: the <Terme def="The allowed energy levels for an electron circling in a magnetic field. They are very evenly spaced.">Landau levels</Terme>, like the <Lien id="niveaux-energie">energy levels</Lien> of an atom. When a whole number of these levels is filled, current can only flow along the edges of the sample, with no loss at all. The value of the resistance is then set by a very robust mathematical (topological) property that does not depend on the details or defects of the material.
+
+**A universal standard.** The plateaus are so exact that they are used as the standard for measuring electrical resistance worldwide. Since 2019, the International System of Units fixes the values of $h$ and $e$ exactly, and therefore the value of the plateaus.
+
+**The fractional quantum Hall effect.** In 1982, Daniel Tsui and Horst Störmer discovered plateaus at fractions, such as $\nu = 1/3$. They come from a collective behaviour of the electrons, explained by Robert Laughlin: it is as if “quasiparticles” carried a fraction of the electron’s charge.
+
+</Vraiment>
+
+<Experience>
+
+**1980: the discovery.** At the high magnetic field laboratory in Grenoble, France, Klaus von Klitzing measured silicon transistors supplied by Gerhard Dorda and Michael Pepper. He saw Hall resistance plateaus flat to better than one part in a hundred thousand, at values depending only on $h/e^2$. Nobel Prize in Physics 1985.
+
+**1982: the fractions.** At Bell Labs in the United States, Daniel Tsui and Horst Störmer, with very pure samples made by Arthur Gossard, saw a plateau at $\nu = 1/3$. Tsui, Störmer and Laughlin received the 1998 Nobel Prize in Physics.
+
+**The same number everywhere.** Comparisons between samples of very different materials (conventional semiconductors and graphene) give the same plateau value to extreme precision. This proves that the value depends only on fundamental constants.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="The resistance is quantised because electrons pass through one by one.">
+
+Billions of electrons are flowing. The quantisation comes from Landau levels and a topological property of the electrons as a whole, not from single electrons passing through.
+
+</Mythe>
+
+<Mythe idee="The purer the material, the better the plateaus.">
+
+Paradoxically, a little disorder helps form wide plateaus: the imperfections “trap” electrons and keep the levels filled over a range of magnetic field.
+
+</Mythe>
+
+<Mythe idee="The quantum Hall effect has no use.">
+
+It serves as the resistance standard in metrology laboratories worldwide, and it opened up the study of “topological” materials, much studied for electronics and quantum computers.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Von Klitzing constant** (exact since 2019):
+
+$$
+R_K = \frac{h}{e^2} = 25\,812.807\,45\ldots\ \Omega
+$$
+
+The integer plateaus are $R_K/\nu$: $25{,}813\ \Omega$, $12{,}906\ \Omega$, $8{,}604\ \Omega$…
+
+**Landau levels** for an electron of effective mass $m^*$ in a field $B$:
+
+$$
+E_n = \hbar\omega_c\left(n + \tfrac12\right), \qquad \omega_c = \frac{eB}{m^*}
+$$
+
+Each level can hold $eB/h$ electrons per unit area. The filling factor is
+
+$$
+\nu = \frac{n_s\, h}{e B}
+$$
+
+where $n_s$ is the electron density. The classical Hall resistance $R_H = B/(n_s e)$ coincides with $h/(\nu e^2)$; the miracle is that it stays **locked** on these values over ranges of $B$.
+
+**Topology.** On a plateau, the Hall conductance is $\sigma_{xy} = C\,e^2/h$, where $C$ is an integer (Chern number) that cannot change continuously: this is what makes the plateaus so exact.
+
+</PlusLoin>

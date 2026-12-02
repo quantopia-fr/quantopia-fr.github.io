@@ -1,0 +1,111 @@
+---
+id: aharonov-bohm
+lang: fr
+slug: effet-aharonov-bohm
+section: phenomenes
+ordre: 10
+titre: "L’effet Aharonov-Bohm"
+enUnePhrase: "Un électron peut être influencé par un champ magnétique enfermé dans une zone où il ne passe jamais : ses bandes d’interférence se décalent quand même."
+statut: demontre
+schema: aharonov-bohm
+voisines: [fentes-young, fonction-onde, superposition, supraconductivite, qed, effet-hall-quantique]
+sources:
+  - titre: "Significance of Electromagnetic Potentials in the Quantum Theory"
+    auteur: "Y. Aharonov, D. Bohm"
+    annee: 1959
+    detail: "Physical Review 115, 485"
+  - titre: "Shift of an Electron Interference Pattern by Enclosed Magnetic Flux"
+    auteur: "R. G. Chambers"
+    annee: 1960
+    detail: "Physical Review Letters 5, 3"
+  - titre: "Evidence for Aharonov-Bohm effect with magnetic field completely shielded from electron wave"
+    auteur: "A. Tonomura, N. Osakabe, T. Matsuda, T. Kawasaki, J. Endo, S. Yano, H. Yamada"
+    annee: 1986
+    detail: "Physical Review Letters 56, 792"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+Imagine deux enfants qui font le tour d’un poteau, l’un par la gauche et l’autre par la droite, puis se retrouvent de l’autre côté. À l’intérieur du poteau, bien enfermé, il y a un aimant. Les enfants ne le touchent jamais, ils ne le voient pas, et aucune force n’agit sur eux.
+
+En physique ordinaire, cet aimant caché ne change rien pour eux.
+
+Mais pour un **électron**, si ! Quand un électron passe des deux côtés à la fois (comme une onde), puis que les deux parties de l’onde se recombinent, la présence de l’aimant caché **décale les bandes d’interférence**. L’électron « sent » l’aimant sans jamais traverser l’endroit où se trouve son champ.
+
+C’est l’**effet Aharonov-Bohm**, prédit en 1959 et observé depuis.
+
+</Simple>
+
+<Vraiment>
+
+**L’expérience.** On sépare l’onde d’un électron en deux parties qui passent de chaque côté d’une minuscule bobine (ou d’un petit aimant en forme d’anneau). Le champ magnétique est entièrement enfermé à l’intérieur ; dehors, là où passe l’électron, il est nul. Puis on fait interférer les deux parties sur un écran, comme dans les <Lien id="fentes-young">fentes de Young</Lien>.
+
+**Le résultat.** Les bandes d’interférence se **décalent** quand on change le champ magnétique enfermé. Le décalage ne dépend que de la quantité totale de champ enfermée (le <Terme def="La quantité totale de champ magnétique qui traverse une surface.">flux magnétique</Terme>). Quand ce flux augmente d’une certaine valeur, appelée quantum de flux, les bandes se décalent d’exactement une bande et l’on retrouve la même figure. Le schéma en haut de la page montre ce glissement.
+
+**Pourquoi c’est étonnant.** En physique classique, une particule chargée n’est influencée par un champ magnétique que là où elle passe (c’est la force de Lorentz). Ici, il n’y a **aucune force** sur l’électron, et pourtant le résultat change. Ce qui compte n’est pas une force, mais un décalage de la **phase** de l’onde, c’est-à-dire du rythme de ses oscillations, différent pour les deux chemins.
+
+En physique, on décrit le champ magnétique à l’aide d’un autre outil mathématique, le <Terme def="Un outil mathématique dont on déduit le champ magnétique. Il peut être non nul là où le champ magnétique est nul.">potentiel vecteur</Terme>. Le potentiel, lui, n’est pas nul autour de la bobine. C’est lui qui apparaît dans l’équation de Schrödinger et qui décale les phases.
+
+<Statut type="interprete">
+
+**Qu’est-ce qui est « réel » : le champ ou le potentiel ?** Pour beaucoup de physiciens, l’effet montre que les potentiels jouent un rôle physique en physique quantique. D’autres préfèrent dire que l’effet dépend du champ magnétique enfermé, mais de façon non locale (à distance, à travers la boucle formée par les deux chemins). Les deux descriptions donnent exactement les mêmes prédictions ; elles diffèrent dans la façon de raconter l’effet.
+
+</Statut>
+
+**Un effet très utile.** Le même principe explique la quantification du flux magnétique dans les anneaux <Lien id="supraconductivite">supraconducteurs</Lien>, et sert à fabriquer les SQUID, des capteurs de champ magnétique parmi les plus sensibles au monde (utilisés pour mesurer les champs magnétiques produits par le cerveau).
+
+</Vraiment>
+
+<Experience>
+
+**1959 : la prédiction.** Yakir Aharonov et David Bohm, à Bristol, publient leur prédiction. Une idée proche avait déjà été formulée en 1949 par Werner Ehrenberg et Raymond Siday, mais était passée presque inaperçue.
+
+**1960 : la première observation.** Robert Chambers, à Bristol, fait passer des électrons de part et d’autre d’un minuscule filament de fer aimanté et observe le décalage des bandes. Mais on pouvait objecter qu’un peu de champ magnétique s’échappait du filament et touchait les électrons.
+
+**1986 : la preuve définitive.** Chez Hitachi, au Japon, l’équipe d’Akira Tonomura fabrique un minuscule aimant en forme d’anneau (quelques micromètres) et l’enferme entièrement dans une couche de niobium supraconducteur. Le supraconducteur empêche tout champ magnétique de s’échapper. Les électrons, qui passent par le trou de l’anneau et autour, ne rencontrent aucun champ. Le décalage d’interférence est pourtant bien là, conforme à la prédiction.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="Le champ magnétique « fuit » un peu et pousse l’électron.">
+
+C’était l’objection faite aux premières expériences. Dans l’expérience de 1986, le champ est totalement enfermé par un supraconducteur, et l’effet est toujours là.
+
+</Mythe>
+
+<Mythe idee="L’effet Aharonov-Bohm permet d’envoyer des signaux à distance instantanément.">
+
+Non. On ne voit le décalage qu’en accumulant beaucoup d’électrons et en comparant avec une figure de référence ; aucune information ne voyage plus vite que la lumière.
+
+</Mythe>
+
+<Mythe idee="C’est un effet purement théorique, sans conséquence pratique.">
+
+Il est à la base des capteurs SQUID et de nombreux phénomènes dans les petits circuits électroniques et les matériaux quantiques.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Déphasage.** Une particule de charge $q$ qui parcourt un chemin $\mathcal C$ accumule une phase $\frac{q}{\hbar}\int_{\mathcal C} \vec A \cdot d\vec\ell$, où $\vec A$ est le potentiel vecteur. La différence de phase entre les deux chemins, qui entourent la bobine, vaut :
+
+$$
+\Delta\varphi = \frac{q}{\hbar}\oint \vec A \cdot d\vec\ell = \frac{q\,\Phi}{\hbar}
+$$
+
+d’après le théorème de Stokes, où $\Phi$ est le flux magnétique enfermé.
+
+**Période.** Pour un électron ($q = -e$), la figure se répète quand $\Phi$ augmente de
+
+$$
+\Phi_0 = \frac{h}{e} \approx 4{,}14 \times 10^{-15}\ \text{Wb}
+$$
+
+**Supraconducteurs.** Pour des paires d’électrons ($q = 2e$), la période devient $h/2e$ : c’est le quantum de flux des supraconducteurs. Dans l’expérience de Tonomura, le flux enfermé par le niobium est quantifié en multiples de $h/2e$, ce qui donne un déphasage de $0$ ou $\pi$ : c’est bien ce qui a été observé.
+
+</PlusLoin>

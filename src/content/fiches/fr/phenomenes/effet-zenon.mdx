@@ -1,0 +1,117 @@
+---
+id: effet-zenon
+lang: fr
+slug: effet-zenon
+section: phenomenes
+ordre: 4
+titre: "L’effet Zénon quantique"
+enUnePhrase: "En mesurant très souvent un système quantique, on peut l’empêcher de changer d’état : c’est la « casserole surveillée » qui ne bout jamais."
+statut: demontre
+schema: zenon
+voisines: [superposition, effondrement, decoherence, effet-observateur, spin, horloges-atomiques]
+sources:
+  - titre: "The Zeno’s paradox in quantum theory"
+    auteur: "B. Misra, E. C. G. Sudarshan"
+    annee: 1977
+    detail: "Journal of Mathematical Physics 18, 756"
+  - titre: "Quantum Zeno effect"
+    auteur: "W. M. Itano, D. J. Heinzen, J. J. Bollinger, D. J. Wineland"
+    annee: 1990
+    detail: "Physical Review A 41, 2295"
+  - titre: "Comment on “Quantum Zeno effect”"
+    auteur: "L. E. Ballentine"
+    annee: 1991
+    detail: "Physical Review A 43, 5165"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+Un proverbe anglais dit : « Une casserole qu’on surveille ne bout jamais. » Bien sûr, dans la vraie vie, c’est faux : l’eau finit par bouillir, qu’on la regarde ou non.
+
+Mais en physique quantique, quelque chose de ce genre arrive vraiment ! Prends un atome qui est en train de passer, petit à petit, d’un état à un autre. Si on vérifie **très souvent** dans quel état il est, il reste bloqué dans son état de départ.
+
+Pourquoi ? Parce qu’à chaque vérification, l’atome doit « choisir » : soit il est encore dans l’état de départ, soit il est déjà passé. Juste après le départ, il a de très grandes chances d’être encore dans l’état de départ… et la mesure le remet alors à zéro. En répétant ça sans cesse, il ne quitte jamais la case départ.
+
+On l’appelle **effet Zénon**, d’après le philosophe grec Zénon d’Élée, connu pour ses paradoxes sur le mouvement (comme la flèche qui ne bougerait jamais).
+
+</Simple>
+
+<Vraiment>
+
+**Un changement qui démarre lentement.** Quand un système quantique évolue d’un état A vers un état B, la probabilité de le trouver en B augmente d’abord **très lentement** : au tout début, elle croît comme le carré du temps écoulé. Après un temps deux fois plus court, la probabilité d’avoir changé est quatre fois plus petite.
+
+**L’effet des mesures répétées.** Chaque mesure donne un résultat : A ou B. Si c’est A, le système repart de A (voir <Lien id="superposition">la superposition</Lien>). En coupant l’évolution en N petits morceaux séparés par N mesures, la probabilité de passer à B à chaque morceau devient minuscule, et elle diminue plus vite qu’on ne multiplie les essais. Plus on mesure souvent, plus le système reste en A. Le schéma en haut de la page montre le calcul exact.
+
+**L’inverse existe aussi.** Dans certaines situations, des mesures à un rythme bien choisi **accélèrent** au contraire le changement : c’est l’effet « anti-Zénon ».
+
+**Ce qu’il faut entendre par « mesure ».** Il ne s’agit pas de regarder avec les yeux. Toute interaction qui révèle l’état du système (un faisceau de lumière qui fait briller l’atome seulement s’il est en A, par exemple) joue ce rôle. L’effet Zénon est ainsi lié à la <Lien id="decoherence">décohérence</Lien> : un environnement qui « surveille » sans cesse un système peut figer son évolution.
+
+<Statut type="interprete">
+
+**Mesure ou interaction ?** Dans l’interprétation de Copenhague, on décrit l’effet par des « effondrements » répétés. D’autres physiciens soulignent qu’on peut décrire exactement la même expérience sans parler d’effondrement, en traitant le faisceau de mesure comme une simple interaction avec l’atome. Les prédictions sont identiques ; c’est la façon d’en parler qui diffère.
+
+</Statut>
+
+**À quoi ça sert ?** L’effet Zénon et ses variantes servent à protéger des états fragiles dans les expériences d’information quantique, ou à contrôler l’évolution de systèmes quantiques.
+
+</Vraiment>
+
+<Experience>
+
+**1977 : le nom.** Les physiciens Baidyanath Misra et George Sudarshan démontrent mathématiquement que des mesures continues empêcheraient un système instable d’évoluer, et nomment cet effet d’après Zénon.
+
+**1990 : la démonstration avec des ions.** Au NIST, à Boulder (États-Unis), l’équipe de Wayne Itano et David Wineland piège environ 5 000 ions de béryllium. Une onde radio fait passer les ions d’un niveau d’énergie à un autre en un quart de seconde environ. Pendant ce temps, l’équipe envoie de brèves impulsions laser qui « mesurent » le niveau de chaque ion. Avec 1, 2, 4, 8, 16, puis 32 et 64 mesures, la proportion d’ions qui ont changé de niveau diminue, comme prévu. Avec 64 mesures, presque tous restent dans leur état de départ.
+
+Cette expérience a suscité un débat sur ce que l’on doit appeler « mesure » (commentaire de Leslie Ballentine en 1991), mais personne ne conteste les résultats mesurés. David Wineland a reçu le prix Nobel de physique 2012 pour ses méthodes de contrôle des ions piégés.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="Si on regarde quelque chose assez souvent, on peut l’empêcher de changer, même dans la vie de tous les jours.">
+
+Non. L’effet n’existe que pour des systèmes quantiques bien isolés, au tout début de leur évolution. Une casserole d’eau bout, qu’on la regarde ou non.
+
+</Mythe>
+
+<Mythe idee="C’est le regard d’un observateur conscient qui bloque l’atome.">
+
+Ce qui compte est l’interaction physique avec l’appareil de mesure (ici, la lumière laser), pas la présence d’une personne.
+
+</Mythe>
+
+<Mythe idee="L’effet Zénon peut empêcher n’importe quel noyau radioactif de se désintégrer.">
+
+En pratique, il faudrait mesurer à des intervalles bien trop courts pour être atteignables. L’effet a été démontré sur des transitions provoquées en laboratoire, pas pour freiner la radioactivité naturelle.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Début de l’évolution.** Pour un état initial $|A\rangle$ qui évolue avec le hamiltonien $\hat H$, la probabilité de survie aux temps courts est
+
+$$
+P_A(t) \approx 1 - \frac{(\Delta H)^2\,t^2}{\hbar^2}
+$$
+
+où $\Delta H$ est l’écart type de l’énergie dans l’état $A$. Le départ est quadratique, pas linéaire.
+
+**$N$ mesures pendant un temps $T$.** La probabilité de rester en $A$ à chaque fois vaut
+
+$$
+P_A^{(N)}(T) \approx \left(1 - \frac{(\Delta H)^2 T^2}{\hbar^2 N^2}\right)^N \xrightarrow[N \to \infty]{} 1
+$$
+
+**Expérience de 1990** (transition complète en un temps $T$, c’est-à-dire une rotation d’angle $\pi$ du système à deux niveaux). Avec $N$ mesures également espacées :
+
+$$
+P_A^{(N)} = \left[\cos^2\!\left(\frac{\pi}{2N}\right)\right]^N
+$$
+
+soit $0$ ($N = 1$), $0{,}25$ ($N = 2$), $0{,}53$ ($N = 4$), $0{,}73$ ($N = 8$), $0{,}86$ ($N = 16$), $0{,}93$ ($N = 32$), $0{,}96$ ($N = 64$). C’est le calcul du schéma.
+
+</PlusLoin>

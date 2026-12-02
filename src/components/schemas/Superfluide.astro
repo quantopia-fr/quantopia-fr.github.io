@@ -1,0 +1,74 @@
+---
+/** Schéma animé : effet fontaine de l'hélium superfluide (Allen et Jones, 1938).
+ *  Un tube rempli de poudre fine plonge dans l'hélium II ; un léger chauffage du tube fait monter le superfluide
+ *  à travers la poudre et le fait jaillir par le haut. Dessin schématique (hauteurs non à l'échelle). */
+import FigureSchema from './FigureSchema.astro';
+import { estLangue } from '../../i18n/ui';
+const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
+const t = {
+  fr: {
+    titre: 'L’effet fontaine de l’hélium superfluide',
+    legende:
+      'Un bain d’hélium liquide refroidi sous 2,17 degrés au-dessus du zéro absolu. Un tube rempli de poudre très fine plonge dedans. Quand on chauffe légèrement la poudre, l’hélium superfluide s’y engouffre sans frottement et jaillit par le haut du tube, comme une fontaine.',
+    bain: 'hélium superfluide (−271 °C)',
+    chauffage: 'léger chauffage',
+    poudre: 'poudre fine',
+  },
+  en: {
+    titre: 'The fountain effect of superfluid helium',
+    legende:
+      'A bath of liquid helium cooled below 2.17 degrees above absolute zero. A tube packed with very fine powder dips into it. When the powder is warmed slightly, the superfluid helium rushes into it without friction and spurts out of the top of the tube, like a fountain.',
+    bain: 'superfluid helium (−271 °C)',
+    chauffage: 'slight heating',
+    poudre: 'fine powder',
+  },
+}[lang];
+let graine = 3;
+const alea = () => ((graine = (graine * 16807) % 2147483647) - 1) / 2147483646;
+const gouttes = Array.from({ length: 16 }, (_, i) => ({
+  dx: ((alea() - 0.5) * 120).toFixed(0),
+  h: (110 + alea() * 40).toFixed(0),
+  d: ((i * 1.6) / 16).toFixed(2),
+}));
+---
+
+<FigureSchema id="superfluide" titre={t.titre} legende={t.legende} viewBox="0 0 520 300" largeur="xl">
+  <path d="M90,150 L90,270 Q90,285 105,285 L415,285 Q430,285 430,270 L430,150" class="recipient"></path>
+  <rect x="92" y="190" width="336" height="93" class="helium"></rect>
+  <text x="260" y="276" text-anchor="middle" class="petit-sombre">{t.bain}</text>
+
+  <rect x="245" y="70" width="30" height="190" class="tube"></rect>
+  <rect x="247" y="160" width="26" height="98" class="poudre"></rect>
+  <rect x="247" y="72" width="26" height="88" class="helium-tube"></rect>
+  <text x="285" y="215" class="petit">← {t.poudre}</text>
+  <path d="M238,230 q-6,-6 0,-12 q6,-6 0,-12 M228,232 q-6,-6 0,-12 q6,-6 0,-12" class="chaleur"></path>
+  <text x="222" y="250" text-anchor="end" class="petit">{t.chauffage}</text>
+
+  {gouttes.map((g) => (
+    <g transform="translate(260,70)">
+      <circle r="3.5" class="goutte" style={`--dx:${g.dx}px;--h:-${g.h}px;animation-delay:-${g.d}s`}></circle>
+    </g>
+  ))}
+</FigureSchema>
+
+<style>
+  .recipient { fill: none; stroke: #b4b9c4; stroke-width: 2; }
+  .helium { fill: #7fa6ff; fill-opacity: .3; }
+  .tube { fill: none; stroke: #ebe7df; stroke-width: 2; }
+  .poudre { fill: #b4b9c4; fill-opacity: .35; }
+  .helium-tube { fill: #7fa6ff; fill-opacity: .35; }
+  .chaleur { fill: none; stroke: #ff8f66; stroke-width: 2; animation: chaleur 1.2s ease-in-out infinite alternate; }
+  .petit { fill: #b4b9c4; font-size: 12px; }
+  .petit-sombre { fill: #ebe7df; font-size: 12px; }
+  .goutte { fill: #9fc3ff; animation: jet 1.6s ease-out infinite; }
+  @keyframes jet {
+    0% { transform: translate(0, 0); opacity: 1; }
+    45% { transform: translate(calc(var(--dx) * 0.35), var(--h)); opacity: 1; }
+    100% { transform: translate(var(--dx), 30px); opacity: 0; }
+  }
+  @keyframes chaleur { from { opacity: .4; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .goutte, .chaleur { animation: none; }
+    .goutte { opacity: 0; }
+  }
+</style>

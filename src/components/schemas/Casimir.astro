@@ -1,0 +1,85 @@
+---
+/** Schéma animé : effet Casimir (image des modes du champ).
+ *  Entre deux plaques séparées de d, seuls les modes de longueur d'onde λ = 2d/n tiennent ; dehors, toutes les longueurs d'onde.
+ *  La différence d'énergie de point zéro donne une pression vers l'intérieur : F/A = −π²ħc / (240 d⁴).
+ *  Dessin schématique ; voir la fiche pour l'interprétation alternative (forces de van der Waals). */
+import FigureSchema from './FigureSchema.astro';
+import { estLangue } from '../../i18n/ui';
+const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
+const t = {
+  fr: {
+    titre: 'L’effet Casimir',
+    legende:
+      'Deux plaques de métal, très proches, dans le vide. Entre elles, seules certaines ondes du champ électromagnétique « tiennent », comme les notes d’une corde. À l’extérieur, toutes les ondes sont possibles. La différence pousse les plaques l’une vers l’autre (flèches). Ce dessin est une image : la force peut aussi se calculer autrement, comme une attraction entre les charges des deux plaques.',
+    plaque: 'plaque',
+    entre: 'seulement quelques ondes',
+    dehors: 'toutes les ondes',
+  },
+  en: {
+    titre: 'The Casimir effect',
+    legende:
+      'Two metal plates, very close together, in a vacuum. Between them, only certain waves of the electromagnetic field “fit”, like the notes of a string. Outside, every wave is possible. The difference pushes the plates towards each other (arrows). This drawing is a picture: the force can also be calculated another way, as an attraction between the charges of the two plates.',
+    plaque: 'plate',
+    entre: 'only a few waves',
+    dehors: 'every wave',
+  },
+}[lang];
+
+const G = 240, D = 300; // abscisses des plaques
+const onde = (x0: number, x1: number, lam: number, y: number, A: number) => {
+  let d = '';
+  for (let x = x0; x <= x1; x += 1) d += `${d ? ' L' : 'M'}${x},${(y - A * Math.sin((2 * Math.PI * (x - x0)) / lam)).toFixed(1)}`;
+  return d;
+};
+// Modes entre les plaques : λ = 2(D−G)/n, n = 1, 2, 3.
+const interieurs = [1, 2, 3].map((n, i) => ({ y: 70 + i * 55, d: onde(G, D, (2 * (D - G)) / n, 70 + i * 55, 16), du: (1.6 / n + 0.4).toFixed(2) }));
+let graine = 9;
+const alea = () => ((graine = (graine * 16807) % 2147483647) - 1) / 2147483646;
+const exterieurs = Array.from({ length: 7 }, (_, i) => {
+  const lam = 12 + alea() * 70;
+  const y = 40 + i * 28;
+  return { g: onde(30, 225, lam, y, 8 + alea() * 6), dr: onde(315, 510, lam * (0.7 + alea() * 0.6), y + 10, 8 + alea() * 6), du: (0.8 + alea() * 1.2).toFixed(2) };
+});
+---
+
+<FigureSchema id="casimir" titre={t.titre} legende={t.legende} viewBox="0 0 540 270" largeur="xl">
+  {exterieurs.map((e) => (
+    <g class="vibre" style={`animation-duration:${e.du}s`}>
+      <path d={e.g} class="onde-ext"></path>
+      <path d={e.dr} class="onde-ext"></path>
+    </g>
+  ))}
+  {interieurs.map((m) => (
+    <g class="mode" style={`transform-origin:0 ${m.y}px;animation-duration:${m.du}s`}>
+      <path d={m.d} class="onde-int"></path>
+    </g>
+  ))}
+  <rect x={G - 8} y="24" width="8" height="200" class="plaque"></rect>
+  <rect x={D} y="24" width="8" height="200" class="plaque"></rect>
+  <g class="pousse">
+    <path d={`M${G - 60},124 L${G - 16},124 M${G - 26},116 L${G - 16},124 L${G - 26},132`} class="fleche"></path>
+    <path d={`M${D + 68},124 L${D + 24},124 M${D + 34},116 L${D + 24},124 L${D + 34},132`} class="fleche"></path>
+  </g>
+  <text x={(G + D) / 2} y="248" text-anchor="middle" class="petit">{t.entre}</text>
+  <text x="120" y="248" text-anchor="middle" class="petit">{t.dehors}</text>
+  <text x="420" y="248" text-anchor="middle" class="petit">{t.dehors}</text>
+  <text x={G - 4} y="18" text-anchor="middle" class="petit">{t.plaque}</text>
+  <text x={D + 4} y="18" text-anchor="middle" class="petit">{t.plaque}</text>
+</FigureSchema>
+
+<style>
+  .onde-ext { fill: none; stroke: #cfe0ff; stroke-opacity: .35; stroke-width: 1.5; }
+  .onde-int { fill: none; stroke: var(--accent); stroke-width: 2.5; }
+  .plaque { fill: #b4b9c4; }
+  .fleche { fill: none; stroke: #ff8f66; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+  .petit { fill: #b4b9c4; font-size: 12px; }
+  .vibre { animation: vibre 1s ease-in-out infinite alternate; }
+  .mode { animation: mode 1s ease-in-out infinite alternate; }
+  .pousse { animation: pousse 2s ease-in-out infinite; }
+  @keyframes vibre { from { opacity: .4; } to { opacity: 1; } }
+  @keyframes mode { from { transform: scaleY(1); } to { transform: scaleY(-1); } }
+  @keyframes pousse { 0%, 100% { opacity: .5; } 50% { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .vibre, .mode, .pousse { animation: none; }
+  }
+</style>

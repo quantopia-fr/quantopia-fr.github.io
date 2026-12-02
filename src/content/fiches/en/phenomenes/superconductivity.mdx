@@ -1,0 +1,129 @@
+---
+id: supraconductivite
+lang: en
+slug: superconductivity
+section: phenomenes
+ordre: 6
+titre: "Superconductivity"
+enUnePhrase: "Cooled enough, some materials carry electricity with no loss at all and push magnets away: a quantum effect visible to the naked eye."
+statut: demontre
+schema: supraconductivite
+voisines: [superfluidite, condensat-bose-einstein, spin, pauli, irm, effet-tunnel]
+sources:
+  - titre: "Further experiments with liquid helium. The resistance of pure mercury at helium temperatures"
+    auteur: "H. Kamerlingh Onnes"
+    annee: 1911
+    detail: "Communications from the Physical Laboratory of the University of Leiden 120b"
+  - titre: "Ein neuer Effekt bei Eintritt der Supraleitfähigkeit"
+    auteur: "W. Meissner, R. Ochsenfeld"
+    annee: 1933
+    detail: "Die Naturwissenschaften 21, 787"
+  - titre: "Theory of Superconductivity"
+    auteur: "J. Bardeen, L. N. Cooper, J. R. Schrieffer"
+    annee: 1957
+    detail: "Physical Review 108, 1175"
+  - titre: "Nobel Prize in Physics 1987 (J. G. Bednorz, K. A. Müller)"
+    auteur: "Nobel Foundation"
+    url: "https://www.nobelprize.org/prizes/physics/1987/summary/"
+  - titre: "University of Houston Physicists Break Superconductivity Temperature Record (press release, March 2026)"
+    auteur: "University of Houston"
+    annee: 2026
+    url: "https://www.uh.edu/nsm/news-events/stories/2026/0310-superconductivity-record.php"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+When electricity flows through a copper wire, it warms the wire a little: some of the energy is lost. This is called **electrical resistance**.
+
+In 1911, a Dutch physicist cooled mercury to −269 °C, almost the most extreme cold possible. Suddenly, the resistance **vanished completely**. Not a little less: **zero**. A current started in a ring of this kind of material can keep circulating for years without weakening.
+
+These materials are called **superconductors**. They have another astonishing power: they **push magnets away**. A magnet can be made to float above a cooled superconductor.
+
+They are already in use: the big magnets in hospital MRI scanners are made of superconducting wires.
+
+</Simple>
+
+<Vraiment>
+
+**Two properties define a superconductor.**
+
+- **Zero resistance.** Below a certain temperature, called the <Terme def="The temperature below which a material becomes superconducting.">critical temperature</Terme>, current flows with no loss at all. The diagram at the top of the page shows the sudden drop in resistance.
+- **Expulsion of the magnetic field** (the <Terme def="The fact that a superconductor drives the magnetic field out of its interior. This is what lets a magnet float.">Meissner effect</Terme>). A superconductor drives the magnetic field out of its interior. This is what makes magnets float.
+
+**Why it is quantum.** In an ordinary metal, electrons move each on their own and keep bumping into the metal’s imperfections: that is resistance. In a conventional superconductor, electrons team up in **pairs** (Cooper pairs), thanks to vibrations of the lattice of atoms. These pairs behave like <Terme def="Particles with integer spin, such as the photon. Several identical bosons can occupy the same state.">bosons</Terme> and can all occupy **the same quantum state**, as in a <Lien id="condensat-bose-einstein">Bose–Einstein condensate</Lien>. They then form a single big wave spread over the whole material. To create resistance, this collective wave would have to be broken, which costs energy that small imperfections cannot supply.
+
+A superconductor is thus a **macroscopic** quantum object: you can even observe <Lien id="effet-tunnel">tunnelling</Lien> of electron pairs in it, the basis of many quantum computers.
+
+**“High-temperature” superconductors.** In 1986, Georg Bednorz and Alex Müller discovered copper-oxide ceramics that become superconducting at much higher temperatures. Some do so above −196 °C, the temperature of cheap liquid nitrogen. The mechanism that forms pairs in these materials **is still not understood**: it is one of the great open problems in physics.
+
+**The records.** At ordinary pressure, the record set in 1993 is about 133 K (−140 °C), for a mercury-containing copper oxide. Under enormous pressures, some hydrides exceed 200 K.
+
+<Statut type="speculatif">
+
+**Recent result, to be confirmed.** In March 2026, a team at the University of Houston announced 151 K (−122 °C) at ordinary pressure, in this same material treated under pressure and then brought back to normal pressure. It is a preprint, which has not yet shown strictly zero resistance. Moreover, several claims of room-temperature superconductivity made between 2020 and 2023 have been retracted or not confirmed. **To date, no superconductor at room temperature and ordinary pressure has been confirmed.**
+
+</Statut>
+
+</Vraiment>
+
+<Experience>
+
+**1911: mercury.** In Leiden, the Netherlands, Heike Kamerlingh Onnes, the first to liquefy helium, measured the resistance of cooled mercury. At about 4.2 K (−269 °C), it dropped suddenly to a value too small to measure. He received the 1913 Nobel Prize in Physics.
+
+**1933: the magnet pushed out.** Walther Meissner and Robert Ochsenfeld discovered that a superconductor expels the magnetic field. This is what sets a superconductor apart from a mere perfect conductor.
+
+**1957: the explanation.** John Bardeen, Leon Cooper and Robert Schrieffer explained the superconductivity of metals by electron pairs (BCS theory). Nobel Prize in Physics 1972.
+
+**The everlasting current.** In superconducting rings, currents have been started and checked for years without decreasing measurably.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="A superconductor is just a very good conductor.">
+
+It is a different state of matter: the resistance is not small, it is zero, and the material expels the magnetic field, which no ordinary conductor does.
+
+</Mythe>
+
+<Mythe idee="A room-temperature superconductor has finally been found.">
+
+Several claims made headlines, then were retracted or not confirmed. To date, none is confirmed at ordinary pressure.
+
+</Mythe>
+
+<Mythe idee="Superconductivity is fully understood.">
+
+It is for “conventional” superconductors (BCS theory). For high-temperature ones, the mechanism is still debated.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Energy gap (BCS).** Breaking a Cooper pair takes an energy $2\Delta$. At zero temperature, for a conventional superconductor:
+
+$$
+2\Delta(0) \approx 3.53\, k_B T_c
+$$
+
+**Flux quantum.** The magnetic field through a superconducting ring is quantised:
+
+$$
+\Phi = n\,\Phi_0, \qquad \Phi_0 = \frac{h}{2e} \approx 2.07 \times 10^{-15}\ \text{Wb}
+$$
+
+The factor $2e$ (not $e$) proves that the current carriers are **pairs** of electrons; this was measured in 1961.
+
+**Josephson effect.** Between two superconductors separated by a thin barrier, a current of pairs tunnels through with no voltage. Under a voltage $V$, it oscillates at the frequency
+
+$$
+f = \frac{2eV}{h} \approx 483.6\ \text{GHz per mV}
+$$
+
+This relation is now used as the standard for the volt.
+
+</PlusLoin>

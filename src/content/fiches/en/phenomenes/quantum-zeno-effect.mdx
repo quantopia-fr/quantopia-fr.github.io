@@ -1,0 +1,117 @@
+---
+id: effet-zenon
+lang: en
+slug: quantum-zeno-effect
+section: phenomenes
+ordre: 4
+titre: "The quantum Zeno effect"
+enUnePhrase: "By measuring a quantum system very often, you can stop it from changing state: the “watched pot” that never boils."
+statut: demontre
+schema: zenon
+voisines: [superposition, effondrement, decoherence, effet-observateur, spin, horloges-atomiques]
+sources:
+  - titre: "The Zeno’s paradox in quantum theory"
+    auteur: "B. Misra, E. C. G. Sudarshan"
+    annee: 1977
+    detail: "Journal of Mathematical Physics 18, 756"
+  - titre: "Quantum Zeno effect"
+    auteur: "W. M. Itano, D. J. Heinzen, J. J. Bollinger, D. J. Wineland"
+    annee: 1990
+    detail: "Physical Review A 41, 2295"
+  - titre: "Comment on “Quantum Zeno effect”"
+    auteur: "L. E. Ballentine"
+    annee: 1991
+    detail: "Physical Review A 43, 5165"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+An English saying goes: “A watched pot never boils.” In real life, of course, that is false: the water boils whether you watch it or not.
+
+But in quantum physics, something like this really happens! Take an atom that is gradually switching from one state to another. If you check **very often** which state it is in, it stays stuck in its starting state.
+
+Why? Because at each check, the atom has to “choose”: either it is still in the starting state, or it has already switched. Just after the start, it is very likely to still be in the starting state… and the measurement then resets it. Repeat this over and over, and it never leaves square one.
+
+It is called the **Zeno effect**, after the Greek philosopher Zeno of Elea, famous for his paradoxes about motion (like the arrow that would never move).
+
+</Simple>
+
+<Vraiment>
+
+**A change that starts slowly.** When a quantum system evolves from a state A towards a state B, the probability of finding it in B first grows **very slowly**: at the very beginning, it grows as the square of the elapsed time. After half the time, the probability of having changed is four times smaller.
+
+**The effect of repeated measurements.** Each measurement gives a result: A or B. If it is A, the system starts again from A (see <Lien id="superposition">superposition</Lien>). By cutting the evolution into N small pieces separated by N measurements, the probability of switching to B in each piece becomes tiny, and it shrinks faster than the number of tries grows. The more often you measure, the more the system stays in A. The diagram at the top of the page shows the exact calculation.
+
+**The reverse exists too.** In some situations, measurements at a well-chosen rate **speed up** the change instead: this is the “anti-Zeno” effect.
+
+**What “measurement” means here.** It is not about looking with your eyes. Any interaction that reveals the state of the system (a light beam that makes the atom glow only if it is in A, for example) plays this role. The Zeno effect is thus linked to <Lien id="decoherence">decoherence</Lien>: surroundings that constantly “watch” a system can freeze its evolution.
+
+<Statut type="interprete">
+
+**Measurement or interaction?** In the Copenhagen interpretation, the effect is described by repeated “collapses”. Other physicists stress that exactly the same experiment can be described without any collapse, treating the measuring beam as a simple interaction with the atom. The predictions are identical; only the way of talking about it differs.
+
+</Statut>
+
+**What is it used for?** The Zeno effect and its variants are used to protect fragile states in quantum information experiments, or to steer the evolution of quantum systems.
+
+</Vraiment>
+
+<Experience>
+
+**1977: the name.** The physicists Baidyanath Misra and George Sudarshan proved mathematically that continuous measurements would stop an unstable system from evolving, and named the effect after Zeno.
+
+**1990: the demonstration with ions.** At NIST in Boulder (USA), the team of Wayne Itano and David Wineland trapped about 5,000 beryllium ions. A radio wave switches the ions from one energy level to another in about a quarter of a second. During that time, the team fires short laser pulses that “measure” the level of each ion. With 1, 2, 4, 8, 16, then 32 and 64 measurements, the fraction of ions that changed level decreases, as predicted. With 64 measurements, almost all stay in their starting state.
+
+This experiment sparked a debate about what should be called a “measurement” (comment by Leslie Ballentine in 1991), but nobody disputes the measured results. David Wineland received the 2012 Nobel Prize in Physics for his methods of controlling trapped ions.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="If you look at something often enough, you can stop it from changing, even in everyday life.">
+
+No. The effect only exists for well-isolated quantum systems, at the very start of their evolution. A pot of water boils whether you watch it or not.
+
+</Mythe>
+
+<Mythe idee="It is the gaze of a conscious observer that freezes the atom.">
+
+What counts is the physical interaction with the measuring device (here, laser light), not the presence of a person.
+
+</Mythe>
+
+<Mythe idee="The Zeno effect can stop any radioactive nucleus from decaying.">
+
+In practice, you would have to measure at intervals far too short to be achievable. The effect has been demonstrated on transitions driven in the lab, not to slow down natural radioactivity.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Start of the evolution.** For an initial state $|A\rangle$ evolving under the Hamiltonian $\hat H$, the short-time survival probability is
+
+$$
+P_A(t) \approx 1 - \frac{(\Delta H)^2\,t^2}{\hbar^2}
+$$
+
+where $\Delta H$ is the standard deviation of the energy in state $A$. The start is quadratic, not linear.
+
+**$N$ measurements during a time $T$.** The probability of staying in $A$ every time is
+
+$$
+P_A^{(N)}(T) \approx \left(1 - \frac{(\Delta H)^2 T^2}{\hbar^2 N^2}\right)^N \xrightarrow[N \to \infty]{} 1
+$$
+
+**1990 experiment** (complete transition in a time $T$, i.e. a rotation by $\pi$ of the two-level system). With $N$ equally spaced measurements:
+
+$$
+P_A^{(N)} = \left[\cos^2\!\left(\frac{\pi}{2N}\right)\right]^N
+$$
+
+i.e. $0$ ($N = 1$), $0.25$ ($N = 2$), $0.53$ ($N = 4$), $0.73$ ($N = 8$), $0.86$ ($N = 16$), $0.93$ ($N = 32$), $0.96$ ($N = 64$). This is the diagram’s calculation.
+
+</PlusLoin>

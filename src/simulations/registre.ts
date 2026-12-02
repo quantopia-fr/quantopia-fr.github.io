@@ -71,6 +71,16 @@ export const simulations: InfoSimulation[] = [
     },
     fiche: 'heisenberg',
   },
+  {
+    id: 'effet-tunnel',
+    slug: { fr: 'effet-tunnel', en: 'quantum-tunnelling' },
+    titre: { fr: 'L’effet tunnel', en: 'Quantum tunnelling' },
+    description: {
+      fr: 'Des électrons d’énergie 1 électronvolt sont envoyés vers une barrière plus haute que leur énergie. En physique classique, ils seraient tous renvoyés. La courbe montre la carte des chances calculée exactement : l’onde pénètre dans la barrière en s’affaiblissant et une petite partie ressort de l’autre côté. Chaque électron est soit renvoyé, soit transmis, au hasard. Deux curseurs règlent l’épaisseur et la hauteur de la barrière : la proportion d’électrons qui passent chute très vite quand la barrière s’épaissit.',
+      en: 'Electrons with an energy of 1 electronvolt are sent towards a barrier higher than their energy. In classical physics, they would all bounce back. The curve shows the exactly calculated map of chances: the wave leaks into the barrier, weakening, and a small part comes out on the other side. Each electron is either reflected or transmitted, at random. Two sliders set the thickness and height of the barrier: the fraction of electrons getting through drops very fast as the barrier gets thicker.',
+    },
+    fiche: 'effet-tunnel',
+  },
 ];
 
 export const simulationParId = (id: string) => simulations.find((s) => s.id === id);

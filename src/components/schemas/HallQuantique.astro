@@ -1,0 +1,83 @@
+---
+/** Schéma animé : effet Hall quantique entier.
+ *  Résistance de Hall R_H en fonction du champ B : plateaux à R_K / ν (ν = 1 à 6), R_K = h/e² ≈ 25 813 Ω,
+ *  centrés sur B_ν = B₁/ν (là où la droite classique R = R_K · B/B₁ les croise).
+ *  En pointillés : la droite classique ; en bas : la résistance longitudinale, nulle sur les plateaux (forme schématique). */
+import FigureSchema from './FigureSchema.astro';
+import { estLangue } from '../../i18n/ui';
+const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
+const t = {
+  fr: {
+    titre: 'L’escalier de l’effet Hall quantique',
+    legende:
+      'La résistance de Hall en fonction de la force de l’aimant. En physique classique, elle monterait en ligne droite (pointillés). Dans une couche d’électrons très froide, elle forme un escalier : des marches parfaitement plates, aux valeurs exactes 25 813 ohms divisés par 1, 2, 3… En bas, la résistance ordinaire tombe à zéro sur chaque marche.',
+    axeX: 'force de l’aimant →',
+    axeY: 'résistance de Hall',
+    longi: 'résistance ordinaire',
+    sep: ' ',
+  },
+  en: {
+    titre: 'The quantum Hall staircase',
+    legende:
+      'The Hall resistance as a function of the strength of the magnet. In classical physics, it would rise in a straight line (dotted). In a very cold layer of electrons, it forms a staircase: perfectly flat steps, at the exact values 25,813 ohms divided by 1, 2, 3… At the bottom, the ordinary resistance drops to zero on each step.',
+    axeX: 'strength of the magnet →',
+    axeY: 'Hall resistance',
+    longi: 'ordinary resistance',
+    sep: ',',
+  },
+}[lang];
+
+// B en unités de B₁ (de 0 à 1,3) sur x ∈ [70, 500] ; R en unités de R_K (0 à 1,15) sur y ∈ [190, 30].
+const gx = (b: number) => 70 + (b / 1.3) * 430;
+const gy = (r: number) => 190 - (r / 1.15) * 160;
+// Plateau ν : de B₁/(ν + 0,35) à B₁/(ν − 0,35) environ (bornés par les plateaux voisins).
+const nus = [6, 5, 4, 3, 2, 1];
+const bornes = nus.map((nu) => ({ nu, de: 1 / (nu + 0.3), a: Math.min(1.3, 1 / (nu - 0.3)) }));
+let d = `M${gx(0)},${gy(0)} L${gx(bornes[0].de)},${gy(bornes[0].de)}`;
+bornes.forEach((p, i) => {
+  d += ` L${gx(p.de)},${gy(1 / p.nu)} L${gx(p.a)},${gy(1 / p.nu)}`;
+  const suivant = bornes[i + 1];
+  if (suivant) d += ` L${gx(suivant.de)},${gy(1 / suivant.nu)}`;
+});
+// Résistance longitudinale : pics entre les plateaux.
+let dl = `M${gx(0)},230`;
+bornes.forEach((p, i) => {
+  dl += ` L${gx(p.de)},230 L${gx(p.a)},230`;
+  const suivant = bornes[i + 1];
+  if (suivant) {
+    const m = (p.a + suivant.de) / 2;
+    dl += ` Q${gx(m)},${230 - 26 - i * 3} ${gx(suivant.de)},230`;
+  }
+});
+const fmt = (n: number) => Math.round(25812.807 / n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, t.sep);
+---
+
+<FigureSchema id="hall-quantique" titre={t.titre} legende={t.legende} viewBox="0 0 540 270" largeur="xl">
+  <line x1="70" x2="505" y1="190" y2="190" class="axe"></line>
+  <line x1="70" x2="70" y1="190" y2="25" class="axe"></line>
+  <line x1={gx(0)} y1={gy(0)} x2={gx(1.3)} y2={gy(1.3) < 25 ? 25 : gy(1.3)} class="classique"></line>
+  <path d={d} class="escalier"></path>
+  {[1, 2, 3, 4].map((nu) => (
+    <text x="64" y={gy(1 / nu) + 4} text-anchor="end" class="petit">{fmt(nu)} Ω</text>
+  ))}
+  <text x="20" y="110" text-anchor="middle" class="petit" transform="rotate(-90 20 110)">{t.axeY}</text>
+  <line x1="70" x2="505" y1="230" y2="230" class="axe-faible"></line>
+  <path d={dl} class="longi"></path>
+  <text x="76" y="248" class="petit">{t.longi}</text>
+  <text x="505" y="264" text-anchor="end" class="petit">{t.axeX}</text>
+  <line x1="70" x2="70" y1="25" y2="235" class="curseur"></line>
+</FigureSchema>
+
+<style>
+  .axe { stroke: #b4b9c4; stroke-width: 1.5; }
+  .axe-faible { stroke: #2a3242; }
+  .classique { stroke: #b4b9c4; stroke-dasharray: 5 5; }
+  .escalier { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; }
+  .longi { fill: none; stroke: #7fa6ff; stroke-width: 2; }
+  .petit { fill: #b4b9c4; font-size: 11px; }
+  .curseur { stroke: #ebe7df; stroke-opacity: .35; stroke-width: 2; animation: balaye 8s linear infinite; }
+  @keyframes balaye { from { transform: translateX(0); } to { transform: translateX(430px); } }
+  @media (prefers-reduced-motion: reduce) {
+    .curseur { animation: none; opacity: 0; }
+  }
+</style>

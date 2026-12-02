@@ -1,0 +1,119 @@
+---
+id: effet-hall-quantique
+lang: fr
+slug: effet-hall-quantique
+section: phenomenes
+ordre: 9
+titre: "L’effet Hall quantique"
+enUnePhrase: "Dans une couche d’électrons très mince, très froide et placée dans un fort champ magnétique, la résistance électrique ne prend que des valeurs exactes, fixées par des constantes fondamentales."
+statut: demontre
+schema: hall-quantique
+voisines: [quantification, niveaux-energie, spin, pauli, supraconductivite, horloges-atomiques]
+sources:
+  - titre: "New Method for High-Accuracy Determination of the Fine-Structure Constant Based on Quantized Hall Resistance"
+    auteur: "K. v. Klitzing, G. Dorda, M. Pepper"
+    annee: 1980
+    detail: "Physical Review Letters 45, 494"
+  - titre: "Two-Dimensional Magnetotransport in the Extreme Quantum Limit"
+    auteur: "D. C. Tsui, H. L. Störmer, A. C. Gossard"
+    annee: 1982
+    detail: "Physical Review Letters 48, 1559"
+  - titre: "Prix Nobel de physique 1985 (K. von Klitzing) et 1998 (R. B. Laughlin, H. L. Störmer, D. C. Tsui)"
+    auteur: "Fondation Nobel"
+    url: "https://www.nobelprize.org/prizes/physics/1998/press-release/"
+  - titre: "CODATA 2022 : constante de von Klitzing"
+    auteur: "NIST"
+    url: "https://physics.nist.gov/cgi-bin/cuu/Value?rk"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+Quand un courant électrique passe dans une plaque placée près d’un aimant, les électrons sont un peu déviés sur le côté. Une petite tension apparaît alors entre les deux bords de la plaque : c’est l’**effet Hall**, connu depuis 1879. Plus l’aimant est fort, plus cette tension augmente, tout doucement, comme une rampe.
+
+En 1980, le physicien allemand Klaus von Klitzing refait l’expérience avec une couche d’électrons extrêmement fine, refroidie presque au zéro absolu, et un aimant très puissant. Surprise : la « rampe » devient un **escalier**. La résistance reste bloquée sur des marches parfaitement plates, à des valeurs **exactes**.
+
+Et ces valeurs sont les mêmes quel que soit le matériau, sa forme ou ses défauts. Elles ne dépendent que de deux nombres fondamentaux de la nature. C’est l’**effet Hall quantique**.
+
+</Simple>
+
+<Vraiment>
+
+**La résistance de Hall.** On fait passer un courant dans une couche conductrice, et un champ magnétique perpendiculaire dévie les électrons. Le rapport entre la tension mesurée sur les côtés et le courant s’appelle la résistance de Hall.
+
+**L’escalier quantique.** Dans une couche d’électrons <Terme def="Où les électrons ne peuvent se déplacer que dans un plan, comme sur une feuille infiniment mince.">à deux dimensions</Terme> (par exemple à l’interface entre deux semi-conducteurs, ou dans le graphène), très froide et dans un champ magnétique fort, la résistance de Hall forme des **plateaux** :
+
+$$
+R_H = \frac{h}{\nu\, e^2}, \qquad \nu = 1, 2, 3, \dots
+$$
+
+où $h$ est la constante de Planck et $e$ la charge de l’électron. Sur ces plateaux, la résistance ordinaire (dans le sens du courant) tombe à **zéro**. Le schéma en haut de la page montre cet escalier.
+
+**Pourquoi c’est quantique.** Dans un champ magnétique, les électrons tournent en petits cercles. La physique quantique n’autorise que certaines énergies pour ce mouvement : les <Terme def="Les niveaux d’énergie permis pour un électron qui tourne dans un champ magnétique. Ils sont très régulièrement espacés.">niveaux de Landau</Terme>, comme les <Lien id="niveaux-energie">niveaux d’énergie</Lien> d’un atome. Quand un nombre entier de ces niveaux est rempli, le courant ne peut circuler que le long des bords de l’échantillon, sans aucune perte. La valeur de la résistance est alors fixée par une propriété mathématique très robuste (topologique), qui ne dépend pas des détails ni des défauts du matériau.
+
+**Un étalon universel.** Les plateaux sont si exacts qu’ils servent d’étalon pour mesurer les résistances électriques dans le monde entier. Depuis 2019, le Système international d’unités fixe exactement les valeurs de $h$ et de $e$, et donc la valeur des plateaux.
+
+**L’effet Hall quantique fractionnaire.** En 1982, Daniel Tsui et Horst Störmer découvrent des plateaux à des fractions, comme $\nu = 1/3$. Ils viennent d’un comportement collectif des électrons, expliqué par Robert Laughlin : tout se passe comme si des « quasi-particules » portaient une fraction de la charge de l’électron.
+
+</Vraiment>
+
+<Experience>
+
+**1980 : la découverte.** Au laboratoire des champs magnétiques intenses de Grenoble, Klaus von Klitzing mesure des transistors au silicium fournis par Gerhard Dorda et Michael Pepper. Il observe des plateaux de résistance de Hall plats à mieux qu’un cent-millième près, à des valeurs qui ne dépendent que de $h/e^2$. Prix Nobel de physique 1985.
+
+**1982 : les fractions.** Aux Bell Labs, aux États-Unis, Daniel Tsui et Horst Störmer, avec des échantillons très purs fabriqués par Arthur Gossard, observent un plateau à $\nu = 1/3$. Tsui, Störmer et Laughlin reçoivent le prix Nobel de physique 1998.
+
+**Le même nombre partout.** Des comparaisons entre des échantillons de matériaux très différents (semi-conducteurs classiques et graphène) donnent la même valeur de plateau avec une précision extrême. C’est la preuve que la valeur ne dépend que des constantes fondamentales.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="La résistance est quantifiée parce que les électrons passent un par un.">
+
+Il y a des milliards d’électrons qui circulent. La quantification vient des niveaux de Landau et d’une propriété topologique de l’ensemble des électrons, pas du passage d’électrons isolés.
+
+</Mythe>
+
+<Mythe idee="Plus le matériau est pur, plus les plateaux sont beaux.">
+
+Paradoxalement, un peu de désordre aide à former des plateaux larges : les imperfections « piègent » des électrons et maintiennent le remplissage des niveaux sur une plage de champ magnétique.
+
+</Mythe>
+
+<Mythe idee="L’effet Hall quantique n’a pas d’utilité.">
+
+Il sert d’étalon de résistance dans les laboratoires de métrologie du monde entier, et il a ouvert l’étude des matériaux « topologiques », très étudiés pour l’électronique et les ordinateurs quantiques.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Constante de von Klitzing** (exacte depuis 2019) :
+
+$$
+R_K = \frac{h}{e^2} = 25\,812{,}807\,45\ldots\ \Omega
+$$
+
+Les plateaux entiers valent $R_K/\nu$ : $25\,813\ \Omega$, $12\,906\ \Omega$, $8\,604\ \Omega$…
+
+**Niveaux de Landau** pour un électron de masse effective $m^*$ dans un champ $B$ :
+
+$$
+E_n = \hbar\omega_c\left(n + \tfrac12\right), \qquad \omega_c = \frac{eB}{m^*}
+$$
+
+Chaque niveau peut accueillir $eB/h$ électrons par unité de surface. Le facteur de remplissage est
+
+$$
+\nu = \frac{n_s\, h}{e B}
+$$
+
+où $n_s$ est la densité d’électrons. La résistance de Hall classique $R_H = B/(n_s e)$ coïncide avec $h/(\nu e^2)$ ; le miracle est qu’elle reste **bloquée** sur ces valeurs sur des plages de $B$.
+
+**Topologie.** Pour un plateau, la conductance de Hall vaut $\sigma_{xy} = C\,e^2/h$, où $C$ est un entier (nombre de Chern) qui ne peut pas varier continûment : c’est ce qui rend les plateaux si exacts.
+
+</PlusLoin>

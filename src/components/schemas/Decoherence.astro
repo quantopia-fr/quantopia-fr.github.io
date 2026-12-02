@@ -1,0 +1,92 @@
+---
+/** Schéma animé : décohérence par collisions.
+ *  Un objet en superposition « ici + là » produit des franges d'interférence. Des molécules de gaz le heurtent :
+ *  la visibilité des franges décroît (|c(t)| ≈ e^(−t/τ_D)), il ne reste que l'enveloppe (somme des deux taches).
+ *  Cycle de 10 s : sans gaz, puis gaz, puis retour. Profil d'écran : enveloppe gaussienne × [1 + V cos(γy)]. */
+import FigureSchema from './FigureSchema.astro';
+import { estLangue } from '../../i18n/ui';
+const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
+const t = {
+  fr: {
+    titre: 'Les interférences effacées par l’environnement',
+    legende:
+      'À gauche, un objet en superposition de deux positions, « ici » et « là ». Tant qu’il est bien isolé, il produit des bandes d’interférence sur l’écran, à droite. Quand des molécules de gaz commencent à le heurter, chacune garde une trace de sa position : les bandes s’effacent peu à peu, et il ne reste qu’une tache ordinaire. C’est la décohérence.',
+    ici: 'ici',
+    la: 'là',
+    gaz: 'molécules de gaz',
+    ecran: 'écran',
+  },
+  en: {
+    titre: 'Interference erased by the surroundings',
+    legende:
+      'On the left, an object in a superposition of two positions, “here” and “there”. As long as it is well isolated, it produces interference bands on the screen on the right. When gas molecules start hitting it, each one keeps a trace of its position: the bands fade away, leaving only an ordinary blob. This is decoherence.',
+    ici: 'here',
+    la: 'there',
+    gaz: 'gas molecules',
+    ecran: 'screen',
+  },
+}[lang];
+
+// Profil d'écran (x vers la droite = intensité), y de 20 à 220.
+const profil = (V: number) => {
+  let d = 'M380,20';
+  for (let y = 20; y <= 220; y += 1) {
+    const u = (y - 120) / 100;
+    const env = Math.exp(-u * u * 3);
+    const I = (env * (1 + V * Math.cos(28 * u))) / 2;
+    d += ` L${(380 + 140 * I).toFixed(1)},${y}`;
+  }
+  return d + ' L380,220 Z';
+};
+let graine = 5;
+const alea = () => ((graine = (graine * 16807) % 2147483647) - 1) / 2147483646;
+const molecules = Array.from({ length: 14 }, (_, i) => {
+  const ang = alea() * 2 * Math.PI;
+  return { dx: Math.cos(ang) * 120, dy: Math.sin(ang) * 90, d: (alea() * 1.2).toFixed(2), du: (0.9 + alea() * 0.6).toFixed(2) };
+});
+---
+
+<FigureSchema id="decoherence" titre={t.titre} legende={t.legende} viewBox="0 0 540 250" largeur="xl">
+  <defs>
+    <radialGradient id="dc-blob">
+      <stop offset="0" stop-color="var(--accent)" stop-opacity=".9"></stop>
+      <stop offset="1" stop-color="var(--accent)" stop-opacity="0"></stop>
+    </radialGradient>
+  </defs>
+  <rect x="40" y="30" width="240" height="180" rx="12" class="boite"></rect>
+  <circle cx="160" cy="85" r="26" fill="url(#dc-blob)"></circle>
+  <circle cx="160" cy="155" r="26" fill="url(#dc-blob)"></circle>
+  <text x="196" y="90" class="petit">{t.ici}</text>
+  <text x="196" y="160" class="petit">{t.la}</text>
+
+  <g class="gaz">
+    {molecules.map((m) => (
+      <g transform="translate(160,120)">
+        <circle r="4" class="molecule" style={`--dx:${m.dx.toFixed(0)}px;--dy:${m.dy.toFixed(0)}px;animation-delay:-${m.d}s;animation-duration:${m.du}s`}></circle>
+      </g>
+    ))}
+    <text x="160" y="226" text-anchor="middle" class="petit">{t.gaz}</text>
+  </g>
+
+  <line x1="380" x2="380" y1="20" y2="220" class="ecran"></line>
+  <text x="380" y="238" text-anchor="middle" class="petit">{t.ecran}</text>
+  <path d={profil(0)} class="tache"></path>
+  <path d={profil(1)} class="franges"></path>
+</FigureSchema>
+
+<style>
+  .boite { fill: #1c2230; stroke: #2a3242; }
+  .petit { fill: #b4b9c4; font-size: 13px; }
+  .ecran { stroke: #b4b9c4; stroke-width: 2; }
+  .tache { fill: var(--accent); fill-opacity: .25; stroke: var(--accent); stroke-opacity: .5; }
+  .franges { fill: var(--accent); fill-opacity: .45; stroke: var(--accent); stroke-width: 1.5; animation: franges 10s ease-in-out infinite; }
+  .molecule { fill: #cfe0ff; animation-name: choc; animation-iteration-count: infinite; animation-timing-function: ease-in; }
+  .gaz { animation: gaz 10s ease-in-out infinite; }
+  @keyframes choc { from { transform: translate(var(--dx), var(--dy)); } to { transform: translate(calc(var(--dx) * 0.25), calc(var(--dy) * 0.25)); } }
+  @keyframes gaz { 0%, 20% { opacity: 0; } 30%, 80% { opacity: 1; } 90%, 100% { opacity: 0; } }
+  @keyframes franges { 0%, 22% { opacity: 1; } 70%, 85% { opacity: 0; } 98%, 100% { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .franges, .molecule, .gaz { animation: none; }
+    .gaz { opacity: 0; }
+  }
+</style>

@@ -1,0 +1,121 @@
+---
+id: effet-tunnel
+lang: en
+slug: quantum-tunnelling
+section: phenomenes
+ordre: 1
+titre: "Quantum tunnelling"
+enUnePhrase: "A particle can sometimes get through a wall it does not have enough energy to climb over, because it behaves like a wave."
+statut: demontre
+schema: effet-tunnel
+voisines: [fonction-onde, schrodinger, radioactivite, heisenberg, echelles, supraconductivite]
+sources:
+  - titre: "The Quantum Theory of Nuclear Disintegration"
+    auteur: "G. Gamow"
+    annee: 1928
+    detail: "Nature 122, 805"
+  - titre: "Nobel Prize in Physics 1973 (L. Esaki, I. Giaever, B. D. Josephson)"
+    auteur: "Nobel Foundation"
+    url: "https://www.nobelprize.org/prizes/physics/1973/summary/"
+  - titre: "Nobel Prize in Physics 1986 (G. Binnig, H. Rohrer: scanning tunnelling microscope)"
+    auteur: "Nobel Foundation"
+    url: "https://www.nobelprize.org/prizes/physics/1986/summary/"
+  - titre: "Nobel Prize in Physics 2025 (J. Clarke, M. H. Devoret, J. M. Martinis)"
+    auteur: "Nobel Foundation"
+    url: "https://www.nobelprize.org/prizes/physics/2025/summary/"
+relecture: brouillon
+derniereVerification: 2026-12-02
+---
+
+<Simple>
+
+Throw a ball at a wall: if it doesn’t have enough oomph to go over, it bounces back. Every time.
+
+For an electron, that is not always true. Sometimes it ends up **on the other side of the wall**, as if it had gone through a secret tunnel. Yet it did not have enough energy to jump over!
+
+This is **quantum tunnelling**. It only works if the wall is very thin (a few billionths of a metre), and only **now and then**: most electrons bounce back, but a few get through.
+
+It seems like magic, but you benefit from it every day: without tunnelling, the Sun would not shine and your phone’s memory would not work.
+
+</Simple>
+
+<Vraiment>
+
+In classical physics, a particle without enough energy to cross a <Terme def="A region the particle does not have enough energy to cross, like a hill too high for a marble. It is not necessarily a material wall: for example, a layer of insulator or an electric repulsion.">barrier</Terme> is always sent back.
+
+In quantum physics, the particle is described by a <Lien id="fonction-onde">wave</Lien>. When the wave reaches the barrier, it does not stop dead: it leaks a little way in, weakening very quickly. If the barrier is thin enough, a small piece of wave remains on the other side. This means the particle has a small **probability** of being found there.
+
+The simulation at the top of the page shows it: electrons are sent one at a time. Each is either reflected or transmitted, at random; never split in two. And the fraction that gets through depends enormously on the barrier:
+
+- **the thicker the barrier**, the fewer particles get through, and it drops very fast: doubling the thickness can cut the transmission a hundredfold;
+- **the higher the barrier** compared with the particle’s energy, the less it gets through;
+- **the heavier the particle**, the less it gets through. That is why we never see a ball pass through a wall.
+
+**Tunnelling is everywhere.**
+
+- **The Sun.** The protons in the Sun’s core do not have enough energy to overcome their electric repulsion and fuse. They manage it by tunnelling, rarely, but there are so many of them that the Sun shines.
+- **Alpha <Lien id="radioactivite">radioactivity</Lien>**: the alpha particle escapes from the nucleus by tunnelling.
+- **Flash memory** (USB sticks, phones): electrons are stored or erased by tunnelling through a thin insulating layer.
+- **The scanning tunnelling microscope**, which lets us see atoms one by one (see <Lien id="echelles">scales</Lien>).
+
+**A question still debated:** how long does the crossing take? Recent measurements do not all give the same answer, because there are several ways to define this time. But none allows a message to be sent faster than light.
+
+</Vraiment>
+
+<Experience>
+
+**1928: radioactivity explained.** George Gamow, and independently Ronald Gurney and Edward Condon, explained alpha radioactivity by tunnelling. Their calculation reproduced a measured but unexplained fact: a small difference in energy changes the half-life enormously.
+
+**1957: the tunnel diode.** In Japan, Leo Esaki built a diode in which electrons tunnel through an ultra-thin barrier. Then Ivar Giaever observed electrons tunnelling through insulators between metals, including superconductors, and Brian Josephson predicted the tunnelling of pairs of electrons. They shared the 1973 Nobel Prize in Physics.
+
+**1981: seeing atoms.** Gerd Binnig and Heinrich Rohrer invented the scanning tunnelling microscope (1986 Nobel Prize).
+
+**1984–1985: a whole electric circuit tunnels.** John Clarke, Michel Devoret and John Martinis showed that a superconducting circuit big enough to hold in your hand can, as a whole, escape from a state by tunnelling and only absorb energy in packets. They received the 2025 Nobel Prize in Physics. Such circuits are the basis of many <Lien id="ordinateur-quantique">quantum computers</Lien>.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="With tunnelling, we could one day walk through walls.">
+
+For an object our size, the probability is so tiny that you would have to wait infinitely longer than the age of the Universe. Tunnelling only shows up for very light particles and very thin barriers.
+
+</Mythe>
+
+<Mythe idee="The particle loses energy digging a tunnel.">
+
+There is no real tunnel, and the particle comes out with the same energy it arrived with. The word is a picture.
+
+</Mythe>
+
+<Mythe idee="Tunnelling lets things go faster than light.">
+
+Some experiments measure very short crossing times, but none allows information to be sent faster than light.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Rectangular barrier.** For a particle of mass $m$ and energy $E$ hitting a barrier of height $V_0 > E$ and thickness $a$, the transmission probability (exact solution of the Schrödinger equation) is:
+
+$$
+T = \left[1 + \frac{V_0^2\,\sinh^2(\kappa a)}{4E(V_0 - E)}\right]^{-1}, \qquad \kappa = \frac{\sqrt{2m(V_0 - E)}}{\hbar}
+$$
+
+This is exactly the formula used by the simulation.
+
+**Thick barrier** ($\kappa a \gg 1$):
+
+$$
+T \approx \frac{16E(V_0 - E)}{V_0^2}\,e^{-2\kappa a}
+$$
+
+The decrease is exponential in $a$ and in $\sqrt{m}$.
+
+**Orders of magnitude.** For an electron with $V_0 - E = 1$ eV: $\kappa \approx 5.1\ \text{nm}^{-1}$. Going from 0.5 nm to 1 nm thickness divides $T$ by about $e^{5} \approx 160$. For a proton, $\kappa$ is $\sqrt{1836} \approx 43$ times larger.
+
+**Scanning tunnelling microscope.** The current varies as $e^{-2\kappa d}$ with the tip–surface distance $d$. For a 4–5 eV barrier (the energy needed to pull an electron out of a metal), $\kappa \approx 11\ \text{nm}^{-1}$: a change of 0.1 nm changes the current by a factor close to 10.
+
+</PlusLoin>
