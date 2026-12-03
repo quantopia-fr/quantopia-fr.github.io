@@ -1,0 +1,90 @@
+---
+/** Schéma animé : la gomme quantique (Scully et Drühl, 1982 ; Walborn et al., 2002).
+ *  Enveloppe de diffraction E(x) = sinc²(βx). Sans marque : P = E·cos²(γx) (franges).
+ *  Chemin marqué : P = E/2 (pas de franges). Marque effacée puis tri :
+ *    P₊ = E·cos²(γx)/2 (franges), P₋ = E·sin²(γx)/2 (« anti-franges »), P₊ + P₋ = E/2 (somme sans franges). */
+import FigureSchema from './FigureSchema.astro';
+import { estLangue } from '../../i18n/ui';
+const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
+const t = {
+  fr: {
+    titre: 'Marquer le chemin, puis effacer la marque',
+    legende:
+      'Trois situations. 1) Rien ne marque le chemin : des bandes d’interférence. 2) Chaque particule porte une marque qui dit par quelle fente elle est passée : plus de bandes, juste une tache. 3) On efface la marque, puis on trie les particules en deux groupes : l’un dessine des bandes (doré), l’autre des bandes décalées (bleu). Mélangés, les deux groupes redonnent la tache sans bandes (pointillés).',
+    p1: '1. sans marque',
+    p2: '2. chemin marqué',
+    p3: '3. marque effacée, puis tri',
+    groupeA: 'groupe 1',
+    groupeB: 'groupe 2',
+    somme: 'les deux ensemble',
+  },
+  en: {
+    titre: 'Mark the path, then erase the mark',
+    legende:
+      'Three situations. 1) Nothing marks the path: interference bands. 2) Each particle carries a mark saying which slit it went through: no more bands, just a blur. 3) The mark is erased, then the particles are sorted into two groups: one draws bands (gold), the other shifted bands (blue). Mixed together, the two groups give back the blur with no bands (dotted).',
+    p1: '1. no mark',
+    p2: '2. path marked',
+    p3: '3. mark erased, then sorted',
+    groupeA: 'group 1',
+    groupeB: 'group 2',
+    somme: 'both together',
+  },
+}[lang];
+const sinc = (x: number) => (Math.abs(x) < 1e-9 ? 1 : Math.sin(x) / x);
+const E = (x: number) => sinc(1.1 * Math.PI * x) ** 2;
+const G = 9;
+function courbe(f: (x: number) => number, x0: number, l: number, yBas: number, h: number) {
+  let d = '';
+  for (let k = 0; k <= 160; k++) {
+    const x = -1 + (2 * k) / 160;
+    d += `${k ? 'L' : 'M'}${(x0 + ((x + 1) / 2) * l).toFixed(1)},${(yBas - f(x) * h).toFixed(1)} `;
+  }
+  return d;
+}
+const L = 160, H = 110, Y = 170;
+const panneaux = [
+  { x: 15, titre: t.p1, courbes: [{ d: courbe((x) => E(x) * Math.cos(G * x) ** 2, 15, L, Y, H), cls: 'blanc' }] },
+  { x: 200, titre: t.p2, courbes: [{ d: courbe((x) => E(x) / 2, 200, L, Y, H), cls: 'blanc' }] },
+  {
+    x: 385,
+    titre: t.p3,
+    courbes: [
+      { d: courbe((x) => (E(x) * Math.cos(G * x) ** 2) / 2, 385, L, Y, H), cls: 'or' },
+      { d: courbe((x) => (E(x) * Math.sin(G * x) ** 2) / 2, 385, L, Y, H), cls: 'bleu' },
+      { d: courbe((x) => E(x) / 2, 385, L, Y, H), cls: 'somme' },
+    ],
+  },
+];
+---
+
+<FigureSchema id="gomme-quantique" titre={t.titre} legende={t.legende} viewBox="0 0 560 230" largeur="2xl">
+  {panneaux.map((p, i) => (
+    <g class={`panneau p${i}`}>
+      <rect x={p.x - 6} y="36" width={L + 12} height="150" rx="10" class="fond"></rect>
+      <text x={p.x + L / 2} y="26" text-anchor="middle" class="titre">{p.titre}</text>
+      <line x1={p.x} x2={p.x + L} y1={Y} y2={Y} class="axe"></line>
+      {p.courbes.map((c) => <path d={c.d} class={c.cls}></path>)}
+    </g>
+  ))}
+  <g class="legende-g">
+    <line x1="385" x2="400" y1="204" y2="204" class="or"></line><text x="404" y="208" class="petit">{t.groupeA}</text>
+    <line x1="455" x2="470" y1="204" y2="204" class="bleu"></line><text x="474" y="208" class="petit">{t.groupeB}</text>
+    <line x1="385" x2="400" y1="220" y2="220" class="somme"></line><text x="404" y="224" class="petit">{t.somme}</text>
+  </g>
+</FigureSchema>
+
+<style>
+  .fond { fill: #141b2b; stroke: #3a4458; }
+  .titre { fill: #ebe7df; font-size: 12px; font-weight: 700; }
+  .petit { fill: #b4b9c4; font-size: 11px; }
+  .axe { stroke: #3a4458; }
+  .blanc { fill: none; stroke: #cfe0ff; stroke-width: 2; }
+  .or { fill: none; stroke: #f2b84b; stroke-width: 2; }
+  .bleu { fill: none; stroke: #7fa6ff; stroke-width: 2; }
+  .somme { fill: none; stroke: #ebe7df; stroke-width: 1.5; stroke-dasharray: 4 3; }
+  .panneau { animation: eclaire 9s infinite; opacity: 0.45; }
+  .p1 { animation-delay: 3s; }
+  .p2 { animation-delay: 6s; }
+  @keyframes eclaire { 0% { opacity: 0.45; } 5%, 30% { opacity: 1; } 36%, 100% { opacity: 0.45; } }
+  @media (prefers-reduced-motion: reduce) { .panneau { animation: none; opacity: 1; } }
+</style>

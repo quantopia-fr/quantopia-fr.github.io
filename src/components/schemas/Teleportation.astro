@@ -1,0 +1,105 @@
+---
+/** Schéma animé : protocole de téléportation quantique (Bennett et al., 1993).
+ *  1. Une source envoie une paire intriquée (une moitié à Alice, l'autre à Bob).
+ *  2. Alice mesure ensemble la particule à téléporter (état inconnu, en doré) et sa moitié de paire : 2 bits.
+ *  3. Les 2 bits partent vers Bob par un canal ordinaire (au plus à la vitesse de la lumière).
+ *  4. Bob applique la correction indiquée : sa particule prend l'état de départ ; l'original d'Alice l'a perdu. */
+import FigureSchema from './FigureSchema.astro';
+import { estLangue } from '../../i18n/ui';
+const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
+const t = {
+  fr: {
+    titre: 'La téléportation quantique, étape par étape',
+    legende:
+      'Une source envoie deux particules intriquées, une à Alice et une à Bob. Alice mesure ensemble la particule à téléporter (dorée) et sa particule intriquée : elle obtient 2 bits, qu’elle envoie à Bob par un message ordinaire. Avec ces 2 bits, Bob règle sa particule, qui prend exactement l’état de départ. Chez Alice, l’original a perdu cet état : il n’y a jamais de copie.',
+    alice: 'Alice',
+    bob: 'Bob',
+    source: 'source de paires intriquées',
+    message: 'message ordinaire : 2 bits',
+    etat: 'état à téléporter',
+    mesure: 'mesure',
+    reglage: 'réglage',
+  },
+  en: {
+    titre: 'Quantum teleportation, step by step',
+    legende:
+      'A source sends out two entangled particles, one to Alice and one to Bob. Alice measures the particle to be teleported (gold) together with her entangled particle: she gets 2 bits, which she sends to Bob as an ordinary message. With these 2 bits, Bob adjusts his particle, which takes on exactly the starting state. At Alice’s end, the original has lost this state: there is never a copy.',
+    alice: 'Alice',
+    bob: 'Bob',
+    source: 'source of entangled pairs',
+    message: 'ordinary message: 2 bits',
+    etat: 'state to teleport',
+    mesure: 'measurement',
+    reglage: 'adjustment',
+  },
+}[lang];
+---
+
+<FigureSchema id="teleportation" titre={t.titre} legende={t.legende} viewBox="0 0 560 260" largeur="2xl">
+  <!-- Labos -->
+  <rect x="20" y="60" width="150" height="120" rx="12" class="labo"></rect>
+  <rect x="390" y="60" width="150" height="120" rx="12" class="labo"></rect>
+  <text x="95" y="50" text-anchor="middle" class="nom">{t.alice}</text>
+  <text x="465" y="50" text-anchor="middle" class="nom">{t.bob}</text>
+
+  <!-- Source et lien d'intrication -->
+  <circle cx="280" cy="225" r="9" class="source"></circle>
+  <text x="280" y="252" text-anchor="middle" class="petit">{t.source}</text>
+  <path d="M120,140 Q280,250 440,140" class="lien"></path>
+
+  <!-- Particule intriquée d'Alice, et celle de Bob -->
+  <g class="paire-a"><circle cx="120" cy="140" r="9" class="intrique"></circle></g>
+  <g class="paire-b"><circle cx="440" cy="140" r="9" class="intrique bob"></circle></g>
+
+  <!-- Particule à téléporter -->
+  <g class="original">
+    <circle cx="70" cy="140" r="10" class="etat"></circle>
+  </g>
+  <text x="70" y="168" text-anchor="middle" class="petit etiquette-etat">{t.etat}</text>
+
+  <!-- Mesure d'Alice -->
+  <rect x="50" y="115" width="95" height="50" rx="10" class="cadre-mesure"></rect>
+  <text x="97" y="108" text-anchor="middle" class="petit mesure-txt">{t.mesure}</text>
+
+  <!-- Message classique -->
+  <line x1="170" y1="82" x2="390" y2="82" class="canal"></line>
+  <g class="bits"><rect x="0" y="72" width="38" height="20" rx="5" class="bit"></rect><text x="19" y="86" text-anchor="middle" class="bit-txt">01</text></g>
+  <text x="280" y="72" text-anchor="middle" class="petit">{t.message}</text>
+
+  <!-- Réglage chez Bob -->
+  <text x="440" y="168" text-anchor="middle" class="petit reglage">{t.reglage}</text>
+</FigureSchema>
+
+<style>
+  .labo { fill: #141b2b; stroke: #3a4458; }
+  .nom { fill: #ebe7df; font-size: 15px; font-weight: 700; }
+  .petit { fill: #b4b9c4; font-size: 11px; }
+  .source { fill: #c7a4ff; }
+  .lien { fill: none; stroke: #c7a4ff; stroke-width: 1.5; stroke-dasharray: 4 4; opacity: 0; animation: lien 12s infinite; }
+  .intrique { fill: #c7a4ff; }
+  .etat { fill: #f2b84b; }
+  .canal { stroke: #7fa6ff; stroke-width: 2; stroke-dasharray: 6 4; }
+  .bit { fill: #7fa6ff; }
+  .bit-txt { fill: #070b18; font-size: 12px; font-weight: 700; font-family: ui-monospace, monospace; }
+  .cadre-mesure { fill: none; stroke: #ffffff; stroke-width: 2; opacity: 0; animation: mesure 12s infinite; }
+  .mesure-txt { opacity: 0; animation: mesure 12s infinite; }
+  .paire-a { animation: arrivee-a 12s infinite; }
+  .paire-b { animation: arrivee-b 12s infinite; }
+  .original circle { animation: original 12s infinite; }
+  .bob { animation: bob 12s infinite; }
+  .bits { animation: bits 12s infinite; }
+  .reglage { opacity: 0; animation: reglage 12s infinite; }
+  @keyframes arrivee-a { 0% { transform: translate(160px, 85px); opacity: 0; } 4% { opacity: 1; } 18%, 100% { transform: translate(0, 0); opacity: 1; } }
+  @keyframes arrivee-b { 0% { transform: translate(-160px, 85px); opacity: 0; } 4% { opacity: 1; } 18%, 100% { transform: translate(0, 0); opacity: 1; } }
+  @keyframes lien { 0%, 16% { opacity: 0; } 20%, 92% { opacity: 0.7; } 100% { opacity: 0; } }
+  @keyframes mesure { 0%, 28% { opacity: 0; } 32%, 44% { opacity: 1; } 50%, 100% { opacity: 0; } }
+  @keyframes original { 0%, 40% { fill: #f2b84b; } 46%, 100% { fill: #4a5468; } }
+  @keyframes bits { 0%, 44% { transform: translate(170px, 0); opacity: 0; } 46% { opacity: 1; } 68% { transform: translate(352px, 0); opacity: 1; } 72%, 100% { transform: translate(352px, 0); opacity: 0; } }
+  @keyframes reglage { 0%, 68% { opacity: 0; } 72%, 92% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes bob { 0%, 72% { fill: #c7a4ff; } 78%, 94% { fill: #f2b84b; } 100% { fill: #c7a4ff; } }
+  @media (prefers-reduced-motion: reduce) {
+    .lien, .cadre-mesure, .mesure-txt, .paire-a, .paire-b, .original circle, .bob, .bits, .reglage { animation: none; }
+    .lien, .cadre-mesure, .mesure-txt, .reglage { opacity: 1; }
+    .bits { transform: translate(260px, 0); }
+  }
+</style>

@@ -239,6 +239,13 @@
     fr: "Des expériences observent pour la première fois une superposition qui se défait peu à peu au contact de son environnement."
     en: "Experiments observe for the first time a superposition gradually falling apart through contact with its environment."
   fiches: [decoherence, chat-schrodinger]
+- annee: 1997
+  periode: experiences
+  titre: { fr: "Première téléportation quantique", en: "First quantum teleportation" }
+  texte:
+    fr: "À Innsbruck, l’équipe d’Anton Zeilinger fait passer l’état d’un photon sur un autre photon, grâce à l’intrication."
+    en: "In Innsbruck, Anton Zeilinger’s team passes the state of one photon onto another photon, using entanglement."
+  fiches: [teleportation-quantique, intrication]
 - annee: 1998
   periode: experiences
   titre: { fr: "Neutrinos qui oscillent, Univers qui accélère", en: "Oscillating neutrinos, accelerating Universe" }
@@ -288,6 +295,13 @@
     fr: "L’expérience ALPHA-g au CERN montre que les atomes d’antihydrogène tombent vers le bas, comme la matière."
     en: "The ALPHA-g experiment at CERN shows that antihydrogen atoms fall downwards, like matter."
   fiches: [antimatiere]
+- annee: 2023
+  periode: aujourdhui
+  titre: { fr: "Les boîtes quantiques récompensées", en: "Quantum dots honoured" }
+  texte:
+    fr: "Le prix Nobel de chimie récompense Ekimov, Brus et Bawendi pour la découverte et la fabrication des boîtes quantiques, dont la couleur dépend de la taille."
+    en: "The Nobel Prize in Chemistry honours Ekimov, Brus and Bawendi for the discovery and synthesis of quantum dots, whose colour depends on their size."
+  fiches: [boites-quantiques]
 - annee: 2024
   periode: aujourdhui
   titre: { fr: "Corriger les erreurs des qubits", en: "Correcting qubit errors" }

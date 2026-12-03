@@ -1,0 +1,116 @@
+---
+id: teleportation-quantique
+lang: en
+slug: quantum-teleportation
+section: phenomenes
+ordre: 11
+titre: "Quantum teleportation"
+enUnePhrase: "The state of a particle can be passed onto another particle far away, using entanglement and an ordinary message; no matter travels at all."
+statut: demontre
+schema: teleportation
+voisines: [intrication, cryptographie-quantique, ordinateur-quantique, inegalites-bell, superposition, epr]
+sources:
+  - titre: "Teleporting an unknown quantum state via dual classical and Einstein-Podolsky-Rosen channels"
+    auteur: "C. H. Bennett, G. Brassard, C. Crépeau, R. Jozsa, A. Peres, W. K. Wootters"
+    annee: 1993
+    detail: "Physical Review Letters 70, 1895"
+  - titre: "Experimental quantum teleportation"
+    auteur: "D. Bouwmeester, J.-W. Pan, K. Mattle, M. Eibl, H. Weinfurter, A. Zeilinger"
+    annee: 1997
+    detail: "Nature 390, 575"
+  - titre: "Ground-to-satellite quantum teleportation"
+    auteur: "J.-G. Ren et al."
+    annee: 2017
+    detail: "Nature 549, 70"
+  - titre: "Nobel Prize in Physics 2022 (A. Aspect, J. F. Clauser, A. Zeilinger)"
+    auteur: "Nobel Foundation"
+    url: "https://www.nobelprize.org/prizes/physics/2022/summary/"
+relecture: brouillon
+derniereVerification: 2026-12-03
+---
+
+<Simple>
+
+In science-fiction films, people “teleport”: they vanish from one place and reappear somewhere else. **Quantum teleportation** really exists, but it is very different.
+
+**No matter** travels. What is passed on is **a state**: a piece of quantum information, for example the direction in which a grain of light vibrates. This state leaves a particle at Alice’s and ends up on another particle at Bob’s, sometimes hundreds of kilometres away.
+
+To do this, you need two things:
+
+- a pair of <Lien id="intrication">entangled</Lien> particles, shared between Alice and Bob;
+- **an ordinary message** (by radio, by cable…) that Alice sends to Bob.
+
+Without this message, Bob can do nothing. Since the message is no faster than light, neither is teleportation.
+
+</Simple>
+
+<Vraiment>
+
+**The starting problem.** An unknown quantum state cannot be fully measured: a measurement gives only one result and disturbs the state (see <Lien id="superposition">superposition</Lien>). Nor can it be copied: this is the no-cloning theorem (see <Lien id="cryptographie-quantique">quantum cryptography</Lien>). So how can it be sent?
+
+**The recipe** (proposed in 1993 by six physicists), shown in the diagram at the top of the page:
+
+1. A source sends out two entangled particles: one to Alice, the other to Bob.
+2. Alice makes a joint measurement on the particle to be teleported and on her half of the pair. This measurement has four possible results, that is **2 bits** of information.
+3. Alice sends these 2 bits to Bob by ordinary means.
+4. Depending on the message received, Bob carries out one of four small operations on his particle. It then ends up in exactly the starting state.
+
+**What really happens.**
+
+- **The original is destroyed**: after Alice’s measurement, her particle has lost the state. There are never two copies, which respects no-cloning.
+- **Nobody knows the teleported state**, neither Alice nor Bob. It passes from one particle to the other without ever being read.
+- **Nothing goes faster than light**: until Bob has received the 2 bits, his particle gives perfectly random results.
+
+**What is it for?** Linking quantum computers together, and building future “quantum networks”, where quantum information could travel from one place to another without being damaged.
+
+</Vraiment>
+
+<Experience>
+
+**1997: the first teleportation.** In Innsbruck, Austria, Anton Zeilinger’s team teleported the polarisation state of one photon onto another photon. A team in Rome, around Francesco De Martini, published a similar experiment shortly afterwards.
+
+**2004: with atoms.** Teams in Innsbruck and at NIST (United States) teleported the states of ions, trapped charged atoms.
+
+**2017: all the way to space.** From a ground station in Tibet, Jian-Wei Pan’s team in China teleported the states of photons to the Micius satellite, over distances of up to 1,400 km.
+
+**2022: the Nobel Prize.** Anton Zeilinger received the Nobel Prize in Physics, with Alain Aspect and John Clauser, for their experiments with entangled photons, including teleportation.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="We will soon be able to teleport humans, like in Star Trek.">
+
+Quantum teleportation passes on the state of a particle, not matter. Doing the same for a whole object would require perfect control of billions of billions of particles: this is far out of reach, and nothing says it is possible.
+
+</Mythe>
+
+<Mythe idee="Quantum teleportation is faster than light.">
+
+No. Bob needs Alice’s ordinary message to recover the state, and that message cannot travel faster than light.
+
+</Mythe>
+
+<Mythe idee="Teleportation makes a copy of the particle.">
+
+No. The starting state is destroyed at Alice’s end at the moment of her measurement. Two copies never exist at the same time.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**State to teleport** (particle 1): $|\psi\rangle_1 = \alpha|0\rangle + \beta|1\rangle$. **Entangled pair** (particles 2 and 3): $|\Phi^+\rangle_{23} = \tfrac{1}{\sqrt2}(|00\rangle + |11\rangle)$.
+
+Rewriting the total state in the Bell basis of particles 1 and 2:
+
+$$
+|\psi\rangle_1 |\Phi^+\rangle_{23} = \tfrac12\Big[\, |\Phi^+\rangle_{12}\, |\psi\rangle_3 + |\Phi^-\rangle_{12}\, Z|\psi\rangle_3 + |\Psi^+\rangle_{12}\, X|\psi\rangle_3 + |\Psi^-\rangle_{12}\, XZ|\psi\rangle_3 \,\Big]
+$$
+
+where $X$ and $Z$ are Pauli matrices. Alice’s Bell-basis measurement gives one of the four results with probability $\tfrac14$ (2 bits). Bob applies the inverse operation ($\mathbb 1$, $Z$, $X$ or $ZX$) and obtains $|\psi\rangle_3$.
+
+Before receiving the 2 bits, the state of particle 3 is the average of the four cases: $\tfrac12\mathbb 1$, completely random, independent of $\alpha$ and $\beta$. No information gets through without the classical channel.
+
+</PlusLoin>

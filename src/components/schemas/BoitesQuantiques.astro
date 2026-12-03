@@ -1,0 +1,63 @@
+---
+/** Schéma animé : boîtes quantiques de tailles croissantes. Confinement : l'écart d'énergie croît quand la taille
+ *  diminue (particule dans une boîte : E ∝ 1/L²), donc la lumière émise va du rouge (gros grains) au bleu (petits).
+ *  Couleurs et tailles illustratives : les valeurs exactes dépendent du matériau. */
+import FigureSchema from './FigureSchema.astro';
+import { estLangue } from '../../i18n/ui';
+const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
+const t = {
+  fr: {
+    titre: 'La taille décide de la couleur',
+    legende:
+      'Six boîtes quantiques faites de la même matière, de la plus petite (à gauche) à la plus grosse (à droite). Sous chacune, la barre montre l’écart d’énergie que franchissent ses électrons : plus la boîte est petite, plus l’écart est grand, et plus la lumière émise est bleue. Couleurs et tailles données pour l’illustration : les valeurs exactes dépendent du matériau.',
+    petit: 'plus petit : plus bleu',
+    gros: 'plus gros : plus rouge',
+    ecart: 'écart d’énergie',
+  },
+  en: {
+    titre: 'Size decides colour',
+    legende:
+      'Six quantum dots made of the same material, from the smallest (left) to the biggest (right). Under each one, the bar shows the energy gap its electrons jump across: the smaller the dot, the bigger the gap, and the bluer the light given off. Colours and sizes are for illustration: the exact values depend on the material.',
+    petit: 'smaller: bluer',
+    gros: 'bigger: redder',
+    ecart: 'energy gap',
+  },
+}[lang];
+const couleurs = ['#5b6cff', '#3fb6ff', '#3fd27a', '#d8e04a', '#ff9a3c', '#ff5a4f'];
+// Rayon dessiné de 9 à 30 ; écart d'énergie proportionnel à E0 + C / r² (allure 1/L²), ramené en hauteur.
+const boites = couleurs.map((c, i) => {
+  const r = 9 + i * 4.2;
+  return { c, r, x: 55 + i * 90, ecart: 18 + 2600 / (r * r) };
+});
+---
+
+<FigureSchema id="boites-quantiques" titre={t.titre} legende={t.legende} viewBox="0 0 560 250" largeur="2xl">
+  <defs>
+    {boites.map((b, i) => (
+      <radialGradient id={`bq-halo-${i}`}>
+        <stop offset="0" stop-color={b.c} stop-opacity="0.55" />
+        <stop offset="1" stop-color={b.c} stop-opacity="0" />
+      </radialGradient>
+    ))}
+  </defs>
+  {boites.map((b, i) => (
+    <g>
+      <circle cx={b.x} cy="70" r={b.r * 2.1} fill={`url(#bq-halo-${i})`} class="halo" style={`animation-delay:${(i * 0.35).toFixed(2)}s`}></circle>
+      <circle cx={b.x} cy="70" r={b.r} fill={b.c} class="grain"></circle>
+      <rect x={b.x - 8} y={220 - b.ecart} width="16" height={b.ecart} rx="3" fill={b.c} opacity="0.85"></rect>
+    </g>
+  ))}
+  <line x1="20" x2="540" y1="220" y2="220" class="axe"></line>
+  <text x="20" y="140" class="petit">{t.ecart} ↑</text>
+  <text x="20" y="244" class="petit">← {t.petit}</text>
+  <text x="540" y="244" text-anchor="end" class="petit">{t.gros} →</text>
+</FigureSchema>
+
+<style>
+  .axe { stroke: #3a4458; }
+  .petit { fill: #b4b9c4; font-size: 12px; }
+  .grain { stroke: #ffffff; stroke-opacity: 0.25; }
+  .halo { animation: brille 3s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+  @keyframes brille { from { opacity: 0.4; transform: scale(0.85); } to { opacity: 1; transform: scale(1.1); } }
+  @media (prefers-reduced-motion: reduce) { .halo { animation: none; } }
+</style>

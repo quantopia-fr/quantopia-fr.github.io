@@ -73,6 +73,7 @@
     - { id: condensat-bose-einstein, titre: { fr: "Le condensat de Bose-Einstein", en: "Bose–Einstein condensate" } }
     - { id: effet-hall-quantique, titre: { fr: "L’effet Hall quantique", en: "The quantum Hall effect" } }
     - { id: aharonov-bohm, titre: { fr: "L’effet Aharonov-Bohm", en: "The Aharonov–Bohm effect" } }
+    - { id: teleportation-quantique, titre: { fr: "La téléportation quantique", en: "Quantum teleportation" } }
 
 - id: mesure-interpretations
   numero: 4
@@ -92,6 +93,7 @@
     - { id: copenhague, titre: { fr: "L’interprétation de Copenhague", en: "The Copenhagen interpretation" } }
     - { id: mondes-multiples, titre: { fr: "Les mondes multiples", en: "Many worlds" } }
     - { id: bohm, titre: { fr: "La mécanique de Bohm", en: "Bohmian mechanics" } }
+    - { id: gomme-quantique, titre: { fr: "La gomme quantique", en: "The quantum eraser" } }
 
 - id: champs-particules
   numero: 5
@@ -146,6 +148,7 @@
     - { id: horloges-atomiques, titre: { fr: "Les horloges atomiques", en: "Atomic clocks" } }
     - { id: ordinateur-quantique, titre: { fr: "L’ordinateur quantique", en: "Quantum computers" } }
     - { id: cryptographie-quantique, titre: { fr: "La cryptographie quantique", en: "Quantum cryptography" } }
+    - { id: boites-quantiques, titre: { fr: "Les boîtes quantiques", en: "Quantum dots" } }
 
 - id: ressources
   numero: 8

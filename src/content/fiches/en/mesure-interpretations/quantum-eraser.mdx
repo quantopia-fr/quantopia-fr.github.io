@@ -1,0 +1,120 @@
+---
+id: gomme-quantique
+lang: en
+slug: quantum-eraser
+section: mesure-interpretations
+ordre: 10
+titre: "The quantum eraser"
+enUnePhrase: "If you mark which slit a particle goes through, the bands disappear; if you then erase that mark, you can get them back, by sorting the results."
+statut: demontre
+schema: gomme-quantique
+voisines: [effet-observateur, complementarite, fentes-young, intrication, decoherence, effondrement]
+sources:
+  - titre: "Quantum eraser: A proposed photon correlation experiment concerning observation and “delayed choice” in quantum mechanics"
+    auteur: "M. O. Scully, K. Drühl"
+    annee: 1982
+    detail: "Physical Review A 25, 2208"
+  - titre: "Delayed “Choice” Quantum Eraser"
+    auteur: "Y.-H. Kim, R. Yu, S. P. Kulik, Y. Shih, M. O. Scully"
+    annee: 2000
+    detail: "Physical Review Letters 84, 1"
+  - titre: "Double-slit quantum eraser"
+    auteur: "S. P. Walborn, M. O. Terra Cunha, S. Pádua, C. H. Monken"
+    annee: 2002
+    detail: "Physical Review A 65, 033818"
+  - titre: "Experimental Realization of Wheeler’s Delayed-Choice Gedanken Experiment"
+    auteur: "V. Jacques et al."
+    annee: 2007
+    detail: "Science 315, 966"
+relecture: brouillon
+derniereVerification: 2026-12-03
+---
+
+<Simple>
+
+Remember the <Lien id="fentes-young">double slit</Lien>? Particles sent one by one towards two slits draw **bands** on the screen. But if each particle is **marked** so we can tell which slit it went through, the bands disappear (see the <Lien id="effet-observateur">observer effect</Lien>).
+
+The **quantum eraser** is the next step: the mark is **erased**, so that nobody can tell which way the particle went any more. And then… the bands can come back!
+
+But there is a trick. On the screen, you **still** see no bands. You have to **sort** the particles into two groups, according to the result of the erasing:
+
+- the first group draws bands;
+- the second draws the bands “in reverse”, exactly between the first ones.
+
+Together, the two groups mix and give an even blur, like two striped drawings shifted against each other that, on top of each other, look grey.
+
+</Simple>
+
+<Vraiment>
+
+**Marking the path.** In a version carried out in 2002 in Brazil, photons go through two slits, in front of which two small filters are placed. Each filter gives the photon a different polarisation (a rotation one way or the other). The polarisation therefore keeps track of the slit: the interference bands disappear, as <Lien id="complementarite">complementarity</Lien> predicts.
+
+**Erasing the mark.** These photons are <Lien id="intrication">entangled</Lien> with a second photon, which goes off elsewhere. By measuring this second photon in a certain way, the information about the path becomes impossible to recover. If you keep only the photons whose partner gave one particular result, the bands reappear. With the other result, you get the shifted bands. The sum of the two groups never shows bands.
+
+The diagram at the top of the page shows these three situations.
+
+**What if you erase “afterwards”?** In the so-called “delayed-choice” version (2000), the choice to erase the mark or not is made **after** the first photon has hit the screen. The result is the same: the bands only appear after sorting, using the other photon’s results. Nothing has been changed in the past: the dots on the screen were already there, and it is only the way they are **grouped** that makes the bands appear or not.
+
+**What to remember.**
+
+- What makes the bands disappear is **the existence of information** about the path, somewhere in the world, not whether anyone looks at it.
+- When this information is made impossible to recover, interference becomes visible again, **but only in sorted subgroups**.
+- It cannot be used to send a message, neither to the past nor faster than light.
+
+</Vraiment>
+
+<Experience>
+
+**1978: the idea of “delayed choice”.** The American physicist John Wheeler imagined deciding how to observe a particle **after** it has gone through the slits. He wanted to show that you cannot say whether it behaved “like a wave” or “like a particle” before the measurement.
+
+**1982: the quantum eraser proposed.** Marlan Scully and Kai Drühl described an experiment in which information about the path is marked and then erased.
+
+**2000: the delayed-choice eraser.** In the United States, the team of Yanhua Shih and Marlan Scully carried out a version in which the erasing is decided after the first photon has been detected.
+
+**2002: with two slits.** In Brazil, Stephen Walborn and colleagues carried out the quantum eraser with real double slits and entangled photons.
+
+**2007: Wheeler’s experiment.** In France, the team of Jean-François Roch and Alain Aspect carried out the delayed-choice experiment imagined by Wheeler, with a single photon: the results follow quantum physics exactly.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="The quantum eraser proves that the future can change the past.">
+
+No. The dots on the screen never change. The bands only appear by sorting the results afterwards, using the other photon’s information. Nothing is sent into the past.
+
+</Mythe>
+
+<Mythe idee="You could send an instant message by choosing whether or not to erase.">
+
+No. Without the sorting, which requires receiving the results from the other side by ordinary means, the screen always shows the same blur, whatever the choice.
+
+</Mythe>
+
+<Mythe idee="The bands come back because nobody is looking any more.">
+
+It is not about looking. They reappear, in the subgroups, because the information about the path has been made impossible to recover.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Marked path.** The signal photon (slit $a$ or $b$) is entangled with a marker:
+
+$$
+|\Psi\rangle = \tfrac{1}{\sqrt2}\big(|a\rangle|m_a\rangle + |b\rangle|m_b\rangle\big), \qquad \langle m_a | m_b \rangle = 0
+$$
+
+On the screen: $P(x) = \tfrac12\big(|\psi_a(x)|^2 + |\psi_b(x)|^2\big)$, with no interference term.
+
+**Erasing.** The marker is measured in the basis $|m_\pm\rangle = \tfrac{1}{\sqrt2}(|m_a\rangle \pm |m_b\rangle)$, which says nothing about the path. Depending on the result $\pm$, the signal photon is sorted into one of two subsets:
+
+$$
+P_\pm(x) = \tfrac14\,\big|\psi_a(x) \pm \psi_b(x)\big|^2
+$$
+
+these are the fringes and “anti-fringes”. Their sum $P_+ + P_- = P(x)$ contains no fringes: nothing can be learned from the screen alone, whatever choice is made on the marker.
+
+</PlusLoin>

@@ -1,0 +1,113 @@
+---
+id: boites-quantiques
+lang: en
+slug: quantum-dots
+section: applications
+ordre: 8
+titre: "Quantum dots"
+enUnePhrase: "Grains of matter so tiny that their colour depends on their size: the smaller they are, the bluer their light."
+statut: demontre
+schema: boites-quantiques
+voisines: [quantification, niveaux-energie, transistor, laser, lumiere-photons, echelles]
+sources:
+  - titre: "Quantum size effect in three-dimensional microscopic semiconductor crystals"
+    auteur: "A. I. Ekimov, A. A. Onushchenko"
+    annee: 1981
+    detail: "JETP Letters 34, 345"
+  - titre: "Quantum size effects in the redox potentials, resonance Raman spectra, and electronic spectra of CdS crystallites in aqueous solution"
+    auteur: "R. Rossetti, S. Nakahara, L. E. Brus"
+    annee: 1983
+    detail: "The Journal of Chemical Physics 79, 1086"
+  - titre: "Synthesis and characterization of nearly monodisperse CdE (E = S, Se, Te) semiconductor nanocrystallites"
+    auteur: "C. B. Murray, D. J. Norris, M. G. Bawendi"
+    annee: 1993
+    detail: "Journal of the American Chemical Society 115, 8706"
+  - titre: "Nobel Prize in Chemistry 2023 (M. G. Bawendi, L. E. Brus, A. I. Ekimov)"
+    auteur: "Nobel Foundation"
+    url: "https://www.nobelprize.org/prizes/chemistry/2023/summary/"
+relecture: brouillon
+derniereVerification: 2026-12-03
+---
+
+<Simple>
+
+A short guitar string gives a high note, a long string a low note. **Quantum dots** do the same thing… with light.
+
+They are tiny grains of matter: a few **billionths of a metre**, just a few thousand atoms. Inside, the electrons are shut in as if in a very small box.
+
+The smaller the box, the higher the electrons’ energy, and the **bluer** the light they give off. The bigger it is, the more the light shifts towards **red**. So all the colours can be made from the same material, just by changing the size of the grains!
+
+They are found in some **television screens**, in lamps, and in biology labs, where they are used to colour cells to see them better.
+
+</Simple>
+
+<Vraiment>
+
+**A size effect.** In a large piece of semiconductor (see the <Lien id="transistor">transistor</Lien>), the colour of the light given off depends only on the material. But when the piece becomes smaller than a few nanometres, the electrons no longer have room to move freely. Their energies become <Lien id="quantification">quantised</Lien>, as in an atom, and depend on the size of the box.
+
+**Smaller means bluer.** A wave shut in a smaller box has a shorter wavelength, and so a higher energy. The gap between the <Lien id="niveaux-energie">energy levels</Lien> grows, and each grain of light given off is more energetic: the colour shifts towards blue. This is what the diagram at the top of the page shows.
+
+**“Artificial atoms”.** Because their energy levels are well separated, they are sometimes nicknamed this. But their colour can be chosen at will, simply by setting their size during manufacture.
+
+**What are they used for?**
+
+- **Screens**: in so-called “QLED” televisions, a layer of quantum dots turns blue light into very pure green and red, for brighter colours.
+- **Lighting**: some LED lamps use them to adjust the colour of their light.
+- **Biology and medicine**: attached to molecules, they act as small coloured lamps to pick out cells or tissues under the microscope.
+- **Research**: they are also used as single-photon sources and as qubits in some <Lien id="ordinateur-quantique">quantum computer</Lien> projects.
+
+</Vraiment>
+
+<Experience>
+
+**1981: coloured glass.** In the Soviet Union, Alexei Ekimov studied glass containing tiny crystals of copper chloride. He noticed that their colour depended on the size of the crystals, and explained this by a quantum effect.
+
+**1983: in a liquid.** In the United States, Louis Brus saw the same effect with particles of cadmium sulfide floating in a liquid: their properties changed over time, as they grew.
+
+**1993: controlled manufacture.** Moungi Bawendi’s team at MIT invented a method for making quantum dots that are almost all the same size, and so of a very pure colour. This is what made their applications possible.
+
+**2023: the Nobel Prize in Chemistry.** Ekimov, Brus and Bawendi received the Nobel Prize in Chemistry “for the discovery and synthesis of quantum dots”.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="A “quantum” television is a quantum computer.">
+
+No. It uses a quantum effect to produce colours, like many everyday objects. It does no quantum computing at all.
+
+</Mythe>
+
+<Mythe idee="The colour of a quantum dot comes from a paint or a dye.">
+
+No. It is the size of the grain that sets the colour. With exactly the same material, grains of different sizes shine in different colours.
+
+</Mythe>
+
+<Mythe idee="Quantum effects only exist in laboratories.">
+
+Quantum dots, like the laser or the transistor, show the opposite: these effects are in objects you can buy in shops.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**Particle in a box.** For a particle of mass $m$ shut in a box of width $L$, the allowed energies are
+
+$$
+E_n = \frac{n^2 h^2}{8 m L^2}, \qquad n = 1, 2, 3, \dots
+$$
+
+They vary as $1/L^2$: halving the size multiplies the energy gaps by four.
+
+**Brus formula** (approximation for a spherical dot of radius $R$): the energy of the emitted photon is roughly
+
+$$
+E \approx E_g + \frac{\hbar^2 \pi^2}{2 R^2}\left(\frac{1}{m_e^*} + \frac{1}{m_h^*}\right) - \frac{1.8\, e^2}{4\pi\varepsilon R}
+$$
+
+where $E_g$ is the band gap of the bulk material, $m_e^*$ and $m_h^*$ are the effective masses of the electron and the “hole”, and $\varepsilon$ is the permittivity of the material. The second term, due to confinement, grows as $R$ shrinks: the light shifts towards blue.
+
+</PlusLoin>

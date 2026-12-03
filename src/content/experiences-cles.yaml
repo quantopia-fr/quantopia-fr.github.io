@@ -133,6 +133,26 @@
     fr: "Une superposition préparée dans une cavité se défait peu à peu au contact de son environnement, au rythme prévu par la théorie."
     en: "A superposition prepared in a cavity gradually falls apart through contact with its environment, at the rate theory predicts."
   fiches: [decoherence, chat-schrodinger]
+- id: teleportation-1997
+  annee: 1997
+  date: { fr: "1997", en: "1997" }
+  nom: { fr: "La première téléportation quantique", en: "The first quantum teleportation" }
+  qui: { fr: "L’équipe d’Anton Zeilinger (Innsbruck)", en: "Anton Zeilinger’s team (Innsbruck)" }
+  question: { fr: "Peut-on faire passer l’état d’une particule sur une autre, à distance ?", en: "Can the state of one particle be passed onto another, at a distance?" }
+  resultat:
+    fr: "Oui : grâce à une paire de photons intriqués et à un message ordinaire, l’état de polarisation d’un photon se retrouve sur un autre photon. L’original perd son état : il n’y a jamais de copie."
+    en: "Yes: using a pair of entangled photons and an ordinary message, the polarisation state of one photon ends up on another photon. The original loses its state: there is never a copy."
+  fiches: [teleportation-quantique, intrication]
+- id: gomme-2000
+  annee: 2000
+  date: { fr: "2000", en: "2000" }
+  nom: { fr: "La gomme quantique à choix retardé", en: "The delayed-choice quantum eraser" }
+  qui: "Yoon-Ho Kim, Rong Yu, Sergei Kulik, Yanhua Shih, Marlan Scully"
+  question: { fr: "Que se passe-t-il si l’on efface l’information sur le chemin après coup ?", en: "What happens if the information about the path is erased afterwards?" }
+  resultat:
+    fr: "En triant les photons grâce à leurs partenaires intriqués, des bandes d’interférence réapparaissent dans certains groupes. L’écran seul ne montre jamais de bandes : rien n’est changé dans le passé."
+    en: "By sorting the photons using their entangled partners, interference bands reappear in some groups. The screen alone never shows bands: nothing is changed in the past."
+  fiches: [gomme-quantique, complementarite]
 - id: higgs
   annee: 2012
   date: { fr: "2012", en: "2012" }

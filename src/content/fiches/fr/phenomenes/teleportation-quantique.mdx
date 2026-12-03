@@ -1,0 +1,116 @@
+---
+id: teleportation-quantique
+lang: fr
+slug: teleportation-quantique
+section: phenomenes
+ordre: 11
+titre: "La téléportation quantique"
+enUnePhrase: "On peut faire passer l’état d’une particule sur une autre particule très loin, grâce à l’intrication et à un message ordinaire ; on ne transporte aucune matière."
+statut: demontre
+schema: teleportation
+voisines: [intrication, cryptographie-quantique, ordinateur-quantique, inegalites-bell, superposition, epr]
+sources:
+  - titre: "Teleporting an unknown quantum state via dual classical and Einstein-Podolsky-Rosen channels"
+    auteur: "C. H. Bennett, G. Brassard, C. Crépeau, R. Jozsa, A. Peres, W. K. Wootters"
+    annee: 1993
+    detail: "Physical Review Letters 70, 1895"
+  - titre: "Experimental quantum teleportation"
+    auteur: "D. Bouwmeester, J.-W. Pan, K. Mattle, M. Eibl, H. Weinfurter, A. Zeilinger"
+    annee: 1997
+    detail: "Nature 390, 575"
+  - titre: "Ground-to-satellite quantum teleportation"
+    auteur: "J.-G. Ren et al."
+    annee: 2017
+    detail: "Nature 549, 70"
+  - titre: "Prix Nobel de physique 2022 (A. Aspect, J. F. Clauser, A. Zeilinger)"
+    auteur: "Fondation Nobel"
+    url: "https://www.nobelprize.org/prizes/physics/2022/summary/"
+relecture: brouillon
+derniereVerification: 2026-12-03
+---
+
+<Simple>
+
+Dans les films de science-fiction, on se « téléporte » : on disparaît d’un endroit et on réapparaît ailleurs. La **téléportation quantique** existe vraiment, mais elle est très différente.
+
+On ne fait voyager **aucune matière**. On fait passer **un état** : une information quantique, par exemple la direction dans laquelle vibre un grain de lumière. Cet état quitte une particule chez Alice et se retrouve sur une autre particule chez Bob, parfois à des centaines de kilomètres.
+
+Pour y arriver, il faut deux choses :
+
+- une paire de particules <Lien id="intrication">intriquées</Lien>, partagée entre Alice et Bob ;
+- **un message ordinaire** (par radio, par câble…) qu’Alice envoie à Bob.
+
+Sans ce message, Bob ne peut rien faire. Comme il ne va pas plus vite que la lumière, la téléportation non plus.
+
+</Simple>
+
+<Vraiment>
+
+**Le problème de départ.** Un état quantique inconnu ne peut pas être mesuré complètement : une mesure ne donne qu’un seul résultat et dérange l’état (voir la <Lien id="superposition">superposition</Lien>). Il ne peut pas non plus être copié : c’est le théorème de non-clonage (voir la <Lien id="cryptographie-quantique">cryptographie quantique</Lien>). Comment le transmettre, alors ?
+
+**La recette** (proposée en 1993 par six physiciens), montrée par le schéma en haut de la page :
+
+1. Une source envoie deux particules intriquées : l’une à Alice, l’autre à Bob.
+2. Alice fait une mesure commune sur la particule à téléporter et sur sa moitié de la paire. Cette mesure a quatre résultats possibles, soit **2 bits** d’information.
+3. Alice envoie ces 2 bits à Bob par un moyen ordinaire.
+4. Selon le message reçu, Bob fait l’une de quatre petites opérations sur sa particule. Elle se retrouve alors exactement dans l’état de départ.
+
+**Ce qui se passe vraiment.**
+
+- **L’original est détruit** : après la mesure d’Alice, sa particule a perdu l’état. Il n’y a jamais deux exemplaires, ce qui respecte le non-clonage.
+- **Personne ne connaît l’état téléporté**, ni Alice ni Bob. Il passe d’une particule à l’autre sans jamais être lu.
+- **Rien ne va plus vite que la lumière** : tant que Bob n’a pas reçu les 2 bits, sa particule donne des résultats parfaitement au hasard.
+
+**À quoi ça sert ?** À relier des ordinateurs quantiques entre eux, et à construire de futurs « réseaux quantiques », où l’information quantique voyagerait d’un endroit à un autre sans être abîmée.
+
+</Vraiment>
+
+<Experience>
+
+**1997 : première téléportation.** À Innsbruck, en Autriche, l’équipe d’Anton Zeilinger téléporte l’état de polarisation d’un photon sur un autre photon. Une équipe de Rome, autour de Francesco De Martini, publie une expérience voisine peu après.
+
+**2004 : avec des atomes.** Des équipes d’Innsbruck et du NIST (États-Unis) téléportent l’état d’ions, des atomes chargés piégés.
+
+**2017 : jusque dans l’espace.** Depuis une station au sol au Tibet, l’équipe chinoise de Jian-Wei Pan téléporte l’état de photons vers le satellite Micius, sur des distances allant jusqu’à 1 400 km.
+
+**2022 : le prix Nobel.** Anton Zeilinger reçoit le prix Nobel de physique, avec Alain Aspect et John Clauser, pour leurs expériences avec des photons intriqués, dont la téléportation.
+
+</Experience>
+
+<IdeesRecues>
+
+<Mythe idee="On pourra bientôt téléporter des humains, comme dans Star Trek.">
+
+La téléportation quantique transmet l’état d’une particule, pas la matière. Faire la même chose pour un objet entier demanderait de contrôler parfaitement des milliards de milliards de particules : c’est hors de portée, et rien ne dit que ce soit possible.
+
+</Mythe>
+
+<Mythe idee="La téléportation quantique va plus vite que la lumière.">
+
+Non. Bob a besoin du message ordinaire d’Alice pour retrouver l’état, et ce message ne peut pas dépasser la vitesse de la lumière.
+
+</Mythe>
+
+<Mythe idee="La téléportation fait une copie de la particule.">
+
+Non. L’état de départ est détruit chez Alice au moment de sa mesure. Il n’existe jamais deux exemplaires en même temps.
+
+</Mythe>
+
+</IdeesRecues>
+
+<PlusLoin>
+
+**État à téléporter** (particule 1) : $|\psi\rangle_1 = \alpha|0\rangle + \beta|1\rangle$. **Paire intriquée** (particules 2 et 3) : $|\Phi^+\rangle_{23} = \tfrac{1}{\sqrt2}(|00\rangle + |11\rangle)$.
+
+En réécrivant l’état total dans la base de Bell des particules 1 et 2 :
+
+$$
+|\psi\rangle_1 |\Phi^+\rangle_{23} = \tfrac12\Big[\, |\Phi^+\rangle_{12}\, |\psi\rangle_3 + |\Phi^-\rangle_{12}\, Z|\psi\rangle_3 + |\Psi^+\rangle_{12}\, X|\psi\rangle_3 + |\Psi^-\rangle_{12}\, XZ|\psi\rangle_3 \,\Big]
+$$
+
+où $X$ et $Z$ sont les matrices de Pauli. La mesure d’Alice dans la base de Bell donne l’un des quatre résultats avec la probabilité $\tfrac14$ (2 bits). Bob applique l’opération inverse ($\mathbb 1$, $Z$, $X$ ou $ZX$) et obtient $|\psi\rangle_3$.
+
+Avant de recevoir les 2 bits, l’état de la particule 3 est la moyenne des quatre cas : $\tfrac12\mathbb 1$, totalement aléatoire, indépendant de $\alpha$ et $\beta$. Aucune information ne passe sans le canal classique.
+
+</PlusLoin>

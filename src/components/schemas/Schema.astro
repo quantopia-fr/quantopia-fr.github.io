@@ -56,6 +56,9 @@ import PrecisionHorloges from './PrecisionHorloges.astro';
 import QubitsRegistre from './QubitsRegistre.astro';
 import Bb84 from './Bb84.astro';
 import MurPlanck from './MurPlanck.astro';
+import Teleportation from './Teleportation.astro';
+import GommeQuantique from './GommeQuantique.astro';
+import BoitesQuantiques from './BoitesQuantiques.astro';
 import Simulation from '../simulations/Simulation.astro';
 import { simulationParId } from '../../simulations/registre';
 
@@ -117,6 +120,9 @@ const schemas: Record<string, any> = {
   'qubits-registre': QubitsRegistre,
   'bb84': Bb84,
   'mur-planck': MurPlanck,
+  'teleportation': Teleportation,
+  'gomme-quantique': GommeQuantique,
+  'boites-quantiques': BoitesQuantiques,
 };
 const Composant = schemas[nom];
 const estSimulation = !!simulationParId(nom);
