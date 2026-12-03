@@ -59,6 +59,7 @@ import MurPlanck from './MurPlanck.astro';
 import Teleportation from './Teleportation.astro';
 import GommeQuantique from './GommeQuantique.astro';
 import BoitesQuantiques from './BoitesQuantiques.astro';
+import Zeptomonde from './Zeptomonde.astro';
 import Simulation from '../simulations/Simulation.astro';
 import { simulationParId } from '../../simulations/registre';
 
@@ -123,6 +124,7 @@ const schemas: Record<string, any> = {
   'teleportation': Teleportation,
   'gomme-quantique': GommeQuantique,
   'boites-quantiques': BoitesQuantiques,
+  'zeptomonde': Zeptomonde,
 };
 const Composant = schemas[nom];
 const estSimulation = !!simulationParId(nom);

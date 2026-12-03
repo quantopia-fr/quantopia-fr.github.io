@@ -372,3 +372,9 @@
     fr: "Environ 5,4 × 10⁻⁴⁴ seconde : la durée formée avec la vitesse de la lumière, la constante de la gravitation et la constante de Planck. En deçà, on s’attend à ce que nos théories actuelles ne suffisent plus."
     en: "About 5.4 × 10⁻⁴⁴ second: the duration built from the speed of light, the gravitational constant and Planck’s constant. Below it, our current theories are expected to stop being enough."
   fiche: mur-planck
+- id: zeptometre
+  terme: { fr: "zeptomètre", en: "zeptometre" }
+  definition:
+    fr: "Un milliardième de milliardième de millimètre (10⁻²¹ mètre). C’est l’échelle que les physiciens commencent à sonder, indirectement, avec des désintégrations de particules très rares."
+    en: "A billionth of a billionth of a millimetre (10⁻²¹ metre). It is the scale that physicists are starting to probe, indirectly, with very rare particle decays."
+  fiche: zeptomonde

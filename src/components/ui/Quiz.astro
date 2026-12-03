@@ -2,14 +2,14 @@
 /** Quiz de fin de section (src/content/quiz.yaml). Une réponse par question (boutons radio, utilisables au clavier),
  *  puis « Corriger » : chaque question affiche si la réponse est juste, l'explication et un lien vers la fiche.
  *  Sans JavaScript, les réponses restent lisibles dans des volets « La bonne réponse ». */
-import { getEntry } from 'astro:content';
+import { getCollection } from 'astro:content';
 import { ui, type Langue } from '../../i18n/ui';
 import { sectionsTriees, liensVers } from '../../lib/contenu';
 
 interface Props { lang: Langue; section: string }
 const { lang, section } = Astro.props;
 const t = ui[lang];
-const entree = await getEntry('quiz', section);
+const entree = (await getCollection('quiz')).find((q) => q.id === section);
 const questions = entree?.data.questions ?? [];
 const sections = await sectionsTriees();
 const liens = await liensVers(lang, questions.map((q) => q.fiche), sections);

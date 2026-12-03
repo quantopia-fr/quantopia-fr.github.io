@@ -131,6 +131,7 @@
     - { id: energie-vide, titre: { fr: "L’énergie du vide", en: "Vacuum energy" } }
     - { id: cosmologie-quantique, titre: { fr: "La cosmologie quantique", en: "Quantum cosmology" } }
     - { id: mur-planck, titre: { fr: "Le mur de Planck", en: "The Planck wall" } }
+    - { id: zeptomonde, titre: { fr: "Le zeptomonde", en: "The zeptoverse" } }
 
 - id: applications
   numero: 7
