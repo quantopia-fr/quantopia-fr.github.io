@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Quiz from '../../../components/ui/Quiz.astro';
 import { autreLangue, langues, ui, type Langue } from '../../../i18n/ui';
 import { sectionsTriees, fichesParId, urlAccueil, urlFiche, urlSection, urlPageRessource } from '../../../lib/contenu';
 
@@ -55,5 +56,7 @@ const fiches = await fichesParId(lang);
         );
       })}
     </ol>
+
+    <Quiz lang={lang} section={section.id} />
   </div>
 </BaseLayout>

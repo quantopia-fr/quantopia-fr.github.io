@@ -63,6 +63,7 @@ src/content/glossaire.yaml       glossaire FR/EN (ids utilisés par <Terme id>)
 src/content/frise.yaml           frise historique (chaque date renvoie à des fiches qui la sourcent)
 src/content/nouveautes.yaml      mises à jour datées (page Nouveautés, alimentée par la veille)
 src/content/{experiences-cles,physiciens,pseudo-science}.yaml  pages de la section 8 (chaque entrée renvoie à des fiches)
+src/content/quiz.yaml            quiz de fin de section (5 questions, FR/EN, réponse expliquée + fiche) ; composant ui/Quiz.astro, page /fr/quiz/ ↔ /en/quiz/
 scripts/image-partage.mjs        génère public/partage-{fr,en}.png (image Open Graph)
 scripts/icones.mjs               génère le logo et les icônes (favicon.svg/.ico, apple-touch-icon, icon-192/512, site.webmanifest)
 src/components/ressources/       pages à gabarit propre de la section 8 (Glossaire, Frise) ; slugs dans `pagesRessources` (contenu.ts)
@@ -103,6 +104,8 @@ Parcours débutant : atomes → masse/Higgs → onde et particule → ψ → sup
 
 Simulations : fentes de Young, avec/sans observateur, superposition/mesure, intrication, effet tunnel,
 Heisenberg, jeu « Bell vs variables cachées », zoom pomme → atome → noyau.
+Ajoutées ensuite : détecteur de chemin plus ou moins fiable (effet observateur, V² + D² = 1), décohérence par un gaz,
+paquet d’onde libre réglable (Schrödinger exact). Moteur commun des figures à deux fentes : `src/simulations/franges.ts`.
 
 ## Livraison par étapes (valider avec l'utilisateur entre chaque)
 

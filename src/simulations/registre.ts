@@ -91,6 +91,36 @@ export const simulations: InfoSimulation[] = [
     },
     fiche: 'inegalites-bell',
   },
+  {
+    id: 'detecteur-chemin',
+    slug: { fr: 'detecteur-de-chemin', en: 'which-path-detector' },
+    titre: { fr: 'L’« effet observateur » : un détecteur plus ou moins fiable', en: 'The “observer effect”: a more or less reliable detector' },
+    description: {
+      fr: 'Des électrons passent par deux fentes et dessinent des bandes d’interférence sur un écran. Un curseur règle la fiabilité d’un détecteur placé aux fentes : à 0 %, il n’interagit pas et les bandes sont nettes ; plus il devine souvent par quelle fente passe l’électron, moins les bandes sont nettes ; à 100 %, elles disparaissent. La netteté suit la relation V² + D² = 1. Le détecteur est un simple appareil qui interagit avec l’électron : aucune conscience n’intervient.',
+      en: 'Electrons go through two slits and draw interference bands on a screen. A slider sets the reliability of a detector placed at the slits: at 0%, it does not interact and the bands are sharp; the more often it guesses which slit the electron goes through, the less sharp the bands; at 100%, they disappear. The sharpness follows the relation V² + D² = 1. The detector is just a device that interacts with the electron: no mind is involved.',
+    },
+    fiche: 'effet-observateur',
+  },
+  {
+    id: 'decoherence-gaz',
+    slug: { fr: 'decoherence-par-un-gaz', en: 'decoherence-by-a-gas' },
+    titre: { fr: 'La décohérence : des bandes brouillées par un gaz', en: 'Decoherence: bands blurred by a gas' },
+    description: {
+      fr: 'De grosses molécules passent par deux fentes et dessinent des bandes d’interférence. Un curseur ajoute du gaz dans l’appareil : chaque collision avec une molécule de gaz emporte une partie de l’information sur le chemin suivi. Plus il y a de collisions, moins les bandes sont nettes, jusqu’à disparaître, comme dans l’expérience de Vienne en 2003. La part d’information emportée par chaque collision est une valeur choisie pour l’illustration.',
+      en: 'Large molecules go through two slits and draw interference bands. A slider adds gas to the apparatus: each collision with a gas molecule carries away part of the information about the path taken. The more collisions, the less sharp the bands, until they disappear, as in the 2003 Vienna experiment. The share of information carried away by each collision is a value chosen for illustration.',
+    },
+    fiche: 'decoherence',
+  },
+  {
+    id: 'paquet-onde-libre',
+    slug: { fr: 'paquet-d-onde', en: 'wave-packet' },
+    titre: { fr: 'Un paquet d’onde qui avance et s’étale', en: 'A wave packet that moves and spreads' },
+    description: {
+      fr: 'Une particule libre décrite par un paquet d’onde, calculé exactement avec l’équation de Schrödinger. La ligne montre l’onde ψ, la surface colorée la carte des chances de trouver la particule. Deux curseurs règlent la largeur de départ et la vitesse. Le paquet avance et s’étale : plus il est étroit au départ, plus sa vitesse est floue, et plus il s’étale vite. Le flou sur la vitesse, lui, ne change pas.',
+      en: 'A free particle described by a wave packet, calculated exactly with the Schrödinger equation. The line shows the wave ψ, the coloured area the map of chances of finding the particle. Two sliders set the starting width and the speed. The packet moves and spreads: the narrower it starts, the blurrier its speed, and the faster it spreads. The blur in speed itself does not change.',
+    },
+    fiche: 'schrodinger',
+  },
 ];
 
 export const simulationParId = (id: string) => simulations.find((s) => s.id === id);

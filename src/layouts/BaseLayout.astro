@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import { nomSite, accroche, ui, autreLangue, type Langue } from '../i18n/ui';
-import { urlAccueil, urlParcours, urlRecherche, urlNouveautes, urlPageRessource, urlCommentaires, sectionsTriees } from '../lib/contenu';
+import { urlAccueil, urlParcours, urlRecherche, urlNouveautes, urlPageRessource, urlCommentaires, urlQuiz, sectionsTriees } from '../lib/contenu';
 import FondParticules from '../components/decor/FondParticules.astro';
 import BoutonTexte from '../components/ui/BoutonTexte.astro';
 
@@ -130,6 +130,7 @@ const alternative = new URL(urlAutreLangue, Astro.site);
         <ul class="flex flex-wrap justify-center gap-x-5 gap-y-1">
           <li><a href={urlPageRessource(lang, 'glossaire', sectionsSite)} class="hover:text-texte">{t.glossaire}</a></li>
           <li><a href={urlPageRessource(lang, 'frise', sectionsSite)} class="hover:text-texte">{t.frise}</a></li>
+          <li><a href={urlQuiz(lang)} class="hover:text-texte">{t.quiz}</a></li>
           <li><a href={urlNouveautes(lang)} class="hover:text-texte">{t.nouveautes}</a></li>
           <li><a href={urlRecherche(lang)} class="hover:text-texte">{t.rechercheTitre}</a></li>
           <li><a href={urlCommentaires(lang)} class="hover:text-texte">{t.commentaires}</a></li>

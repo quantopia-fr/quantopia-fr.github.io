@@ -112,6 +112,23 @@ for (const [fichier, champs] of [
   }
 }
 
+const quizs = parse(readFileSync(join(racine, 'src/content/quiz.yaml'), 'utf8')) ?? [];
+const idsSections = new Set(sections.map((s) => s.id));
+for (const q of quizs) {
+  if (!idsSections.has(q.id)) erreurs.push(`quiz.yaml : section inconnue « ${q.id} »`);
+  (q.questions ?? []).forEach((x, i) => {
+    const ref = `quiz.yaml : ${q.id}, question ${i + 1}`;
+    for (const c of ['question', 'explication']) if (!x[c]?.fr || !x[c]?.en) erreurs.push(`${ref} — ${c} FR + EN requis`);
+    if (!Array.isArray(x.choix) || x.choix.length < 2) erreurs.push(`${ref} — au moins 2 choix`);
+    else {
+      if (x.choix.some((c) => !c?.fr || !c?.en)) erreurs.push(`${ref} — chaque choix en FR + EN`);
+      if (!Number.isInteger(x.bonne) || x.bonne < 0 || x.bonne >= x.choix.length) erreurs.push(`${ref} — « bonne » hors des choix`);
+    }
+    if (!plan.has(x.fiche)) erreurs.push(`${ref} — fiche inconnue « ${x.fiche} »`);
+    else if (!parLangue.fr.has(x.fiche)) erreurs.push(`${ref} — la fiche « ${x.fiche} » n’est pas écrite`);
+  });
+}
+
 const total = parLangue.fr.size + parLangue.en.size;
 for (const a of avertissements) console.warn(`  ⚠ ${a}`);
 for (const e of erreurs) console.error(`  ✗ ${e}`);

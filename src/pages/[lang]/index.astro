@@ -5,7 +5,7 @@ import Recherche from '../../components/ui/Recherche.astro';
 import AtomeAccueil from '../../components/decor/AtomeAccueil.astro';
 import { simulations, simulationParId } from '../../simulations/registre';
 import { autreLangue, langues, nomSite, accroche, ui, parcoursDebutant, type Langue } from '../../i18n/ui';
-import { sectionsTriees, fichesParId, urlAccueil, urlSection, urlFiche, urlParcours, urlRecherche, urlNouveautes, urlPageRessource, pagesRessources } from '../../lib/contenu';
+import { sectionsTriees, fichesParId, urlAccueil, urlSection, urlFiche, urlParcours, urlRecherche, urlNouveautes, urlPageRessource, urlQuiz, pagesRessources } from '../../lib/contenu';
 
 export function getStaticPaths() {
   return langues.map((lang) => ({ params: { lang } }));
@@ -27,6 +27,7 @@ const premierePhrase = (s: string) => s.split(/(?<=[.!?])\s/)[0];
 const raccourcis = [
   { href: urlPageRessource(lang, 'glossaire', sections)!, texte: t.glossaire },
   { href: urlPageRessource(lang, 'frise', sections)!, texte: t.frise },
+  { href: urlQuiz(lang), texte: t.quiz },
   { href: urlNouveautes(lang), texte: t.nouveautes },
 ];
 const jsonLd = {

@@ -87,3 +87,4 @@ export async function liensVers(lang: Langue, ids: string[], sections: Section[]
   );
 }
 export const urlCommentaires = (lang: Langue) => `/${lang}/${lang === 'fr' ? 'commentaires' : 'comments'}/`;
+export const urlQuiz = (lang: Langue) => `/${lang}/quiz/`;

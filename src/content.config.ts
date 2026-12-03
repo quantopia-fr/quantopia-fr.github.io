@@ -124,4 +124,22 @@ const pseudoScience = defineCollection({
   schema: z.object({ ordre: z.number().int(), idee: texteFrEn, realite: texteFrEn, fiches: z.array(z.string()).min(1) }),
 });
 
-export const collections = { sections, fiches, glossaire, frise, nouveautes, experiencesCles, physiciens, pseudoScience };
+/** Quiz de fin de section : questions à choix, réponse expliquée, renvoi vers la fiche qui l'explique. */
+const quiz = defineCollection({
+  loader: file('src/content/quiz.yaml'),
+  schema: z.object({
+    questions: z
+      .array(
+        z.object({
+          question: texteFrEn,
+          choix: z.array(texteFrEn).min(2).max(5),
+          bonne: z.number().int().min(0),
+          explication: texteFrEn,
+          fiche: z.string(),
+        }),
+      )
+      .min(1),
+  }),
+});
+
+export const collections = { sections, fiches, glossaire, frise, nouveautes, experiencesCles, physiciens, pseudoScience, quiz };

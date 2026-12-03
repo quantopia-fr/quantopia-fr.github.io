@@ -366,3 +366,9 @@
     fr: "Le fait qu’un supraconducteur chasse le champ magnétique de son intérieur. C’est ce qui permet de faire léviter un aimant."
     en: "The fact that a superconductor drives the magnetic field out of its interior. This is what lets a magnet float."
   fiche: supraconductivite
+- id: temps-planck
+  terme: { fr: "temps de Planck", en: "Planck time" }
+  definition:
+    fr: "Environ 5,4 × 10⁻⁴⁴ seconde : la durée formée avec la vitesse de la lumière, la constante de la gravitation et la constante de Planck. En deçà, on s’attend à ce que nos théories actuelles ne suffisent plus."
+    en: "About 5.4 × 10⁻⁴⁴ second: the duration built from the speed of light, the gravitational constant and Planck’s constant. Below it, our current theories are expected to stop being enough."
+  fiche: mur-planck

@@ -1,0 +1,426 @@
+# Quiz de fin de section : 5 questions par section (0 à 7), FR et EN.
+# bonne : numéro de la bonne réponse dans « choix » (0 = la première).
+# fiche : la fiche qui explique la réponse (id du plan). Chaque réponse doit être vérifiable dans cette fiche.
+- id: briques-matiere
+  questions:
+    - question: { fr: "De quoi est fait le noyau d’un atome ?", en: "What is the nucleus of an atom made of?" }
+      choix:
+        - { fr: "De protons et de neutrons", en: "Protons and neutrons" }
+        - { fr: "D’électrons", en: "Electrons" }
+        - { fr: "De photons", en: "Photons" }
+      bonne: 0
+      explication:
+        fr: "Le noyau, minuscule, contient les protons (charge positive) et les neutrons (sans charge). Les électrons, eux, se trouvent autour."
+        en: "The tiny nucleus contains protons (positive charge) and neutrons (no charge). The electrons are found around it."
+      fiche: atome
+    - question: { fr: "D’où vient l’essentiel de la masse d’un proton ?", en: "Where does most of a proton’s mass come from?" }
+      choix:
+        - { fr: "Du champ de Higgs, qui donne leur masse aux quarks", en: "From the Higgs field, which gives quarks their mass" }
+        - { fr: "De l’énergie de l’interaction forte qui lie les quarks et les gluons", en: "From the energy of the strong interaction binding the quarks and gluons" }
+        - { fr: "Des électrons qui tournent autour", en: "From the electrons around it" }
+      bonne: 1
+      explication:
+        fr: "Le Higgs donne leur masse aux particules élémentaires, mais la masse des trois quarks ne fait qu’environ 1 % de celle du proton : le reste vient de l’énergie de l’interaction forte."
+        en: "The Higgs gives elementary particles their mass, but the three quarks’ masses make up only about 1% of the proton’s mass: the rest comes from the energy of the strong interaction."
+      fiche: origine-masse
+    - question: { fr: "Qu’est-ce qui décide de quel élément chimique il s’agit (hydrogène, carbone, or…) ?", en: "What decides which chemical element an atom is (hydrogen, carbon, gold…)?" }
+      choix:
+        - { fr: "Sa couleur", en: "Its colour" }
+        - { fr: "Le nombre de neutrons", en: "The number of neutrons" }
+        - { fr: "Le nombre de protons dans son noyau", en: "The number of protons in its nucleus" }
+      bonne: 2
+      explication:
+        fr: "C’est le numéro atomique, le nombre de protons, qui définit l’élément. Le nombre de neutrons peut varier : ce sont les isotopes."
+        en: "It is the atomic number, the number of protons, that defines the element. The number of neutrons can vary: these are isotopes."
+      fiche: tableau-periodique
+    - question: { fr: "Que se passe-t-il quand l’électron d’un atome excité redescend à un niveau d’énergie plus bas ?", en: "What happens when the electron of an excited atom drops to a lower energy level?" }
+      choix:
+        - { fr: "L’atome émet de la lumière d’une couleur bien précise", en: "The atom gives off light of a very precise colour" }
+        - { fr: "L’atome perd un proton", en: "The atom loses a proton" }
+        - { fr: "L’atome devient radioactif", en: "The atom becomes radioactive" }
+      bonne: 0
+      explication:
+        fr: "L’électron perd exactement l’écart d’énergie entre les deux niveaux, sous forme d’un photon : c’est pourquoi chaque atome a son propre spectre de couleurs."
+        en: "The electron loses exactly the energy gap between the two levels, as a photon: that is why each atom has its own spectrum of colours."
+      fiche: niveaux-energie
+    - question: { fr: "Au bout d’une demi-vie, que reste-t-il des noyaux radioactifs d’un échantillon ?", en: "After one half-life, what is left of the radioactive nuclei in a sample?" }
+      choix:
+        - { fr: "Plus aucun", en: "None" }
+        - { fr: "Environ la moitié", en: "About half" }
+        - { fr: "Le double", en: "Twice as many" }
+      bonne: 1
+      explication:
+        fr: "La demi-vie est la durée au bout de laquelle environ la moitié des noyaux se sont désintégrés. On ne peut pas prévoir quand un noyau précis le fera : c’est du hasard quantique."
+        en: "The half-life is the time after which about half of the nuclei have decayed. You cannot predict when a particular nucleus will do so: it is quantum chance."
+      fiche: radioactivite
+
+- id: origines
+  questions:
+    - question: { fr: "Dans l’effet photoélectrique, qu’est-ce qui décide si la lumière arrache des électrons à un métal ?", en: "In the photoelectric effect, what decides whether light knocks electrons out of a metal?" }
+      choix:
+        - { fr: "La puissance de la lumière", en: "The power of the light" }
+        - { fr: "La couleur (la fréquence) de la lumière", en: "The colour (the frequency) of the light" }
+        - { fr: "La durée pendant laquelle on éclaire", en: "How long the light shines" }
+      bonne: 1
+      explication:
+        fr: "Chaque grain de lumière (photon) apporte une énergie qui dépend de sa fréquence. S’il n’en a pas assez, une lumière même très puissante n’arrache aucun électron."
+        en: "Each grain of light (photon) brings an energy that depends on its frequency. If it does not have enough, even very powerful light knocks out no electrons."
+      fiche: effet-photoelectrique
+    - question: { fr: "Qui a proposé, en 1900, que l’énergie de la lumière s’échange par petits paquets ?", en: "Who proposed, in 1900, that the energy of light is exchanged in small packets?" }
+      choix:
+        - { fr: "Max Planck", en: "Max Planck" }
+        - { fr: "Isaac Newton", en: "Isaac Newton" }
+        - { fr: "Niels Bohr", en: "Niels Bohr" }
+      bonne: 0
+      explication:
+        fr: "Pour expliquer la lumière émise par les corps chauds (le corps noir), Max Planck a supposé que l’énergie s’échange par quanta. C’est le début de la physique quantique."
+        en: "To explain the light given off by hot bodies (the black body), Max Planck assumed that energy is exchanged in quanta. This was the start of quantum physics."
+      fiche: corps-noir
+    - question: { fr: "On envoie des électrons un par un vers deux fentes. Que voit-on sur l’écran ?", en: "Electrons are sent one by one towards two slits. What appears on the screen?" }
+      choix:
+        - { fr: "Chaque électron dessine à lui seul des bandes", en: "Each electron draws bands on its own" }
+        - { fr: "Deux taches seulement, face aux fentes", en: "Just two spots, opposite the slits" }
+        - { fr: "Chaque électron arrive en un point, et les points finissent par former des bandes", en: "Each electron lands at one point, and the points end up forming bands" }
+      bonne: 2
+      explication:
+        fr: "Chaque électron est détecté à un seul endroit, comme une particule, mais les arrivées s’accumulent en bandes d’interférence, comme pour une onde."
+        en: "Each electron is detected in a single place, like a particle, but the arrivals build up into interference bands, like a wave."
+      fiche: fentes-young
+    - question: { fr: "Qu’a proposé Louis de Broglie en 1924 ?", en: "What did Louis de Broglie propose in 1924?" }
+      choix:
+        - { fr: "Que la matière, comme les électrons, se comporte aussi comme une onde", en: "That matter, such as electrons, also behaves like a wave" }
+        - { fr: "Que la lumière n’est qu’une onde", en: "That light is only a wave" }
+        - { fr: "Que les atomes sont indivisibles", en: "That atoms cannot be divided" }
+      bonne: 0
+      explication:
+        fr: "De Broglie a inversé l’idée d’Einstein : si la lumière a aussi un aspect particule, la matière doit avoir un aspect onde. Les expériences de 1927 l’ont confirmé."
+        en: "De Broglie reversed Einstein’s idea: if light also has a particle side, matter must have a wave side. Experiments in 1927 confirmed it."
+      fiche: dualite-onde-corpuscule
+    - question: { fr: "Que signifie « quantifié » en physique ?", en: "What does “quantised” mean in physics?" }
+      choix:
+        - { fr: "Mesuré avec une grande précision", en: "Measured with great precision" }
+        - { fr: "Qui ne peut prendre que certaines valeurs séparées, comme les marches d’un escalier", en: "Able to take only certain separate values, like the steps of a staircase" }
+        - { fr: "Qui change au hasard", en: "Changing at random" }
+      bonne: 1
+      explication:
+        fr: "Une grandeur quantifiée (comme l’énergie d’un électron dans un atome) saute d’une valeur permise à une autre, sans passer par les valeurs intermédiaires."
+        en: "A quantised quantity (like the energy of an electron in an atom) jumps from one allowed value to another, without going through the values in between."
+      fiche: quantification
+
+- id: formalisme
+  questions:
+    - question: { fr: "Que donne |ψ|², le carré de la fonction d’onde ?", en: "What does |ψ|², the square of the wave function, give?" }
+      choix:
+        - { fr: "La position exacte de la particule", en: "The exact position of the particle" }
+        - { fr: "Les chances de trouver la particule à chaque endroit", en: "The chances of finding the particle at each place" }
+        - { fr: "La vitesse de la particule", en: "The speed of the particle" }
+      bonne: 1
+      explication:
+        fr: "C’est la règle de Born : |ψ|² est une carte des probabilités. Elle ne dit pas où est la particule, mais où l’on a le plus de chances de la trouver."
+        en: "This is the Born rule: |ψ|² is a map of probabilities. It does not say where the particle is, but where it is most likely to be found."
+      fiche: fonction-onde
+    - question: { fr: "Que dit le principe d’incertitude de Heisenberg ?", en: "What does Heisenberg’s uncertainty principle say?" }
+      choix:
+        - { fr: "Nos instruments de mesure sont toujours imprécis", en: "Our measuring instruments are always imprecise" }
+        - { fr: "On ne peut rien mesurer en physique quantique", en: "Nothing can be measured in quantum physics" }
+        - { fr: "La position et la vitesse d’une particule ne peuvent pas être toutes les deux parfaitement précises", en: "A particle’s position and speed cannot both be perfectly precise" }
+      bonne: 2
+      explication:
+        fr: "Ce n’est pas un défaut des appareils : c’est une propriété des ondes quantiques. Plus la position est précise, plus la vitesse est floue, et inversement."
+        en: "It is not a flaw of instruments: it is a property of quantum waves. The more precise the position, the blurrier the speed, and vice versa."
+      fiche: heisenberg
+    - question: { fr: "Que dit le principe d’exclusion de Pauli ?", en: "What does the Pauli exclusion principle say?" }
+      choix:
+        - { fr: "Deux électrons ne peuvent pas être exactement dans le même état", en: "Two electrons cannot be in exactly the same state" }
+        - { fr: "Les électrons se repoussent toujours", en: "Electrons always repel each other" }
+        - { fr: "Un atome ne peut avoir que deux électrons", en: "An atom can only have two electrons" }
+      bonne: 0
+      explication:
+        fr: "C’est pour cela que les électrons d’un atome se répartissent en couches, ce qui explique le tableau périodique et la solidité de la matière."
+        en: "That is why the electrons of an atom spread out into shells, which explains the periodic table and the solidity of matter."
+      fiche: pauli
+    - question: { fr: "Un photon est dans une superposition de deux états. Que donne une mesure ?", en: "A photon is in a superposition of two states. What does a measurement give?" }
+      choix:
+        - { fr: "Un mélange des deux résultats", en: "A mix of the two results" }
+        - { fr: "Un seul des deux résultats, au hasard, selon des probabilités précises", en: "Only one of the two results, at random, with precise probabilities" }
+        - { fr: "Toujours le premier résultat", en: "Always the first result" }
+      bonne: 1
+      explication:
+        fr: "La mesure donne toujours un seul résultat. On ne peut pas prévoir lequel, mais sur beaucoup de photons préparés pareil, les proportions suivent exactement la prédiction quantique."
+        en: "A measurement always gives a single result. You cannot predict which one, but over many photons prepared the same way, the proportions follow the quantum prediction exactly."
+      fiche: superposition
+    - question: { fr: "À quoi sert l’équation de Schrödinger ?", en: "What is the Schrödinger equation for?" }
+      choix:
+        - { fr: "À calculer comment la fonction d’onde ψ évolue dans le temps", en: "To calculate how the wave function ψ changes over time" }
+        - { fr: "À mesurer la masse des atomes", en: "To measure the mass of atoms" }
+        - { fr: "À décrire la gravité", en: "To describe gravity" }
+      bonne: 0
+      explication:
+        fr: "Elle prévoit l’évolution de ψ, sans aucun hasard. Le hasard n’apparaît qu’au moment de la mesure."
+        en: "It predicts how ψ evolves, with no randomness at all. Chance only appears at the moment of measurement."
+      fiche: schrodinger
+
+- id: phenomenes
+  questions:
+    - question: { fr: "Qu’est-ce que l’effet tunnel ?", en: "What is quantum tunnelling?" }
+      choix:
+        - { fr: "Une particule qui creuse un trou dans un mur", en: "A particle digging a hole in a wall" }
+        - { fr: "Une particule qui traverse une barrière alors qu’elle n’a pas assez d’énergie pour la franchir", en: "A particle getting through a barrier even though it does not have enough energy to cross it" }
+        - { fr: "Un passage secret entre deux atomes", en: "A secret passage between two atoms" }
+      bonne: 1
+      explication:
+        fr: "L’onde de la particule ne s’arrête pas net dans la barrière : si elle est assez mince, il reste une petite chance de trouver la particule de l’autre côté."
+        en: "The particle’s wave does not stop dead inside the barrier: if the barrier is thin enough, there is a small chance of finding the particle on the other side."
+      fiche: effet-tunnel
+    - question: { fr: "Peut-on utiliser l’intrication pour envoyer un message plus vite que la lumière ?", en: "Can entanglement be used to send a message faster than light?" }
+      choix:
+        - { fr: "Oui, instantanément", en: "Yes, instantly" }
+        - { fr: "Oui, mais seulement avec des photons", en: "Yes, but only with photons" }
+        - { fr: "Non", en: "No" }
+      bonne: 2
+      explication:
+        fr: "Les résultats des deux particules sont liés, mais chacun pris seul est du pur hasard : on ne peut pas s’en servir pour transmettre un message."
+        en: "The two particles’ results are linked, but each one on its own is pure chance: it cannot be used to transmit a message."
+      fiche: intrication
+    - question: { fr: "Qu’est-ce qui provoque la décohérence ?", en: "What causes decoherence?" }
+      choix:
+        - { fr: "Les interactions d’un objet avec son environnement (air, lumière, chaleur…)", en: "An object’s interactions with its surroundings (air, light, heat…)" }
+        - { fr: "Le regard d’un observateur conscient", en: "The gaze of a conscious observer" }
+        - { fr: "Le vieillissement de l’objet", en: "The object getting old" }
+      bonne: 0
+      explication:
+        fr: "Chaque collision avec une molécule d’air ou un grain de lumière emporte une trace du chemin suivi : les effets de superposition disparaissent très vite pour les gros objets."
+        en: "Each collision with an air molecule or a grain of light carries away a trace of the path taken: superposition effects vanish very quickly for large objects."
+      fiche: decoherence
+    - question: { fr: "Que fait un supraconducteur, en dessous de sa température critique ?", en: "What does a superconductor do below its critical temperature?" }
+      choix:
+        - { fr: "Il devient transparent", en: "It becomes transparent" }
+        - { fr: "Il conduit l’électricité sans aucune résistance et chasse le champ magnétique", en: "It conducts electricity with no resistance at all and pushes out magnetic fields" }
+        - { fr: "Il produit de l’électricité tout seul", en: "It produces electricity on its own" }
+      bonne: 1
+      explication:
+        fr: "Le courant circule sans perte, et le matériau expulse le champ magnétique (effet Meissner), ce qui permet de faire léviter un aimant."
+        en: "Current flows with no loss, and the material expels the magnetic field (the Meissner effect), which makes a magnet levitate."
+      fiche: supraconductivite
+    - question: { fr: "Qu’est-ce qu’un condensat de Bose-Einstein ?", en: "What is a Bose–Einstein condensate?" }
+      choix:
+        - { fr: "De nombreux atomes très froids qui se retrouvent tous dans le même état quantique", en: "Many very cold atoms that all end up in the same quantum state" }
+        - { fr: "Un gaz très chaud", en: "A very hot gas" }
+        - { fr: "Un nouveau type d’atome", en: "A new kind of atom" }
+      bonne: 0
+      explication:
+        fr: "Refroidis presque au zéro absolu, des milliers d’atomes (des bosons) se comportent comme une seule onde géante. C’était prédit en 1924-1925 et réalisé en 1995."
+        en: "Cooled almost to absolute zero, thousands of atoms (bosons) behave like a single giant wave. This was predicted in 1924–1925 and achieved in 1995."
+      fiche: condensat-bose-einstein
+
+- id: mesure-interpretations
+  questions:
+    - question: { fr: "En physique quantique, que veut dire « observer » ?", en: "In quantum physics, what does “observing” mean?" }
+      choix:
+        - { fr: "Regarder avec ses yeux", en: "Looking with your eyes" }
+        - { fr: "Interagir avec le système, par exemple avec un appareil de mesure", en: "Interacting with the system, for example with a measuring device" }
+        - { fr: "Penser au système", en: "Thinking about the system" }
+      bonne: 1
+      explication:
+        fr: "Un détecteur, une molécule d’air ou un grain de lumière suffisent. Aucune expérience n’a montré qu’un esprit humain joue un rôle particulier."
+        en: "A detector, an air molecule or a grain of light is enough. No experiment has shown that a human mind plays any special role."
+      fiche: effet-observateur
+    - question: { fr: "Le chat de Schrödinger, c’est…", en: "Schrödinger’s cat is…" }
+      choix:
+        - { fr: "Une vraie expérience réalisée en 1935", en: "A real experiment carried out in 1935" }
+        - { fr: "La preuve qu’un chat peut être mort et vivant", en: "Proof that a cat can be both dead and alive" }
+        - { fr: "Une expérience imaginaire pour montrer qu’on ne peut pas appliquer naïvement la superposition aux gros objets", en: "A thought experiment showing that superposition cannot be naively applied to large objects" }
+      bonne: 2
+      explication:
+        fr: "Schrödinger l’a imaginée pour souligner un problème. Aucun chat n’a été mis en superposition ; la décohérence explique pourquoi on ne voit pas de superpositions à notre échelle."
+        en: "Schrödinger imagined it to highlight a problem. No cat has been put in a superposition; decoherence explains why we do not see superpositions at our scale."
+      fiche: chat-schrodinger
+    - question: { fr: "Qu’ont montré les tests des inégalités de Bell ?", en: "What have tests of Bell’s inequalities shown?" }
+      choix:
+        - { fr: "Que la physique quantique se trompe", en: "That quantum physics is wrong" }
+        - { fr: "Qu’aucune théorie où chaque particule emporte des « instructions » fixées à l’avance, sans influence à distance, ne peut expliquer les résultats", en: "That no theory in which each particle carries “instructions” fixed in advance, with no influence at a distance, can explain the results" }
+        - { fr: "Qu’on peut communiquer plus vite que la lumière", en: "That we can communicate faster than light" }
+      bonne: 1
+      explication:
+        fr: "Depuis 1972, et sans échappatoire depuis 2015, les mesures dépassent la limite de Bell, comme le prévoit la physique quantique."
+        en: "Since 1972, and loophole-free since 2015, measurements exceed Bell’s limit, as quantum physics predicts."
+      fiche: inegalites-bell
+    - question: { fr: "Copenhague, mondes multiples, mécanique de Bohm : que sont-elles ?", en: "Copenhagen, many worlds, Bohmian mechanics: what are they?" }
+      choix:
+        - { fr: "Des interprétations de la physique quantique, entre lesquelles aucune expérience ne permet aujourd’hui de trancher", en: "Interpretations of quantum physics, between which no experiment can currently decide" }
+        - { fr: "Des théories démontrées en laboratoire", en: "Theories proven in the laboratory" }
+        - { fr: "D’anciennes théories réfutées", en: "Old theories that have been disproven" }
+      bonne: 0
+      explication:
+        fr: "Elles prédisent les mêmes résultats d’expérience. Elles diffèrent sur ce que ces résultats signifient : ce sont des interprétations, pas des faits établis."
+        en: "They predict the same experimental results. They differ on what these results mean: they are interpretations, not established facts."
+      fiche: copenhague
+    - question: { fr: "Dans la mécanique de Bohm, une particule…", en: "In Bohmian mechanics, a particle…" }
+      choix:
+        - { fr: "N’existe pas avant d’être mesurée", en: "Does not exist before being measured" }
+        - { fr: "Se divise dans plusieurs mondes", en: "Splits into several worlds" }
+        - { fr: "A toujours une position précise et suit une trajectoire guidée par une onde", en: "Always has a precise position and follows a path guided by a wave" }
+      bonne: 2
+      explication:
+        fr: "C’est une interprétation : elle reproduit les prédictions habituelles de la physique quantique, mais elle n’est pas plus prouvée que les autres."
+        en: "It is an interpretation: it reproduces the usual predictions of quantum physics, but it is no more proven than the others."
+      fiche: bohm
+
+- id: champs-particules
+  questions:
+    - question: { fr: "Que fait le champ de Higgs ?", en: "What does the Higgs field do?" }
+      choix:
+        - { fr: "Il donne leur masse aux particules élémentaires, comme l’électron et les quarks", en: "It gives elementary particles, like the electron and quarks, their mass" }
+        - { fr: "Il donne toute leur masse aux protons et aux neutrons", en: "It gives protons and neutrons all of their mass" }
+        - { fr: "Il crée la gravité", en: "It creates gravity" }
+      bonne: 0
+      explication:
+        fr: "Le Higgs donne leur masse aux particules élémentaires. Mais l’essentiel de la masse des protons et des neutrons vient de l’énergie de l’interaction forte."
+        en: "The Higgs gives elementary particles their mass. But most of the mass of protons and neutrons comes from the energy of the strong interaction."
+      fiche: champ-higgs
+    - question: { fr: "Comment s’appelle l’antiparticule de l’électron ?", en: "What is the electron’s antiparticle called?" }
+      choix:
+        - { fr: "Le proton", en: "The proton" }
+        - { fr: "Le positron", en: "The positron" }
+        - { fr: "Le neutrino", en: "The neutrino" }
+      bonne: 1
+      explication:
+        fr: "Le positron a la même masse que l’électron mais une charge positive. Il a été découvert en 1932 et sert aujourd’hui à l’hôpital, dans la TEP."
+        en: "The positron has the same mass as the electron but a positive charge. It was discovered in 1932 and is used in hospitals today, in PET scans."
+      fiche: antimatiere
+    - question: { fr: "Peut-on observer un quark tout seul ?", en: "Can a single quark be observed on its own?" }
+      choix:
+        - { fr: "Oui, au microscope", en: "Yes, under a microscope" }
+        - { fr: "Oui, dans les accélérateurs", en: "Yes, in accelerators" }
+        - { fr: "Non : les quarks restent toujours enfermés dans des particules composées", en: "No: quarks always stay locked inside composite particles" }
+      bonne: 2
+      explication:
+        fr: "C’est le confinement : en essayant de séparer des quarks, on crée de nouvelles paires de quarks, et l’on obtient d’autres particules composées, jamais un quark isolé."
+        en: "This is confinement: trying to pull quarks apart creates new quark pairs, and you get other composite particles, never an isolated quark."
+      fiche: qcd
+    - question: { fr: "Le photon, grain de lumière, est…", en: "The photon, the grain of light, is…" }
+      choix:
+        - { fr: "Un boson", en: "A boson" }
+        - { fr: "Un fermion", en: "A fermion" }
+        - { fr: "Un quark", en: "A quark" }
+      bonne: 0
+      explication:
+        fr: "Le photon a un spin entier : c’est un boson. Plusieurs photons identiques peuvent occuper le même état, ce qui rend possible le laser."
+        en: "The photon has whole-number spin: it is a boson. Several identical photons can share the same state, which makes the laser possible."
+      fiche: bosons
+    - question: { fr: "Que se passe-t-il quand un électron rencontre un positron ?", en: "What happens when an electron meets a positron?" }
+      choix:
+        - { fr: "Ils rebondissent l’un sur l’autre", en: "They bounce off each other" }
+        - { fr: "Ils s’annihilent, et leur énergie part sous forme de lumière (des photons)", en: "They annihilate, and their energy leaves as light (photons)" }
+        - { fr: "Ils forment un nouvel atome stable", en: "They form a new stable atom" }
+      bonne: 1
+      explication:
+        fr: "Matière et antimatière disparaissent ensemble : au repos, elles donnent deux photons de 511 keV qui partent dos à dos. C’est ce que détecte la TEP."
+        en: "Matter and antimatter vanish together: at rest, they give two 511 keV photons going off back to back. This is what PET scanners detect."
+      fiche: antimatiere
+
+- id: frontieres
+  questions:
+    - question: { fr: "Pourquoi cherche-t-on une théorie de la gravité quantique ?", en: "Why are physicists looking for a theory of quantum gravity?" }
+      choix:
+        - { fr: "Parce que la gravité n’existe pas à petite échelle", en: "Because gravity does not exist at small scales" }
+        - { fr: "Parce que la relativité générale et la physique quantique ne s’accordent pas dans les situations extrêmes, comme les trous noirs ou le début de l’Univers", en: "Because general relativity and quantum physics do not fit together in extreme situations, like black holes or the start of the Universe" }
+        - { fr: "Parce que la relativité d’Einstein a été réfutée", en: "Because Einstein’s relativity has been disproven" }
+      bonne: 1
+      explication:
+        fr: "Chacune des deux théories marche parfaitement dans son domaine, mais on n’a pas encore de théorie qui les réunisse quand les deux comptent à la fois."
+        en: "Each of the two theories works perfectly in its own domain, but there is not yet a theory that unites them when both matter at the same time."
+      fiche: gravite-quantique
+    - question: { fr: "Le rayonnement de Hawking des trous noirs…", en: "Hawking radiation from black holes…" }
+      choix:
+        - { fr: "A été prédit en 1974 mais n’a jamais été observé sur un vrai trou noir", en: "Was predicted in 1974 but has never been observed from a real black hole" }
+        - { fr: "A été photographié en 2019", en: "Was photographed in 2019" }
+        - { fr: "Est la lumière que l’on voit autour des trous noirs", en: "Is the light seen around black holes" }
+      bonne: 0
+      explication:
+        fr: "Pour un trou noir d’une masse comparable à celle du Soleil, ce rayonnement serait beaucoup trop faible pour être détecté."
+        en: "For a black hole with a mass comparable to the Sun’s, this radiation would be far too faint to detect."
+      fiche: rayonnement-hawking
+    - question: { fr: "Où en est la théorie des cordes ?", en: "Where does string theory stand?" }
+      choix:
+        - { fr: "Elle a été confirmée au LHC", en: "It has been confirmed at the LHC" }
+        - { fr: "Elle a été abandonnée", en: "It has been abandoned" }
+        - { fr: "C’est une piste sérieuse, mais aucune de ses prédictions propres n’a encore été vérifiée par l’expérience", en: "It is a serious lead, but none of its own predictions has been verified by experiment yet" }
+      bonne: 2
+      explication:
+        fr: "Elle reste une hypothèse, étudiée par beaucoup de physiciens, en attendant un test expérimental."
+        en: "It remains a hypothesis, studied by many physicists, awaiting an experimental test."
+      fiche: theorie-cordes
+    - question: { fr: "Qu’est-ce que le « mur de Planck » ?", en: "What is the “Planck wall”?" }
+      choix:
+        - { fr: "Un vrai mur au bord de l’Univers", en: "A real wall at the edge of the Universe" }
+        - { fr: "La limite, vers 10⁻⁴³ seconde après le début de l’Univers, où nos lois de la physique cessent de fonctionner", en: "The limit, about 10⁻⁴³ second after the start of the Universe, where our laws of physics stop working" }
+        - { fr: "La plus petite durée qui puisse exister, prouvée par l’expérience", en: "The shortest possible duration, proven by experiment" }
+      bonne: 1
+      explication:
+        fr: "C’est la limite de nos connaissances, pas un objet. Ce qu’il y a « derrière » reste une question ouverte."
+        en: "It is the limit of our knowledge, not an object. What lies “behind” it remains an open question."
+      fiche: mur-planck
+    - question: { fr: "Que donne le calcul naïf de l’énergie du vide quantique ?", en: "What does a naive calculation of the quantum vacuum energy give?" }
+      choix:
+        - { fr: "Une valeur environ 10¹²⁰ fois plus grande que l’énergie sombre observée", en: "A value about 10¹²⁰ times larger than the observed dark energy" }
+        - { fr: "Exactement l’énergie sombre observée", en: "Exactly the observed dark energy" }
+        - { fr: "Zéro", en: "Zero" }
+      bonne: 0
+      explication:
+        fr: "Cet énorme écart est l’un des plus grands mystères de la physique : on ne sait pas encore pourquoi l’énergie du vide est si petite."
+        en: "This huge gap is one of the greatest mysteries in physics: we do not yet know why the vacuum energy is so small."
+      fiche: energie-vide
+
+- id: applications
+  questions:
+    - question: { fr: "Sur quel effet quantique repose le laser ?", en: "Which quantum effect is the laser based on?" }
+      choix:
+        - { fr: "L’effet tunnel", en: "Tunnelling" }
+        - { fr: "L’émission stimulée, prédite par Einstein en 1917", en: "Stimulated emission, predicted by Einstein in 1917" }
+        - { fr: "La radioactivité", en: "Radioactivity" }
+      bonne: 1
+      explication:
+        fr: "Un photon peut pousser un atome excité à émettre un photon jumeau, identique. Entre deux miroirs, cela fait une avalanche de photons identiques."
+        en: "A photon can push an excited atom to give off an identical twin photon. Between two mirrors, this makes an avalanche of identical photons."
+      fiche: laser
+    - question: { fr: "Qu’utilise l’IRM pour voir à l’intérieur du corps ?", en: "What does MRI use to see inside the body?" }
+      choix:
+        - { fr: "Des rayons X", en: "X-rays" }
+        - { fr: "Un produit radioactif", en: "A radioactive substance" }
+        - { fr: "Le spin des noyaux d’hydrogène, un gros aimant et des ondes radio", en: "The spin of hydrogen nuclei, a big magnet and radio waves" }
+      bonne: 2
+      explication:
+        fr: "L’IRM n’utilise ni rayons X ni radioactivité : elle fait « chanter » le spin des protons de l’eau du corps."
+        en: "MRI uses neither X-rays nor radioactivity: it makes the spin of the protons in the body’s water “sing”."
+      fiche: irm
+    - question: { fr: "Que détecte un appareil de TEP ?", en: "What does a PET scanner detect?" }
+      choix:
+        - { fr: "Les paires de photons émis quand des positrons (de l’antimatière) rencontrent des électrons", en: "The pairs of photons given off when positrons (antimatter) meet electrons" }
+        - { fr: "La chaleur du corps", en: "Body heat" }
+        - { fr: "Le bruit des organes", en: "The sound of organs" }
+      bonne: 0
+      explication:
+        fr: "Le traceur émet des positrons, qui s’annihilent aussitôt avec des électrons en deux photons dos à dos ; l’anneau de détecteurs les capte."
+        en: "The tracer gives off positrons, which immediately annihilate with electrons into two back-to-back photons; the ring of detectors picks them up."
+      fiche: tep
+    - question: { fr: "Que comptent les horloges atomiques ?", en: "What do atomic clocks count?" }
+      choix:
+        - { fr: "Les tours de la Terre sur elle-même", en: "The Earth’s turns on its axis" }
+        - { fr: "Les oscillations d’une onde accordée sur un saut d’énergie précis des atomes", en: "The oscillations of a wave tuned to a precise energy jump in atoms" }
+        - { fr: "Les désintégrations radioactives", en: "Radioactive decays" }
+      bonne: 1
+      explication:
+        fr: "Tous les atomes d’une même sorte sont identiques : leurs niveaux d’énergie donnent une fréquence parfaitement stable. La seconde est définie avec l’atome de césium."
+        en: "All atoms of the same kind are identical: their energy levels give a perfectly stable frequency. The second is defined using the caesium atom."
+      fiche: horloges-atomiques
+    - question: { fr: "Comment un ordinateur quantique trouve-t-il une réponse ?", en: "How does a quantum computer find an answer?" }
+      choix:
+        - { fr: "Il essaie toutes les réponses en même temps et lit la bonne", en: "It tries every answer at once and reads off the right one" }
+        - { fr: "Il calcule plus vite qu’un ordinateur ordinaire pour tous les problèmes", en: "It calculates faster than an ordinary computer for every problem" }
+        - { fr: "Il fait interférer les possibilités pour que la bonne réponse ait le plus de chances de sortir à la mesure", en: "It makes the possibilities interfere so that the right answer is most likely to come out when measured" }
+      bonne: 2
+      explication:
+        fr: "Une mesure ne donne qu’un seul résultat. Les algorithmes quantiques utilisent les interférences, ce qui ne marche que pour certains problèmes."
+        en: "A measurement gives only one result. Quantum algorithms use interference, which only works for certain problems."
+      fiche: ordinateur-quantique

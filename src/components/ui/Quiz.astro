@@ -1,0 +1,113 @@
+---
+/** Quiz de fin de section (src/content/quiz.yaml). Une réponse par question (boutons radio, utilisables au clavier),
+ *  puis « Corriger » : chaque question affiche si la réponse est juste, l'explication et un lien vers la fiche.
+ *  Sans JavaScript, les réponses restent lisibles dans des volets « La bonne réponse ». */
+import { getEntry } from 'astro:content';
+import { ui, type Langue } from '../../i18n/ui';
+import { sectionsTriees, liensVers } from '../../lib/contenu';
+
+interface Props { lang: Langue; section: string }
+const { lang, section } = Astro.props;
+const t = ui[lang];
+const entree = await getEntry('quiz', section);
+const questions = entree?.data.questions ?? [];
+const sections = await sectionsTriees();
+const liens = await liensVers(lang, questions.map((q) => q.fiche), sections);
+const id = (s: string) => `quiz-${section}-${s}`;
+---
+
+{questions.length > 0 && (
+  <section id="quiz" aria-labelledby={id('titre')} class="quiz mt-16 scroll-mt-20 rounded-2xl border border-ligne bg-ardoise-2 p-6" data-pagefind-ignore
+    data-textes={JSON.stringify({ bonne: t.quizBonne, mauvaise: t.quizMauvaise, manque: t.quizManque, score: t.quizScore(0, 0).replace(/0 \/ 0/, '{n} / {t}') })}>
+    <h2 id={id('titre')} class="text-3xl font-bold text-white">{t.quizTitre}</h2>
+    <p class="mt-2 text-doux">{t.quizIntro}</p>
+    <form class="mt-6 space-y-6" novalidate>
+      {questions.map((q, i) => (
+        <fieldset class="quiz-question rounded-xl border border-ligne p-4" data-bonne={q.bonne}>
+          <legend class="px-1 text-lg font-bold text-white">{i + 1}. {q.question[lang]}</legend>
+          <div class="mt-2 space-y-2">
+            {q.choix.map((c, j) => (
+              <label class="quiz-choix flex cursor-pointer items-start gap-3 rounded-lg border border-transparent px-3 py-2 hover:border-ligne" data-index={j}>
+                <input type="radio" name={id(`q${i}`)} value={j} class="mt-1.5 h-4 w-4 shrink-0 accent-[var(--accent)]" />
+                <span>{c[lang]}</span>
+              </label>
+            ))}
+          </div>
+          <div class="quiz-retour mt-3" aria-live="polite"></div>
+          <details class="quiz-sans-js mt-3 text-base text-doux">
+            <summary class="cursor-pointer">{t.quizReponse}</summary>
+            <p class="mt-1">{q.choix[q.bonne][lang]}. {q.explication[lang]}</p>
+          </details>
+          <template class="quiz-explication">
+            <p class="mt-1 text-base">{q.explication[lang]} <a href={liens[i].href}>{t.quizRelire} : {liens[i].titre} →</a></p>
+          </template>
+        </fieldset>
+      ))}
+      <div class="flex flex-wrap items-center gap-3">
+        <button type="submit" class="quiz-corriger rounded-xl bg-etoile px-5 py-2.5 font-bold text-nuit hover:bg-white">{t.quizCorriger}</button>
+        <button type="button" class="quiz-recommencer hidden rounded-xl border border-ligne px-5 py-2.5 hover:border-doux">{t.quizRecommencer}</button>
+        <p class="quiz-score text-xl font-bold text-white" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+  </section>
+)}
+
+<script>
+  for (const bloc of document.querySelectorAll<HTMLElement>('.quiz')) {
+    const T = JSON.parse(bloc.dataset.textes!);
+    const form = bloc.querySelector('form')!;
+    const score = bloc.querySelector<HTMLElement>('.quiz-score')!;
+    const recommencer = bloc.querySelector<HTMLButtonElement>('.quiz-recommencer')!;
+    const questions = [...bloc.querySelectorAll<HTMLFieldSetElement>('.quiz-question')];
+    // Avec JavaScript, la correction se fait au clic : on cache les volets prévus pour le cas sans JavaScript.
+    bloc.querySelectorAll<HTMLElement>('.quiz-sans-js').forEach((d) => (d.hidden = true));
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const choisies = questions.map((q) => q.querySelector<HTMLInputElement>('input:checked'));
+      if (choisies.some((c) => !c)) { score.textContent = T.manque; return; }
+      let n = 0;
+      questions.forEach((q, i) => {
+        const bonne = Number(q.dataset.bonne), choisie = Number(choisies[i]!.value), juste = bonne === choisie;
+        if (juste) n++;
+        q.querySelectorAll<HTMLLabelElement>('.quiz-choix').forEach((l) => {
+          const j = Number(l.dataset.index);
+          l.classList.toggle('quiz-juste', j === bonne);
+          l.classList.toggle('quiz-faux', j === choisie && !juste);
+        });
+        q.querySelectorAll<HTMLInputElement>('input').forEach((r) => (r.disabled = true));
+        const retour = q.querySelector<HTMLElement>('.quiz-retour')!;
+        const titre = document.createElement('p');
+        titre.className = juste ? 'font-bold quiz-ok' : 'font-bold quiz-ko';
+        titre.textContent = juste ? `✓ ${T.bonne}` : `✗ ${T.mauvaise}`;
+        retour.replaceChildren(titre, (q.querySelector('template') as HTMLTemplateElement).content.cloneNode(true));
+      });
+      score.textContent = T.score.replace('{n}', String(n)).replace('{t}', String(questions.length));
+      bloc.querySelector<HTMLButtonElement>('.quiz-corriger')!.hidden = true;
+      recommencer.classList.remove('hidden');
+      recommencer.focus();
+    });
+
+    recommencer.addEventListener('click', () => {
+      form.reset();
+      questions.forEach((q) => {
+        q.querySelectorAll<HTMLInputElement>('input').forEach((r) => (r.disabled = false));
+        q.querySelectorAll('.quiz-choix').forEach((l) => l.classList.remove('quiz-juste', 'quiz-faux'));
+        q.querySelector('.quiz-retour')!.replaceChildren();
+      });
+      score.textContent = '';
+      bloc.querySelector<HTMLButtonElement>('.quiz-corriger')!.hidden = false;
+      recommencer.classList.add('hidden');
+      questions[0]?.querySelector<HTMLInputElement>('input')?.focus();
+    });
+  }
+</script>
+
+<style is:global>
+  .quiz-choix:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .quiz-choix.quiz-juste { border-color: #56d98a; background: #56d98a1a; }
+  .quiz-choix.quiz-faux { border-color: #ff9b8a; background: #ff9b8a14; }
+  .quiz-ok { color: #56d98a; }
+  .quiz-ko { color: #ff9b8a; }
+  .quiz a { color: var(--accent); text-decoration: underline; }
+</style>

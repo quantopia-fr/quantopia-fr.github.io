@@ -1,0 +1,134 @@
+---
+/** Schéma animé : l'histoire de l'Univers sur une échelle de temps logarithmique, jusqu'au « mur de Planck ».
+ *  Temps de Planck t_P ≈ 5,39 × 10⁻⁴⁴ s (CODATA 2022) ; nucléosynthèse : premières minutes (~10² s) ;
+ *  rayonnement fossile : ~380 000 ans ≈ 1,2 × 10¹³ s ; aujourd'hui : ~13,8 milliards d'années ≈ 4,35 × 10¹⁷ s (Planck 2018).
+ *  Inflation : hypothèse, placée vers 10⁻³⁶ – 10⁻³² s (dépend des modèles) ; dessinée en pointillés. */
+import FigureSchema from './FigureSchema.astro';
+import { estLangue } from '../../i18n/ui';
+const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
+const t = {
+  fr: {
+    titre: 'Remonter le temps jusqu’au mur de Planck',
+    legende:
+      'L’histoire de l’Univers, du tout début (à gauche) à aujourd’hui (à droite). Chaque graduation correspond à un temps 10 milliards de fois plus long que la précédente. La lumière nous montre directement l’Univers depuis 380 000 ans ; avant, on déduit ce qui s’est passé grâce aux lois de la physique, testées en laboratoire. Avant le temps de Planck (environ 10⁻⁴³ seconde), nos lois ne marchent plus : c’est le « mur de Planck ». L’inflation, en pointillés, est une hypothèse.',
+    axe: 'temps après le début (secondes, échelle logarithmique)',
+    inconnu: 'inconnu',
+    deduit: 'déduit des lois de la physique',
+    observe: 'vu directement',
+    mur: 'mur de Planck',
+    inflation: 'inflation ?',
+    noyaux: 'premiers noyaux',
+    fossile: 'lumière fossile',
+    aujourdhui: 'aujourd’hui',
+    s: '1 s',
+  },
+  en: {
+    titre: 'Winding time back to the Planck wall',
+    legende:
+      'The history of the Universe, from the very beginning (left) to today (right). Each tick mark is a time 10 billion times longer than the previous one. Light shows us the Universe directly from 380,000 years onwards; before that, we infer what happened from the laws of physics, tested in laboratories. Before the Planck time (about 10⁻⁴³ second), our laws no longer work: this is the “Planck wall”. Inflation, dotted, is a hypothesis.',
+    axe: 'time after the beginning (seconds, logarithmic scale)',
+    inconnu: 'unknown',
+    deduit: 'inferred from the laws of physics',
+    observe: 'seen directly',
+    mur: 'Planck wall',
+    inflation: 'inflation?',
+    noyaux: 'first nuclei',
+    fossile: 'fossil light',
+    aujourdhui: 'today',
+    s: '1 s',
+  },
+}[lang];
+
+const g = 70, d = 540, yAxe = 170; // échelle : log10(t) de −46 à 18
+const lmin = -46, lmax = 18;
+const X = (l: number) => g + ((l - lmin) / (lmax - lmin)) * (d - g);
+const xP = X(Math.log10(5.39e-44));
+const xF = X(Math.log10(1.2e13));
+const xA = X(Math.log10(4.35e17));
+const xN = X(Math.log10(180));
+const xI1 = X(-36), xI2 = X(-32);
+const graduations = [-40, -30, -20, -10, 0, 10];
+const sup = (n: number) => String(n).split('').map((c) => ({ '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴' } as Record<string, string>)[c] ?? c).join('');
+---
+
+<FigureSchema id="mur-planck" titre={t.titre} legende={t.legende} viewBox="0 0 580 250" largeur="2xl">
+  <defs>
+    <linearGradient id="mp-brume" x1="0" x2="1">
+      <stop offset="0" stop-color="#7fa6ff" stop-opacity="0.05" />
+      <stop offset="1" stop-color="#7fa6ff" stop-opacity="0.35" />
+    </linearGradient>
+  </defs>
+
+  <!-- Zones -->
+  <rect x={g - 10} y="60" width={xP - g + 10} height="95" fill="url(#mp-brume)" class="brume" />
+  <text x={(g + xP) / 2 - 4} y="115" text-anchor="middle" class="interro">?</text>
+  <rect x={xP} y="60" width={xF - xP} height="95" fill="#f2b84b" opacity="0.06" />
+  <rect x={xF} y="60" width={xA - xF} height="95" fill="#56d98a" opacity="0.12" />
+  <text x={(g + xP) / 2} y="52" text-anchor="middle" class="zone">{t.inconnu}</text>
+  <text x={(xP + xF) / 2} y="52" text-anchor="middle" class="zone">{t.deduit}</text>
+  <text x={(xF + xA) / 2 + 8} y="38" text-anchor="middle" class="zone vert">{t.observe}</text>
+  <line x1={(xF + xA) / 2 + 8} y1="42" x2={(xF + xA) / 2 + 8} y2="58" class="fin" />
+
+  <!-- Mur -->
+  <rect x={xP - 3} y="56" width="6" height="103" rx="2" class="mur" />
+  <text x={xP + 6} y="75" class="etq mur-etq">{t.mur}</text>
+
+  <!-- Inflation (hypothèse) -->
+  <rect x={xI1} y="122" width={xI2 - xI1} height="14" rx="4" class="inflation" />
+  <text x={(xI1 + xI2) / 2} y="150" text-anchor="middle" class="petit">{t.inflation}</text>
+
+  <!-- Repères -->
+  {[
+    { x: xN, nom: t.noyaux, y: 100 },
+    { x: xF, nom: t.fossile, y: 100 },
+    { x: xA, nom: t.aujourdhui, y: 128 },
+  ].map((r) => (
+    <g>
+      <line x1={r.x} y1="60" x2={r.x} y2="155" class="repere" />
+      <circle cx={r.x} cy={yAxe - 15} r="4" class="point" />
+      <text x={r.x - 4} y={r.y} text-anchor="end" class="petit clair">{r.nom}</text>
+    </g>
+  ))}
+
+  <!-- Sonde qui remonte le temps jusqu'au mur -->
+  <circle cx={xA} cy={yAxe - 15} r="6" class="sonde" style={`--trajet:${xP + 6 - xA}px`} />
+
+  <!-- Axe -->
+  <line x1={g - 10} y1={yAxe} x2={d + 10} y2={yAxe} class="axe" />
+  {graduations.map((l) => (
+    <g>
+      <line x1={X(l)} y1={yAxe - 4} x2={X(l)} y2={yAxe + 4} class="axe" />
+      <text x={X(l)} y={yAxe + 20} text-anchor="middle" class="petit">{l === 0 ? t.s : `10${sup(l)}`}</text>
+    </g>
+  ))}
+  <text x={(g + d) / 2} y={yAxe + 44} text-anchor="middle" class="petit">{t.axe}</text>
+</FigureSchema>
+
+<style>
+  .axe { stroke: #b4b9c4; stroke-width: 1.5; }
+  .petit { fill: #b4b9c4; font-size: 11px; }
+  .clair { fill: #ebe7df; }
+  .zone { fill: #b4b9c4; font-size: 11px; font-weight: 700; }
+  .vert { fill: #56d98a; }
+  .fin { stroke: #56d98a; stroke-width: 1; }
+  .interro { fill: #cfe0ff; font-size: 30px; font-weight: 700; opacity: 0.8; }
+  .mur { fill: #7fa6ff; }
+  .mur-etq { fill: #cfe0ff; font-size: 12px; font-weight: 700; }
+  .etq { font-size: 12px; }
+  .repere { stroke: #3a4458; stroke-dasharray: 3 4; }
+  .point { fill: #ebe7df; }
+  .inflation { fill: none; stroke: #c7a4ff; stroke-width: 1.5; stroke-dasharray: 4 3; }
+  .sonde { fill: #ffd9a0; filter: drop-shadow(0 0 4px #ffd9a0); animation: remonte 9s ease-in-out infinite; }
+  .brume { animation: brume 4s ease-in-out infinite alternate; }
+  @keyframes remonte {
+    0%, 8% { transform: translateX(0); opacity: 0; }
+    12% { opacity: 1; }
+    75% { transform: translateX(var(--trajet)); opacity: 1; }
+    85%, 100% { transform: translateX(var(--trajet)); opacity: 0; }
+  }
+  @keyframes brume { from { opacity: 0.6; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .sonde, .brume { animation: none; }
+    .sonde { opacity: 0; }
+  }
+</style>
