@@ -99,8 +99,8 @@
   slug: { fr: champs-particules, en: fields-particles }
   titre: { fr: "Champs et particules", en: "Fields and particles" }
   description:
-    fr: "Les particules vues comme des vibrations de champs, et le Modèle standard."
-    en: "Particles seen as ripples in fields, and the Standard Model."
+    fr: "Les particules et les forces qui les relient : quarks, électrons, lumière, Higgs et antimatière."
+    en: "Particles and the forces that link them: quarks, electrons, light, the Higgs and antimatter."
   prevues:
     - { id: theorie-quantique-champs, titre: { fr: "La théorie quantique des champs", en: "Quantum field theory" } }
     - { id: qed, titre: { fr: "L’électrodynamique quantique (QED)", en: "Quantum electrodynamics (QED)" } }

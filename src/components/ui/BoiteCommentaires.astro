@@ -17,7 +17,7 @@ const id = (s: string) => `${s}-${l}`;
 <div class="fb-box" data-l={l}>
   <form class="fb-form" novalidate>
     <fieldset class="fb-stars">
-      <legend>{fr ? 'Votre note' : 'Your rating'} <span aria-hidden="true">*</span></legend>
+      <legend>{fr ? 'Ta note' : 'Your rating'} <span aria-hidden="true">*</span></legend>
       <div class="fb-stars-row">
         {[5, 4, 3, 2, 1].map((n) => (
           <>
@@ -33,7 +33,7 @@ const id = (s: string) => `${s}-${l}`;
     <label class="fb-lbl" for={id('cat')}>{fr ? 'Type de message' : 'Message type'}</label>
     <select id={id('cat')} name="category">{cats.map(([v, t]) => <option value={v}>{t}</option>)}</select>
     <p class="fb-about" hidden>{fr ? 'À propos de :' : 'About:'} <a href="#"></a></p>
-    <label class="fb-lbl" for={id('text')}>{fr ? 'Votre message' : 'Your message'} <span aria-hidden="true">*</span></label>
+    <label class="fb-lbl" for={id('text')}>{fr ? 'Ton message' : 'Your message'} <span aria-hidden="true">*</span></label>
     <textarea id={id('text')} name="text" rows="5" maxlength="1500" required aria-describedby={id('count')}></textarea>
     <small class="fb-petit fb-count" id={id('count')}>0 / 1500</small>
     <label class="fb-lbl" for={id('name')}>{fr ? 'Pseudo (facultatif)' : 'Nickname (optional)'}</label>
@@ -41,7 +41,7 @@ const id = (s: string) => `${s}-${l}`;
     <div class="fb-hp" aria-hidden="true"><label for={id('web')}>Site web</label><input id={id('web')} name="website" type="text" tabindex="-1" autocomplete="off" /></div>
     <p class="fb-privacy">
       {fr
-        ? '🔒 N’écrivez ni votre nom complet, ni votre adresse, ni votre e-mail, ni le nom de votre école. Les messages sont publiés automatiquement, sauf s’ils contiennent un lien, une adresse e-mail, un numéro de téléphone ou un gros mot.'
+        ? '🔒 N’écris ni ton nom complet, ni ton adresse, ni ton e-mail, ni le nom de ton école. Les messages sont publiés automatiquement, sauf s’ils contiennent un lien, une adresse e-mail, un numéro de téléphone ou un gros mot.'
         : '🔒 Do not write your full name, address, e-mail or school name. Messages are published automatically, unless they contain a link, an e-mail address, a phone number or a swear word.'}
     </p>
     <button class="fb-send" type="submit">{fr ? 'Envoyer mon commentaire' : 'Send my comment'}</button>
@@ -56,7 +56,7 @@ const id = (s: string) => `${s}-${l}`;
 
 <script>
   const TXT = {
-    fr: { loading: 'Chargement des commentaires…', loadErr: 'Les commentaires n’ont pas pu être chargés. Réessayez plus tard.', cats: { avis: 'Avis', idee: 'Idée', probleme: 'Problème', erreur: 'Erreur signalée' } as Record<string, string>, anon: 'Anonyme', none: 'Aucun commentaire publié pour l’instant : soyez le premier !', off: 'Les commentaires seront bientôt ouverts sur ce site.', avg: (a: number, n: number) => `${a.toLocaleString('fr')} / 5 sur ${n} avis`, sending: 'Envoi…', ok: 'Merci ! Votre commentaire est publié.', held: (r: string) => `Merci ! Votre message n’est pas publié car il contient : ${r}. Vous pouvez le réécrire sans.`, rs: { lien: 'un lien', 'e-mail': 'une adresse e-mail', 'numéro de téléphone': 'un numéro de téléphone', 'langage inapproprié': 'un mot inapproprié' } as Record<string, string>, report: 'Signaler', reportQ: 'Signaler ce commentaire comme inapproprié ? Il sera masqué s’il est signalé par plusieurs personnes.', reported: 'Signalé, merci.', needStar: 'Choisissez une note de 1 à 5 étoiles.', needText: 'Écrivez au moins quelques mots.', err: 'L’envoi a échoué, réessayez plus tard.', about: 'À propos de' },
+    fr: { loading: 'Chargement des commentaires…', loadErr: 'Les commentaires n’ont pas pu être chargés. Réessaie plus tard.', cats: { avis: 'Avis', idee: 'Idée', probleme: 'Problème', erreur: 'Erreur signalée' } as Record<string, string>, anon: 'Anonyme', none: 'Aucun commentaire publié pour l’instant : sois le premier !', off: 'Les commentaires seront bientôt ouverts sur ce site.', avg: (a: number, n: number) => `${a.toLocaleString('fr')} / 5 sur ${n} avis`, sending: 'Envoi…', ok: 'Merci ! Ton commentaire est publié.', held: (r: string) => `Merci ! Ton message n’est pas publié car il contient : ${r}. Tu peux le réécrire sans.`, rs: { lien: 'un lien', 'e-mail': 'une adresse e-mail', 'numéro de téléphone': 'un numéro de téléphone', 'langage inapproprié': 'un mot inapproprié' } as Record<string, string>, report: 'Signaler', reportQ: 'Signaler ce commentaire comme inapproprié ? Il sera masqué s’il est signalé par plusieurs personnes.', reported: 'Signalé, merci.', needStar: 'Choisis une note de 1 à 5 étoiles.', needText: 'Écrivez au moins quelques mots.', err: 'L’envoi a échoué, réessaie plus tard.', about: 'À propos de' },
     en: { loading: 'Loading comments…', loadErr: 'Comments could not be loaded. Please try again later.', cats: { avis: 'Feedback', idee: 'Idea', probleme: 'Problem', erreur: 'Reported error' } as Record<string, string>, anon: 'Anonymous', none: 'No comments published yet: be the first!', off: 'Comments will open soon on this site.', avg: (a: number, n: number) => `${a.toLocaleString('en')} / 5 from ${n} review${n > 1 ? 's' : ''}`, sending: 'Sending…', ok: 'Thank you! Your comment is published.', held: (r: string) => `Thank you! Your message is not published because it contains: ${r}. You can rewrite it without.`, rs: { lien: 'a link', 'e-mail': 'an e-mail address', 'numéro de téléphone': 'a phone number', 'langage inapproprié': 'inappropriate language' } as Record<string, string>, report: 'Report', reportQ: 'Report this comment as inappropriate? It will be hidden if several people report it.', reported: 'Reported, thank you.', needStar: 'Choose a rating from 1 to 5 stars.', needText: 'Please write a few words.', err: 'Sending failed, please try again later.', about: 'About' },
   };
   const qs = new URLSearchParams(location.search);
