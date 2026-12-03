@@ -97,6 +97,8 @@ const experiencesCles = defineCollection({
   loader: file('src/content/experiences-cles.yaml'),
   schema: z.object({
     annee: z.number().int(),
+    /** Expérience de pensée (imaginée, pas réalisée telle quelle). */
+    pensee: z.boolean().default(false),
     date: texteFrEn,
     nom: texteFrEn,
     qui: texteOuFrEn,

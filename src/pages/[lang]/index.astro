@@ -24,9 +24,25 @@ const intro = {
 // Trois simulations mises en avant (les autres sont sur la page Simulations).
 const aEssayer = ['fentes-young', 'intrication', 'effet-tunnel'].map((id) => simulationParId(id)!).filter(Boolean);
 const premierePhrase = (s: string) => s.split(/(?<=[.!?])\s/)[0];
+// Les sujets les plus connus, accessibles en un clic depuis l'accueil.
+const incontournables = [
+  { id: 'chat-schrodinger', type: 'pensee' },
+  { id: 'fentes-young', type: 'experience' },
+  { id: 'intrication', type: 'phenomene' },
+  { id: 'epr', type: 'pensee' },
+  { id: 'inegalites-bell', type: 'experience' },
+  { id: 'effet-observateur', type: 'phenomene' },
+  { id: 'heisenberg', type: 'principe' },
+  { id: 'mur-planck', type: 'enigme' },
+] as const;
+const cartesIncontournables = incontournables
+  .map((c) => ({ ...c, f: fiches.get(c.id) }))
+  .filter((c) => c.f)
+  .map((c) => ({ ...c, href: urlFiche(lang, c.f!, sections), titre: c.f!.data.titre }));
 const raccourcis = [
   { href: urlPageRessource(lang, 'glossaire', sections)!, texte: t.glossaire },
   { href: urlPageRessource(lang, 'frise', sections)!, texte: t.frise },
+  { href: urlPageRessource(lang, 'experiences-cles', sections)!, texte: t.experiencesCles },
   { href: urlQuiz(lang), texte: t.quiz },
   { href: urlNouveautes(lang), texte: t.nouveautes },
 ];
@@ -72,6 +88,23 @@ const jsonLd = {
       </a>
     </div>
     <div class="pl-4"><Parcours lang={lang} /></div>
+  </section>
+
+  <section aria-labelledby="titre-incontournables" class="mx-auto max-w-5xl px-5 py-12">
+    <div class="mb-6 flex flex-wrap items-baseline justify-between gap-3">
+      <h2 id="titre-incontournables" class="text-3xl font-bold text-white">{t.incontournables}</h2>
+      <a href={urlPageRessource(lang, 'experiences-cles', sections)} class="text-etoile">{t.toutesExperiences} →</a>
+    </div>
+    <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {cartesIncontournables.map((c) => (
+        <li>
+          <a href={c.href} class="group block h-full rounded-xl border border-ligne bg-nuit-2/80 px-4 py-3 no-underline hover:border-doux">
+            <span class="text-xs font-bold tracking-wide text-doux uppercase">{t.typesIncontournables[c.type]}</span>
+            <span class="mt-0.5 block font-bold text-texte group-hover:text-white">{c.titre}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
   </section>
 
   <section aria-labelledby="titre-essayer" class="mx-auto max-w-5xl px-5 py-12">

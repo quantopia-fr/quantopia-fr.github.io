@@ -10,16 +10,20 @@ const { lang } = Astro.props;
 const t = {
   fr: {
     titre: 'Les expériences clés',
-    intro: 'Les expériences qui ont construit la physique quantique. Pour chacune : la question posée, ce qu’on a observé, et les fiches qui la racontent en détail avec leurs sources.',
+    intro: 'Les expériences qui ont construit la physique quantique, et les grandes expériences de pensée (imaginées, jamais réalisées telles quelles). Pour chacune : la question posée, ce qu’on a observé ou montré, et les fiches qui la racontent en détail avec leurs sources.',
+    pensee: 'Expérience de pensée',
     question: 'La question',
     resultat: 'Ce qu’on a vu',
+    resultatPensee: 'Ce qu’elle montre',
     lire: 'Pour en savoir plus :',
   },
   en: {
     titre: 'Key experiments',
-    intro: 'The experiments that built quantum physics. For each one: the question asked, what was observed, and the pages that tell the story in detail with their sources.',
+    intro: 'The experiments that built quantum physics, and the great thought experiments (imagined, never carried out as such). For each one: the question asked, what was observed or shown, and the pages that tell the story in detail with their sources.',
+    pensee: 'Thought experiment',
     question: 'The question',
     resultat: 'What was seen',
+    resultatPensee: 'What it shows',
     lire: 'Find out more:',
   },
 }[lang];
@@ -32,12 +36,15 @@ const liens = await Promise.all(experiences.map((e) => liensVers(lang, e.fiches,
   <ol class="mt-10 space-y-8">
     {experiences.map((e, i) => (
       <li class="rounded-2xl border border-ligne bg-ardoise-2 p-6" style="border-left:4px solid var(--accent)">
-        <p class="text-sm font-bold tracking-wide uppercase" style="color:var(--accent)">{e.date[lang]}</p>
+        <p class="text-sm font-bold tracking-wide uppercase" style="color:var(--accent)">
+          {e.date[lang]}
+          {e.pensee && <span class="ml-2 rounded-full border border-ligne px-2 py-0.5 text-xs font-normal tracking-normal text-doux normal-case">{t.pensee}</span>}
+        </p>
         <h2 class="mt-1 text-2xl font-bold text-white">{e.nom[lang]}</h2>
         <p class="text-base text-doux">{typeof e.qui === 'string' ? e.qui : e.qui[lang]}</p>
         <dl class="mt-4 space-y-3">
           <div><dt class="text-sm font-bold text-doux">{t.question}</dt><dd class="mt-0.5">{e.question[lang]}</dd></div>
-          <div><dt class="text-sm font-bold text-doux">{t.resultat}</dt><dd class="mt-0.5">{e.resultat[lang]}</dd></div>
+          <div><dt class="text-sm font-bold text-doux">{e.pensee ? t.resultatPensee : t.resultat}</dt><dd class="mt-0.5">{e.resultat[lang]}</dd></div>
         </dl>
         <p class="mt-4 text-base">
           {t.lire} {liens[i].map((l, j) => (<>{j > 0 && ' · '}<a href={l.href}>{l.titre}</a></>))}

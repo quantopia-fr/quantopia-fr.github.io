@@ -71,6 +71,28 @@
     fr: "Deux niveaux d’énergie de l’hydrogène qui devaient être identiques sont légèrement décalés : un effet des fluctuations du vide, expliqué par l’électrodynamique quantique."
     en: "Two energy levels of hydrogen that should have been identical are slightly shifted: an effect of vacuum fluctuations, explained by quantum electrodynamics."
   fiches: [qed, theorie-quantique-champs]
+- id: epr-pensee
+  annee: 1935
+  pensee: true
+  date: { fr: "1935", en: "1935" }
+  nom: { fr: "Le paradoxe EPR", en: "The EPR paradox" }
+  qui: "Albert Einstein, Boris Podolsky, Nathan Rosen"
+  question: { fr: "La physique quantique décrit-elle complètement la réalité ?", en: "Does quantum physics give a complete description of reality?" }
+  resultat:
+    fr: "Une expérience imaginée, pas réalisée en 1935 : deux particules liées (intriquées) semblent s’influencer à distance. Einstein en concluait qu’il manquait quelque chose à la théorie. Les tests de Bell, à partir de 1972, ont tranché contre ses « instructions cachées » locales."
+    en: "An imagined experiment, not carried out in 1935: two linked (entangled) particles seem to influence each other at a distance. Einstein concluded that something was missing from the theory. Bell tests, from 1972 onwards, settled the question against his local “hidden instructions”."
+  fiches: [epr, intrication, inegalites-bell]
+- id: chat-pensee
+  annee: 1935
+  pensee: true
+  date: { fr: "1935", en: "1935" }
+  nom: { fr: "Le chat de Schrödinger", en: "Schrödinger’s cat" }
+  qui: "Erwin Schrödinger"
+  question: { fr: "Peut-on appliquer la superposition à un objet de notre taille ?", en: "Can superposition be applied to an object of our size?" }
+  resultat:
+    fr: "Une expérience imaginée, jamais réalisée avec un chat : un chat enfermé avec un atome radioactif serait « mort et vivant » tant qu’on n’ouvre pas la boîte. Schrödinger voulait montrer que c’est absurde. La décohérence explique aujourd’hui pourquoi on ne voit pas de superpositions à notre échelle."
+    en: "An imagined experiment, never carried out with a cat: a cat shut in with a radioactive atom would be “dead and alive” until the box is opened. Schrödinger wanted to show this is absurd. Decoherence now explains why we do not see superpositions at our scale."
+  fiches: [chat-schrodinger, superposition, decoherence]
 - id: aspect
   annee: 1982
   date: { fr: "1982", en: "1982" }
