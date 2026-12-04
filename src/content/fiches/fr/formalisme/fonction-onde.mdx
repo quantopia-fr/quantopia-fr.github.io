@@ -5,7 +5,7 @@ slug: fonction-onde
 section: formalisme
 ordre: 1
 titre: "La fonction d’onde ψ"
-enUnePhrase: "La fonction d’onde est la carte de toutes les probabilités : elle dit, pour chaque endroit, quelle chance on a d’y trouver une particule."
+enUnePhrase: "La fonction d’onde est une carte des chances : pour chaque endroit, elle dit quelle chance on a d’y trouver une particule."
 statut: demontre
 schema: carte-probabilites
 voisines: [superposition, schrodinger, dualite-onde-corpuscule, effondrement, heisenberg, atome]
@@ -31,34 +31,36 @@ derniereVerification: 2026-12-04
 
 <Simple>
 
-Pense à une carte météo de la pluie. Elle ne dit pas « il pleuvra ici ». Elle dit : « ici, 70 % de chances de pluie ; là-bas, 10 % ». Puis la journée arrive, et il ne se passe qu’une seule chose : il pleut, ou pas.
+**Une carte des chances.** Pense à la carte météo de la pluie. Elle ne dit pas « il pleuvra ici ». Elle dit : « ici, 70 % de chances de pluie ; là-bas, 10 % ». Puis la journée arrive. Et il ne se passe qu’une seule chose : il pleut, ou il ne pleut pas.
 
-En physique quantique, on ne peut pas dire où est exactement un électron avant de le chercher. Mais on peut dessiner une carte qui donne, **pour chaque endroit, la chance de l’y trouver**. Cette carte s’appelle la **fonction d’onde**, et on la note avec la lettre grecque **ψ** (on dit « psi »).
+**Pour un électron, c’est pareil.** Avant de chercher un électron, on ne peut pas dire exactement où il est. Mais on peut dessiner une carte. Pour chaque endroit, elle donne la chance d’y trouver l’électron. Cette carte s’appelle la **fonction d’onde**. On la note avec la lettre grecque **ψ**, qu’on prononce « psi ».
 
-Quand on cherche l’électron, on le trouve à un seul endroit. Si on recommence des milliers de fois avec des électrons préparés pareil, les endroits trouvés finissent par dessiner la carte.
+**Quand on cherche, on trouve l’électron entier, à un seul endroit.** Pas un morceau d’électron, pas un électron étalé. La carte ne dit pas où il sera. Elle dit seulement où il a beaucoup de chances d’être.
+
+**Comment vérifier la carte ?** Comme pour la météo : en recommençant beaucoup de fois. On prépare des milliers d’électrons exactement de la même façon, et on cherche chacun d’eux. Chaque électron est trouvé à un seul endroit. Mais tous ensemble, les endroits trouvés dessinent la carte : beaucoup de points là où la chance est grande, peu là où elle est petite.
 
 </Simple>
 
 <Vraiment>
 
-La carte météo a une limite : elle décrit seulement ce qu’on ignore. La fonction d’onde est plus étrange que ça.
+**La carte météo ne suffit pas.** Une carte météo décrit seulement ce qu’on ignore : la pluie tombera ou non, que la carte existe ou pas. La carte de la fonction d’onde est plus étrange. Pour le comprendre, il faut regarder ce qu’il y a vraiment dessus.
 
-En chaque endroit, ψ n’est pas un simple pourcentage. C’est plutôt une **petite flèche**, comme l’aiguille d’une horloge, qui a une longueur et une direction. On obtient la chance de trouver la particule en prenant **la longueur de la flèche, au carré**. C’est la <Terme id="regle-born">règle de Born</Terme>, proposée par Max Born en 1926.
+**En chaque endroit, une petite aiguille.** Sur la carte météo, en chaque endroit, il y a un pourcentage. Sur la carte de ψ, il y a plutôt une **petite aiguille**, comme celle d’une horloge. Elle a une longueur et une direction. La chance de trouver l’électron à cet endroit ne dépend que de la longueur de l’aiguille, multipliée par elle-même. Une aiguille deux fois plus longue donne quatre fois plus de chances. C’est la <Terme id="regle-born">règle de Born</Terme>, proposée par Max Born en 1926.
 
-Pourquoi des flèches ? Parce que, quand une particule a deux chemins possibles, on additionne les flèches des deux chemins :
+**Pourquoi des aiguilles ?** Parce que des aiguilles peuvent s’annuler. Quand un électron a deux chemins possibles pour arriver au même endroit, on met bout à bout les aiguilles des deux chemins :
 
 - si elles pointent dans le même sens, elles s’ajoutent : beaucoup de chances ;
-- si elles pointent en sens opposés, elles **s’annulent** : aucune chance, alors que chaque chemin seul était possible.
+- si elles pointent en sens opposés, elles **s’annulent** : aucune chance. Pourtant, chaque chemin, tout seul, était possible.
 
-C’est cela qui crée les bandes des <Lien id="fentes-young">fentes de Young</Lien>. Une simple carte de « ce qu’on ignore » ne pourrait jamais faire ça : des chances ordinaires ne s’annulent pas entre elles.
+Sur une carte météo, ce serait absurde : deux nuages ne peuvent pas « s’annuler » et faire tomber la chance de pluie à zéro. Des chances ordinaires s’ajoutent toujours. Ces annulations s’appellent des <Terme id="interference">interférences</Terme>. Ce sont elles qui dessinent les bandes des <Lien id="fentes-young">fentes de Young</Lien>.
 
-Ce que fait ψ :
+**Ce que fait la carte.**
 
-- **elle évolue de façon parfaitement prévisible**, selon une équation trouvée par Erwin Schrödinger en 1926. Les flèches tournent et la carte se déforme, sans aucun hasard ;
-- **le hasard n’apparaît qu’au moment de la mesure** : ψ donne les chances, mais pas le résultat d’une mesure particulière ;
-- **elle donne les chances de tous les résultats possibles**, pour n’importe quelle mesure : la position, mais aussi la vitesse ou l’énergie. Avec la physique quantique telle qu’on l’utilise, on ne peut pas prévoir mieux que ces chances. Existe-t-il, « en dessous », des détails qui fixeraient chaque résultat ? C’est une autre question, encore discutée (voir <Lien id="variables-cachees">variables cachées</Lien>).
+- **Elle change avec le temps de façon parfaitement prévisible**, selon une équation trouvée par Erwin Schrödinger en 1926. Les aiguilles tournent et la carte se déforme, sans aucun hasard.
+- **Le hasard n’arrive qu’au moment de la mesure.** La carte donne les chances. Elle ne donne pas le résultat d’une mesure précise.
+- **Elle sert pour toutes les mesures** : où est l’électron, mais aussi à quelle vitesse il va, ou quelle énergie il a. La physique quantique, telle qu’on l’utilise, ne prévoit rien de mieux que ces chances. Existe-t-il, « en dessous », des détails cachés qui fixeraient chaque résultat ? C’est une autre question, encore discutée (voir <Lien id="variables-cachees">variables cachées</Lien>).
 
-Dans la simulation en haut de la page, la particule est enfermée dans une boîte. La courbe blanche montre ψ, qui ondule sans cesse. La zone colorée montre la carte des chances, |ψ|².
+Dans la simulation en haut de la page, une particule est enfermée dans une boîte. La courbe blanche montre la fonction d’onde, qui ondule sans cesse. La zone colorée montre la carte des chances.
 
 <Statut type="interprete">
 
@@ -70,7 +72,7 @@ Dans la simulation en haut de la page, la particule est enfermée dans une boît
 
 <Experience>
 
-**Les points qui dessinent la carte.** En 1989, l’équipe d’Akira Tonomura (Hitachi, Japon) envoie des électrons un par un à travers un dispositif à deux chemins. Chaque électron laisse **un seul point** sur l’écran : on ne voit jamais un électron « étalé ». Mais après des milliers de points, la figure obtenue est exactement celle que donne le calcul de |ψ|².
+**Les points qui dessinent la carte.** En 1989, l’équipe d’Akira Tonomura (Hitachi, Japon) envoie des électrons un par un à travers un dispositif à deux chemins. Chaque électron laisse **un seul point** sur l’écran : on ne voit jamais un électron « étalé ». Mais après des milliers de points, la figure obtenue est exactement celle que prédit la carte de la fonction d’onde.
 
 **Les couleurs des atomes.** En 1926, Schrödinger applique son équation à l’atome d’hydrogène. Les énergies permises qu’il en tire correspondent aux couleurs de lumière que l’hydrogène émet, mesurées depuis des décennies (de toutes petites corrections seront expliquées plus tard par la relativité). Depuis, la fonction d’onde est utilisée dans tous les calculs de physique atomique et de chimie, avec un succès constant.
 

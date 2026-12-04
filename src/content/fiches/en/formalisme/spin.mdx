@@ -5,7 +5,7 @@ slug: spin
 section: formalisme
 ordre: 5
 titre: "Spin"
-enUnePhrase: "Each electron is like a tiny magnet; measured along one direction, it only ever gives two answers: “up” or “down”."
+enUnePhrase: "Every electron is a tiny magnet. Sent between two big magnets, it only ever goes two ways: up or down, never in between."
 statut: demontre
 schema: spin-disques
 voisines: [quantification, pauli, superposition, intrication, irm, bra-ket]
@@ -36,31 +36,43 @@ derniereVerification: 2026-12-04
 
 <Simple>
 
-Imagine a tiny compass needle hidden inside every electron. It is called **spin**.
+**An electron is a tiny magnet.** Not a piece of an electron: the whole electron. All electrons are like this, just as they all have an electric charge. This property is called **spin**.
 
-With a real compass, the needle can point in any direction. With spin, something very strange happens: **whatever direction you measure it along, you only ever get two answers**: “up” or “down”. Never anything in between.
+Careful: the electron *is* not a spin. It *has* a spin, just as it *has* an electric charge. The electron is the particle. Spin is one of its properties: the one that makes it a tiny magnet.
 
-And if you measure it along another direction, say left or right, you again get one of two answers, at random.
+**The magnetic marbles experiment.** Imagine you throw magnetic marbles, one at a time, down a corridor lined with two big magnets. Each marble has its little magnet turned any which way, at random. As it goes past, the big magnet pulls it a little up or a little down, depending on which way its little magnet points. At the end of the corridor, the marbles land at every height: right at the top, right at the bottom, and everywhere in between.
 
-Spin is what makes magnets magnetic. It is also used in hospitals: MRI scanners use the spin of the hydrogen nuclei in our bodies to see inside.
+**With electrons, surprise!** Do the same thing with electrons. They land in only **two places**: right at the top, or right at the bottom. Never in between. What goes up or down is the whole electron: the big magnet pushes it. It is as if its little magnet could only point two ways. These are called “spin up” and “spin down”.
+
+**Why the word “spin”?** The first physicists pictured the electron as a little ball spinning on itself, like a top: a spinning electric ball becomes a magnet. That is why it is often drawn as a spinning disc. But this is only a picture. In reality, nothing spins.
+
+Spin is everywhere. It explains fridge magnets. And in hospitals, MRI scanners use the spin of the hydrogen nuclei in our bodies to see inside.
 
 </Simple>
 
 <Vraiment>
 
-<Terme id="spin">Spin</Terme> is a property of particles, like their mass or charge. It behaves like an “angular momentum” (an amount of rotation) and makes the particle slightly magnetic.
+**What spin is.** <Terme id="spin">Spin</Terme> is a property of each particle, like its mass or charge. It makes the particle a tiny magnet, pointing one way. It is drawn as an arrow.
 
-**It is not a real rotation.** The word suggests spinning, and the electron was first pictured as a little spinning ball. But this picture fails: to have the measured spin, the surface of an electron that size would have to spin faster than light. And the electron has no measurable size. Spin is a quantum property with no exact equivalent in our world.
+**It is not a real rotation.** The spinning-top picture fails. The electron has no measurable size: there is no “ball” that could spin. And even if it were a ball as small as possible, its surface would have to spin faster than light to produce this magnetism. Spin is a quantum property, with no exact equivalent in our world.
 
-**Only two results.** The electron is said to have spin “one half”. Measured along any axis, it gives only two values, called “up” (↑) and “down” (↓). This is an example of <Lien id="quantification">quantisation</Lien>.
+**Two answers, in any direction.** You can turn the corridor of magnets, for example lay it on its side. The electrons then go left or right. Always two answers, whatever direction you choose. This is an example of <Lien id="quantification">quantisation</Lien>: the result can only take certain values. For this reason, the electron is said to have spin “one half”.
 
-**The randomness of directions.** Take electrons just found “up” along the vertical axis:
+**The arrow gives the chances, not the result.** An electron’s arrow shows the direction in which the result is certain:
 
-- measured vertically again, they always give “up”;
-- measured along the horizontal axis, they give “left” or “right”, half and half, at random;
-- and measured vertically again after that, they give “up” or “down” at random: the horizontal measurement has wiped out the vertical information.
+- if it points up, the electron comes out at the top, for sure;
+- if it points down, it comes out at the bottom;
+- if it is tilted, it still comes out at the top **or** at the bottom, at random. The more it tilts towards the top, the better its chance of coming out at the top. Lying flat: one chance in two.
 
-An “up” spin is an equal <Lien id="superposition">superposition</Lien> of “left” and “right”. Spin is thus the simplest example of a two-state quantum system, the same as the <Terme id="qubit">qubit</Terme> of <Lien id="ordinateur-quantique">quantum computers</Lien>.
+After it has gone through, the arrow points the way of the result obtained.
+
+**One measurement wipes out another.** Take electrons that have just come out “at the top” of a vertical corridor:
+
+- in a second vertical corridor, they all come out at the top;
+- in a horizontal corridor, half come out on the left, half on the right, at random;
+- and if they are then put back into a vertical corridor, they come out at the top or the bottom, at random: the horizontal measurement has wiped out the vertical result.
+
+An “up” spin is an equal <Lien id="superposition">superposition</Lien> of “left” and “right”. Spin is thus the simplest example of a quantum system with two answers, the same as the <Terme id="qubit">qubit</Terme> of <Lien id="ordinateur-quantique">quantum computers</Lien>.
 
 **Many particles have spin.** Electrons, protons, neutrons and quarks have spin one half. The photon has spin 1. The Higgs boson has spin 0. Spin decides whether a particle obeys the <Lien id="pauli">Pauli exclusion principle</Lien>.
 
@@ -70,7 +82,7 @@ An “up” spin is an equal <Lien id="superposition">superposition</Lien> of �
 
 <Experience>
 
-**1922: two spots instead of a smear.** Otto Stern and Walther Gerlach sent silver atoms between the poles of a specially shaped magnet, which deflects each atom according to the orientation of its tiny inner magnet. An ordinary compass could point any way: a continuous smear was expected. They saw **two sharp spots**. You can redo this experiment in the spin simulation, using the button under the diagram at the top of the page.
+**1922: two spots instead of a smear.** Otto Stern and Walther Gerlach did exactly the marbles experiment, with silver atoms. Why atoms, and not electrons on their own? Because a lone electron, which has an electric charge, would be pushed around too much by the magnet because of that charge: the effect of spin would be drowned out. A silver atom has no charge, and its magnetism comes from just one of its electrons. A continuous smear was expected. They saw **two sharp spots**. You can redo this experiment in the spin simulation, using the button under the diagram at the top of the page.
 
 **1925–1927: understanding it is spin.** In 1925, George Uhlenbeck and Samuel Goudsmit proposed that the electron has spin, to explain details of atomic spectra. In 1927, Thomas Phipps and John Taylor repeated the Stern–Gerlach experiment with hydrogen atoms, whose single electron has no other source of magnetism: still two spots. It really is the electron’s spin.
 

@@ -9,15 +9,15 @@ import { simulationParId } from '../../simulations/registre';
 const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
 const t = {
   fr: {
-    titre: 'Des spins dans toutes les directions',
+    titre: 'Des électrons, minuscules aimants',
     legende:
-      'Cinq particules, dessinées comme de petits disques qui tournent autour de leur flèche. Chaque flèche pointe dans une direction différente. Attention : c’est une image. Le spin n’est pas une vraie rotation : il se comporte comme un petit aimant. Et quand un aimant le mesure, il ne donne que deux réponses, haut ou bas.',
+      'Cinq électrons. Chacun est un minuscule aimant : sa flèche montre dans quel sens il pointe, ici dans cinq directions différentes. On les dessine comme de petits disques qui tournent, mais c’est seulement une image : en vrai, rien ne tourne. Et quand un gros aimant mesure leur spin, il ne donne que deux réponses, haut ou bas.',
     essayer: 'Essayer la simulation du spin',
   },
   en: {
-    titre: 'Spins in every direction',
+    titre: 'Electrons, tiny magnets',
     legende:
-      'Five particles, drawn as small discs spinning around their arrow. Each arrow points in a different direction. Careful: this is a picture. Spin is not a real rotation: it behaves like a tiny magnet. And when a magnet measures it, it only ever gives two answers, up or down.',
+      'Five electrons. Each one is a tiny magnet: its arrow shows which way it points, here in five different directions. They are drawn as small spinning discs, but this is only a picture: in reality, nothing spins. And when a big magnet measures their spin, it only ever gives two answers, up or down.',
     essayer: 'Try the spin simulation',
   },
 }[lang];

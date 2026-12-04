@@ -5,7 +5,7 @@ slug: wave-function
 section: formalisme
 ordre: 1
 titre: "The wave function ψ"
-enUnePhrase: "The wave function is the map of all probabilities: for each place, it tells you the chance of finding a particle there."
+enUnePhrase: "The wave function is a map of chances: for each place, it tells you the chance of finding a particle there."
 statut: demontre
 schema: carte-probabilites
 voisines: [superposition, schrodinger, dualite-onde-corpuscule, effondrement, heisenberg, atome]
@@ -31,34 +31,36 @@ derniereVerification: 2026-12-04
 
 <Simple>
 
-Think of a rain forecast map. It doesn’t say “it will rain here”. It says: “here, 70% chance of rain; over there, 10%”. Then the day comes, and only one thing happens: it rains, or it doesn’t.
+**A map of chances.** Think of a rain forecast map. It doesn’t say “it will rain here”. It says: “here, 70% chance of rain; over there, 10%”. Then the day comes. And only one thing happens: it rains, or it doesn’t.
 
-In quantum physics, you cannot say exactly where an electron is before you look for it. But you can draw a map that gives, **for each place, the chance of finding it there**. This map is called the **wave function**, written with the Greek letter **ψ** (say “psi”).
+**For an electron, it is the same.** Before you look for an electron, you cannot say exactly where it is. But you can draw a map. For each place, it gives the chance of finding the electron there. This map is called the **wave function**. It is written with the Greek letter **ψ**, pronounced “psi”.
 
-When you look for the electron, you find it in just one place. Repeat thousands of times with electrons prepared the same way, and the places you find them end up drawing the map.
+**When you look, you find the whole electron, in one single place.** Not a piece of an electron, not a smeared-out electron. The map does not say where it will be. It only says where it is likely to be.
+
+**How do you check the map?** As with the weather: by repeating many times. You prepare thousands of electrons in exactly the same way, and look for each one. Each electron is found in one single place. But all together, the places found draw the map: lots of dots where the chance is high, few where it is low.
 
 </Simple>
 
 <Vraiment>
 
-The forecast map has a limit: it only describes what we don’t know. The wave function is stranger than that.
+**The weather map is not enough.** A weather map only describes what we don’t know: the rain will fall or not, whether the map exists or not. The map of the wave function is stranger. To understand why, you have to look at what is really on it.
 
-At each place, ψ is not just a percentage. It is more like a **little arrow**, like the hand of a clock, with a length and a direction. You get the chance of finding the particle by taking **the length of the arrow, squared**. This is the <Terme id="regle-born">Born rule</Terme>, proposed by Max Born in 1926.
+**At each place, a little hand.** On the weather map, at each place, there is a percentage. On the map of ψ, there is instead a **little hand**, like the hand of a clock. It has a length and a direction. The chance of finding the electron at that place depends only on the length of the hand, multiplied by itself. A hand twice as long gives four times the chance. This is the <Terme id="regle-born">Born rule</Terme>, proposed by Max Born in 1926.
 
-Why arrows? Because when a particle has two possible paths, you add the arrows of both paths:
+**Why hands?** Because hands can cancel out. When an electron has two possible paths to reach the same place, you put the hands of the two paths end to end:
 
 - if they point the same way, they add up: a big chance;
-- if they point in opposite directions, they **cancel**: no chance at all, even though each path on its own was possible.
+- if they point in opposite directions, they **cancel**: no chance at all. Yet each path, on its own, was possible.
 
-This is what creates the stripes of the <Lien id="fentes-young">double slit</Lien>. A simple map of “what we don’t know” could never do that: ordinary chances never cancel each other out.
+On a weather map, this would be absurd: two clouds cannot “cancel out” and bring the chance of rain down to zero. Ordinary chances always add up. These cancellations are called <Terme id="interference">interference</Terme>. They are what draws the stripes of the <Lien id="fentes-young">double slit</Lien>.
 
-What ψ does:
+**What the map does.**
 
-- **it changes in a perfectly predictable way**, following an equation found by Erwin Schrödinger in 1926. The arrows turn and the map changes shape, with no randomness at all;
-- **randomness only appears at measurement**: ψ gives the chances, but not the result of any particular measurement;
-- **it gives the chances of every possible result**, for any measurement: position, but also speed or energy. With quantum physics as it is used today, nothing can be predicted better than these chances. Are there hidden details “underneath” that would fix each result? That is a separate question, still debated (see <Lien id="variables-cachees">hidden variables</Lien>).
+- **It changes over time in a perfectly predictable way**, following an equation found by Erwin Schrödinger in 1926. The hands turn and the map changes shape, with no randomness at all.
+- **Randomness only comes in at measurement.** The map gives the chances. It does not give the result of any particular measurement.
+- **It works for every measurement**: where the electron is, but also how fast it goes, or how much energy it has. Quantum physics, as it is used today, predicts nothing better than these chances. Are there hidden details “underneath” that would fix each result? That is a separate question, still debated (see <Lien id="variables-cachees">hidden variables</Lien>).
 
-In the simulation at the top of the page, the particle is trapped in a box. The white curve shows ψ, which keeps rippling. The coloured area shows the map of chances, |ψ|².
+In the simulation at the top of the page, a particle is trapped in a box. The white curve shows the wave function, which keeps rippling. The coloured area shows the map of chances.
 
 <Statut type="interprete">
 
@@ -70,7 +72,7 @@ In the simulation at the top of the page, the particle is trapped in a box. The 
 
 <Experience>
 
-**Dots that draw the map.** In 1989, Akira Tonomura’s team (Hitachi, Japan) sent electrons one at a time through a two-path device. Each electron left **a single dot** on the screen: an electron is never seen “spread out”. But after thousands of dots, the pattern is exactly the one given by calculating |ψ|².
+**Dots that draw the map.** In 1989, Akira Tonomura’s team (Hitachi, Japan) sent electrons one at a time through a two-path device. Each electron left **a single dot** on the screen: an electron is never seen “spread out”. But after thousands of dots, the pattern is exactly the one predicted by the map of the wave function.
 
 **The colours of atoms.** In 1926, Schrödinger applied his equation to the hydrogen atom. The allowed energies he derived match the colours of light that hydrogen gives off, measured for decades (tiny corrections were explained later by relativity). Since then, the wave function has been used in every calculation in atomic physics and chemistry, with constant success.
 

@@ -5,7 +5,7 @@ slug: spin
 section: formalisme
 ordre: 5
 titre: "Le spin"
-enUnePhrase: "Chaque électron est comme un minuscule aimant ; mesuré dans une direction, il ne donne jamais que deux réponses : « haut » ou « bas »."
+enUnePhrase: "Chaque électron est un minuscule aimant. Lancé entre deux gros aimants, il ne part que dans deux directions : vers le haut ou vers le bas, jamais entre les deux."
 statut: demontre
 schema: spin-disques
 voisines: [quantification, pauli, superposition, intrication, irm, bra-ket]
@@ -36,31 +36,43 @@ derniereVerification: 2026-12-04
 
 <Simple>
 
-Imagine une toute petite aiguille de boussole, cachée dans chaque électron. On l’appelle le **spin**.
+**Un électron est un minuscule aimant.** Pas un morceau d’électron : l’électron tout entier. Tous les électrons sont comme ça, de la même façon qu’ils ont tous une charge électrique. Cette propriété s’appelle le **spin**.
 
-Avec une vraie boussole, l’aiguille peut pointer dans n’importe quelle direction. Avec le spin, il se passe quelque chose de très étrange. **Quelle que soit la direction dans laquelle on le mesure, on ne trouve que deux réponses** : « vers le haut » ou « vers le bas ». Jamais entre les deux.
+Attention : l’électron n’*est* pas un spin. Il *a* un spin, comme il *a* une charge électrique. L’électron, c’est la particule. Le spin, c’est une de ses propriétés : celle qui en fait un petit aimant.
 
-Et si on le mesure dans une autre direction, par exemple vers la gauche ou vers la droite, on obtient encore l’une des deux réponses, au hasard.
+**L’expérience des billes aimantées.** Imagine que tu lances des billes aimantées, une par une, dans un couloir bordé de deux gros aimants. Chaque bille a son petit aimant tourné dans un sens au hasard. En passant, le gros aimant la tire un peu vers le haut ou un peu vers le bas, selon le sens de son petit aimant. Au bout du couloir, les billes arrivent donc à toutes les hauteurs : tout en haut, tout en bas, et partout entre les deux.
 
-Le spin est à l’origine du magnétisme des aimants. Il sert aussi dans les hôpitaux : les appareils d’IRM utilisent le spin des noyaux d’hydrogène de notre corps pour voir à l’intérieur.
+**Avec des électrons, surprise !** Fais la même chose avec des électrons. Ils n’arrivent qu’à **deux endroits** : tout en haut, ou tout en bas. Jamais entre les deux. Ce qui monte ou descend, c’est l’électron tout entier : le gros aimant le pousse. Tout se passe comme si son petit aimant ne pouvait pointer que dans deux sens. On les appelle « spin haut » et « spin bas ».
+
+**Pourquoi le mot « spin » ?** En anglais, *spin* veut dire « tourner ». Les premiers physiciens imaginaient l’électron comme une petite boule qui tourne sur elle-même, comme une toupie : une boule électrique qui tourne devient un aimant. C’est pour ça qu’on le dessine souvent comme un disque qui tourne. Mais ce n’est qu’une image. En réalité, rien ne tourne.
+
+Le spin est partout. Il explique les aimants du frigo. Et à l’hôpital, les appareils d’IRM utilisent le spin des noyaux d’hydrogène de notre corps pour voir à l’intérieur.
 
 </Simple>
 
 <Vraiment>
 
-Le <Terme id="spin">spin</Terme> est une propriété des particules, comme leur masse ou leur charge. Il se comporte comme un « moment cinétique » (une quantité de rotation) et rend la particule légèrement magnétique.
+**Ce qu’est le spin.** Le <Terme id="spin">spin</Terme> est une propriété de chaque particule, comme sa masse ou sa charge. Il fait de la particule un tout petit aimant, qui a un sens. On le dessine avec une flèche.
 
-**Ce n’est pas une vraie rotation.** Le mot anglais *spin* veut dire « tourner », et l’on a d’abord imaginé l’électron comme une petite boule qui tourne. Mais cette image ne tient pas : pour avoir le spin mesuré, la surface d’un électron de cette taille devrait tourner plus vite que la lumière. Et l’électron n’a pas de taille mesurable. Le spin est une propriété quantique sans équivalent exact dans notre monde.
+**Ce n’est pas une vraie rotation.** L’image de la toupie ne tient pas. L’électron n’a pas de taille mesurable : il n’y a pas de « boule » qui pourrait tourner. Et même si c’était une boule aussi petite que possible, sa surface devrait tourner plus vite que la lumière pour produire ce magnétisme. Le spin est une propriété quantique, sans équivalent exact dans notre monde.
 
-**Deux résultats seulement.** Pour l’électron, on parle de spin « un demi ». Mesuré le long de n’importe quel axe, il ne donne que deux valeurs, appelées « haut » (↑) et « bas » (↓). C’est un exemple de <Lien id="quantification">quantification</Lien>.
+**Deux réponses, dans n’importe quelle direction.** On peut tourner le couloir d’aimants, par exemple le mettre à l’horizontale. Les électrons partent alors à gauche ou à droite. Toujours deux réponses, quelle que soit la direction choisie. C’est un exemple de <Lien id="quantification">quantification</Lien> : le résultat ne peut prendre que certaines valeurs. Pour cette raison, on dit que l’électron a un spin « un demi ».
 
-**Le hasard des directions.** Prends des électrons qu’on vient de trouver « haut » selon l’axe vertical :
+**La flèche donne les chances, pas le résultat.** La flèche d’un électron indique la direction dans laquelle on est sûr du résultat :
 
-- si on les remesure verticalement, ils donnent toujours « haut » ;
-- si on les mesure selon l’axe horizontal, on obtient « gauche » ou « droite », moitié-moitié, au hasard ;
-- et si on les remesure ensuite verticalement, on retrouve « haut » ou « bas » au hasard : la mesure horizontale a effacé l’information verticale.
+- si elle pointe vers le haut, l’électron sort en haut, à coup sûr ;
+- si elle pointe vers le bas, il sort en bas ;
+- si elle penche, il sort quand même en haut **ou** en bas, au hasard. Plus elle penche vers le haut, plus il a de chances de sortir en haut. Couchée à l’horizontale : une chance sur deux.
 
-Un spin « haut » est une <Lien id="superposition">superposition</Lien> égale de « gauche » et « droite ». Le spin est ainsi l’exemple le plus simple d’un système quantique à deux états, le même que le <Terme id="qubit">qubit</Terme> des <Lien id="ordinateur-quantique">ordinateurs quantiques</Lien>.
+Après le passage, la flèche pointe dans le sens du résultat obtenu.
+
+**Une mesure en efface une autre.** Prends des électrons qui viennent de sortir « en haut » d’un couloir vertical :
+
+- dans un deuxième couloir vertical, ils sortent tous en haut ;
+- dans un couloir horizontal, la moitié sort à gauche, l’autre moitié à droite, au hasard ;
+- et si on les remet ensuite dans un couloir vertical, ils sortent en haut ou en bas, au hasard : la mesure horizontale a effacé le résultat vertical.
+
+Un spin « haut » est une <Lien id="superposition">superposition</Lien> à parts égales de « gauche » et « droite ». Le spin est ainsi l’exemple le plus simple d’un système quantique à deux réponses, le même que le <Terme id="qubit">qubit</Terme> des <Lien id="ordinateur-quantique">ordinateurs quantiques</Lien>.
 
 **Beaucoup de particules ont un spin.** Les électrons, les protons, les neutrons et les quarks ont un spin un demi. Le photon a un spin 1. Le boson de Higgs a un spin 0. Le spin décide si une particule obéit au <Lien id="pauli">principe d’exclusion de Pauli</Lien>.
 
@@ -70,7 +82,7 @@ Un spin « haut » est une <Lien id="superposition">superposition</Lien> égale 
 
 <Experience>
 
-**1922 : deux taches au lieu d’une traînée.** Otto Stern et Walther Gerlach envoient des atomes d’argent entre les pôles d’un aimant de forme spéciale, qui dévie chaque atome selon l’orientation de son petit aimant intérieur. Une boussole ordinaire pourrait pointer dans toutes les directions : on attendrait une traînée continue. Ils observent **deux taches nettes**. Tu peux refaire cette expérience dans la simulation du spin, avec le bouton sous le schéma en haut de la page.
+**1922 : deux taches au lieu d’une traînée.** Otto Stern et Walther Gerlach font exactement l’expérience des billes, avec des atomes d’argent. Pourquoi des atomes, et pas des électrons seuls ? Parce qu’un électron seul, qui a une charge électrique, serait trop dévié par l’aimant à cause de cette charge : l’effet du spin serait noyé. Un atome d’argent n’a pas de charge, et son magnétisme vient d’un seul de ses électrons. On attendait une traînée continue. Ils observent **deux taches nettes**. Tu peux refaire cette expérience dans la simulation du spin, avec le bouton sous le schéma en haut de la page.
 
 **1925-1927 : on comprend que c’est le spin.** En 1925, George Uhlenbeck et Samuel Goudsmit proposent que l’électron possède un spin pour expliquer des détails des spectres des atomes. En 1927, Thomas Phipps et John Taylor refont l’expérience de Stern et Gerlach avec des atomes d’hydrogène, dont le seul électron n’a pas d’autre source de magnétisme : on voit encore deux taches. C’est bien le spin de l’électron.
 

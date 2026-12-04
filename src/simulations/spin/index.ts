@@ -54,7 +54,7 @@ export function monter(racine: HTMLElement, lang: 'fr' | 'en') {
   attention.className = 'mb-4 rounded-lg border-2 px-4 py-3 text-base text-texte';
   attention.style.borderColor = couleurs.chaud;
   attention.style.background = '#ffd9a014';
-  attention.innerHTML = `<strong style="color:${couleurs.chaud}">⚠</strong> `;
+  attention.innerHTML = `<strong style="color:${couleurs.chaud}">ℹ</strong> `;
   attention.append(t.attention);
 
   // ── Choix de l'expérience
