@@ -313,6 +313,6 @@
   periode: aujourdhui
   titre: { fr: "Un siècle de mécanique quantique", en: "A century of quantum mechanics" }
   texte:
-    fr: "Le prix Nobel récompense Clarke, Devoret et Martinis pour les effets quantiques dans un circuit électrique. Une horloge atteint une incertitude de 5,5 × 10⁻¹⁹."
-    en: "The Nobel Prize goes to Clarke, Devoret and Martinis for quantum effects in an electric circuit. A clock reaches an uncertainty of 5.5 × 10⁻¹⁹."
+    fr: "Le prix Nobel récompense Clarke, Devoret et Martinis pour les effets quantiques dans un circuit électrique. Une horloge atteint une précision telle qu’elle ne se décalerait pas d’une seconde en plus de 50 milliards d’années."
+    en: "The Nobel Prize goes to Clarke, Devoret and Martinis for quantum effects in an electric circuit. A clock becomes so precise that it would not drift by a second in over 50 billion years."
   fiches: [ordinateur-quantique, horloges-atomiques]

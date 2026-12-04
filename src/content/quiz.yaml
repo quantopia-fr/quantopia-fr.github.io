@@ -354,7 +354,7 @@
     - question: { fr: "Qu’est-ce que le « mur de Planck » ?", en: "What is the “Planck wall”?" }
       choix:
         - { fr: "Un vrai mur au bord de l’Univers", en: "A real wall at the edge of the Universe" }
-        - { fr: "La limite, vers 10⁻⁴³ seconde après le début de l’Univers, où nos lois de la physique cessent de fonctionner", en: "The limit, about 10⁻⁴³ second after the start of the Universe, where our laws of physics stop working" }
+        - { fr: "La limite, un instant incroyablement bref après le début de l’Univers, où nos lois de la physique cessent de fonctionner", en: "The limit, an incredibly brief instant after the start of the Universe, where our laws of physics stop working" }
         - { fr: "La plus petite durée qui puisse exister, prouvée par l’expérience", en: "The shortest possible duration, proven by experiment" }
       bonne: 1
       explication:
@@ -363,7 +363,7 @@
       fiche: mur-planck
     - question: { fr: "Que donne le calcul naïf de l’énergie du vide quantique ?", en: "What does a naive calculation of the quantum vacuum energy give?" }
       choix:
-        - { fr: "Une valeur environ 10¹²⁰ fois plus grande que l’énergie sombre observée", en: "A value about 10¹²⁰ times larger than the observed dark energy" }
+        - { fr: "Une valeur environ « un 1 suivi de 120 zéros » fois plus grande que l’énergie sombre observée", en: "A value about “a 1 followed by 120 zeros” times larger than the observed dark energy" }
         - { fr: "Exactement l’énergie sombre observée", en: "Exactly the observed dark energy" }
         - { fr: "Zéro", en: "Zero" }
       bonne: 0

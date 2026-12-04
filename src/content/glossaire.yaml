@@ -249,8 +249,8 @@
 - id: longueur-planck
   terme: { fr: "longueur de Planck", en: "Planck length" }
   definition:
-    fr: "La plus petite longueur où l’on s’attend à ce que les effets quantiques de la gravité deviennent importants : environ 1,6 × 10⁻³⁵ mètre."
-    en: "The smallest length at which the quantum effects of gravity are expected to become important: about 1.6 × 10⁻³⁵ metres."
+    fr: "La plus petite longueur où l’on s’attend à ce que les effets quantiques de la gravité deviennent importants : environ cinquante milliards de milliards de fois plus petite qu’un proton."
+    en: "The smallest length at which the quantum effects of gravity are expected to become important: about fifty billion billion times smaller than a proton."
   fiche: gravite-quantique
 - id: realisme-local
   terme: { fr: "réalisme local", en: "local realism" }
@@ -369,8 +369,8 @@
 - id: temps-planck
   terme: { fr: "temps de Planck", en: "Planck time" }
   definition:
-    fr: "Environ 5,4 × 10⁻⁴⁴ seconde : la durée formée avec la vitesse de la lumière, la constante de la gravitation et la constante de Planck. En deçà, on s’attend à ce que nos théories actuelles ne suffisent plus."
-    en: "About 5.4 × 10⁻⁴⁴ second: the duration built from the speed of light, the gravitational constant and Planck’s constant. Below it, our current theories are expected to stop being enough."
+    fr: "Une durée incroyablement brève, le temps que met la lumière pour parcourir une longueur de Planck : la durée formée avec la vitesse de la lumière, la constante de la gravitation et la constante de Planck. En deçà, on s’attend à ce que nos théories actuelles ne suffisent plus."
+    en: "An incredibly brief duration, the time light takes to cross one Planck length: the duration built from the speed of light, the gravitational constant and Planck’s constant. Below it, our current theories are expected to stop being enough."
   fiche: mur-planck
 - id: zeptometre
   terme: { fr: "zeptomètre", en: "zeptometre" }
