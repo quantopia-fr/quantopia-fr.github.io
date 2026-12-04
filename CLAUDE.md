@@ -106,7 +106,7 @@ Parcours débutant : atomes → masse/Higgs → onde et particule → ψ → sup
 Simulations : fentes de Young, avec/sans observateur, superposition/mesure, intrication, effet tunnel,
 Heisenberg, jeu « Bell vs variables cachées », zoom pomme → atome → noyau.
 Ajoutées ensuite : détecteur de chemin plus ou moins fiable (effet observateur, V² + D² = 1), décohérence par un gaz,
-paquet d’onde libre réglable (Schrödinger exact). Moteur commun des figures à deux fentes : `src/simulations/franges.ts`.
+paquet d’onde libre réglable (Schrödinger exact), spin (aimant de Stern-Gerlach, mode « deux axes », sphère de Bloch repliée ; P(↑) = cos²(θ/2)). Moteur commun des figures à deux fentes : `src/simulations/franges.ts`.
 
 ## Livraison par étapes (valider avec l'utilisateur entre chaque)
 

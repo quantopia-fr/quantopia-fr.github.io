@@ -1,0 +1,79 @@
+---
+/** Schéma animé léger : des particules dessinées comme de petits disques qui tournent autour de leur flèche
+ *  (l'axe du spin), dans plusieurs directions. Image pédagogique : le spin n'est pas une vraie rotation
+ *  (rappelé dans la légende). Suivi d'un lien vers la simulation interactive du spin.
+ *  Animations CSS : arrêtées sous prefers-reduced-motion, bouton pause fourni par FigureSchema. */
+import FigureSchema from './FigureSchema.astro';
+import { estLangue } from '../../i18n/ui';
+import { simulationParId } from '../../simulations/registre';
+const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
+const t = {
+  fr: {
+    titre: 'Des spins dans toutes les directions',
+    legende:
+      'Cinq particules, dessinées comme de petits disques qui tournent autour de leur flèche. Chaque flèche pointe dans une direction différente. Attention : c’est une image. Le spin n’est pas une vraie rotation : il se comporte comme un petit aimant. Et quand un aimant le mesure, il ne donne que deux réponses, haut ou bas.',
+    essayer: 'Essayer la simulation du spin',
+  },
+  en: {
+    titre: 'Spins in every direction',
+    legende:
+      'Five particles, drawn as small discs spinning around their arrow. Each arrow points in a different direction. Careful: this is a picture. Spin is not a real rotation: it behaves like a tiny magnet. And when a magnet measures it, it only ever gives two answers, up or down.',
+    essayer: 'Try the spin simulation',
+  },
+}[lang];
+const sim = simulationParId('spin')!;
+const urlSim = `/${lang}/simulations/${sim.slug[lang]}/`;
+
+// Centre, direction de la flèche (degrés depuis la verticale, sens horaire), durée d'un tour (s).
+const disques = [
+  { x: 70, y: 125, a: 0, d: 2.4 },
+  { x: 175, y: 110, a: 45, d: 3.1 },
+  { x: 280, y: 130, a: 100, d: 2.7 },
+  { x: 385, y: 112, a: 160, d: 3.4 },
+  { x: 490, y: 128, a: 250, d: 2.9 },
+];
+---
+
+<FigureSchema id="spin-disques" titre={t.titre} legende={t.legende} viewBox="0 0 560 240" largeur="2xl">
+  <defs>
+    <radialGradient id="sd-halo">
+      <stop offset="0" stop-color="var(--accent)" stop-opacity=".45"></stop>
+      <stop offset="1" stop-color="var(--accent)" stop-opacity="0"></stop>
+    </radialGradient>
+  </defs>
+  {disques.map((p) => (
+    <g transform={`translate(${p.x} ${p.y})`}>
+      <circle r="58" fill="url(#sd-halo)"></circle>
+      <g transform={`rotate(${p.a})`}>
+        <line x1="0" y1="20" x2="0" y2="-50" class="axe"></line>
+        <ellipse rx="34" ry="13" class="disque"></ellipse>
+        <g transform="scale(1 0.38)">
+          <g class="tourne" style={`animation-duration:${p.d}s`}>
+            <circle cx="27" cy="0" r="4.5" class="repere"></circle>
+            <circle cx="-13.5" cy="23.4" r="4.5" class="repere"></circle>
+            <circle cx="-13.5" cy="-23.4" r="4.5" class="repere"></circle>
+          </g>
+        </g>
+        <line x1="0" y1="-14" x2="0" y2="-50" class="axe"></line>
+        <path d="M0 -62 L-7 -48 L7 -48 Z" class="pointe"></path>
+      </g>
+    </g>
+  ))}
+</FigureSchema>
+<p class="mt-4 text-center">
+  <a href={urlSim} class="inline-block rounded-xl border border-ligne px-5 py-2.5 font-bold no-underline hover:border-doux" style="color: var(--accent)">
+    <span aria-hidden="true">▶ </span>{t.essayer}
+  </a>
+</p>
+
+<style>
+  .disque { fill: #1c2a48; stroke: var(--accent); stroke-width: 2.5; }
+  .repere { fill: #cfe0ff; }
+  .axe { stroke: #ffd9a0; stroke-width: 4; stroke-linecap: round; }
+  .pointe { fill: #ffd9a0; }
+  .tourne { animation: sd-tourne linear infinite; transform-origin: 0 0; transform-box: view-box; }
+  @keyframes sd-tourne { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) {
+    .tourne { animation: none; }
+  }
+</style>

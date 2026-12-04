@@ -121,6 +121,16 @@ export const simulations: InfoSimulation[] = [
     },
     fiche: 'schrodinger',
   },
+  {
+    id: 'spin',
+    slug: { fr: 'le-spin', en: 'spin' },
+    titre: { fr: 'Le spin : mesurer un petit aimant quantique', en: 'Spin: measuring a tiny quantum magnet' },
+    description: {
+      fr: 'Une particule est dessinée comme un petit disque lumineux qui tourne, avec une flèche : l’axe de son spin. On peut faire tourner la flèche. Un bouton envoie la particule dans un aimant (comme dans l’expérience de Stern et Gerlach) : elle ressort soit en haut (spin haut), soit en bas (spin bas), jamais entre les deux. En recommençant, un histogramme montre que la proportion de « haut » dépend de l’angle de la flèche : 100 % si elle pointe vers le haut, 50 % si elle est horizontale, 0 % si elle pointe vers le bas. Un second mode enchaîne trois aimants, vertical, horizontal puis vertical : la mesure horizontale efface la première mesure verticale, et le dernier aimant donne de nouveau haut ou bas moitié-moitié. Le disque qui tourne est une image : le spin n’est pas une vraie rotation.',
+      en: 'A particle is drawn as a small glowing spinning disc, with an arrow: the axis of its spin. You can turn the arrow. A button sends the particle into a magnet (as in the Stern–Gerlach experiment): it comes out either at the top (spin up) or at the bottom (spin down), never in between. Repeating this, a histogram shows that the share of “up” depends on the angle of the arrow: 100% if it points up, 50% if it is horizontal, 0% if it points down. A second mode chains three magnets, vertical, horizontal then vertical: the horizontal measurement erases the first vertical measurement, and the last magnet once again gives up or down half and half. The spinning disc is a picture: spin is not a real rotation.',
+    },
+    fiche: 'spin',
+  },
 ];
 
 export const simulationParId = (id: string) => simulations.find((s) => s.id === id);
