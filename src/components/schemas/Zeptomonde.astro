@@ -10,7 +10,7 @@ const t = {
   fr: {
     titre: 'Où se trouve le zeptomonde ?',
     legende:
-      'Une règle des tailles, de l’atome (à gauche) vers le tout petit (à droite). Chaque graduation est 10 fois plus petite que la précédente. Le LHC voit directement jusqu’à environ un dix-millième de la taille d’un proton : les quarks et les électrons n’y montrent aucune taille. Le zeptomonde, encore cent fois plus petit, n’est sondé qu’indirectement, grâce à des désintégrations très rares. La longueur de Planck est encore bien plus loin.',
+      'Une règle des tailles, de l’atome (à gauche) vers le tout petit (à droite). Chaque graduation est 100 fois plus petite que la précédente. Le LHC voit directement jusqu’à environ un dix-millième de la taille d’un proton : les quarks et les électrons n’y montrent aucune taille. Le zeptomonde, encore cent fois plus petit, n’est sondé qu’indirectement, grâce à des désintégrations très rares. La longueur de Planck est encore bien plus loin.',
     atome: 'atome',
     noyau: 'noyau',
     proton: 'proton',
@@ -19,12 +19,12 @@ const t = {
     planck: 'longueur de Planck',
     direct: 'vu directement',
     indirect: 'sondé indirectement',
-    axe: 'taille (mètres, échelle logarithmique)',
+    axe: 'taille : chaque graduation est 100 fois plus petite →',
   },
   en: {
     titre: 'Where is the zeptoverse?',
     legende:
-      'A ruler of sizes, from the atom (left) towards the very small (right). Each tick is 10 times smaller than the one before. The LHC sees directly down to about a ten-thousandth of a proton’s size: quarks and electrons show no size there. The zeptoverse, a hundred times smaller still, is only probed indirectly, using very rare decays. The Planck length is much further still.',
+      'A ruler of sizes, from the atom (left) towards the very small (right). Each tick is 100 times smaller than the one before. The LHC sees directly down to about a ten-thousandth of a proton’s size: quarks and electrons show no size there. The zeptoverse, a hundred times smaller still, is only probed indirectly, using very rare decays. The Planck length is much further still.',
     atome: 'atom',
     noyau: 'nucleus',
     proton: 'proton',
@@ -33,7 +33,7 @@ const t = {
     planck: 'Planck length',
     direct: 'seen directly',
     indirect: 'probed indirectly',
-    axe: 'size (metres, logarithmic scale)',
+    axe: 'size: each tick is 100 times smaller →',
   },
 }[lang];
 const g = 40, d = 440, y = 140;
@@ -45,7 +45,6 @@ const reperes = [
   { e: -19, nom: t.lhc, haut: false },
   { e: -21, nom: t.zepto, haut: false },
 ];
-const sup = (n: number) => String(n).split('').map((c) => ({ '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' } as Record<string, string>)[c] ?? c).join('');
 ---
 
 <FigureSchema id="zeptomonde" titre={t.titre} legende={t.legende} viewBox="0 0 560 230" largeur="2xl">
@@ -58,7 +57,6 @@ const sup = (n: number) => String(n).split('').map((c) => ({ '-': '⁻', '0': '�
   {[-10, -12, -14, -16, -18, -20].map((e) => (
     <g>
       <line x1={X(e)} x2={X(e)} y1={y - 4} y2={y + 4} class="axe" />
-      <text x={X(e)} y={y + 18} text-anchor="middle" class="petit">10{sup(e)}</text>
     </g>
   ))}
   {reperes.map((r) => (
@@ -72,7 +70,6 @@ const sup = (n: number) => String(n).split('').map((c) => ({ '-': '⁻', '0': '�
   <text x={d + 22} y={y + 5} class="coupure">⋯</text>
   <circle cx="515" cy={y} r="4.5" class="point planck" />
   <text x="515" y={y - 52} text-anchor="middle" class="nom">{t.planck}</text>
-  <text x="515" y={y + 18} text-anchor="middle" class="petit">10{sup(-35)}</text>
 
   <!-- Loupe qui avance vers le petit -->
   <circle cx={X(-10)} cy={y} r="12" class="loupe" style={`--trajet:${X(-21) - X(-10)}px`} />

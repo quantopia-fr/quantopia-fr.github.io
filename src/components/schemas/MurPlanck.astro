@@ -11,7 +11,7 @@ const t = {
     titre: 'Remonter le temps jusqu’au mur de Planck',
     legende:
       'L’histoire de l’Univers, du tout début (à gauche) à aujourd’hui (à droite). Chaque graduation correspond à un temps 10 milliards de fois plus long que la précédente. La lumière nous montre directement l’Univers depuis 380 000 ans ; avant, on déduit ce qui s’est passé grâce aux lois de la physique, testées en laboratoire. Avant le temps de Planck, un instant incroyablement bref, nos lois ne marchent plus : c’est le « mur de Planck ». L’inflation, en pointillés, est une hypothèse.',
-    axe: 'temps après le début (secondes, échelle logarithmique)',
+    axe: 'temps après le début : chaque graduation est 10 milliards de fois plus longue →',
     inconnu: 'inconnu',
     deduit: 'déduit des lois de la physique',
     observe: 'vu directement',
@@ -26,7 +26,7 @@ const t = {
     titre: 'Winding time back to the Planck wall',
     legende:
       'The history of the Universe, from the very beginning (left) to today (right). Each tick mark is a time 10 billion times longer than the previous one. Light shows us the Universe directly from 380,000 years onwards; before that, we infer what happened from the laws of physics, tested in laboratories. Before the Planck time, an incredibly brief instant, our laws no longer work: this is the “Planck wall”. Inflation, dotted, is a hypothesis.',
-    axe: 'time after the beginning (seconds, logarithmic scale)',
+    axe: 'time after the beginning: each tick is 10 billion times longer →',
     inconnu: 'unknown',
     deduit: 'inferred from the laws of physics',
     observe: 'seen directly',
@@ -48,7 +48,6 @@ const xA = X(Math.log10(4.35e17));
 const xN = X(Math.log10(180));
 const xI1 = X(-36), xI2 = X(-32);
 const graduations = [-40, -30, -20, -10, 0, 10];
-const sup = (n: number) => String(n).split('').map((c) => ({ '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴' } as Record<string, string>)[c] ?? c).join('');
 ---
 
 <FigureSchema id="mur-planck" titre={t.titre} legende={t.legende} viewBox="0 0 580 250" largeur="2xl">
@@ -98,7 +97,7 @@ const sup = (n: number) => String(n).split('').map((c) => ({ '-': '⁻', '0': '�
   {graduations.map((l) => (
     <g>
       <line x1={X(l)} y1={yAxe - 4} x2={X(l)} y2={yAxe + 4} class="axe" />
-      <text x={X(l)} y={yAxe + 20} text-anchor="middle" class="petit">{l === 0 ? t.s : `10${sup(l)}`}</text>
+      <text x={X(l)} y={yAxe + 20} text-anchor="middle" class="petit">{l === 0 ? t.s : ''}</text>
     </g>
   ))}
   <text x={(g + d) / 2} y={yAxe + 44} text-anchor="middle" class="petit">{t.axe}</text>

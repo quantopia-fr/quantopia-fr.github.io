@@ -40,9 +40,18 @@ function formaterFacteur(x: number, lang: 'fr' | 'en'): string {
   let p = Math.floor(Math.log10(x));
   let m = Math.round(x / 10 ** p);
   if (m === 10) { m = 1; p++; }
-  return m === 1 ? `10${exposant(String(p))}` : `${m} × 10${exposant(String(p))}`;
+  const v = m * 10 ** p;
+  const nb = (n: number) => Math.round(n).toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-GB');
+  if (lang === 'fr') {
+    if (v >= 1e15) { const n = v / 1e15; return `${nb(n)} million${n >= 2 ? 's' : ''} de milliards`; }
+    if (v >= 1e9) { const n = v / 1e9; return `${nb(n)} milliard${n >= 2 ? 's' : ''}`; }
+    const n = v / 1e6; return `${nb(n)} million${n >= 2 ? 's' : ''}`;
+  }
+  if (v >= 1e15) return `${nb(v / 1e15)} million billion`;
+  if (v >= 1e12) return `${nb(v / 1e12)} trillion`;
+  if (v >= 1e9) return `${nb(v / 1e9)} billion`;
+  return `${nb(v / 1e6)} million`;
 }
-const exposant = (e: string) => [...e].map((c) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(c)] ?? (c === '-' ? '⁻' : c)).join('');
 
 export function monter(racine: HTMLElement, lang: 'fr' | 'en') {
   const t = textes[lang];

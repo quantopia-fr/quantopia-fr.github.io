@@ -29,7 +29,6 @@ const reperes = [0, -10, -15, -19, -34.8];
   {[0, -5, -10, -15, -20, -25, -30, -35].map((l) => (
     <g>
       <line x1={X(l)} x2={X(l)} y1="100" y2="108" class="grad"></line>
-      <text x={X(l)} y="122" text-anchor="middle" class="petit">10<tspan dy="-5" font-size="8">{l === 0 ? '0' : '−' + -l}</tspan></text>
     </g>
   ))}
   {reperes.map((l, i) => (
@@ -39,7 +38,7 @@ const reperes = [0, -10, -15, -19, -34.8];
     </g>
   ))}
   <circle cx={X(0)} cy="89" r="6" class="sonde"></circle>
-  <text x="510" y="194" text-anchor="end" class="petit">{fr ? 'mètres' : 'metres'}</text>
+  <text x="510" y="194" text-anchor="end" class="petit">{fr ? 'chaque graduation divise par 100 000 →' : 'each tick divides by 100,000 →'}</text>
 </FigureSchema>
 
 <style>
