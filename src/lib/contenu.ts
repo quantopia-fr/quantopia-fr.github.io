@@ -98,3 +98,25 @@ const slugsInfo: Record<PageInfo, Record<Langue, string>> = {
   'regles-commentaires': { fr: 'commentaires/regles', en: 'comments/rules' },
 };
 export const urlInfo = (lang: Langue, page: PageInfo) => `/${lang}/${slugsInfo[page][lang]}/`;
+
+/** Paragraphe « À quoi ça sert ? » d'une fiche (fin de la couche Simple), découpé en morceaux de texte
+ *  et de liens internes, pour l'afficher hors de la fiche (pages des simulations). */
+export async function usagesFiche(lang: Langue, f: Fiche, sections: Section[]) {
+  const titre = lang === 'fr' ? '**À quoi ça sert ?**' : '**What is it for?**';
+  const ligne = (f.body ?? '').split(/\r?\n/).find((l) => l.startsWith(titre));
+  if (!ligne) return undefined;
+  const texte = ligne
+    .slice(titre.length)
+    .trim()
+    .replace(/<Terme[^>]*>(.*?)<\/Terme>/g, '$1')
+    .replace(/\*\*(.*?)\*\*/g, '$1');
+  const morceaux: { texte: string; href?: string }[] = [];
+  let dernier = 0;
+  for (const m of texte.matchAll(/<Lien id="([^"]+)">(.*?)<\/Lien>/g)) {
+    morceaux.push({ texte: texte.slice(dernier, m.index) });
+    morceaux.push({ texte: m[2], href: await urlId(lang, m[1], sections) });
+    dernier = m.index! + m[0].length;
+  }
+  morceaux.push({ texte: texte.slice(dernier) });
+  return morceaux;
+}
