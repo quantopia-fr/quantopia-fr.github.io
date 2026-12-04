@@ -34,20 +34,18 @@ sources:
     auteur: "Fondation Nobel"
     url: "https://www.nobelprize.org/prizes/physics/2025/summary/"
 relecture: relu
-derniereVerification: 2026-12-02
+derniereVerification: 2026-12-04
 ---
 
 <Simple>
 
-Un ordinateur ordinaire calcule avec des **bits** : des petits interrupteurs qui valent soit **0**, soit **1**.
+**Des interrupteurs : les bits.** Un ordinateur ordinaire calcule avec des **bits** : des petits interrupteurs qui valent soit **0**, soit **1**.
 
-Un **ordinateur quantique** calcule avec des **qubits** (bits quantiques). Un qubit peut être dans une <Lien id="superposition">superposition</Lien> de 0 et de 1. Et plusieurs qubits peuvent être <Lien id="intrication">intriqués</Lien> : leur état commun ne peut pas se décrire qubit par qubit.
+**Des qubits.** Un **ordinateur quantique** calcule avec des **qubits** (bits quantiques). Un qubit peut être dans une <Lien id="superposition">superposition</Lien> de 0 et de 1. Et plusieurs qubits peuvent être <Lien id="intrication">intriqués</Lien> : leur état commun ne se décrit pas qubit par qubit.
 
-Attention à une idée fausse très répandue : un ordinateur quantique **n’essaie pas toutes les réponses en même temps** pour choisir la bonne. Quand on le mesure, on n’obtient qu’**un seul** résultat, au hasard. L’astuce consiste à organiser le calcul pour que les mauvaises réponses **s’annulent** entre elles (comme des vagues qui se neutralisent) et que les bonnes **se renforcent**.
+**Il n’essaie pas toutes les réponses.** Attention à une idée fausse très répandue ! Quand on mesure un ordinateur quantique, on n’obtient qu’**un seul** résultat, au hasard. L’astuce, c’est d’organiser le calcul comme des vagues dans une piscine. Les mauvaises réponses **s’annulent**, comme un creux qui rencontre une bosse. Les bonnes **se renforcent**.
 
-Cela ne marche que pour certains problèmes : imiter des molécules, décomposer de très grands nombres, certaines recherches… Pour envoyer un e-mail ou jouer à un jeu, un ordinateur ordinaire reste meilleur.
-
-Et c’est très difficile à construire : les qubits perdent leurs propriétés quantiques au moindre dérangement.
+**Pas pour tout.** Cela ne marche que pour certains problèmes : imiter des molécules, décomposer de très grands nombres, certaines recherches… Pour envoyer un e-mail ou jouer, un ordinateur ordinaire reste meilleur. Et c’est très difficile à construire : les qubits perdent leurs propriétés quantiques au moindre dérangement.
 
 **À quoi ça sert ?** Pas encore au quotidien : aujourd’hui, ce sont surtout des machines de recherche. On espère qu’ils aideront à calculer des molécules, pour inventer des médicaments ou des matériaux. Ils pourraient aussi casser certains codes secrets actuels, c’est pourquoi on prépare déjà des codes qui leur résistent.
 
@@ -55,9 +53,9 @@ Et c’est très difficile à construire : les qubits perdent leurs propriétés
 
 <Vraiment>
 
-**Le qubit.** C’est un système quantique à deux états, noté $|0\rangle$ et $|1\rangle$ (voir <Lien id="bra-ket">la notation bra-ket</Lien>), qui peut être dans n’importe quelle superposition $\alpha|0\rangle + \beta|1\rangle$. On en fabrique de plusieurs façons : circuits supraconducteurs, ions piégés, atomes neutres, photons, spins dans des semi-conducteurs…
+**Le qubit.** C’est un système quantique à deux états, appelés « 0 » et « 1 » (voir <Lien id="bra-ket">la notation bra-ket</Lien>). Il peut être dans n’importe quelle superposition des deux. On en fabrique de plusieurs façons : circuits supraconducteurs, ions piégés, atomes neutres, photons, spins dans des semi-conducteurs…
 
-**La puissance… et ses limites.** Pour décrire l’état de $n$ qubits, il faut en général $2^n$ nombres : avec 300 qubits, plus qu’il n’y a d’atomes dans l’Univers observable. Mais on ne peut pas lire ces nombres : une mesure ne donne que $n$ bits. Un algorithme quantique utile doit donc exploiter les **interférences** entre les possibilités pour que la mesure donne, avec une forte probabilité, la bonne réponse. Le schéma en haut de la page montre un registre de trois qubits, ses huit possibilités, et une mesure qui n’en retient qu’une.
+**La puissance… et ses limites.** Chaque qubit ajouté double, en général, la quantité de nombres nécessaires pour décrire l’ensemble : avec 300 qubits, il en faudrait plus qu’il n’y a d’atomes dans l’Univers observable. Mais on ne peut pas lire ces nombres : une mesure ne donne qu’un bit par qubit. Un algorithme quantique utile doit donc exploiter les **interférences** entre les possibilités, comme les vagues de la piscine qui s’annulent ou se renforcent, pour que la mesure donne, avec une forte probabilité, la bonne réponse. Le schéma en haut de la page montre un registre de trois qubits, ses huit possibilités, et une mesure qui n’en retient qu’une.
 
 **Ce qu’il pourrait faire de mieux.**
 

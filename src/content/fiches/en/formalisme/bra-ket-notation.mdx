@@ -5,7 +5,7 @@ slug: bra-ket-notation
 section: formalisme
 ordre: 7
 titre: "Bra–ket notation"
-enUnePhrase: "Physicists write a particle’s state with brackets, like |ψ⟩: a short way of writing down all its possibilities."
+enUnePhrase: "Physicists write a particle’s state as an arrow, written between two brackets: a short way of writing down all its possibilities."
 statut: demontre
 schema: vecteur-etat
 voisines: [superposition, fonction-onde, spin, intrication, ordinateur-quantique, effondrement]
@@ -21,19 +21,21 @@ sources:
     auteur: "R. P. Feynman, R. B. Leighton, M. Sands"
     url: "https://www.feynmanlectures.caltech.edu/III_08.html"
 relecture: relu
-derniereVerification: 2026-12-02
+derniereVerification: 2026-12-04
 ---
 
 <Simple>
 
-To describe a path, you can say: “three steps east, four steps north”. Or you can draw an **arrow** from the starting point pointing to the finish.
+**An arrow for a path.** To describe a path, you can say: “three steps east, four steps north”. Or you can draw an **arrow** from the starting point to the end.
 
-Physicists describe the state of a particle the same way: with an **arrow**. But this arrow doesn’t live in our space: it lives in an imaginary space, where each direction stands for a possible measurement result.
+**An arrow for a particle.** Physicists describe the state of a particle in the same way: with an **arrow**. But this arrow does not live in our space. It lives in an imaginary space, where each direction corresponds to a possible measurement result.
 
-They write it between two signs: **|ψ⟩** (said “ket psi”). This way of writing was invented by Paul Dirac.
+**Writing with brackets.** They write it between a straight bar and an angle bracket, with a Greek letter in the middle: **|ψ⟩**. You say “ket psi”. This way of writing was invented by Paul Dirac.
+
+**Reading the arrow.**
 
 - If the arrow points exactly in the “vertical” direction, the particle will give “vertical” for sure.
-- If it points between “vertical” and “horizontal”, it is in a <Lien id="superposition">superposition</Lien> of both. The more the arrow leans towards a direction, the more likely that result is.
+- If it points between “vertical” and “horizontal”, it is in a <Lien id="superposition">superposition</Lien> of the two. The more the arrow leans towards a direction, the more likely that result is to come out.
 
 **What is it for?** It is a way of writing, like musical notes for a musician. Everyone who works in quantum physics uses it, including those who program <Lien id="ordinateur-quantique">quantum computers</Lien>.
 
@@ -41,27 +43,15 @@ They write it between two signs: **|ψ⟩** (said “ket psi”). This way of wr
 
 <Vraiment>
 
-**The ket.** The state of a quantum system is written $|\psi\rangle$: a <Terme id="vecteur">vector</Terme> of length 1. For a polarised photon, for example, we choose two basis directions: $|V\rangle$ (vertical) and $|H\rangle$ (horizontal). Every polarisation state is a combination of the two:
+**The ket, an arrow.** The state of a quantum system is written with a “ket”, the bracket sign seen above. It is an arrow of length 1, what mathematicians call a <Terme id="vecteur">vector</Terme>. For a polarised photon, for example, we choose two basic directions: “vertical” and “horizontal”, like east and north for a path. Every polarisation state is a mix of the two: a bit of vertical, a bit of horizontal. The two numbers that say “how much” of each are called <Terme id="amplitude">amplitudes</Terme>.
 
-$$
-|\psi\rangle = \alpha\,|V\rangle + \beta\,|H\rangle
-$$
+**The bra and the bracket.** The “bra” is the same bracket, turned the other way. It is used to ask a question: “how much does my state look like this other state?”. Put together, the bra and the ket form a complete bracket: hence the names “bra” and “ket”. This complete bracket is a number, the amplitude. As a picture, it is the **shadow** of the arrow on another direction.
 
-The numbers $\alpha$ and $\beta$ are called <Terme id="amplitude">amplitudes</Terme>.
+**The rule that links all this to experiments.** This is the Born rule: the probability of getting a result is the square of the arrow’s shadow on the direction of that result. The diagram at the top of the page shows an arrow turning: its two shadows change, and the probabilities (their squares) always add up to 1.
 
-**The bra and the bracket.** The “bra” $\langle \phi |$ is used to ask: “how much does the state $|\psi\rangle$ resemble the state $|\phi\rangle$?”. The full bracket $\langle \phi | \psi \rangle$ (hence “bra” and “ket”) is a number: the amplitude. Geometrically, it is the shadow of the arrow $|\psi\rangle$ on the direction $|\phi\rangle$.
+**Why it is so useful.** The same notation works for a polarisation, a <Lien id="spin">spin</Lien>, the position of an electron or the state of a thousand <Terme id="qubit">qubits</Terme>. It makes <Lien id="superposition">superposition</Lien> visible (a sum of arrows), and <Lien id="intrication">entanglement</Lien> too (a state of two particles that cannot be written as two separate arrows). It is the language of <Lien id="ordinateur-quantique">quantum computers</Lien>, where the two basic directions of a qubit are called “0” and “1”.
 
-**The rule connecting all this to experiments** (Born’s rule): the probability of finding the result $\phi$ when the system is in state $\psi$ is
-
-$$
-P = |\langle \phi | \psi \rangle|^2
-$$
-
-The diagram at the top of the page shows a rotating arrow: its two shadows change, and the probabilities (their squares) always add up to 1.
-
-**Why it is so useful.** The same notation works for a polarisation, a <Lien id="spin">spin</Lien>, the position of an electron or the state of a thousand <Terme id="qubit">qubits</Terme>. It makes <Lien id="superposition">superposition</Lien> (a sum of kets) and <Lien id="intrication">entanglement</Lien> (a two-particle state that cannot be written as a product) visible. It is the language of <Lien id="ordinateur-quantique">quantum computers</Lien>, where qubits are written $|0\rangle$ and $|1\rangle$.
-
-The notation adds no new physics: it is a clear, compact way to write the rules of quantum mechanics.
+**A notation, not new physics.** The notation adds no physics: it is a clear and compact way of writing the rules of quantum mechanics. The formulas are in “Going further”.
 
 </Vraiment>
 
@@ -102,6 +92,14 @@ If it were simple sorting, adding the middle filter could never let more light t
 </IdeesRecues>
 
 <PlusLoin>
+
+**The ket, the bra and the Born rule.** A polarisation state is written $|\psi\rangle = \alpha\,|V\rangle + \beta\,|H\rangle$, where $\alpha$ and $\beta$ are the amplitudes. The bracket $\langle \phi | \psi \rangle$ is the amplitude for finding the state $\phi$, and the probability is
+
+$$
+P = |\langle \phi | \psi \rangle|^2
+$$
+
+The qubits of a quantum computer are written $|0\rangle$ and $|1\rangle$.
 
 **Inner product and normalisation.** For $|\psi\rangle = \alpha|V\rangle + \beta|H\rangle$ with $\langle V|V\rangle = \langle H|H\rangle = 1$ and $\langle V|H\rangle = 0$:
 

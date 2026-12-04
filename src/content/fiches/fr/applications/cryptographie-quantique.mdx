@@ -31,18 +31,21 @@ sources:
     annee: 2024
     url: "https://csrc.nist.gov/projects/post-quantum-cryptography"
 relecture: relu
-derniereVerification: 2026-12-02
+derniereVerification: 2026-12-04
 ---
 
 <Simple>
 
-Alice veut envoyer un message secret à Bob. Pour le chiffrer, il leur faut une **clé secrète** que personne d’autre ne connaît. Mais comment se l’échanger sans qu’un espion, appelons-la Ève, l’intercepte ?
+**Un secret à partager.** Alice veut envoyer un message secret à Bob. Pour le chiffrer, il leur faut une **clé secrète** que personne d’autre ne connaît. Mais comment se l’échanger sans qu’une espionne, Ève, la vole ?
 
-La **cryptographie quantique** utilise deux règles de la physique quantique. **On ne peut pas mesurer un objet quantique sans risquer de le déranger.** Et on ne peut pas le copier parfaitement.
+**Deux règles de la nature.** La **cryptographie quantique** s’appuie sur deux règles de la physique quantique :
 
-Alice envoie à Bob des grains de lumière (des photons), un par un, chacun polarisé dans une direction choisie au hasard. Si Ève essaie de les intercepter pour les mesurer, elle en modifie forcément certains. Ensuite, Alice et Bob comparent en public une petite partie de leurs résultats. S’il y a trop d’erreurs, ils savent qu’on les a espionnés, et ils jettent la clé. Sinon, la clé est sûre.
+- on ne peut pas mesurer un objet quantique sans risquer de le déranger ;
+- on ne peut pas le copier parfaitement.
 
-La sécurité ne repose pas sur des calculs compliqués qu’un espion pourrait un jour résoudre. Elle est garantie par les lois de la physique, à condition que les appareils soient bien conçus.
+**L’espionne laisse des traces.** Alice envoie à Bob des grains de lumière (des photons), un par un. Chacun vibre dans une direction choisie au hasard. Si Ève les intercepte pour les mesurer, elle en abîme forcément certains. Ensuite, Alice et Bob comparent en public une petite partie de leurs résultats. Trop d’erreurs ? Quelqu’un a espionné : ils jettent la clé. Sinon, la clé est sûre.
+
+**La physique comme cadenas.** La sécurité ne repose pas sur des calculs compliqués qu’un espion pourrait un jour résoudre. Elle vient des lois de la physique, à condition que les appareils soient bien construits.
 
 **À quoi ça sert ?** À échanger une clé secrète en sachant à coup sûr si quelqu’un l’a espionnée. Elle est déjà testée sur de vrais réseaux, par fibre optique et même par satellite.
 

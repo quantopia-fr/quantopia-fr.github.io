@@ -34,20 +34,18 @@ sources:
     auteur: "Nobel Foundation"
     url: "https://www.nobelprize.org/prizes/physics/2025/summary/"
 relecture: relu
-derniereVerification: 2026-12-02
+derniereVerification: 2026-12-04
 ---
 
 <Simple>
 
-An ordinary computer calculates with **bits**: tiny switches that are either **0** or **1**.
+**Switches: bits.** An ordinary computer calculates with **bits**: tiny switches that are either **0** or **1**.
 
-A **quantum computer** calculates with **qubits** (quantum bits). A qubit can be in a <Lien id="superposition">superposition</Lien> of 0 and 1. And several qubits can be <Lien id="intrication">entangled</Lien>: their shared state cannot be described qubit by qubit.
+**Qubits.** A **quantum computer** calculates with **qubits** (quantum bits). A qubit can be in a <Lien id="superposition">superposition</Lien> of 0 and 1. And several qubits can be <Lien id="intrication">entangled</Lien>: their shared state cannot be described qubit by qubit.
 
-Beware of a very common misconception: a quantum computer **does not try every answer at once** and pick the right one. When it is measured, you only get **one** result, at random. The trick is to organise the calculation so that wrong answers **cancel each other out** (like waves that neutralise each other) and right ones **reinforce**.
+**It does not try every answer.** Beware of a very common false idea! When you measure a quantum computer, you get only **one** result, at random. The trick is to organise the calculation like waves in a swimming pool. The wrong answers **cancel out**, like a trough meeting a crest. The right ones **add up**.
 
-This only works for certain problems: simulating molecules, factoring large numbers, some kinds of search… For sending an email or playing a game, an ordinary computer remains better.
-
-And it is very hard to build: qubits lose their quantum properties at the slightest disturbance.
+**Not for everything.** This only works for certain problems: imitating molecules, breaking very large numbers into factors, some searches… To send an email or play a game, an ordinary computer is still better. And it is very hard to build: qubits lose their quantum properties at the slightest disturbance.
 
 **What is it for?** Not in everyday life yet: today, they are mostly research machines. People hope they will help calculate molecules, to invent medicines or materials. They could also break some of today’s secret codes, which is why codes that resist them are already being prepared.
 
@@ -55,9 +53,9 @@ And it is very hard to build: qubits lose their quantum properties at the slight
 
 <Vraiment>
 
-**The qubit.** It is a two-state quantum system, written $|0\rangle$ and $|1\rangle$ (see <Lien id="bra-ket">bra–ket notation</Lien>), that can be in any superposition $\alpha|0\rangle + \beta|1\rangle$. Qubits are made in several ways: superconducting circuits, trapped ions, neutral atoms, photons, spins in semiconductors…
+**The qubit.** It is a two-state quantum system, whose states are called “0” and “1” (see <Lien id="bra-ket">bra–ket notation</Lien>). It can be in any superposition of the two. Qubits are made in several ways: superconducting circuits, trapped ions, neutral atoms, photons, spins in semiconductors…
 
-**The power… and its limits.** Describing the state of $n$ qubits generally takes $2^n$ numbers: with 300 qubits, more than there are atoms in the observable Universe. But these numbers cannot be read out: a measurement gives only $n$ bits. A useful quantum algorithm must therefore exploit **interference** between possibilities so that the measurement gives the right answer with high probability. The diagram at the top of the page shows a three-qubit register, its eight possibilities, and a measurement that keeps only one.
+**The power… and its limits.** Each extra qubit generally doubles the amount of numbers needed to describe the whole: with 300 qubits, you would need more than there are atoms in the observable Universe. But these numbers cannot be read out: a measurement gives only one bit per qubit. A useful quantum algorithm must therefore exploit **interference** between possibilities, like the pool’s waves cancelling out or adding up, so that the measurement gives the right answer with high probability. The diagram at the top of the page shows a three-qubit register, its eight possibilities, and a measurement that keeps only one.
 
 **What it could do better.**
 

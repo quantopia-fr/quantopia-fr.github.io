@@ -5,7 +5,7 @@ slug: notation-bra-ket
 section: formalisme
 ordre: 7
 titre: "La notation bra-ket"
-enUnePhrase: "Les physiciens écrivent l’état d’une particule avec des crochets, comme |ψ⟩ : une façon courte de noter toutes ses possibilités."
+enUnePhrase: "Les physiciens écrivent l’état d’une particule comme une flèche, notée entre deux crochets : une façon courte de noter toutes ses possibilités."
 statut: demontre
 schema: vecteur-etat
 voisines: [superposition, fonction-onde, spin, intrication, ordinateur-quantique, effondrement]
@@ -21,16 +21,18 @@ sources:
     auteur: "R. P. Feynman, R. B. Leighton, M. Sands"
     url: "https://www.feynmanlectures.caltech.edu/III_08.html"
 relecture: relu
-derniereVerification: 2026-12-02
+derniereVerification: 2026-12-04
 ---
 
 <Simple>
 
-Pour décrire un chemin, on peut dire : « trois pas vers l’est, quatre pas vers le nord ». Ou bien dessiner une **flèche** qui part du point de départ et pointe vers l’arrivée.
+**Une flèche pour un chemin.** Pour décrire un chemin, on peut dire : « trois pas vers l’est, quatre pas vers le nord ». Ou bien dessiner une **flèche** qui part du point de départ et pointe vers l’arrivée.
 
-Les physiciens décrivent l’état d’une particule de la même façon : par une **flèche**. Mais cette flèche ne vit pas dans notre espace : elle vit dans un espace imaginaire, où chaque direction correspond à un résultat de mesure possible.
+**Une flèche pour une particule.** Les physiciens décrivent l’état d’une particule de la même façon : par une **flèche**. Mais cette flèche ne vit pas dans notre espace. Elle vit dans un espace imaginaire, où chaque direction correspond à un résultat de mesure possible.
 
-Ils l’écrivent entre deux signes : **|ψ⟩** (on dit « ket psi »). Cette écriture a été inventée par Paul Dirac.
+**Une écriture en crochets.** Ils l’écrivent entre une barre droite et un crochet pointu, avec une lettre grecque au milieu : **|ψ⟩**. On dit « ket psi ». Cette écriture a été inventée par Paul Dirac.
+
+**Lire la flèche.**
 
 - Si la flèche pointe exactement dans la direction « vertical », la particule donnera « vertical » à coup sûr.
 - Si elle pointe entre « vertical » et « horizontal », elle est dans une <Lien id="superposition">superposition</Lien> des deux. Plus la flèche penche vers une direction, plus ce résultat a de chances de sortir.
@@ -41,27 +43,15 @@ Ils l’écrivent entre deux signes : **|ψ⟩** (on dit « ket psi »). Cette �
 
 <Vraiment>
 
-**Le ket.** L’état d’un système quantique s’écrit $|\psi\rangle$ : un <Terme id="vecteur">vecteur</Terme> de longueur 1. Pour un photon polarisé, par exemple, on choisit deux directions de base : $|V\rangle$ (vertical) et $|H\rangle$ (horizontal). Tout état de polarisation est une combinaison des deux :
+**Le ket, une flèche.** L’état d’un système quantique s’écrit avec un « ket », le signe en crochet vu plus haut. C’est une flèche de longueur 1, ce que les mathématiciens appellent un <Terme id="vecteur">vecteur</Terme>. Pour un photon polarisé, par exemple, on choisit deux directions de base : « vertical » et « horizontal », comme l’est et le nord pour un chemin. Tout état de polarisation est un mélange des deux : un peu de vertical, un peu d’horizontal. Les deux nombres qui disent « combien » de chaque s’appellent des <Terme id="amplitude">amplitudes</Terme>.
 
-$$
-|\psi\rangle = \alpha\,|V\rangle + \beta\,|H\rangle
-$$
+**Le bra et le crochet.** Le « bra » est le même crochet, tourné dans l’autre sens. Il sert à poser une question : « à quel point mon état ressemble-t-il à tel autre état ? ». Collés ensemble, le bra et le ket forment un crochet complet, en anglais *bracket* : d’où les noms « bra » et « ket ». Ce crochet complet est un nombre, l’amplitude. En image, c’est l’**ombre** de la flèche sur une autre direction.
 
-Les nombres $\alpha$ et $\beta$ s’appellent des <Terme id="amplitude">amplitudes</Terme>.
+**La règle qui relie tout ça aux expériences.** C’est la règle de Born : la probabilité d’obtenir un résultat est le carré de l’ombre de la flèche sur la direction de ce résultat. Le schéma en haut de la page montre une flèche qui tourne : ses deux ombres changent, et les probabilités (leurs carrés) font toujours 1 au total.
 
-**Le bra et le crochet.** Le « bra » $\langle \phi |$ sert à demander : « combien l’état $|\psi\rangle$ ressemble-t-il à l’état $|\phi\rangle$ ? ». Le crochet complet $\langle \phi | \psi \rangle$ (en anglais *bracket*, d’où « bra » et « ket ») est un nombre : l’amplitude. Géométriquement, c’est l’ombre de la flèche $|\psi\rangle$ sur la direction $|\phi\rangle$.
+**Pourquoi c’est si utile.** La même écriture marche pour une polarisation, un <Lien id="spin">spin</Lien>, la position d’un électron ou l’état de mille <Terme id="qubit">qubits</Terme>. Elle rend visibles la <Lien id="superposition">superposition</Lien> (une somme de flèches) et l’<Lien id="intrication">intrication</Lien> (un état de deux particules qu’on ne peut pas écrire comme deux flèches séparées). C’est la langue des <Lien id="ordinateur-quantique">ordinateurs quantiques</Lien>, où les deux directions de base d’un qubit s’appellent « 0 » et « 1 ».
 
-**La règle qui relie tout ça aux expériences** (règle de Born) : la probabilité de trouver le résultat $\phi$ quand le système est dans l’état $\psi$ vaut
-
-$$
-P = |\langle \phi | \psi \rangle|^2
-$$
-
-Le schéma en haut de la page montre une flèche qui tourne : ses deux ombres changent, et les probabilités (leurs carrés) font toujours 1 au total.
-
-**Pourquoi c’est si utile.** La même écriture marche pour une polarisation, un <Lien id="spin">spin</Lien>, la position d’un électron ou l’état de mille <Terme id="qubit">qubits</Terme>. Elle rend visibles la <Lien id="superposition">superposition</Lien> (une somme de kets) et l’<Lien id="intrication">intrication</Lien> (un état de deux particules qu’on ne peut pas écrire comme un produit). C’est la langue des <Lien id="ordinateur-quantique">ordinateurs quantiques</Lien>, où l’on écrit les qubits $|0\rangle$ et $|1\rangle$.
-
-La notation n’ajoute aucune physique nouvelle : c’est une façon claire et compacte d’écrire les règles de la mécanique quantique.
+**Une écriture, pas une physique nouvelle.** La notation n’ajoute aucune physique : c’est une façon claire et compacte d’écrire les règles de la mécanique quantique. Les formules sont dans « Pour aller plus loin ».
 
 </Vraiment>
 
@@ -102,6 +92,14 @@ Si c’était un simple tri, ajouter le filtre du milieu ne pourrait jamais fair
 </IdeesRecues>
 
 <PlusLoin>
+
+**Le ket, le bra et la règle de Born.** Un état de polarisation s’écrit $|\psi\rangle = \alpha\,|V\rangle + \beta\,|H\rangle$, où $\alpha$ et $\beta$ sont les amplitudes. Le crochet $\langle \phi | \psi \rangle$ est l’amplitude de trouver l’état $\phi$, et la probabilité vaut
+
+$$
+P = |\langle \phi | \psi \rangle|^2
+$$
+
+Les qubits d’un ordinateur quantique s’écrivent $|0\rangle$ et $|1\rangle$.
 
 **Produit scalaire et normalisation.** Pour $|\psi\rangle = \alpha|V\rangle + \beta|H\rangle$ avec $\langle V|V\rangle = \langle H|H\rangle = 1$ et $\langle V|H\rangle = 0$ :
 
