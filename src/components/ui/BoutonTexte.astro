@@ -1,13 +1,17 @@
 ---
-/** Bouton « texte plus grand » : fait tourner 3 paliers de taille, mémorisés. */
-interface Props { libelle: string }
-const { libelle } = Astro.props;
+/** Bouton « Taille du texte » : fait tourner 3 paliers de taille, mémorisés.
+ *  Libellé accessible : « Taille du texte : normale / grande / très grande » (mis à jour à chaque clic). */
+interface Props { libelle: string; niveaux: readonly string[]; deuxPoints: string }
+const { libelle, niveaux, deuxPoints } = Astro.props;
 ---
 
 <button
   type="button"
   data-bouton-texte
-  aria-label={libelle}
+  data-libelle={libelle}
+  data-niveaux={JSON.stringify(niveaux)}
+  data-deux-points={deuxPoints}
+  aria-label={`${libelle}${deuxPoints}${niveaux[0]}`}
   title={libelle}
   class="flex items-center gap-1 rounded-md border border-ligne px-3 py-1.5 text-doux hover:border-doux hover:text-texte"
 >
@@ -24,8 +28,9 @@ const { libelle } = Astro.props;
   const lire = () => Number(racine.dataset.taille ?? 0);
   function afficher() {
     const n = lire();
-    document.querySelectorAll('[data-bouton-texte]').forEach((b) => {
-      b.setAttribute('aria-pressed', String(n > 0));
+    document.querySelectorAll<HTMLElement>('[data-bouton-texte]').forEach((b) => {
+      const niveaux = JSON.parse(b.dataset.niveaux ?? '[]') as string[];
+      b.setAttribute('aria-label', `${b.dataset.libelle}${b.dataset.deuxPoints}${niveaux[n] ?? ''}`);
       b.querySelectorAll('[data-palier] i').forEach((p, i) => {
         (p as HTMLElement).style.opacity = i <= n ? '1' : '0.3';
       });

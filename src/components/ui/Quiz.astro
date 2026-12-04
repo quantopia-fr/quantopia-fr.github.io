@@ -39,7 +39,7 @@ const id = (s: string) => `quiz-${section}-${s}`;
             <p class="mt-1">{q.choix[q.bonne][lang]}. {q.explication[lang]}</p>
           </details>
           <template class="quiz-explication">
-            <p class="mt-1 text-base">{q.explication[lang]} <a href={liens[i].href}>{t.quizRelire} : {liens[i].titre} →</a></p>
+            <p class="mt-1 text-base">{q.explication[lang]} <a href={liens[i].href}>{t.quizRelire}{t.deuxPoints}{liens[i].titre} →</a></p>
           </template>
         </fieldset>
       ))}

@@ -40,7 +40,15 @@ const idBulle = `terme-${Math.random().toString(36).slice(2, 9)}`;
     if (e.key === 'Escape') document.querySelectorAll<HTMLElement>('.terme').forEach((t) => (t.dataset.ferme = ''));
   });
   document.querySelectorAll<HTMLElement>('.terme').forEach((t) => {
-    const ouvrir = () => delete t.dataset.ferme;
+    const bulle = t.querySelector<HTMLElement>('.terme-bulle');
+    // Sur petit écran, l'infobulle est décalée vers la gauche si elle dépasse du bord droit.
+    const recaler = () => {
+      if (!bulle) return;
+      bulle.style.transform = '';
+      const depasse = bulle.getBoundingClientRect().right - (document.documentElement.clientWidth - 8);
+      if (depasse > 0) bulle.style.transform = `translateX(${-depasse}px)`;
+    };
+    const ouvrir = () => { delete t.dataset.ferme; recaler(); };
     t.addEventListener('mouseenter', ouvrir);
     t.addEventListener('focusin', ouvrir);
   });
@@ -54,7 +62,7 @@ const idBulle = `terme-${Math.random().toString(36).slice(2, 9)}`;
     bottom: calc(100% + 8px);
     z-index: 20;
     width: max-content;
-    max-width: min(22rem, 80vw);
+    max-width: min(22rem, calc(100vw - 2rem));
     padding: 0.6rem 0.8rem;
     border: 1px solid var(--color-ligne);
     border-radius: 0.5rem;

@@ -69,7 +69,7 @@ const nucleons = [
         </g>
       ))}
       <text y="118" text-anchor="middle" class="nom">{n.nom}</text>
-      <text y="140" text-anchor="middle" class="charge">{t.charge} : {n.charge}</text>
+      <text y="140" text-anchor="middle" class="charge">{t.charge}{lang === 'fr' ? ' :' : ':'} {n.charge}</text>
     </g>
   ))}
 </FigureSchema>

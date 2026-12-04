@@ -17,7 +17,7 @@ const textes = {
 ---
 
 <div class="recherche" data-textes={JSON.stringify(textes)}>
-  <form role="search" class="max-w-xl" action="" method="get">
+  <form role="search" class="flex max-w-xl gap-2" action="" method="get">
     <label for={`recherche-${lang}`} class="sr-only">{t.rechercher}</label>
     <input
       id={`recherche-${lang}`}
@@ -26,8 +26,11 @@ const textes = {
       autocomplete="off"
       placeholder={t.rechercher}
       autofocus={autofocus}
-      class="w-full rounded-xl border border-ligne bg-nuit-2/80 px-5 py-3 text-lg text-texte placeholder:text-doux"
+      class="min-w-0 flex-1 rounded-xl border border-ligne bg-nuit-2/80 px-5 py-3 text-lg text-texte placeholder:text-doux"
     />
+    <button type="submit" class="shrink-0 rounded-xl bg-etoile px-5 py-3 font-bold text-nuit hover:bg-white">
+      <span aria-hidden="true">⌕ </span>{t.rechercherBouton}
+    </button>
   </form>
   <p class="etat mt-3 text-sm text-doux" role="status" aria-live="polite"></p>
   <ol class="resultats mt-2 max-w-2xl space-y-3"></ol>

@@ -37,7 +37,7 @@ const format = (d: Date) => d.toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-G
               <p class="mt-2 text-base">{liens[i].map((l, j) => (<>{j > 0 && ' · '}<a href={l.href}>{l.titre}</a></>))}</p>
             )}
             {e.source && (
-              <p class="mt-1 text-sm text-doux">{t.sources} : {e.source.url ? <a href={e.source.url} class="underline">{e.source.titre}</a> : e.source.titre}</p>
+              <p class="mt-1 text-sm text-doux">{t.sources}{t.deuxPoints}{e.source.url ? <a href={e.source.url} class="underline">{e.source.titre}</a> : e.source.titre}</p>
             )}
           </li>
         ))}

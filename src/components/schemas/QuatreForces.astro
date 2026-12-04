@@ -46,7 +46,7 @@ const cases = [
     <g transform={`translate(${c.x},${c.y})`}>
       <rect width="240" height="200" rx="14" class="carte"></rect>
       <text x="16" y="28" class="nom">{t.forces[i].nom}</text>
-      <text x="16" y="168" class="petit">{t.messager} : {t.forces[i].messager}</text>
+      <text x="16" y="168" class="petit">{t.messager}{lang === 'fr' ? ' :' : ':'} {t.forces[i].messager}</text>
       <text x="16" y="187" class="petit">{t.forces[i].portee}</text>
     </g>
   ))}

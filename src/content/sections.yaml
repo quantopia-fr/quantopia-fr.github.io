@@ -43,8 +43,8 @@
   slug: { fr: formalisme, en: formalism }
   titre: { fr: "Formalisme", en: "Formalism" }
   description:
-    fr: "Les outils qui décrivent le monde quantique, expliqués sans peur."
-    en: "The tools that describe the quantum world, explained without fear."
+    fr: "Les outils qui décrivent le monde quantique, expliqués sans jargon."
+    en: "The tools that describe the quantum world, explained without the jargon."
   prevues:
     - { id: fonction-onde, titre: { fr: "La fonction d’onde ψ", en: "The wave function ψ" } }
     - { id: schrodinger, titre: { fr: "L’équation de Schrödinger", en: "The Schrödinger equation" } }

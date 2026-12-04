@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Parcours from '../../components/ui/Parcours.astro';
 import Recherche from '../../components/ui/Recherche.astro';
 import AtomeAccueil from '../../components/decor/AtomeAccueil.astro';
-import { simulations, simulationParId } from '../../simulations/registre';
+import { simulations } from '../../simulations/registre';
 import { autreLangue, langues, nomSite, accroche, ui, parcoursDebutant, type Langue } from '../../i18n/ui';
 import { sectionsTriees, fichesParId, urlAccueil, urlSection, urlFiche, urlParcours, urlRecherche, urlNouveautes, urlPageRessource, urlQuiz, pagesRessources } from '../../lib/contenu';
 
@@ -21,9 +21,6 @@ const intro = {
   fr: 'Une encyclopédie pour comprendre la physique quantique pas à pas. Chaque notion commence par une phrase qu’un enfant de 8 ans peut comprendre, puis va jusqu’aux vraies équations. Et chaque fiche dit clairement ce qui est prouvé, ce qui est interprété et ce qui reste une hypothèse.',
   en: 'An encyclopedia to understand quantum physics step by step. Every idea starts with a sentence an 8-year-old can understand, then goes all the way to the real equations. And every page says clearly what is proven, what is interpreted, and what is still a hypothesis.',
 }[lang];
-// Trois simulations mises en avant (les autres sont sur la page Simulations).
-const aEssayer = ['fentes-young', 'intrication', 'effet-tunnel'].map((id) => simulationParId(id)!).filter(Boolean);
-const premierePhrase = (s: string) => s.split(/(?<=[.!?])\s/)[0];
 // Les sujets les plus connus, accessibles en un clic depuis l'accueil.
 const incontournables = [
   { id: 'chat-schrodinger', type: 'pensee' },
@@ -62,8 +59,8 @@ const jsonLd = {
 };
 ---
 
-<BaseLayout lang={lang} urlAutreLangue={urlAccueil(autreLangue(lang))} ambiance="nuit" jsonLd={jsonLd}>
-  <section class="mx-auto grid max-w-5xl items-center gap-8 px-5 pt-16 pb-12 sm:pt-24 md:grid-cols-[1.5fr_1fr]">
+<BaseLayout lang={lang} urlAutreLangue={urlAccueil(autreLangue(lang))} ambiance="nuit" jsonLd={jsonLd} piedSansRaccourcis>
+  <section class="mx-auto grid max-w-5xl grid-cols-1 items-center gap-8 px-5 pt-16 pb-12 sm:pt-24 md:grid-cols-[1.5fr_1fr]">
     <div>
       <h1 class="text-5xl leading-tight font-bold text-white sm:text-6xl">{nomSite[lang]}</h1>
       <p class="mt-3 text-2xl text-etoile">{accroche[lang]}</p>
@@ -112,20 +109,20 @@ const jsonLd = {
       <h2 id="titre-essayer" class="text-3xl font-bold text-white">{t.aEssayer}</h2>
       <a href={`/${lang}/simulations/`} class="text-etoile">{t.toutesSimulations(simulations.length)} →</a>
     </div>
-    <ul class="grid gap-4 md:grid-cols-3">
-      {aEssayer.map((s) => (
+    <!-- Toutes les simulations, en cartes compactes (titre seul) pour ne pas charger la page. -->
+    <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {simulations.map((s) => (
         <li>
-          <a href={`/${lang}/simulations/${s.slug[lang]}/`} class="group block h-full rounded-2xl border border-ligne bg-nuit-2/80 p-5 no-underline hover:border-doux">
-            <span aria-hidden="true" class="text-xs font-bold tracking-wide text-etoile uppercase">▶ {t.simulation}</span>
-            <span class="mt-1 block text-lg font-bold text-texte group-hover:text-white">{s.titre[lang]}</span>
-            <span class="mt-2 block text-base text-doux">{premierePhrase(s.description[lang])}</span>
+          <a href={`/${lang}/simulations/${s.slug[lang]}/`} class="group flex h-full items-center gap-3 rounded-xl border border-ligne bg-nuit-2/80 px-4 py-3 no-underline hover:border-doux">
+            <span aria-hidden="true" class="text-etoile">▶</span>
+            <span class="font-bold text-texte group-hover:text-white">{s.titre[lang]}</span>
           </a>
         </li>
       ))}
     </ul>
   </section>
 
-  <section id="carte" aria-labelledby="titre-carte" class="mx-auto max-w-5xl scroll-mt-20 px-5 py-12">
+  <section id={t.ancreCarte} aria-labelledby="titre-carte" class="mx-auto max-w-5xl scroll-mt-20 px-5 py-12">
     <h2 id="titre-carte" class="mb-6 text-3xl font-bold text-white">{t.carte}</h2>
     <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {sections.map((s) => {

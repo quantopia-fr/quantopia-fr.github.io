@@ -120,7 +120,7 @@ export function monter(racine: HTMLElement, lang: 'fr' | 'en') {
   function majTextes() {
     curseur.value = versCurseur(logW);
     const W = 10 ** logW;
-    curseur.setAttribute('aria-valuetext', `${t.largeur} : ${formaterLongueur(W, lang)}`);
+    curseur.setAttribute('aria-valuetext', `${t.largeur}${lang === 'fr' ? ' :' : ':'} ${formaterLongueur(W, lang)}`);
     mesure.textContent = `${t.largeur}${lang === 'fr' ? ' :' : ':'} ${formaterLongueur(W, lang)} · ${t.agrandissement} × ${formaterFacteur(10 ** (CIBLES[0] - logW), lang)}`;
     const etape = SEUILS.filter((s) => logW < s).length;
     titreEtape.textContent = t.etapes[etape].nom;

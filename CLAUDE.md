@@ -48,7 +48,7 @@ Fiche de référence : `src/content/fiches/fr/briques-matiere/atome.mdx`.
 - Simulations : TypeScript + canvas, chargées par `import()` quand elles deviennent visibles. Pour en ajouter une : dossier `src/simulations/<id>/`, entrée dans `registre.ts`, chargeur dans `Simulation.astro`. Une fiche l'affiche avec `schema: <id>`. Chaque simulation a sa page `/fr/simulations/<slug>/`. La physique simulée doit être exacte (formule en commentaire d'en-tête).
 - Recherche Pagefind (étape 5), police Atkinson Hyperlegible auto-hébergée (@fontsource).
 - `npm run verifier` (lancé automatiquement par `npm run build`) : couches présentes et dans l'ordre, paire FR/EN, ids du plan, voisines, `<AVerifier>` interdit dans une fiche « relu », `<Terme id>` présents dans le glossaire, glossaire / frise / nouveautés complets en FR + EN.
-- `npm run build` = vérificateur + `astro build` + `pagefind --site dist` (la recherche ne marche qu'après un build ; en `dev`, elle affiche un message).
+- `npm run build` = vérificateur + `astro build` + `pagefind --site dist` + `scripts/verifier-langues.mjs` (paires FR/EN et hreflang réciproques, même nombre de pages, aucun lien EN→FR, pas d’espace avant « : » en anglais) (la recherche ne marche qu'après un build ; en `dev`, elle affiche un message).
 - Domaine du site : constante `SITE` dans `astro.config.mjs` (sitemap, canoniques, robots.txt, Open Graph).
 - Hébergement : **Vercel** (projet `quantopia`, https://quantopia.vercel.app), publié automatiquement à chaque push sur `master` du dépôt GitHub `quantopia-fr/quantopia-fr.github.io`. L'ancienne adresse GitHub Pages ne sert plus qu'une redirection (`scripts/redirection-github-pages.mjs`, workflow `deploiement.yml`).
 - Commentaires : fonctions Vercel `api/feedback.js` (+ `api/feedback-admin.js`), logique dans `lib/feedback.mjs` (repris de l'Encyclopédie spatiale ; filtre automatique, signalements, anti-spam). Base Upstash Redis partagée avec l'Encyclopédie spatiale, clés préfixées `qp:`. Page `/fr/commentaires/` ↔ `/en/comments/`, modération facultative `/fr/commentaires/moderation/` (variable ADMIN_TOKEN). Test local : `npm run build && node scripts/serveur-local.mjs`. Tests : `npm test`.
@@ -78,6 +78,7 @@ src/components/simulations/      Simulation.astro (chargement à la demande quan
 src/simulations/registre.ts      liste des simulations : slugs, titres, description accessible, fiche liée
 src/simulations/<id>/            index.ts (export monter(el, lang)) + textes.ts ({ fr, en })
 src/simulations/commun.ts        canvas net, boutons, curseurs, tirage aléatoire, zone d'annonce
+src/components/ui/PageInfo.astro  pages À propos, mentions légales, licence (CC BY-SA 4.0), règles des commentaires (urlInfo dans contenu.ts)
 src/i18n/ui.ts                   textes d'interface, noms du site, parcours débutant
 src/lib/contenu.ts               accès aux collections et construction des URL
 src/layouts/                     BaseLayout, FicheLayout

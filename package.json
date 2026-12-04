@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "verifier": "node scripts/verifier-fiches.mjs",
-    "build": "node scripts/verifier-fiches.mjs && astro build && pagefind --site dist",
+    "build": "node scripts/verifier-fiches.mjs && astro build && pagefind --site dist && node scripts/verifier-langues.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "test": "node --test tests/*.test.mjs"

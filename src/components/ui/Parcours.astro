@@ -27,21 +27,25 @@ const etapes = parcoursDebutant.map((id) => {
         aria-hidden="true"
         class="absolute top-2 -left-[3.05rem] flex h-9 w-9 items-center justify-center rounded-full border-2 bg-nuit text-sm font-bold"
         style={`border-color:${e.accent};color:${e.accent}`}
-      >
-        {i + 1}
-      </span>
+        data-n={i + 1}
+      ></span>
       {e.url ? (
         <a href={e.url} class="block rounded-xl border border-ligne bg-nuit-2/80 px-5 py-3 no-underline hover:border-doux">
-          <span class="sr-only">{t.etape} {i + 1} : </span>
+          <span class="sr-only">{t.etape} {i + 1}{t.deuxPoints}</span>
           <span class="block text-lg font-bold text-texte">{e.titre}</span>
           {detaille && e.phrase && <span class="mt-1 block text-doux">{e.phrase}</span>}
         </a>
       ) : (
         <div class="rounded-xl border border-dashed border-ligne px-5 py-3 text-doux">
-          <span class="sr-only">{t.etape} {i + 1} : </span>
+          <span class="sr-only">{t.etape} {i + 1}{t.deuxPoints}</span>
           <span class="text-lg">{e.titre}</span> <span class="text-xs">({t.bientot})</span>
         </div>
       )}
     </li>
   ))}
 </ol>
+
+<style>
+  /* Le numéro est dessiné en CSS : il n’apparaît pas deux fois dans le texte de la page (« Étape 1 » est dans le lien). */
+  [data-n]::before { content: attr(data-n); }
+</style>

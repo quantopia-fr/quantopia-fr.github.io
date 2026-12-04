@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BoiteCommentaires from './BoiteCommentaires.astro';
 import { ui, autreLangue, type Langue } from '../../i18n/ui';
-import { urlCommentaires } from '../../lib/contenu';
+import { urlCommentaires, urlInfo } from '../../lib/contenu';
 
 interface Props { lang: Langue }
 const { lang } = Astro.props;
@@ -13,6 +13,7 @@ const t = ui[lang];
   <div class="mx-auto max-w-3xl px-5 pt-12 pb-20">
     <h1 class="text-4xl font-bold text-white sm:text-5xl">{t.commentaires}</h1>
     <p class="mt-4 text-xl text-doux">{t.commentairesIntro}</p>
+    <p class="mt-2 text-base"><a href={urlInfo(lang, 'regles-commentaires')} class="text-etoile underline">{t.reglesCommentaires} →</a></p>
     <BoiteCommentaires lang={lang} />
   </div>
 </BaseLayout>

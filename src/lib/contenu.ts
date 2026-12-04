@@ -88,3 +88,13 @@ export async function liensVers(lang: Langue, ids: string[], sections: Section[]
 }
 export const urlCommentaires = (lang: Langue) => `/${lang}/${lang === 'fr' ? 'commentaires' : 'comments'}/`;
 export const urlQuiz = (lang: Langue) => `/${lang}/quiz/`;
+
+/** Pages d'information (à propos, mentions légales, licence, règles des commentaires). */
+export type PageInfo = 'a-propos' | 'mentions-legales' | 'licence' | 'regles-commentaires';
+const slugsInfo: Record<PageInfo, Record<Langue, string>> = {
+  'a-propos': { fr: 'a-propos', en: 'about' },
+  'mentions-legales': { fr: 'mentions-legales', en: 'legal-notice' },
+  licence: { fr: 'licence', en: 'license' },
+  'regles-commentaires': { fr: 'commentaires/regles', en: 'comments/rules' },
+};
+export const urlInfo = (lang: Langue, page: PageInfo) => `/${lang}/${slugsInfo[page][lang]}/`;

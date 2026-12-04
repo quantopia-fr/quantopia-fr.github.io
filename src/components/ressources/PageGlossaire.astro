@@ -86,7 +86,7 @@ const urlAutre = urlPageRessource(autreLangue(lang), 'glossaire', sections)!;
               </dt>
               <dd class="mt-1">{e.definition}</dd>
               {e.lien && (
-                <dd class="mt-1 text-base"><a href={e.lien.href}>{t.glossaireFiche} : {e.lien.titre} →</a></dd>
+                <dd class="mt-1 text-base"><a href={e.lien.href}>{t.glossaireFiche}{t.deuxPoints}{e.lien.titre} →</a></dd>
               )}
               {e.utilise.length > 0 && (
                 <dd class="mt-1 text-base text-doux">

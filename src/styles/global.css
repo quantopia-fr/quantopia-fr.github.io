@@ -58,3 +58,10 @@ a { text-underline-offset: 0.2em; }
     scroll-behavior: auto !important;
   }
 }
+
+/* Mobile : aucune infobulle masquée ni élément décoratif ne doit créer de défilement horizontal. */
+html { overflow-x: clip; }
+/* Idées reçues : la réponse commence sur la même ligne que « En réalité : ». */
+.mythe-reponse > p:first-of-type { display: inline; }
+/* Curseurs des simulations : zone tactile d'au moins 44 px de haut (WCAG 2.5.5), le dessin ne change pas. */
+input[type='range'] { min-height: 2.75rem; cursor: pointer; }

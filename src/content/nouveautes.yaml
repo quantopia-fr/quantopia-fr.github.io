@@ -16,5 +16,5 @@
     fr: "Une fiche explique comment les physiciens explorent l’échelle de 10⁻²¹ mètre grâce à des désintégrations très rares. Elle présente le résultat annoncé par le LHCb le 3 novembre 2026 : des indices (3,2 écarts-types) d’une désintégration qui n’arrive qu’une fois sur dix milliards, conforme au Modèle standard. C’est un résultat récent, à confirmer."
     en: "A new page explains how physicists explore the 10⁻²¹ metre scale using very rare decays. It presents the result announced by LHCb on 3 November 2026: evidence (3.2 standard deviations) for a decay that happens only once in ten billion times, consistent with the Standard Model. This is a recent result, to be confirmed."
   fiches: [zeptomonde, modele-standard]
-  source: { titre: "CERN : LHCb finds evidence of one-in-ten-billion particle decay", url: "https://home.cern/lhcb-finds-evidence-of-one-in-ten-billion-particle-decay/" }
+  source: { titre: "CERN — LHCb finds evidence of one-in-ten-billion particle decay", url: "https://home.cern/lhcb-finds-evidence-of-one-in-ten-billion-particle-decay/" }
   aConfirmer: true
