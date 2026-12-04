@@ -17,6 +17,8 @@
 
 /* Taille du texte : 3 paliers, choisis avec le bouton « texte plus grand ». */
 html { font-size: 112.5%; color-scheme: dark; }
+/* Rien ne doit faire défiler la page sur le côté (infobulles cachées, formules) : « clip » garde position: sticky. */
+html, body { overflow-x: clip; }
 html[data-taille="1"] { font-size: 125%; }
 html[data-taille="2"] { font-size: 140%; }
 

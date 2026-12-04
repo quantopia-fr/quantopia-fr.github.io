@@ -128,7 +128,9 @@ const id = (s: string) => `${s}-${l}`;
 </script>
 
 <style is:global>
-  .fb-form { display: grid; gap: 0.4rem; max-width: 40rem; margin: 1rem 0 2rem; }
+  .fb-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem; max-width: 40rem; margin: 1rem 0 2rem; }
+  .fb-form select { max-width: 100%; }
+  .fb-stars { min-width: 0; }
   .fb-form textarea, .fb-form input[type='text'], .fb-form input[type='password'], .fb-form select {
     font: inherit; color: var(--color-texte); background: var(--color-nuit-2); border: 1px solid var(--color-ligne); border-radius: 0.5rem; padding: 0.5rem 0.7rem;
   }
