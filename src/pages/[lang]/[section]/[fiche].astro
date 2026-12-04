@@ -8,6 +8,7 @@ import IdeesRecues from '../../../components/fiche/IdeesRecues.astro';
 import Mythe from '../../../components/fiche/Mythe.astro';
 import PlusLoin from '../../../components/fiche/PlusLoin.astro';
 import Statut from '../../../components/fiche/Statut.astro';
+import Rappel from '../../../components/fiche/Rappel.astro';
 import AVerifier from '../../../components/fiche/AVerifier.astro';
 import Terme from '../../../components/fiche/Terme.astro';
 import Lien from '../../../components/fiche/Lien.astro';
@@ -39,5 +40,5 @@ const { Content } = await render(fiche);
 ---
 
 <FicheLayout fiche={fiche} section={section} sections={sections} fichesLangue={fichesLangue} urlAutreLangue={urlAutreLangue}>
-  <Content components={{ Simple, Vraiment, Experience, IdeesRecues, Mythe, PlusLoin, Statut, AVerifier, Terme, Lien }} />
+  <Content components={{ Simple, Vraiment, Experience, IdeesRecues, Mythe, PlusLoin, Statut, Rappel, AVerifier, Terme, Lien }} />
 </FicheLayout>

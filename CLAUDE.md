@@ -39,7 +39,7 @@ Les fiches forment un réseau (voisines, liens internes, glossaire).
 
 Frontmatter : `id` (commun FR/EN, doit figurer dans le plan de `sections.yaml`), `lang`, `slug` (localisé), `section` (id de section), `ordre`, `titre`, `enUnePhrase`, `statut` (demontre|interprete|speculatif), `schema`, `voisines`, `sources` (≥ 1), `relecture` (brouillon|relu), `derniereVerification`.
 
-Composants utilisables dans le MDX (fournis automatiquement, pas d'import) : `Simple`, `Vraiment`, `Experience`, `IdeesRecues`, `Mythe`, `PlusLoin`, `Statut type="…"`, `AVerifier note="…"`, `Terme id="…"` (définition tirée de `glossaire.yaml`, à privilégier ; ou `def="…"` pour un sens propre à la fiche), `Lien id="…"` (lien interne par id ; mène à la section si la fiche n’existe pas encore — ne jamais écrire d’URL interne en dur).
+Composants utilisables dans le MDX (fournis automatiquement, pas d'import) : `Simple`, `Vraiment`, `Experience`, `IdeesRecues`, `Mythe`, `PlusLoin`, `Statut type="…"`, `Rappel titre="…"` (encadré de rappel d’une notion de base hors sujet, ex. la gravité classique dans la fiche gravité quantique), `AVerifier note="…"`, `Terme id="…"` (définition tirée de `glossaire.yaml`, à privilégier ; ou `def="…"` pour un sens propre à la fiche), `Lien id="…"` (lien interne par id ; mène à la section si la fiche n’existe pas encore — ne jamais écrire d’URL interne en dur).
 Fiche de référence : `src/content/fiches/fr/briques-matiere/atome.mdx`.
 
 ## Stack

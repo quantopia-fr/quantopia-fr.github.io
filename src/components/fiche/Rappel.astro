@@ -1,0 +1,19 @@
+---
+/** Encadré « Rappel » : notion de base, hors du sujet de la fiche, utile pour la comprendre. */
+import { estLangue } from '../../i18n/ui';
+interface Props {
+  titre: string;
+}
+const { titre } = Astro.props;
+const lang = estLangue(Astro.params.lang) ? Astro.params.lang : 'fr';
+const etiquette = lang === 'fr' ? 'Rappel' : 'Reminder';
+---
+
+<aside class="my-6 rounded-lg border border-[#8fb8ff55] bg-ardoise-2 px-5 py-4" aria-label={`${etiquette} : ${titre}`}>
+  <p class="m-0 text-sm font-bold text-[#8fb8ff]">
+    <span aria-hidden="true">↺ </span>{etiquette}{lang === 'fr' ? ' : ' : ': '}{titre}
+  </p>
+  <div class="[&>p:last-child]:mb-0 [&>p:first-child]:mt-2 [&>ul]:my-2">
+    <slot />
+  </div>
+</aside>
