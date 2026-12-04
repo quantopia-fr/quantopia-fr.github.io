@@ -31,6 +31,9 @@ Points de vigilance connus :
 6. **Pour aller plus loin** — équations (KaTeX), replié, tout en bas — `<PlusLoin>`
 7. **Fiches voisines** — frontmatter `voisines: [ids]`
 
+La couche 2 se termine toujours par un paragraphe `**À quoi ça sert ?** …` (EN : `**What is it for?** …`) sur une seule ligne : usages concrets, ou « pas d’application » dit franchement. Il est repris tel quel sous la simulation liée (`usagesFiche` dans `contenu.ts`).
+Style (lot 4) : une seule image filée de la couche 2 à la couche 3, phrases courtes, paragraphes à intertitre en gras, aucun symbole mathématique dans les couches 1 à 3.
+
 Un schéma animé en haut de chaque fiche (`schema:`) : simulation interactive pour les 8 prévues, sinon schéma SVG animé léger.
 Les fiches forment un réseau (voisines, liens internes, glossaire).
 
