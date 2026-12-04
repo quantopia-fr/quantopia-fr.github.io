@@ -22,6 +22,10 @@ sources:
     auteur: "A. Aspect, J. Dalibard, G. Roger"
     annee: 1982
     detail: "Physical Review Letters 49, 1804"
+  - titre: "Violation of Bell’s Inequality under Strict Einstein Locality Conditions"
+    auteur: "G. Weihs, T. Jennewein, C. Simon, H. Weinfurter, A. Zeilinger"
+    annee: 1998
+    detail: "Physical Review Letters 81, 5039"
   - titre: "Loophole-free Bell inequality violation using electron spins separated by 1.3 kilometres"
     auteur: "B. Hensen et al."
     annee: 2015
@@ -34,7 +38,7 @@ sources:
     auteur: "Nobel Foundation"
     url: "https://www.nobelprize.org/prizes/physics/2022/press-release/"
 relecture: relu
-derniereVerification: 2026-12-02
+derniereVerification: 2026-12-04
 ---
 
 <Simple>
@@ -43,7 +47,7 @@ Imagine two slightly magic coins. You keep one, and a friend takes the other to 
 
 But when you compare over the phone, surprise: **your two coins always landed the same way**. Heads with heads, tails with tails. Every single time.
 
-You might think the coins were rigged from the start, like a pair of socks: if you pull out the red one, you know the other is the blue one. But physicists have managed to prove that **this is not it**. No “trick” prepared in advance can reproduce all the results.
+You might think the coins were rigged from the start: each would hide an instruction written in advance, such as “land on heads”. For entangled particles, physicists have tested this idea, and it **does not work**. Under two very natural conditions: nothing travels from one particle to the other, and the settings of the devices are chosen at random. If we accept these two conditions, no instruction prepared in advance can reproduce all the results.
 
 Such magic coins don’t exist in everyday life. But particles that behave like this do: they are called **entangled**.
 
@@ -61,7 +65,7 @@ Alice and Bob each receive one photon of the pair and send it through a filter t
 
 In 1935, Albert Einstein, Boris Podolsky and Nathan Rosen pointed out these surprising links. For them, it proved that quantum physics is incomplete: each particle must carry “hidden instructions” that decide the results in advance (see <Lien id="variables-cachees">hidden variables</Lien>). That same year, Erwin Schrödinger gave the phenomenon its name (*Verschränkung*, “entanglement”).
 
-In 1964, John Bell found a way to settle the question. He showed that **if** the results are decided in advance by instructions carried by each particle, then the links between results cannot exceed a certain limit: this is <Terme id="inegalite-bell">Bell’s inequality</Terme>. Quantum physics predicts that this limit can be exceeded. Experiments have settled it: **the limit is exceeded**. Explanations based on local hidden instructions are therefore ruled out, under very reasonable assumptions (in particular, that Alice’s and Bob’s settings are chosen freely).
+In 1964, John Bell found a way to settle the question. He started from two very natural assumptions: **locality** (what is done to one particle cannot instantly affect the other) and **free choice** (Alice’s and Bob’s settings are not linked in advance to the particles). He then showed that **if**, on top of that, the results are decided in advance by instructions carried by each particle, the links between results cannot exceed a certain limit: this is <Terme id="inegalite-bell">Bell’s inequality</Terme>. Quantum physics predicts that this limit can be exceeded. Experiments have settled it: **the limit is exceeded**. So, as long as we keep locality and free choice, explanations based on hidden instructions are ruled out.
 
 **Entanglement cannot be used to send a message.** Bob, on his own, always sees a random result (one chance in two), whatever Alice does. The link only shows up when they compare their lists, and to do that they must communicate in the normal way, no faster than light.
 
@@ -79,9 +83,9 @@ Entanglement is very fragile: the slightest disturbance destroys it. But we now 
 
 **The first tests.** In 1972, Stuart Freedman and John Clauser measured pairs of entangled photons and found links that exceed Bell’s limit, as quantum physics predicts.
 
-**Settings changed in flight.** In 1982, in Orsay (France), Alain Aspect, Jean Dalibard and Gérard Roger changed the filter settings **while the photons were on their way**. That way, no information about the setting on one side had time to reach the other side at the speed of light. Bell’s limit was still exceeded.
+**Settings changed in flight.** In 1982, in Orsay (France), Alain Aspect, Jean Dalibard and Gérard Roger changed the filter settings **while the photons were on their way**. The idea: no information about the setting on one side should have time to reach the other side, even at the speed of light. Bell’s limit was still exceeded. This is a slightly idealised version: the settings changed very fast, but in a regular pattern, not truly at random. Randomly drawn settings were used from 1998 onwards, in Innsbruck (Austria), with the same result.
 
-**No loopholes.** In 2015, three teams (in Delft, Vienna and Boulder) carried out tests that closed, at the same time, the main loopholes that critics had raised about earlier experiments. In Delft, the two particles were 1.3 kilometres apart.
+**No loopholes.** Earlier tests left “loopholes”: detectors that miss photons, or two sides not far enough apart. In 2015, three independent teams (in Delft, Vienna and Boulder) each carried out an experiment that closed both loopholes at once. In Delft, the two particles were 1.3 kilometres apart. One assumption can never be tested completely: the free choice of settings. Other experiments have made it harder and harder to dispute.
 
 **From space.** In 2017, the Chinese satellite Micius distributed pairs of entangled photons to two ground stations 1,203 kilometres apart. The link was still there.
 
@@ -97,11 +101,7 @@ No. Each side, taken alone, sees only randomness. The link only appears when res
 
 </Mythe>
 
-<Mythe idee="It’s like a pair of socks split up: everything was decided at the start.">
 
-That is exactly Einstein’s idea of hidden instructions. Experiments on Bell’s inequalities have ruled it out: the observed links are stronger than any pair of “socks” allows.
-
-</Mythe>
 
 <Mythe idee="Measuring one particle physically moves the other.">
 
